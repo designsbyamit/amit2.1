@@ -870,14 +870,14 @@ function rfLines(st){const b=st.brief;const base=b==='own'?[]:BRIEFS[b].lines.ma
 function reframeHTML(){
  const st=rfState();if(Array.isArray(st.own))st.own={};
  return `<div class="card tool" id="tool-rf"><div class="in">
-  <div class="between" style="align-items:center"><div><h3>Reframe studio</h3><p class="sub">Sort every line of the brief. Constraints are kept, not lost: they become the givens you design within.</p></div>
+  <div class="between" style="align-items:center"><div><h3>Reframe studio</h3><p class="sub">Sort every line of the brief. Constraints are kept, not lost: they become the facts you design within.</p></div>
   <span class="seg" role="group" aria-label="Brief">${Object.keys(BRIEFS).map(k=>`<button type="button" data-brief="${k}" aria-pressed="${st.brief===k}">${BRIEFS[k].name.replace(' brief','')}</button>`).join('')}</span></div>
   <div class="rf-q">${TAGS.map(t=>`<div style="--tc:${TAGC[t[0]]}"><b><i class="tdot"></i>${t[1]}</b>${t[2]}</div>`).join('')}</div>
   <ul class="rf-lines" id="rf-lines"></ul>
   <form class="rf-add" id="rf-add"><label class="sr" for="rf-new">Add a line from your brief</label><input class="input" id="rf-new" placeholder="Add a line from your brief, then sort it"><button class="btn" type="submit">Add</button></form>
   <div class="rf-out" id="rf-out"></div>
-  <div class="callout" style="margin-top:var(--sp-5)"><h4>The constraint test</h4><p class="small" style="margin-top:var(--sp-1)">For every given, ask: does it change what a person sees, waits for or decides? If yes, keep it in the reframe so the design respects it. If no, it is an implementation detail: note it for Realise and keep it out of the problem.</p></div>
-  <div class="ws-bar"><button type="button" class="btn btn--primary" id="rf-send">Send to my worksheet ${I.arrow}</button><span class="small muted">Fills why it fails, outcome, givens, ideas and assumptions. Who and the job are yours to write.</span></div>
+  <div class="callout" style="margin-top:var(--sp-5)"><h4>The constraint test</h4><p class="small" style="margin-top:var(--sp-1)">For every fact, ask: does it change what a person sees, waits for or decides? If yes, keep it in the reframe so the design respects it. If no, it is an implementation detail: note it for Realise and keep it out of the problem.</p></div>
+  <div class="ws-bar"><button type="button" class="btn btn--primary" id="rf-send">Send to my worksheet ${I.arrow}</button><span class="small muted">Fills why it fails, goals, facts, propositions and assumptions. Who and the job are yours to write.</span></div>
  </div></div>`;
 }
 function bindReframe(m){
@@ -885,7 +885,7 @@ function bindReframe(m){
  const paint=()=>{const st=rfState();if(Array.isArray(st.own))st.own={};const ls=rfLines(st);
   document.getElementById('rf-lines').innerHTML=ls.length?ls.map((l,n)=>`<li class="rf-line" style="--tc:${TAGC[l.tag]}"><span>${esc(l.t)}</span><label class="rf-sel"><i class="tdot"></i><span class="sr">Sort this line</span><select data-n="${n}">${TAGS.map(t=>`<option value="${t[0]}" ${l.tag===t[0]?'selected':''}>${t[1]}</option>`).join('')}</select></label></li>`).join(''):`<li class="empty">Paste or type the lines of your brief below, one at a time.</li>`;
   const by=k=>ls.filter(l=>l.tag===k).map(l=>l.t);
-  document.getElementById('rf-out').innerHTML=[['s','The problem people feel'],['o','The outcome wanted'],['g','Givens to design within'],['i','Ideas, parked for Shape']].map(([k,h])=>`<div style="--tc:${TAGC[k]}"><h4 class="cluster" style="gap:6px"><i class="tdot"></i>${h} <span class="muted">(${by(k).length})</span></h4>${by(k).length?`<ul>${by(k).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="empty">Nothing sorted here yet.</p>'}</div>`).join('');
+  document.getElementById('rf-out').innerHTML=[['s','The problem people feel'],['o','The goals'],['g','Facts to design within'],['i','Propositions, parked for Shape']].map(([k,h])=>`<div style="--tc:${TAGC[k]}"><h4 class="cluster" style="gap:6px"><i class="tdot"></i>${h} <span class="muted">(${by(k).length})</span></h4>${by(k).length?`<ul>${by(k).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="empty">Nothing sorted here yet.</p>'}</div>`).join('');
   box._ls=ls};
  box.addEventListener('click',e=>{const st=rfState();if(Array.isArray(st.own))st.own={};
   const b=e.target.closest('[data-brief]');if(b){st.brief=b.dataset.brief;LS.set('rf',st);box.querySelectorAll('[data-brief]').forEach(x=>x.setAttribute('aria-pressed',x===b));paint();return}
