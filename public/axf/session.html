@@ -8,8 +8,11 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1A1A1A">
 <style>
+@font-face{font-family:'Geist';src:url(fonts/geist-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:'Geist Variable';src:url(fonts/geist-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Geist Mono';src:url(fonts/geist-mono-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:'Geist Mono Variable';src:url(fonts/geist-mono-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Bodoni Moda';src:url(fonts/bodoni-moda-latin-wght-normal.woff2) format('woff2');font-weight:400 900;font-display:swap}
 @font-face{font-family:'Bodoni Moda Variable';src:url(fonts/bodoni-moda-latin-wght-normal.woff2) format('woff2');font-weight:400 900;font-display:swap}
 /* Signal, the portfolio design system: same tokens, same type, same cards. */
 :root{
@@ -22,7 +25,7 @@
   --frame:#7D98FF; --shape:#C79BE8; --build:#4FD1BC;
   --accent:#C8F55A;
 }
-body{font-family:'Geist Variable', 'Geist', sans-serif; color:var(--ink); background:var(--bg);}
+body{font-family:'Geist', 'Geist Variable', 'Helvetica Neue', sans-serif; color:var(--ink); background:var(--bg);}
 section{padding:120px 128px 160px; background-color:#1A1A1A; background-image:radial-gradient(circle at 10% 0%, rgba(44,62,150,0.26), rgba(26,26,26,0) 60%); color:var(--ink); display:flex; flex-direction:column; box-sizing:border-box;}
 section.frame{--accent:#7D98FF;}
 section.shape{--accent:#C79BE8;}
@@ -32,23 +35,24 @@ section.field.frame{background-color:#1B2350;}
 section.field.shape{background-color:#33203F;}
 section.field.build{background-color:#0F3B3A;}
 
-h1,h2{font-family:'Bodoni Moda Variable', 'Bodoni Moda', serif; font-weight:400; margin:0; color:var(--ink);}
-h3{font-family:'Geist Variable', 'Geist', sans-serif; font-weight:500; margin:0; color:var(--ink); letter-spacing:-0.3px;}
+h1,h2{font-family:'Bodoni Moda', 'Bodoni Moda Variable', 'Didot', serif; font-weight:400; margin:0; color:var(--ink);}
+h3{font-family:'Geist', 'Geist Variable', 'Helvetica Neue', sans-serif; font-weight:500; margin:0; color:var(--ink); letter-spacing:-0.3px;}
 h1{font-size:120px; line-height:1.02; letter-spacing:-4px;}
 h2{font-size:72px; line-height:1.06; letter-spacing:-2px;}
 h3{font-size:32px; line-height:1.2;}
-p,li{font-family:'Geist Variable', 'Geist', sans-serif; font-size:28px; line-height:1.45; margin:0; color:var(--ink2);}
+p,li{font-family:'Geist', 'Geist Variable', 'Helvetica Neue', sans-serif; font-size:28px; line-height:1.45; margin:0; color:var(--ink2);}
 ul,ol{margin:0; padding-left:34px;}
 li{margin-bottom:8px;}
 b{color:var(--ink); font-weight:500;}
-.label{font-family:'Geist Mono Variable', 'Geist Mono', monospace; font-size:24px; font-weight:400; letter-spacing:2px; color:var(--ink3);}
-.eyebrow{font-family:'Geist Mono Variable', 'Geist Mono', monospace; font-size:24px; letter-spacing:2px; color:var(--accent); margin-bottom:24px;}
+.label{font-family:'Geist Mono', 'Geist Mono Variable', 'SFMono-Regular', monospace; font-size:24px; font-weight:400; letter-spacing:2px; color:var(--ink3);}
+.eyebrow{font-family:'Geist Mono', 'Geist Mono Variable', 'SFMono-Regular', monospace; font-size:24px; letter-spacing:2px; color:var(--accent); margin-bottom:24px;}
 .lede{font-size:34px; line-height:1.4; color:var(--ink2); max-width:1300px; margin-top:28px;}
-.mono{font-family:'Geist Mono Variable', 'Geist Mono', monospace;}
+.mono{font-family:'Geist Mono', 'Geist Mono Variable', 'SFMono-Regular', monospace;}
 .small{font-size:24px; line-height:1.4; color:var(--ink3);}
 
-.foot{position:absolute; left:128px; bottom:60px; width:1300px;}
-.foot p{font-family:'Geist Mono Variable', 'Geist Mono', monospace; font-size:24px; letter-spacing:1px; color:#7A7A7A;}
+.foot{position:absolute; left:128px; bottom:52px; width:1000px; display:flex; align-items:center; gap:14px;}
+.foot .fd{width:8px; height:8px; border-radius:4px; background:#C8F55A; flex-shrink:0;}
+.foot p{font-family:'Geist', 'Geist Variable', 'Helvetica Neue', sans-serif; font-size:24px; font-weight:400; letter-spacing:0.2px; color:#5E5E5E;}
 
 .row{display:flex; gap:24px;}
 .grow{flex:1;}
@@ -59,23 +63,23 @@ b{color:var(--ink); font-weight:500;}
 .card.raised{background:#282828;}
 .card.lime{background:#C8F55A; border-color:#C8F55A;}
 .card.lime h3, .card.lime p{color:#0F1013;}
-.k{font-family:'Geist Mono Variable', 'Geist Mono', monospace; font-size:24px; letter-spacing:2px; color:var(--accent);}
+.k{font-family:'Geist Mono', 'Geist Mono Variable', 'SFMono-Regular', monospace; font-size:24px; letter-spacing:2px; color:var(--accent);}
 .k.f{color:#7D98FF;} .k.s{color:#C79BE8;} .k.b{color:#4FD1BC;} .k.g{color:#C8F55A;} .k.m{color:#A3A3A3;}
 
-.pill{white-space:nowrap; display:inline-block; background:#C8F55A; color:#0F1013; font-family:'Geist Mono Variable', 'Geist Mono', monospace; font-size:24px; padding:10px 22px; border-radius:999px;}
+.pill{white-space:nowrap; display:inline-block; background:#C8F55A; color:#0F1013; font-family:'Geist Mono', 'Geist Mono Variable', 'SFMono-Regular', monospace; font-size:24px; padding:10px 22px; border-radius:999px;}
 .pill.out{background:transparent; color:#EDEDED; border:1px solid rgba(237,237,237,0.42);}
 .chip{display:inline-block; background:#282828; color:#DADADA; font-size:24px; padding:2px 14px; border-radius:999px; border:1px solid #3C3C3C;}
 
-table{font-family:'Geist Variable', 'Geist', sans-serif; font-size:25px; color:var(--ink2); width:100%; margin-top:40px;}
+table{font-family:'Geist', 'Geist Variable', 'Helvetica Neue', sans-serif; font-size:25px; color:var(--ink2); width:100%; margin-top:40px;}
 
 .step{display:flex; gap:28px; align-items:flex-start; padding:22px 0; border-top:1px solid #363636;}
-.step .t{font-family:'Geist Mono Variable', 'Geist Mono', monospace; font-size:28px; color:#C8F55A; width:130px; flex-shrink:0; line-height:1.3;}
+.step .t{font-family:'Geist Mono', 'Geist Mono Variable', 'SFMono-Regular', monospace; font-size:28px; color:#C8F55A; width:130px; flex-shrink:0; line-height:1.3;}
 .step h3{font-size:32px;}
 .step p{font-size:26px;}
 
 /* poll */
 .opt{background:#222222; border:1px solid #363636; border-radius:10px; padding:28px 32px; display:flex; gap:24px; align-items:center; box-shadow:inset 0 1px 0 rgba(237,237,237,0.06);}
-.opt .n{font-family:'Geist Mono Variable', 'Geist Mono', monospace; font-size:28px; color:#C8F55A; width:40px; flex-shrink:0;}
+.opt .n{font-family:'Geist Mono', 'Geist Mono Variable', 'SFMono-Regular', monospace; font-size:28px; color:#C8F55A; width:40px; flex-shrink:0;}
 .opt p{font-size:32px; color:#EDEDED;}
 .qr{background:#F5F6F7; border-radius:10px; padding:22px; width:300px; height:300px; box-sizing:border-box;}
 
@@ -85,7 +89,7 @@ table{font-family:'Geist Variable', 'Geist', sans-serif; font-size:25px; color:v
 .res-row p{font-size:24px; width:300px; flex-shrink:0;}
 .res-track{flex:1; min-width:320px; height:14px; border-radius:7px; background:#303030; display:flex;}
 .res-bar{height:14px; border-radius:7px; background:#C8F55A; width:0%;}
-.res-row .res-n{width:80px; font-family:'Geist Mono Variable', 'Geist Mono', monospace; font-size:24px; color:#A3A3A3; text-align:right;}
+.res-row .res-n{width:80px; font-family:'Geist Mono', 'Geist Mono Variable', 'SFMono-Regular', monospace; font-size:24px; color:#A3A3A3; text-align:right;}
 
 /* small UI mocks */
 .mock{background:#141414; border:1px solid #3A3A3A; border-radius:10px; padding:18px; display:flex; flex-direction:column; gap:10px;}
@@ -95,7 +99,7 @@ table{font-family:'Geist Variable', 'Geist', sans-serif; font-size:25px; color:v
 .mbtn.ghost{background:transparent; color:#EDEDED; border:1px solid #5A5A5A;}
 .dot{width:14px; height:14px; border-radius:7px; background:#C8F55A; flex-shrink:0;}
 .dot.live{background:#7D98FF;}
-.ai{display:inline-block; background:#7D98FF; color:#0F1013; font-family:'Geist Mono Variable', 'Geist Mono', monospace; font-size:24px; padding:0 10px; border-radius:4px;}
+.ai{display:inline-block; background:#7D98FF; color:#0F1013; font-family:'Geist Mono', 'Geist Mono Variable', 'SFMono-Regular', monospace; font-size:24px; padding:0 10px; border-radius:4px;}
 .meter{height:12px; border-radius:6px; background:#333333; display:flex;}
 .meter div{height:12px; border-radius:6px; background:#C8F55A;}
 
@@ -105,7 +109,7 @@ table{font-family:'Geist Variable', 'Geist', sans-serif; font-size:25px; color:v
 .lane-h p{font-size:24px; color:#EDEDED; font-weight:500;}
 .box{border-radius:10px; padding:14px; display:flex; flex-direction:column; gap:6px; border:1px solid transparent;}
 .box p{font-size:24px; line-height:1.3; color:#EDEDED;}
-.box .s{font-family:'Geist Mono Variable', 'Geist Mono', monospace; font-size:24px; color:#C8F55A;}
+.box .s{font-family:'Geist Mono', 'Geist Mono Variable', 'SFMono-Regular', monospace; font-size:24px; color:#C8F55A;}
 .box.person{background:#1B2350; border-color:#7D98FF;}
 .box.agent{background:#33203F; border-color:#C79BE8;}
 .box.sys{background:#0F3B3A; border-color:#4FD1BC;}
@@ -124,6 +128,7 @@ th{color:#A3A3A3; font-weight:400; font-family:'Geist Mono Variable','Geist Mono
 #deck > section{position:absolute; inset:0; width:1920px; height:1080px; display:none;}
 #deck > section.on{display:flex;}
 #deck > section aside{display:none;}
+.foot{bottom:48px;} .foot p{font-size:20px;} .foot .fd{width:6px; height:6px;}
 .res-bar{transition:width 600ms cubic-bezier(.16,1,.3,1);}
 #nav{position:absolute; right:20px; bottom:16px; display:flex; align-items:center; gap:6px; font-family:'Geist Mono Variable','Geist Mono',monospace; font-size:13px; color:#A3A3A3; background:rgba(26,26,26,.72); border:1px solid rgba(237,237,237,.10); border-radius:999px; padding:4px; backdrop-filter:blur(8px);}
 #nav button{all:unset; cursor:pointer; width:34px; height:34px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; color:#EDEDED;}
@@ -147,7 +152,7 @@ th{color:#A3A3A3; font-weight:400; font-family:'Geist Mono Variable','Geist Mono
 </div>
 <svg viewBox="0 0 240 120" width="440" height="220" aria-label="" style=""><circle cx="104" cy="50" r="32" fill="none" stroke="rgba(237,237,237,0.82)" stroke-width="1.3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.000;1" dur="0.90s" begin="0s"/></circle><circle cx="140" cy="50" r="32" fill="none" stroke="#7D98FF" stroke-width="1.3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.182;1" dur="1.10s" begin="0s"/></circle><circle cx="122" cy="80" r="32" fill="none" stroke="#C79BE8" stroke-width="1.3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.308;1" dur="1.30s" begin="0s"/></circle><circle cx="122" cy="60" r="6" fill="#C8F55A"><animate attributeName="r" values="0;0;7.50;6" keyTimes="0;0.706;0.9;1" dur="1.70s" begin="0s"/></circle><circle cx="122" cy="60" r="6" fill="none" stroke="#C8F55A" stroke-width="1.1" opacity="0"><animate attributeName="r" values="6;15.6" dur="2.4s" begin="2.20s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.7;0" dur="2.4s" begin="2.20s" repeatCount="indefinite"/></circle><circle cx="0" cy="0" r="2.4" fill="#C8F55A" opacity="0"><animateMotion path="M154 60 H232" dur="2.2s" begin="2.20s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="2.2s" begin="2.20s" repeatCount="indefinite"/></circle><path d="M154 60 H232" fill="none" stroke="rgba(237,237,237,0.32)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="2 5"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.727;1" dur="2.20s" begin="0s"/></path></svg>
 </div>
-<div class="foot"><p>Invent for customers · Amit Kumar Tiwari</p></div>
+<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>00:00. Open the room two minutes early with this slide up. Paste the poll link in the chat: amit-portfolio-staging.vercel.app/axf/poll. Open line: in 70 minutes every team designs an agent for a challenge of its own, and the AI does most of the typing.</aside>
 </section>
 <section id="poll1">
@@ -160,7 +165,7 @@ th{color:#A3A3A3; font-weight:400; font-family:'Geist Mono Variable','Geist Mono
 <p style="font-size:24px; color:#EDEDED;">amit-portfolio-staging.vercel.app/axf/poll</p>
 </div>
 </div>
-<div class="foot"><p>Invent for customers · Amit Kumar Tiwari</p></div>
+<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>00:01. Open voting. All four questions are on the same page, so people can answer at their own pace while you move through these slides. About 45 seconds per slide.</aside>
 </section>
 <section id="poll2">
@@ -173,7 +178,7 @@ th{color:#A3A3A3; font-weight:400; font-family:'Geist Mono Variable','Geist Mono
 <p style="font-size:24px; color:#EDEDED;">amit-portfolio-staging.vercel.app/axf/poll</p>
 </div>
 </div>
-<div class="foot"><p>Invent for customers · Amit Kumar Tiwari</p></div>
+<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>00:02. Keep moving; answers come in as you go.</aside>
 </section>
 <section id="poll3">
@@ -186,7 +191,7 @@ th{color:#A3A3A3; font-weight:400; font-family:'Geist Mono Variable','Geist Mono
 <p style="font-size:24px; color:#EDEDED;">amit-portfolio-staging.vercel.app/axf/poll</p>
 </div>
 </div>
-<div class="foot"><p>Invent for customers · Amit Kumar Tiwari</p></div>
+<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>00:03. Keep moving; answers come in as you go.</aside>
 </section>
 <section id="poll4">
@@ -199,7 +204,7 @@ th{color:#A3A3A3; font-weight:400; font-family:'Geist Mono Variable','Geist Mono
 <p style="font-size:24px; color:#EDEDED;">amit-portfolio-staging.vercel.app/axf/poll</p>
 </div>
 </div>
-<div class="foot"><p>Invent for customers · Amit Kumar Tiwari</p></div>
+<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>00:04. Keep moving; answers come in as you go.</aside>
 </section>
 <section id="results" data-poll="dde-2026-12-01">
@@ -210,7 +215,7 @@ th{color:#A3A3A3; font-weight:400; font-family:'Geist Mono Variable','Geist Mono
 <div class="card" style="padding:26px;"><p class="k">AGENTIC FAMILIARITY</p><div class="res"><div class="res-row"><p>New to it</p><div class="res-track"><div class="res-bar" data-q="q3" data-a="a"></div></div><p class="res-n" data-q="q3" data-a="a"></p></div><div class="res-row"><p>Exploring</p><div class="res-track"><div class="res-bar" data-q="q3" data-a="b"></div></div><p class="res-n" data-q="q3" data-a="b"></p></div><div class="res-row"><p>Prototyped one</p><div class="res-track"><div class="res-bar" data-q="q3" data-a="c"></div></div><p class="res-n" data-q="q3" data-a="c"></p></div><div class="res-row"><p>Shipped one</p><div class="res-track"><div class="res-bar" data-q="q3" data-a="d"></div></div><p class="res-n" data-q="q3" data-a="d"></p></div></div></div>
 <div class="card" style="padding:26px;"><p class="k">LEAST CLEAR TODAY</p><div class="res"><div class="res-row"><p>Reframing</p><div class="res-track"><div class="res-bar" data-q="q4" data-a="a"></div></div><p class="res-n" data-q="q4" data-a="a"></p></div><div class="res-row"><p>Discovering</p><div class="res-track"><div class="res-bar" data-q="q4" data-a="b"></div></div><p class="res-n" data-q="q4" data-a="b"></p></div><div class="res-row"><p>Scoping</p><div class="res-track"><div class="res-bar" data-q="q4" data-a="c"></div></div><p class="res-n" data-q="q4" data-a="c"></p></div><div class="res-row"><p>Touchpoints</p><div class="res-track"><div class="res-bar" data-q="q4" data-a="d"></div></div><p class="res-n" data-q="q4" data-a="d"></p></div><div class="res-row"><p>Building</p><div class="res-track"><div class="res-bar" data-q="q4" data-a="e"></div></div><p class="res-n" data-q="q4" data-a="e"></p></div><div class="res-row"><p>Evaluating</p><div class="res-track"><div class="res-bar" data-q="q4" data-a="f"></div></div><p class="res-n" data-q="q4" data-a="f"></p></div></div></div>
 </div>
-<div class="foot"><p>Invent for customers · Amit Kumar Tiwari</p></div>
+<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>00:05. The bars fill in live from the poll. Read the room in one or two sentences, in your own words, then move to good design. Whatever wins the last question gets an extra minute in its milestone.</aside>
 </section>
 <section id="gooddesign">
@@ -218,7 +223,7 @@ th{color:#A3A3A3; font-weight:400; font-family:'Geist Mono Variable','Geist Mono
 <h2>Ten principles that still hold</h2>
 <div class="grid g5" style="gap:16px;"><div class="card in" style="--i:0; padding:26px; "><p class="mono" style="font-size:24px; color:#A3A3A3;">01</p><p style="color:#EDEDED; font-size:28px;">Good design is <b>innovative</b></p></div><div class="card in" style="--i:1; padding:26px; border-color:#C8F55A;"><p class="mono" style="font-size:24px; color:#C8F55A;">02</p><p style="color:#EDEDED; font-size:28px;">Good design is <b>useful</b></p></div><div class="card in" style="--i:2; padding:26px; "><p class="mono" style="font-size:24px; color:#A3A3A3;">03</p><p style="color:#EDEDED; font-size:28px;">Good design is <b>aesthetic</b></p></div><div class="card in" style="--i:3; padding:26px; border-color:#C8F55A;"><p class="mono" style="font-size:24px; color:#C8F55A;">04</p><p style="color:#EDEDED; font-size:28px;">Good design is <b>understandable</b></p></div><div class="card in" style="--i:4; padding:26px; "><p class="mono" style="font-size:24px; color:#A3A3A3;">05</p><p style="color:#EDEDED; font-size:28px;">Good design is <b>unobtrusive</b></p></div><div class="card in" style="--i:5; padding:26px; border-color:#C8F55A;"><p class="mono" style="font-size:24px; color:#C8F55A;">06</p><p style="color:#EDEDED; font-size:28px;">Good design is <b>honest</b></p></div><div class="card in" style="--i:6; padding:26px; "><p class="mono" style="font-size:24px; color:#A3A3A3;">07</p><p style="color:#EDEDED; font-size:28px;">Good design is <b>long-lasting</b></p></div><div class="card in" style="--i:7; padding:26px; "><p class="mono" style="font-size:24px; color:#A3A3A3;">08</p><p style="color:#EDEDED; font-size:28px;">Good design is <b>thorough down to the last detail</b></p></div><div class="card in" style="--i:8; padding:26px; "><p class="mono" style="font-size:24px; color:#A3A3A3;">09</p><p style="color:#EDEDED; font-size:28px;">Good design is <b>environmentally friendly</b></p></div><div class="card in" style="--i:9; padding:26px; "><p class="mono" style="font-size:24px; color:#A3A3A3;">10</p><p style="color:#EDEDED; font-size:28px;">Good design is <b>as little design as possible</b></p></div></div>
 <p class="small" style="margin-top:28px;">Dieter Rams, ten principles for good design</p>
-<div class="foot"><p>Invent for customers · Amit Kumar Tiwari</p></div>
+<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>00:06. Dieter Rams wrote these for products you could hold. Most hold for software too. The three outlined in lime matter most once a product starts acting for people: useful, understandable and honest. Keep it to 90 seconds.</aside>
 </section>
 <section id="ingredients">
@@ -232,14 +237,14 @@ th{color:#A3A3A3; font-weight:400; font-family:'Geist Mono Variable','Geist Mono
 <div class="card in" style="--i:4; padding:28px;"><svg viewBox="0 0 80 60" width="160" height="120" aria-label="" style=""><path d="M40 8 L62 16 V30 C62 42 52 50 40 54 C28 50 18 42 18 30 V16 Z" fill="none" stroke="rgba(237,237,237,0.82)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.000;1" dur="0.90s" begin="0s"/></path><path d="M31 31 L38 38 L50 24" fill="none" stroke="#C8F55A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.471;1" dur="1.70s" begin="0s"/></path></svg><h3>Trustworthy</h3><p>Transparent, safe, secure and accountable.</p></div>
 <div class="card in" style="--i:5; padding:28px;"><svg viewBox="0 0 80 60" width="160" height="120" aria-label="" style=""><path d="M10 50 H24 V40 H38 V30 H52 V20 H66" fill="none" stroke="rgba(237,237,237,0.82)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.000;1" dur="0.90s" begin="0s"/></path><circle cx="66" cy="20" r="4" fill="#C8F55A"><animate attributeName="r" values="0;0;5.00;4" keyTimes="0;0.667;0.9;1" dur="1.50s" begin="0s"/></circle><circle cx="66" cy="20" r="4" fill="none" stroke="#C8F55A" stroke-width="1.1" opacity="0"><animate attributeName="r" values="4;10.4" dur="2.4s" begin="2.00s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.7;0" dur="2.4s" begin="2.00s" repeatCount="indefinite"/></circle></svg><h3>Always improving</h3><p>Recovers from failure and gets better over time.</p></div>
 </div>
-<div class="foot"><p>Invent for customers · Amit Kumar Tiwari</p></div>
+<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>00:07. These six are what we evaluate against at the end. Pause on right autonomy: agency is a dial, not a switch, and it is set per action. Most good agents prepare the work, and a person decides.</aside>
 </section>
 <section id="path">
 <p class="eyebrow">HOW TO GET THERE</p>
 <h2>Three phases, six milestones</h2>
 <div style="position:relative; width:1664px; height:400px; margin-top:56px;"><svg viewBox="0 0 1664 400" width="1664" height="400" aria-label="Three phases on one line, two milestones each" style="position:absolute; left:0; top:0;"><path d="M40 210 H1624" fill="none" stroke="rgba(237,237,237,0.32)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.000;1" dur="1.60s" begin="0s"/></path><path d="M70 140 H484" fill="none" stroke="#7D98FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.308;1" dur="1.30s" begin="0s"/></path><path d="M625 140 H1039" fill="none" stroke="#C79BE8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.437;1" dur="1.60s" begin="0s"/></path><path d="M1180 140 H1594" fill="none" stroke="#4FD1BC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.526;1" dur="1.90s" begin="0s"/></path><circle cx="137" cy="210" r="16" fill="none" stroke="#7D98FF" stroke-width="2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.471;1" dur="1.70s" begin="0s"/></circle><circle cx="137" cy="210" r="6" fill="#7D98FF"><animate attributeName="r" values="0;0;7.50;6" keyTimes="0;0.688;0.9;1" dur="1.60s" begin="0s"/></circle><circle cx="417" cy="210" r="16" fill="none" stroke="#7D98FF" stroke-width="2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.521;1" dur="1.88s" begin="0s"/></circle><circle cx="417" cy="210" r="6" fill="#7D98FF"><animate attributeName="r" values="0;0;7.50;6" keyTimes="0;0.719;0.9;1" dur="1.78s" begin="0s"/></circle><circle cx="692" cy="210" r="16" fill="none" stroke="#C79BE8" stroke-width="2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.563;1" dur="2.06s" begin="0s"/></circle><circle cx="692" cy="210" r="6" fill="#C79BE8"><animate attributeName="r" values="0;0;7.50;6" keyTimes="0;0.745;0.9;1" dur="1.96s" begin="0s"/></circle><circle cx="972" cy="210" r="16" fill="none" stroke="#C79BE8" stroke-width="2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.598;1" dur="2.24s" begin="0s"/></circle><circle cx="972" cy="210" r="6" fill="#C79BE8"><animate attributeName="r" values="0;0;7.50;6" keyTimes="0;0.766;0.9;1" dur="2.14s" begin="0s"/></circle><circle cx="1247" cy="210" r="16" fill="none" stroke="#4FD1BC" stroke-width="2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.628;1" dur="2.42s" begin="0s"/></circle><circle cx="1247" cy="210" r="6" fill="#4FD1BC"><animate attributeName="r" values="0;0;7.50;6" keyTimes="0;0.784;0.9;1" dur="2.32s" begin="0s"/></circle><circle cx="1527" cy="210" r="16" fill="none" stroke="#4FD1BC" stroke-width="2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.654;1" dur="2.60s" begin="0s"/></circle><circle cx="1527" cy="210" r="6" fill="#4FD1BC"><animate attributeName="r" values="0;0;7.50;6" keyTimes="0;0.800;0.9;1" dur="2.50s" begin="0s"/></circle><circle cx="40" cy="210" r="8" fill="#C8F55A"><animate attributeName="r" values="0;0;10.00;8" keyTimes="0;0.167;0.9;1" dur="0.60s" begin="0s"/></circle><circle cx="40" cy="210" r="8" fill="none" stroke="#C8F55A" stroke-width="1.1" opacity="0"><animate attributeName="r" values="8;20.8" dur="2.4s" begin="1.10s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.7;0" dur="2.4s" begin="1.10s" repeatCount="indefinite"/></circle><circle cx="0" cy="0" r="6" fill="#C8F55A" opacity="0"><animateMotion path="M40 210 H1624" dur="5.0s" begin="2.60s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="5.0s" begin="2.60s" repeatCount="indefinite"/></circle></svg><p class="mono" style="position:absolute; left:70px; top:84px; width:414px; text-align:center; font-size:26px; letter-spacing:3px; color:#7D98FF;">FRAME</p><p class="mono" style="position:absolute; left:625px; top:84px; width:414px; text-align:center; font-size:26px; letter-spacing:3px; color:#C79BE8;">SHAPE</p><p class="mono" style="position:absolute; left:1180px; top:84px; width:414px; text-align:center; font-size:26px; letter-spacing:3px; color:#4FD1BC;">BUILD</p><p class="mono" style="position:absolute; left:7px; top:250px; width:260px; text-align:center; font-size:24px; color:#A3A3A3;">01</p><p style="position:absolute; left:7px; top:288px; width:260px; text-align:center; font-size:28px; color:#EDEDED;">Reframe the problem</p><p class="mono" style="position:absolute; left:287px; top:250px; width:260px; text-align:center; font-size:24px; color:#A3A3A3;">02</p><p style="position:absolute; left:287px; top:288px; width:260px; text-align:center; font-size:28px; color:#EDEDED;">Discover the opportunities</p><p class="mono" style="position:absolute; left:562px; top:250px; width:260px; text-align:center; font-size:24px; color:#A3A3A3;">03</p><p style="position:absolute; left:562px; top:288px; width:260px; text-align:center; font-size:28px; color:#EDEDED;">Scope the agent</p><p class="mono" style="position:absolute; left:842px; top:250px; width:260px; text-align:center; font-size:24px; color:#A3A3A3;">04</p><p style="position:absolute; left:842px; top:288px; width:260px; text-align:center; font-size:28px; color:#EDEDED;">Design the touchpoints</p><p class="mono" style="position:absolute; left:1117px; top:250px; width:260px; text-align:center; font-size:24px; color:#A3A3A3;">05</p><p style="position:absolute; left:1117px; top:288px; width:260px; text-align:center; font-size:28px; color:#EDEDED;">Build the prototype</p><p class="mono" style="position:absolute; left:1397px; top:250px; width:260px; text-align:center; font-size:24px; color:#A3A3A3;">06</p><p style="position:absolute; left:1397px; top:288px; width:260px; text-align:center; font-size:28px; color:#EDEDED;">Evaluate and test</p></div>
-<div class="foot"><p>Invent for customers · Amit Kumar Tiwari</p></div>
+<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>00:08. Milestones, not steps: teams move back and forth between them, and what real use teaches sends you back to Frame. Each milestone ends in something you can show. Activity 1 comes after milestone 4; Activity 2 is milestone 6.</aside>
 </section>
 <section id="m1" class="field frame" data-transition="fade">
@@ -252,7 +257,7 @@ th{color:#A3A3A3; font-weight:400; font-family:'Geist Mono Variable','Geist Mono
 </div>
 <svg viewBox="0 0 240 120" width="640" height="320" aria-label="" style=""><circle cx="34" cy="26" r="8" fill="none" stroke="rgba(237,237,237,0.82)" stroke-width="1.3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.182;1" dur="1.10s" begin="0s"/></circle><path d="M43 30.1 L118 60" fill="none" stroke="rgba(237,237,237,0.32)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.500;1" dur="1.80s" begin="0s"/></path><circle cx="64" cy="42" r="8" fill="none" stroke="rgba(237,237,237,0.82)" stroke-width="1.3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.262;1" dur="1.22s" begin="0s"/></circle><path d="M73 44.2 L118 60" fill="none" stroke="rgba(237,237,237,0.32)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.526;1" dur="1.90s" begin="0s"/></path><circle cx="30" cy="60" r="8" fill="none" stroke="rgba(237,237,237,0.82)" stroke-width="1.3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.328;1" dur="1.34s" begin="0s"/></circle><path d="M39 60.0 L118 60" fill="none" stroke="rgba(237,237,237,0.32)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.550;1" dur="2.00s" begin="0s"/></path><circle cx="62" cy="76" r="8" fill="none" stroke="rgba(237,237,237,0.82)" stroke-width="1.3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.384;1" dur="1.46s" begin="0s"/></circle><path d="M71 74.1 L118 60" fill="none" stroke="rgba(237,237,237,0.32)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.571;1" dur="2.10s" begin="0s"/></path><circle cx="36" cy="96" r="8" fill="none" stroke="rgba(237,237,237,0.82)" stroke-width="1.3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.430;1" dur="1.58s" begin="0s"/></circle><path d="M45 91.7 L118 60" fill="none" stroke="rgba(237,237,237,0.32)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.591;1" dur="2.20s" begin="0s"/></path><circle cx="130" cy="60" r="8" fill="#C8F55A"><animate attributeName="r" values="0;0;10.00;8" keyTimes="0;0.750;0.9;1" dur="2.00s" begin="0s"/></circle><circle cx="130" cy="60" r="8" fill="none" stroke="#C8F55A" stroke-width="1.1" opacity="0"><animate attributeName="r" values="8;20.8" dur="2.4s" begin="2.50s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.7;0" dur="2.4s" begin="2.50s" repeatCount="indefinite"/></circle><path d="M148 60 H206" fill="none" stroke="#C8F55A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.679;1" dur="2.80s" begin="0s"/></path><path d="M197 52 L206 60 L197 68" fill="none" stroke="#C8F55A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.710;1" dur="3.10s" begin="0s"/></path></svg>
 </div>
-<div class="foot"><p>Invent for customers · Amit Kumar Tiwari</p></div>
+<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>00:09. The most expensive bug in agent work is the wrong problem, solved beautifully.</aside>
 </section>
 <section id="card" class="frame">
@@ -265,7 +270,7 @@ th{color:#A3A3A3; font-weight:400; font-family:'Geist Mono Variable','Geist Mono
 <div class="row" style="align-items:center; gap:16px;"><div class="card" style="width:520px; padding:18px 24px; background:#141A3A; border-color:#26305E; "><p class="k f">WHAT THE AI DOES</p><p style="font-size:24px;">A solution someone has already imagined</p></div><svg viewBox="0 0 190 40" width="190" height="40" aria-label="" style=""><path d="M0 20 H180" fill="none" stroke="#7D98FF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.486;1" dur="1.75s" begin="0s"/></path><path d="M170 13 L180 20 L170 27" fill="none" stroke="#7D98FF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.600;1" dur="2.25s" begin="0s"/></path></svg><div class="card in" style="--i:3; flex:1; padding:18px 24px; flex-direction:row; align-items:center; gap:18px; "><svg viewBox="0 0 80 60" width="72" height="54" aria-label="" style=""><path d="M40 10 C26 10 22 24 30 32 C34 36 34 40 34 44 H46 C46 40 46 36 50 32 C58 24 54 10 40 10 Z" fill="none" stroke="rgba(237,237,237,0.82)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.000;1" dur="0.90s" begin="0s"/></path><path d="M35 50 H45" fill="none" stroke="rgba(237,237,237,0.32)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.400;1" dur="1.50s" begin="0s"/></path></svg><div><h3 style="font-size:28px;">Proposition</h3><p style="font-size:24px; color:#A3A3A3;">One idea to test, not a requirement</p></div></div></div>
 <div class="row" style="align-items:center; gap:16px;"><div class="card" style="width:520px; padding:18px 24px; background:#141A3A; border-color:#26305E; "><p class="k f">NOWHERE ON THE CARD</p><p style="font-size:24px;">Hidden inside every other section</p></div><svg viewBox="0 0 190 40" width="190" height="40" aria-label="" style=""><path d="M0 20 H180" fill="none" stroke="#7D98FF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.526;1" dur="1.90s" begin="0s"/></path><path d="M170 13 L180 20 L170 27" fill="none" stroke="#7D98FF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.625;1" dur="2.40s" begin="0s"/></path></svg><div class="card in" style="--i:4; flex:1; padding:18px 24px; flex-direction:row; align-items:center; gap:18px; "><svg viewBox="0 0 80 60" width="72" height="54" aria-label="" style=""><circle cx="40" cy="28" r="18" fill="none" stroke="rgba(237,237,237,0.32)" stroke-width="1.3" stroke-dasharray="2 4"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.000;1" dur="0.60s" begin="0s"/></circle><path d="M34 22 C34 14 46 14 46 22 C46 28 40 28 40 34" fill="none" stroke="rgba(237,237,237,0.82)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.308;1" dur="1.30s" begin="0s"/></path><circle cx="40" cy="42" r="2.5" fill="#C8F55A"><animate attributeName="r" values="0;0;3.12;2.5" keyTimes="0;0.643;0.9;1" dur="1.40s" begin="0s"/></circle></svg><div><h3 style="font-size:28px;">Assumptions</h3><p style="font-size:24px; color:#A3A3A3;">What everyone believes but nobody has checked</p></div></div></div>
 </div>
-<div class="foot"><p>Invent for customers · Amit Kumar Tiwari</p></div>
+<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>00:10. Every team has the same card format: context, what the AI does, expected outcomes, constraints, files, and what we are looking for. The most important move: “What the AI does” is a proposition, not the brief. Assumptions are never written down; you have to find them. “What we are looking for” is how you will be judged, not part of the problem.</aside>
 </section>
 <section id="sorted" class="frame">
@@ -279,7 +284,7 @@ th{color:#A3A3A3; font-weight:400; font-family:'Geist Mono Variable','Geist Mono
 <div class="card in" style="--i:4; padding:20px; gap:10px;"><svg viewBox="0 0 80 60" width="64" height="48" aria-label="" style=""><circle cx="40" cy="28" r="18" fill="none" stroke="rgba(237,237,237,0.32)" stroke-width="1.3" stroke-dasharray="2 4"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.000;1" dur="0.60s" begin="0s"/></circle><path d="M34 22 C34 14 46 14 46 22 C46 28 40 28 40 34" fill="none" stroke="rgba(237,237,237,0.82)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.308;1" dur="1.30s" begin="0s"/></path><circle cx="40" cy="42" r="2.5" fill="#C8F55A"><animate attributeName="r" values="0;0;3.12;2.5" keyTimes="0;0.643;0.9;1" dur="1.40s" begin="0s"/></circle></svg><h3 style="font-size:28px;">Assumptions</h3><p class="chip" style="align-self:flex-start;">Not on the card</p><p style="font-size:24px; color:#EDEDED; padding-top:10px; border-top:1px solid #363636;">Severity scores are good enough to skip triage</p><p style="font-size:24px; color:#EDEDED; padding-top:10px; border-top:1px solid #363636;">Crews will trust AI-flagged jobs</p></div>
 </div>
 <div class="card raised" style="margin-top:20px; padding:22px 28px; border-color:#7D98FF;"><p class="k f">THE PROBLEM, REFINED</p><p style="color:#EDEDED; font-size:28px;">How might we help maintenance coordinators act on the riskiest tree defects first, with evidence crews and finance can trust, within privacy-safe images, fleet-route coverage and the systems already in place?</p></div>
-<div class="foot"><p>Invent for customers · Amit Kumar Tiwari</p></div>
+<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>00:11 to 00:13. This is challenge 01 sorted. Notice that the card’s own goal line (“detect, prioritise, dispatch, verify”) is a proposition too. The refined problem names a person, the struggle and the facts, and leaves the solution open. Teams do this for their own card in Activity 1.</aside>
 </section>
 <section id="m2" class="field frame" data-transition="fade">
@@ -292,7 +297,7 @@ th{color:#A3A3A3; font-weight:400; font-family:'Geist Mono Variable','Geist Mono
 </div>
 <svg viewBox="0 0 240 120" width="640" height="320" aria-label="" style=""><g><circle cx="36" cy="31" r="4.5" fill="none" stroke="rgba(237,237,237,0.82)" stroke-width="1.3"/><path d="M28 49 C28 40 44 40 44 49" fill="none" stroke="rgba(237,237,237,0.82)" stroke-width="1.3" stroke-linecap="round"/><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.000;1" dur="0.50s" begin="0s"/></g><g><circle cx="36" cy="77" r="4.5" fill="none" stroke="rgba(237,237,237,0.82)" stroke-width="1.3"/><path d="M28 95 C28 86 44 86 44 95" fill="none" stroke="rgba(237,237,237,0.82)" stroke-width="1.3" stroke-linecap="round"/><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.286;1" dur="0.70s" begin="0s"/></g><path d="M60 64 C90 30 110 96 140 62 S190 40 214 60" fill="none" stroke="rgba(237,237,237,0.32)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.357;1" dur="1.40s" begin="0s"/></path><circle cx="84" cy="46" r="3.5" fill="rgba(237,237,237,0.82)"><animate attributeName="r" values="0;0;4.38;3.5" keyTimes="0;0.667;0.9;1" dur="1.50s" begin="0s"/></circle><circle cx="118" cy="70" r="3.5" fill="rgba(237,237,237,0.82)"><animate attributeName="r" values="0;0;4.38;3.5" keyTimes="0;0.697;0.9;1" dur="1.65s" begin="0s"/></circle><circle cx="160" cy="52" r="3.5" fill="rgba(237,237,237,0.82)"><animate attributeName="r" values="0;0;4.38;3.5" keyTimes="0;0.722;0.9;1" dur="1.80s" begin="0s"/></circle><circle cx="190" cy="50" r="6" fill="#C8F55A"><animate attributeName="r" values="0;0;7.50;6" keyTimes="0;0.773;0.9;1" dur="2.20s" begin="0s"/></circle><circle cx="190" cy="50" r="6" fill="none" stroke="#C8F55A" stroke-width="1.1" opacity="0"><animate attributeName="r" values="6;15.6" dur="2.4s" begin="2.70s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.7;0" dur="2.4s" begin="2.70s" repeatCount="indefinite"/></circle><circle cx="0" cy="0" r="2.4" fill="#C8F55A" opacity="0"><animateMotion path="M60 64 C90 30 110 96 140 62 S190 40 214 60" dur="2.4s" begin="1.60s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="2.4s" begin="1.60s" repeatCount="indefinite"/></circle></svg>
 </div>
-<div class="foot"><p>Invent for customers · Amit Kumar Tiwari</p></div>
+<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>00:13. Discovery used to take weeks. With AI as a research lab it takes days, as long as a real person still confirms what the AI produced.</aside>
 </section>
 <section id="lab" class="frame">
@@ -304,7 +309,7 @@ th{color:#A3A3A3; font-weight:400; font-family:'Geist Mono Variable','Geist Mono
 <div class="card in" style="--i:1"><p class="k f">PROBLEM</p><p>Delays, errors, rework, cost, how often, since when</p></div>
 <div class="card in" style="--i:2"><p class="k f">SYSTEM</p><p>Where the data lives, its owners, its APIs, what cannot change</p></div>
 </div>
-<div class="foot"><p>Invent for customers · Amit Kumar Tiwari</p></div>
+<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>00:14. Put everything in one AI project: documents, transcripts, screenshots, exports. Ask it to sort the evidence into people, problem and system, tag each item real, public or synthetic, and list what is missing. Synthetic material finds hypotheses; real people confirm them.</aside>
 </section>
 <section id="personas" class="frame">
@@ -315,7 +320,7 @@ th{color:#A3A3A3; font-weight:400; font-family:'Geist Mono Variable','Geist Mono
 <div class="card in" style="--i:1; "><svg viewBox="100 46 40 24" width="120" height="72" aria-label="" style=""><g><circle cx="120" cy="57" r="4.5" fill="none" stroke="rgba(237,237,237,0.82)" stroke-width="1.2"/><path d="M112 75 C112 66 128 66 128 75" fill="none" stroke="rgba(237,237,237,0.82)" stroke-width="1.2" stroke-linecap="round"/><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.286;1" dur="0.70s" begin="0s"/></g></svg><h3>Collections administrator</h3><p class="pill out" style="align-self:flex-start;">Secondary</p><p><b>About 10%</b> of collections users</p><p>Maintains segments, policies and message templates.</p></div>
 <div class="card in" style="--i:2; "><svg viewBox="100 46 40 24" width="120" height="72" aria-label="" style=""><g><circle cx="120" cy="57" r="4.5" fill="none" stroke="rgba(237,237,237,0.82)" stroke-width="1.2"/><path d="M112 75 C112 66 128 66 128 75" fill="none" stroke="rgba(237,237,237,0.82)" stroke-width="1.2" stroke-linecap="round"/><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.444;1" dur="0.90s" begin="0s"/></g></svg><h3>Collections manager</h3><p class="pill out" style="align-self:flex-start;">Secondary</p><p><b>About 20%</b> of collections users</p><p>Watches team performance and steps in on high-risk customers.</p></div>
 </div>
-<div class="foot"><p>Invent for customers · Amit Kumar Tiwari</p></div>
+<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>00:15. One persona per role, built by the AI only from the evidence, every line traced to a source, then confirmed by someone who does the work. Choose the key persona the first version is designed for; the others become constraints. The shares are sample figures for the example.</aside>
 </section>
 <section id="persona" class="frame">
@@ -336,7 +341,7 @@ th{color:#A3A3A3; font-weight:400; font-family:'Geist Mono Variable','Geist Mono
 <div class="card"><p class="k f">TOUCHPOINTS</p><div class="row" style="gap:8px; flex-wrap:wrap;"><span class="chip">ERP worklist</span><span class="chip">Email</span><span class="chip">Dispute log</span><span class="chip">Spreadsheet tracker</span><span class="chip">Calls</span></div></div>
 </div>
 </div>
-<div class="foot"><p>Invent for customers · Amit Kumar Tiwari</p></div>
+<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>00:16. A persona document only needs this much: who, how many of the users they represent, context, goals, challenges and the touchpoints they already use. Meera is a sample persona for the Collections example.</aside>
 </section>
 <section id="journey" class="frame" style="padding-top:100px;">
@@ -350,7 +355,7 @@ th{color:#A3A3A3; font-weight:400; font-family:'Geist Mono Variable','Geist Mono
 <tr><td><b>Challenges</b></td><td>Context split across three tools</td><td>Lists by Company Code, not by customer</td><td>Investigating takes most of the time</td><td>Easy to contact someone twice</td><td>Disputes stall payment</td></tr>
 <tr style="background:#1B2350;"><td><b>Opportunity gap</b></td><td>Gather context before she arrives</td><td>Rank by customer, with the reason</td><td>One next action, with its evidence</td><td>Fast drafts that stay in policy</td><td>Start from what already happened</td></tr>
 </table>
-<div class="foot"><p>Invent for customers · Amit Kumar Tiwari</p></div>
+<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>00:17 to 00:19. Columns are the stages of the journey; rows are the standard journey layers. Read the emotion row, then the last row: each opportunity gap is where things could be better, and together they are the opportunity map. Gaps with no evidence behind them are dropped.</aside>
 </section>
 <section id="scenarios" class="frame">
@@ -365,7 +370,7 @@ th{color:#A3A3A3; font-weight:400; font-family:'Geist Mono Variable','Geist Mono
 <tr><td>An agent negotiates payment plans with customers on its own</td><td>Low</td><td>High</td><td>Out</td><td>Not pursued</td></tr>
 </table>
 <div class="card" style="margin-top:28px; flex-direction:row; align-items:center; gap:24px; padding:22px 28px;"><p class="k f" style="white-space:nowrap;">SCOPE</p><p style="color:#EDEDED;">One specialist’s daily worklist. A person always sends.</p></div>
-<div class="foot"><p>Invent for customers · Amit Kumar Tiwari</p></div>
+<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>00:19 to 00:21. Each opportunity gap becomes a scenario: who, the trigger, what good looks like. Score impact and effort, then now, later or out, with one measure for those in scope. Deciding what is out matters as much as what is in. These scenarios come back as test cases.</aside>
 </section>
 <section id="m3" class="field shape" data-transition="fade">
@@ -378,7 +383,7 @@ th{color:#A3A3A3; font-weight:400; font-family:'Geist Mono Variable','Geist Mono
 </div>
 <svg viewBox="0 0 240 120" width="640" height="320" aria-label="" style=""><circle cx="120" cy="60" r="18" fill="none" stroke="#C79BE8" stroke-width="1.3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.000;1" dur="0.90s" begin="0s"/></circle><circle cx="120" cy="60" r="5" fill="#C8F55A"><animate attributeName="r" values="0;0;6.25;5" keyTimes="0;0.643;0.9;1" dur="1.40s" begin="0s"/></circle><circle cx="120" cy="60" r="5" fill="none" stroke="#C8F55A" stroke-width="1.1" opacity="0"><animate attributeName="r" values="5;13.0" dur="2.4s" begin="1.90s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.7;0" dur="2.4s" begin="1.90s" repeatCount="indefinite"/></circle><g><circle cx="36" cy="53" r="4.5" fill="none" stroke="rgba(237,237,237,0.82)" stroke-width="1.3"/><path d="M28 71 C28 62 44 62 44 71" fill="none" stroke="rgba(237,237,237,0.82)" stroke-width="1.3" stroke-linecap="round"/><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.375;1" dur="0.80s" begin="0s"/></g><path d="M54 60 H100" fill="none" stroke="rgba(237,237,237,0.32)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.400;1" dur="1.50s" begin="0s"/></path><path d="M138 52 L188 28" fill="none" stroke="rgba(237,237,237,0.32)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.437;1" dur="1.60s" begin="0s"/></path><path d="M138 68 L188 92" fill="none" stroke="rgba(237,237,237,0.32)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.471;1" dur="1.70s" begin="0s"/></path><path d="M190 18 H214 V38 H190 Z" fill="none" stroke="rgba(237,237,237,0.82)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.526;1" dur="1.90s" begin="0s"/></path><path d="M190 82 H214 V102 H190 Z" fill="none" stroke="rgba(237,237,237,0.82)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.550;1" dur="2.00s" begin="0s"/></path><circle cx="0" cy="0" r="2.4" fill="#C8F55A" opacity="0"><animateMotion path="M138 52 L188 28" dur="1.8s" begin="1.80s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="1.8s" begin="1.80s" repeatCount="indefinite"/></circle><circle cx="0" cy="0" r="2.4" fill="#C8F55A" opacity="0"><animateMotion path="M100 60 H54" dur="1.8s" begin="2.30s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="1.8s" begin="2.30s" repeatCount="indefinite"/></circle></svg>
 </div>
-<div class="foot"><p>Invent for customers · Amit Kumar Tiwari</p></div>
+<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>00:21. We now design the agent itself, with the agent narrative guide.</aside>
 </section>
 <section id="narrative" class="shape">
@@ -392,7 +397,7 @@ th{color:#A3A3A3; font-weight:400; font-family:'Geist Mono Variable','Geist Mono
 <div class="card in" style="--i:4; padding:26px;"><p class="mono" style="font-size:24px; color:#C79BE8;">05</p><h3 style="font-size:28px;">Failure UI experience</h3><p style="font-size:24px;">Map each failure to the right interface response and recovery.</p><p style="font-size:24px; color:#EDEDED; margin-top:auto; padding-top:12px; border-top:1px solid #363636;">A failure-to-UI map</p></div>
 </div>
 <p class="lede" style="font-size:28px; margin-top:32px;">Start with the outcome, not the workflow. Make the invisible visible. Expect failure and design the recovery. People stay in control.</p>
-<div class="foot"><p>Invent for customers · Amit Kumar Tiwari</p></div>
+<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>00:22. These are the five steps of the agent narrative guide, with their outputs. The line at the bottom is its principles. Before step 1, write the agent’s jobs, check an agent is the right size, and ground it in the real objects and systems.</aside>
 </section>
 <section id="stages" class="shape" style="padding-top:100px;">
@@ -402,7 +407,7 @@ th{color:#A3A3A3; font-weight:400; font-family:'Geist Mono Variable','Geist Mono
 <tr><th style="width:12%;"></th><th>01 Define goal</th><th>02 Plan created</th><th>03 Execution started</th><th>04 In progress</th><th>05 Output available</th><th>06 Human decision</th><th>07 Final output reviewed</th><th>08 Complete</th></tr>
 <tr><td><b>What happens</b></td><td>Meera opens her day</td><td>Agent lists who to contact and why</td><td>Agent reads open items, disputes, email</td><td>Context assembles for 180 customers</td><td>Ranked worklist ready</td><td>Meera picks the next action</td><td>Meera edits and sends the email</td><td>Contact logged, cooldown set</td></tr><tr><td><b>User goal</b></td><td>Start with what matters</td><td>Trust the plan</td><td>Not wait</td><td>Know it is working</td><td>See who comes first</td><td>Choose well</td><td>Send it right</td><td>Know it is done</td></tr><tr><td><b>Surface</b></td><td>Conversation</td><td>Conversation</td><td>Tasks</td><td>Tasks</td><td>Space</td><td>Space</td><td>Conversation</td><td>Space</td></tr><tr><td><b>User does</b></td><td>Asks for today’s list</td><td>Approves the plan</td><td>Carries on</td><td>Glances at progress</td><td>Opens the top customer</td><td>Accepts or changes</td><td>Approves the draft</td><td>Moves on</td></tr><tr><td><b>Agent does</b></td><td>Restates the goal</td><td>Shows the plan and data</td><td>Calls ERP and email</td><td>Streams progress</td><td>Ranks with reasons</td><td>Proposes, with confidence</td><td>Drafts in policy</td><td>Logs, watches payment</td></tr>
 </table>
-<div class="foot"><p>Invent for customers · Amit Kumar Tiwari</p></div>
+<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>00:23 to 00:25. This is step 4 of the guide, the happy-path narrative, written across the eight stages of the agent journey. Each stage names its primary surface: conversation where the person drives, assistants and tasks where they monitor, a space where they work with the outcome.</aside>
 </section>
 <section id="narr-ex1" class="shape">
@@ -422,7 +427,7 @@ th{color:#A3A3A3; font-weight:400; font-family:'Geist Mono Variable','Geist Mono
 <tr><td>Agent → Meera: draft</td><td>Draft, policy check</td></tr>
 <tr><td>Meera → email</td><td>Approved message</td></tr></table></div>
 </div>
-<div class="foot"><p>Invent for customers · Amit Kumar Tiwari</p></div>
+<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>00:25. Read the outcome anchor first: everything else serves it. Choosing and sending stay with Meera. A handoff without context is where agent experiences break.</aside>
 </section>
 <section id="narr-ex2" class="shape">
@@ -437,7 +442,7 @@ th{color:#A3A3A3; font-weight:400; font-family:'Geist Mono Variable','Geist Mono
 <tr><td>Follow through</td><td>A second contact too soon</td><td>High</td><td>Agent blocks</td><td>Cooldown, until a date</td></tr>
 </table>
 <p class="lede" style="font-size:28px; margin-top:28px;">For every failure: what happens, who does what, what the person sees, and how it is resolved.</p>
-<div class="foot"><p>Invent for customers · Amit Kumar Tiwari</p></div>
+<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>00:26 to 00:27. Steps 3 and 5 of the guide. Each failure is routed by how serious it is: silent and recoverable becomes a status note; needs judgement becomes a decision prompt; blocking becomes an error with an explanation. Silent failures, like a skipped customer, are worse than loud ones.</aside>
 </section>
 <section id="swimlane" class="shape">
@@ -453,7 +458,7 @@ th{color:#A3A3A3; font-weight:400; font-family:'Geist Mono Variable','Geist Mono
 <div class="box sys"><p class="s"></p><p>ERP, email, dispute log: read</p></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="box sys"><p class="s"></p><p>Email sent, contact logged</p></div><div class="box sys"><p class="s"></p><p>ERP: payment, promise</p></div>
 </div>
 <p class="small" style="margin-top:20px;">Autonomy levels: 0 inform · 1 suggest · 2 act on approval · 3 act and report · 4 act alone</p>
-<div class="foot"><p>Invent for customers · Amit Kumar Tiwari</p></div>
+<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>00:27 to 00:30. Lanes are the persona’s role, the agent and the systems. Follow the numbers: every lane change is a handoff, and every agent box carries its autonomy level. The highest-impact, least reversible step, sending, stays in Meera’s lane.</aside>
 </section>
 <section id="m4" class="field shape" data-transition="fade">
@@ -466,7 +471,7 @@ th{color:#A3A3A3; font-weight:400; font-family:'Geist Mono Variable','Geist Mono
 </div>
 <svg viewBox="0 0 240 120" width="640" height="320" aria-label="" style=""><path d="M20 34 H76 V86 H20 Z" fill="none" stroke="rgba(237,237,237,0.82)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.000;1" dur="0.90s" begin="0s"/></path><path d="M92 34 H148 V86 H92 Z" fill="none" stroke="rgba(237,237,237,0.82)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.182;1" dur="1.10s" begin="0s"/></path><path d="M164 34 H220 V86 H164 Z" fill="none" stroke="rgba(237,237,237,0.82)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.308;1" dur="1.30s" begin="0s"/></path><path d="M30 48 H62" fill="none" stroke="rgba(237,237,237,0.32)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.437;1" dur="1.60s" begin="0s"/></path><path d="M30 58 H54" fill="none" stroke="rgba(237,237,237,0.32)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.471;1" dur="1.70s" begin="0s"/></path><path d="M102 48 H134" fill="none" stroke="rgba(237,237,237,0.32)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.500;1" dur="1.80s" begin="0s"/></path><path d="M174 48 H206" fill="none" stroke="rgba(237,237,237,0.32)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.526;1" dur="1.90s" begin="0s"/></path><path d="M76 60 H92" fill="none" stroke="rgba(237,237,237,0.32)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="2 4"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.647;1" dur="1.70s" begin="0s"/></path><path d="M148 60 H164" fill="none" stroke="rgba(237,237,237,0.32)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="2 4"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.667;1" dur="1.80s" begin="0s"/></path><circle cx="120" cy="70" r="6" fill="#C8F55A"><animate attributeName="r" values="0;0;7.50;6" keyTimes="0;0.737;0.9;1" dur="1.90s" begin="0s"/></circle><circle cx="120" cy="70" r="6" fill="none" stroke="#C8F55A" stroke-width="1.1" opacity="0"><animate attributeName="r" values="6;15.6" dur="2.4s" begin="2.40s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.7;0" dur="2.4s" begin="2.40s" repeatCount="indefinite"/></circle></svg>
 </div>
-<div class="foot"><p>Invent for customers · Amit Kumar Tiwari</p></div>
+<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>00:30. The swim lanes already shape the interaction. Now we turn each handoff into a screen.</aside>
 </section>
 <section id="touch" class="shape">
@@ -479,28 +484,28 @@ th{color:#A3A3A3; font-weight:400; font-family:'Geist Mono Variable','Geist Mono
 <div class="card in" style="--i:3; flex:1; padding:22px; gap:12px;"><p class="k">AFTER 6</p><h3 style="font-size:28px;">Follow-ups</h3><div class="mock"><div class="m-row"><span class="dot"></span><p>Sent by you · 10:47</p></div><div class="m-row"><span class="dot live"></span><p>Watching for payment</p></div><p style="color:#A3A3A3;">Cooldown until Dec 8</p><div class="m-row"><span class="mbtn ghost">Undo send</span></div></div></div>
 </div>
 <p class="lede" style="font-size:28px; margin-top:28px;">Zoom out first: every place the work changes hands is a touchpoint. Each one becomes a screen, or a moment inside one.</p>
-<div class="foot"><p>Invent for customers · Amit Kumar Tiwari</p></div>
+<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>00:31 to 00:32. Read the handoff labels: each screen exists because the work changes hands there. Worklist after the agent ranks; workspace where Meera decides; draft review where she approves; follow-ups after she sends. Not every agent needs a chat box; most of this lives where Meera already works.</aside>
 </section>
 <section id="pat1" class="shape">
 <p class="eyebrow">AGENTUX PATTERNS · CHOOSE WHAT YOUR USE CASE NEEDS</p>
 <h2>Patterns people see first</h2>
 <div class="grid g4" style="margin-top:36px; gap:16px;"><div class="card in" style="--i:0; padding:22px; gap:12px;"><p class="mono" style="font-size:24px; color:#C79BE8;">00</p><h3 style="font-size:28px;">AI identity disclosure</h3><div class="mock"><div class="m-row"><span class="ai">AI</span><p>Collections assistant</p></div><p>Hi, I’m an AI assistant. I can help with your worklist.</p></div><p style="font-size:24px; margin-top:auto;">Always, from the first moment.</p></div><div class="card in" style="--i:1; padding:22px; gap:12px;"><p class="mono" style="font-size:24px; color:#C79BE8;">01</p><h3 style="font-size:28px;">Plan and approve</h3><div class="mock"><p><b>Plan · 3 steps</b></p><p>1 Read open items</p><p>2 Draft reminder</p><p>3 Send after you approve</p><div class="m-row"><span class="mbtn">Approve</span><span class="mbtn ghost">Edit</span></div></div><p style="font-size:24px; margin-top:auto;">Before any high-impact action.</p></div><div class="card in" style="--i:2; padding:22px; gap:12px;"><p class="mono" style="font-size:24px; color:#C79BE8;">02</p><h3 style="font-size:28px;">Tool-use disclosure</h3><div class="mock"><p>Used to rank this customer:</p><div class="m-row"><span class="chip">ERP open items</span><span class="chip">Email</span><span class="chip">Disputes</span></div></div><p style="font-size:24px; margin-top:auto;">When a result must trace to its source.</p></div><div class="card in" style="--i:3; padding:22px; gap:12px;"><p class="mono" style="font-size:24px; color:#C79BE8;">03</p><h3 style="font-size:28px;">Confidence signalling</h3><div class="mock"><p>3 exact and 2 possible matches.</p><div class="m-row"><span class="chip" style="border-color:#C8F55A;">Exact 3</span><span class="chip" style="border-color:#E8B04B;">Possible 2</span></div><p>How would you like to proceed?</p></div><p style="font-size:24px; margin-top:auto;">When people decide how carefully to check.</p></div></div>
-<div class="foot"><p>Invent for customers · Amit Kumar Tiwari</p></div>
+<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>00:32. Each pattern is shown as the UI it becomes. Plan and approve: never a generic “Are you sure?”; show what will happen, to whom, and whether it can be undone.</aside>
 </section>
 <section id="pat2" class="shape">
 <p class="eyebrow">AGENTUX PATTERNS · CHOOSE WHAT YOUR USE CASE NEEDS</p>
 <h2>Patterns that keep people in control</h2>
 <div class="grid g4" style="margin-top:36px; gap:16px;"><div class="card in" style="--i:0; padding:22px; gap:12px;"><p class="mono" style="font-size:24px; color:#C79BE8;">04</p><h3 style="font-size:28px;">Activity stream</h3><div class="mock"><div class="m-row"><span class="dot"></span><p>Read 48 open items</p></div><div class="m-row"><span class="dot"></span><p>Checked disputes</p></div><div class="m-row"><span class="dot live"></span><p>Drafting 2 of 5</p></div></div><p style="font-size:24px; margin-top:auto;">For long or background work.</p></div><div class="card in" style="--i:1; padding:22px; gap:12px;"><p class="mono" style="font-size:24px; color:#C79BE8;">05</p><h3 style="font-size:28px;">Reversibility and undo</h3><div class="mock"><p>Reminder scheduled for 10:00.</p><div class="m-row"><span class="mbtn ghost">Undo</span></div></div><p style="font-size:24px; margin-top:auto;">Right after the agent acts.</p></div><div class="card in" style="--i:2; padding:22px; gap:12px;"><p class="mono" style="font-size:24px; color:#C79BE8;">06</p><h3 style="font-size:28px;">Structured error recovery</h3><div class="mock"><p>I couldn’t read the email trail.</p><p style="color:#A3A3A3;">Reason: access expired.</p><div class="m-row"><span class="mbtn">Refresh access</span></div></div><p style="font-size:24px; margin-top:auto;">Whenever inputs or access fail.</p></div><div class="card in" style="--i:3; padding:22px; gap:12px;"><p class="mono" style="font-size:24px; color:#C79BE8;">07</p><h3 style="font-size:28px;">Scoped permissions</h3><div class="mock"><p>I can view and draft.</p><p>I cannot send or change credit limits.</p></div><p style="font-size:24px; margin-top:auto;">When people delegate work to it.</p></div></div>
-<div class="foot"><p>Invent for customers · Amit Kumar Tiwari</p></div>
+<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>00:33. Structured error recovery is the one teams forget: explain the error and give one concrete next step, never a dead end.</aside>
 </section>
 <section id="pat3" class="shape">
 <p class="eyebrow">AGENTUX PATTERNS · CHOOSE WHAT YOUR USE CASE NEEDS</p>
 <h2>Patterns for long and shared work</h2>
 <div class="grid g4" style="margin-top:36px; gap:16px;"><div class="card in" style="--i:0; padding:22px; gap:12px;"><p class="mono" style="font-size:24px; color:#C79BE8;">08</p><h3 style="font-size:28px;">Interruption and resumption</h3><div class="mock"><p>Paused · 4 of 7 customers done</p><div class="meter"><div style="width:57%;"></div></div><div class="m-row"><span class="mbtn">Resume</span></div></div><p style="font-size:24px; margin-top:auto;">During long-running work.</p></div><div class="card in" style="--i:1; padding:22px; gap:12px;"><p class="mono" style="font-size:24px; color:#C79BE8;">09</p><h3 style="font-size:28px;">Multi-agent coordination</h3><div class="mock"><p>Dispute agent handed the task to the Collections agent.</p><p style="color:#A3A3A3;">Credit note confirmed.</p></div><p style="font-size:24px; margin-top:auto;">When several agents share the work.</p></div><div class="card in" style="--i:2; padding:22px; gap:12px;"><p class="mono" style="font-size:24px; color:#C79BE8;">10</p><h3 style="font-size:28px;">Audit trail</h3><div class="mock"><p>10:44 Ranked worklist</p><p>10:46 Draft approved by you</p><p>10:47 Sent by you</p></div><p style="font-size:24px; margin-top:auto;">For compliance and root causes.</p></div><div class="card lime" style="padding:24px; justify-content:center;"><h3 style="font-size:30px;">Pick by risk</h3><p style="font-size:26px;">Low risk needs little ceremony. High risk needs a plan, a gate and a way back.</p></div></div>
-<div class="foot"><p>Invent for customers · Amit Kumar Tiwari</p></div>
+<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>00:34. Teams pick only the patterns their touchpoints need. The full set doubles as the test checklist in milestone 6. Then open Activity 1.</aside>
 </section>
 <section id="activity1" class="shape">
@@ -514,7 +519,7 @@ th{color:#A3A3A3; font-weight:400; font-family:'Geist Mono Variable','Geist Mono
 <div class="step in" style="--i:2"><p class="t">6 min</p><div><h3>Draw the swim lanes</h3><p>Your persona, the agent, the systems. Five to seven numbered steps, an autonomy level on every agent action.</p></div></div>
 <div class="step in" style="--i:3"><p class="t">3 min</p><div><h3>Sketch the touchpoints</h3><p>A screen for each handoff, and the patterns it needs.</p></div></div>
 </div>
-<div class="foot"><p>Invent for customers · Amit Kumar Tiwari</p></div>
+<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>00:35. Auto-assign rooms of 4 to 6, automatic return at 15 minutes. Roles: owner, driver, AI pilot, skeptic. Broadcast at 00:37 “anchor and split”, 00:40 “swim lanes”, 00:46 “touchpoints”. Listen for one autonomy level for everything, something irreversible with no approval, and everything in a chat box. A team still choosing at 00:38 takes a handbook example.</aside>
 </section>
 <section id="m5" class="field build" data-transition="fade">
@@ -527,7 +532,7 @@ th{color:#A3A3A3; font-weight:400; font-family:'Geist Mono Variable','Geist Mono
 </div>
 <svg viewBox="0 0 240 120" width="640" height="320" aria-label="" style=""><path d="M40 92 L120 108 L200 92 L120 76 Z" fill="none" stroke="rgba(237,237,237,0.82)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.000;1" dur="0.90s" begin="0s"/></path><path d="M40 72 L120 88 L200 72 L120 56 Z" fill="none" stroke="rgba(237,237,237,0.82)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.250;1" dur="1.20s" begin="0s"/></path><path d="M40 52 L120 68 L200 52 L120 36 Z" fill="none" stroke="#4FD1BC" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.400;1" dur="1.50s" begin="0s"/></path><circle cx="120" cy="30" r="6" fill="#C8F55A"><animate attributeName="r" values="0;0;7.50;6" keyTimes="0;0.737;0.9;1" dur="1.90s" begin="0s"/></circle><circle cx="120" cy="30" r="6" fill="none" stroke="#C8F55A" stroke-width="1.1" opacity="0"><animate attributeName="r" values="6;15.6" dur="2.4s" begin="2.40s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.7;0" dur="2.4s" begin="2.40s" repeatCount="indefinite"/></circle></svg>
 </div>
-<div class="foot"><p>Invent for customers · Amit Kumar Tiwari</p></div>
+<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>00:50. Welcome teams back. Ask one team which step stays in the person’s lane.</aside>
 </section>
 <section id="build" class="build">
@@ -543,7 +548,7 @@ th{color:#A3A3A3; font-weight:400; font-family:'Geist Mono Variable','Geist Mono
 <div class="card grow"><p class="k b">CHOOSE THE FIDELITY</p><p>Sketch → clickable → a person plays the agent → a thin slice through every layer</p></div>
 <div class="card grow"><p class="k b">WRITE DOWN WHAT YOU FAKED</p><p>Every shortcut is an assumption to test.</p></div>
 </div>
-<div class="foot"><p>Invent for customers · Amit Kumar Tiwari</p></div>
+<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>00:51 to 00:53. AI coding and design tools write most of this. People own access, permissions and sign-off. The must-never line from the narrative becomes a permission check in layer 4.</aside>
 </section>
 <section id="m6" class="field build" data-transition="fade">
@@ -556,7 +561,7 @@ th{color:#A3A3A3; font-weight:400; font-family:'Geist Mono Variable','Geist Mono
 </div>
 <svg viewBox="0 0 240 120" width="640" height="320" aria-label="" style=""><circle cx="56" cy="30" r="7" fill="none" stroke="rgba(237,237,237,0.82)" stroke-width="1.3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.182;1" dur="1.10s" begin="0s"/></circle><path d="M74 30 H150" fill="none" stroke="rgba(237,237,237,0.32)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.308;1" dur="1.30s" begin="0s"/></path><circle cx="56" cy="56" r="7" fill="none" stroke="rgba(237,237,237,0.82)" stroke-width="1.3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.308;1" dur="1.30s" begin="0s"/></circle><path d="M74 56 H150" fill="none" stroke="rgba(237,237,237,0.32)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.400;1" dur="1.50s" begin="0s"/></path><circle cx="56" cy="82" r="7" fill="none" stroke="rgba(237,237,237,0.82)" stroke-width="1.3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.400;1" dur="1.50s" begin="0s"/></circle><path d="M74 82 H150" fill="none" stroke="rgba(237,237,237,0.32)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.471;1" dur="1.70s" begin="0s"/></path><path d="M51 30 L55 34 L62 26" fill="none" stroke="#C8F55A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.571;1" dur="2.10s" begin="0s"/></path><path d="M51 56 L55 60 L62 52" fill="none" stroke="#C8F55A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.609;1" dur="2.30s" begin="0s"/></path><circle cx="186" cy="60" r="24" fill="none" stroke="#4FD1BC" stroke-width="1.3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.400;1" dur="1.50s" begin="0s"/></circle><circle cx="186" cy="60" r="6" fill="#C8F55A"><animate attributeName="r" values="0;0;7.50;6" keyTimes="0;0.783;0.9;1" dur="2.30s" begin="0s"/></circle><circle cx="186" cy="60" r="6" fill="none" stroke="#C8F55A" stroke-width="1.1" opacity="0"><animate attributeName="r" values="6;15.6" dur="2.4s" begin="2.80s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.7;0" dur="2.4s" begin="2.80s" repeatCount="indefinite"/></circle></svg>
 </div>
-<div class="foot"><p>Invent for customers · Amit Kumar Tiwari</p></div>
+<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>00:53. Evaluation is where trust is earned or lost.</aside>
 </section>
 <section id="quality" class="build">
@@ -569,7 +574,7 @@ th{color:#A3A3A3; font-weight:400; font-family:'Geist Mono Variable','Geist Mono
 <div class="card in" style="--i:3"><p class="k b">EXPERIENCE</p><h3>How does it feel to work with?</h3><p>In control, clear status, few corrections</p></div>
 </div>
 <div class="card" style="margin-top:24px; flex-direction:row; align-items:center; gap:24px; padding:22px 28px;"><p class="k b" style="white-space:nowrap;">WATCH FOR</p><p style="color:#EDEDED;">Misunderstood intent · wrong plan or tool · dead zones · overreach · lost context · poor output · no way to recover</p></div>
-<div class="foot"><p>Invent for customers · Amit Kumar Tiwari</p></div>
+<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>00:54. Agents don’t behave the same way twice, so one good demo proves very little. People test the experience; evals test the agent. The watch-for line is the common issues from the quality framework.</aside>
 </section>
 <section id="checklist" class="build" style="padding-top:100px;">
@@ -583,7 +588,7 @@ th{color:#A3A3A3; font-weight:400; font-family:'Geist Mono Variable','Geist Mono
 <div class="card" style="padding:24px; gap:10px;"><p class="k b">GUARDRAILS</p>
 <div class="m-row" style="gap:12px;"><span class="dot" style="background:#C8F55A;"></span><p style="font-size:24px; flex:1;">People own consequential decisions</p><p class="mono" style="font-size:24px; color:#C8F55A;">Yes</p></div><div class="m-row" style="gap:12px;"><span class="dot" style="background:#C8F55A;"></span><p style="font-size:24px; flex:1;">A draft is not done</p><p class="mono" style="font-size:24px; color:#C8F55A;">Yes</p></div><div class="m-row" style="gap:12px;"><span class="dot" style="background:#C8F55A;"></span><p style="font-size:24px; flex:1;">Always a way out</p><p class="mono" style="font-size:24px; color:#C8F55A;">Yes</p></div><div class="m-row" style="gap:12px;"><span class="dot" style="background:#5A5A5A;"></span><p style="font-size:24px; flex:1;">Least privilege</p><p class="mono" style="font-size:24px; color:#5A5A5A;">Open</p></div><div class="m-row" style="gap:12px;"><span class="dot" style="background:#FF8A7A;"></span><p style="font-size:24px; flex:1;">Inputs are data, not instructions</p><p class="mono" style="font-size:24px; color:#FF8A7A;">Gap</p></div><div class="m-row" style="gap:12px;"><span class="dot" style="background:#5A5A5A;"></span><p style="font-size:24px; flex:1;">Bounded and traceable</p><p class="mono" style="font-size:24px; color:#5A5A5A;">Open</p></div></div>
 </div>
-<div class="foot"><p>Invent for customers · Amit Kumar Tiwari</p></div>
+<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>00:55 to 00:57. Pick one workflow and walk it through three lenses: the quality audit, the AgentUX patterns and the guardrails. Every gap becomes a fix or an eval case. The ticks here are a sample for the Collections draft-and-send workflow.</aside>
 </section>
 <section id="activity2" class="build">
@@ -596,7 +601,7 @@ th{color:#A3A3A3; font-weight:400; font-family:'Geist Mono Variable','Geist Mono
 <div class="step in" style="--i:1"><p class="t">3 min</p><div><h3>Act it out on a bad day</h3><p>One plays the persona, one plays the agent. The skeptic adds low confidence, missing data or a wrong answer.</p></div></div>
 <div class="step in" style="--i:2"><p class="t">3 min</p><div><h3>Run the checklist</h3><p>Quality audit, patterns, guardrails. Mark each yes, gap or open, and turn every gap into a test case.</p></div></div>
 </div>
-<div class="foot"><p>Invent for customers · Amit Kumar Tiwari</p></div>
+<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>00:57. Reopen the same rooms, automatic return at 8 minutes. Broadcast at 00:58 “act it out” and 01:01 “run the checklist”. The checklist is in the handbook’s Experience Kit.</aside>
 </section>
 <section id="close" style="padding:128px; justify-content:center;">
@@ -612,7 +617,7 @@ th{color:#A3A3A3; font-weight:400; font-family:'Geist Mono Variable','Geist Mono
 </div>
 <svg viewBox="0 0 240 120" width="420" height="210" aria-label="" style=""><circle cx="104" cy="50" r="32" fill="none" stroke="rgba(237,237,237,0.82)" stroke-width="1.3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.000;1" dur="0.90s" begin="0s"/></circle><circle cx="140" cy="50" r="32" fill="none" stroke="#7D98FF" stroke-width="1.3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.182;1" dur="1.10s" begin="0s"/></circle><circle cx="122" cy="80" r="32" fill="none" stroke="#C79BE8" stroke-width="1.3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.308;1" dur="1.30s" begin="0s"/></circle><circle cx="122" cy="60" r="6" fill="#C8F55A"><animate attributeName="r" values="0;0;7.50;6" keyTimes="0;0.706;0.9;1" dur="1.70s" begin="0s"/></circle><circle cx="122" cy="60" r="6" fill="none" stroke="#C8F55A" stroke-width="1.1" opacity="0"><animate attributeName="r" values="6;15.6" dur="2.4s" begin="2.20s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.7;0" dur="2.4s" begin="2.20s" repeatCount="indefinite"/></circle></svg>
 </div>
-<div class="foot"><p>Invent for customers · Amit Kumar Tiwari</p></div>
+<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>01:05 to 01:10. One team shares for two minutes: its outcome anchor, the step that stays with the person, and the gap the checklist found. Then everyone types one action in the chat. Thank the room and finish on time.</aside>
 </section>
 </div></div>
