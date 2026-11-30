@@ -247,7 +247,7 @@ function ResourceCard({ resource, index }: { resource: Resource; index: number }
           ? <Link to={resource.internalUrl} tabIndex={-1} className="block transition-transform duration-300 hover:-translate-y-1"><ResourceCover title={resource.title.split(':')[0]} kind={resource.kind} motif={resource.motif} tone={resource.tone} index={index + 1} /></Link>
           : (resource.previewUrl && !resource.readingList)
             ? <a href={resource.previewUrl} tabIndex={-1} aria-hidden="true" className="block transition-transform duration-300 hover:-translate-y-1"
-                {...(/^https?:/.test(resource.previewUrl) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}><ResourceCover title={resource.title.split(':')[0]} kind={resource.kind} motif={resource.motif} tone={resource.tone} index={index + 1} /></a>
+                {...(/^(https?:|\/axf(\/|$))/.test(resource.previewUrl) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}><ResourceCover title={resource.title.split(':')[0]} kind={resource.kind} motif={resource.motif} tone={resource.tone} index={index + 1} /></a>
             : resource.readingList
               ? <button type="button" tabIndex={-1} aria-hidden="true" onClick={() => setExpanded(e => !e)} className="block w-full text-left transition-transform duration-300 hover:-translate-y-1"><ResourceCover title={resource.title.split(':')[0]} kind={resource.kind} motif={resource.motif} tone={resource.tone} index={index + 1} /></button>
               : <ResourceCover title={resource.title.split(':')[0]} kind={resource.kind} motif={resource.motif} tone={resource.tone} index={index + 1} />}
