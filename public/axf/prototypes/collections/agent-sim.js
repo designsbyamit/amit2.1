@@ -42,6 +42,11 @@
     const stage = i => { st.stage = i; $('axs-stage').textContent = `${i + 1}/8 ${STAGES[i]}`; log('stage: ' + STAGES[i]); };
     stage(0);
     if (S.intro) say(`${esc(S.intro)}`);
+    // I1 capability hints: starting tasks the person can pick
+    if (S.hints && S.hints.length) {
+      const h = say(`<div class="ax-hints" role="group" aria-label="Things I can do">${S.hints.map(t => `<button type="button">${esc(t)}</button>`).join('')}</div>`, '');
+      h.querySelectorAll('button').forEach(b => b.onclick = () => { $('axs-in').value = b.textContent; $('axs-in').focus(); });
+    }
 
     // multimodal input: files, images, voice
     $('axs-file').onclick = () => $('axs-pick').click();
@@ -67,9 +72,10 @@
       stage(1);
       const plan = S.plan || [];
       const card = say(`<div class="ax-plan"><span class="ax-ai">AI</span> <b>Here is my plan</b><ol>${plan.map((p, i) => `<li data-i="${i}">${esc(p)}</li>`).join('')}</ol>
-        <div class="ax-tools">${(S.tools || []).map(t => `<span class="ax-tool">${esc(t)}</span>`).join('')}</div>
+        ${(S.context || []).length ? `<div class="ax-ctx" aria-label="Context I will use">${S.context.map(c => `<span class="ax-chip">${esc(c)}<button type="button" aria-label="Remove ${esc(c)}">×</button></span>`).join('')}</div>` : ''}<div class="ax-tools">${(S.tools || []).map(t => `<span class="ax-tool">${esc(t)}</span>`).join('')}</div>${S.eta ? `<p class="ax-eta" style="margin:6px 0 0">${esc(S.eta)}</p>` : ''}
         <p style="margin:8px 0 0"><button class="ax-btn primary sm" data-a="ok">Go ahead</button> <button class="ax-btn sm" data-a="edit">Change the plan</button></p></div>`, 'ax-card');
-      const ok = await new Promise(res => card.querySelectorAll('button').forEach(b => b.onclick = () => res(b.dataset.a)));
+      card.querySelectorAll('.ax-chip button').forEach(b => b.onclick = () => { log('context removed: ' + b.parentNode.firstChild.textContent); b.parentNode.remove(); });
+      const ok = await new Promise(res => card.querySelectorAll('button[data-a]').forEach(b => b.onclick = () => res(b.dataset.a)));
       card.querySelectorAll('button').forEach(b => b.disabled = true);
       if (ok === 'edit') { say('Tell me what to change, then press Start again.'); $('axs-go').disabled = false; stage(0); return; }
       log('plan approved');
@@ -103,6 +109,7 @@
       // 5 output
       stage(4);
       const outs = S.outputs || [];
+      if (S.outputSummary) say(esc(S.outputSummary), 'ax-summary');
       outs.forEach(o => {
         const el = say(`<div class="ax-output" data-state="draft"><span class="ax-ai">AI draft</span> <b>${esc(o.title)}</b><p>${esc(o.body)}</p>
           <footer>${conf(o.confidence)}<span class="ax-sources">${(o.sources || []).map(s => `<span class="ax-tag">${esc(s)}</span>`).join('')}</span></footer>

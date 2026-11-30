@@ -88,3 +88,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .ax-composer textarea{flex:1;resize:none;border:1px solid var(--ax-line);border-radius:var(--ax-r2);padding:8px 10px;background:var(--ax-surface);min-height:40px}
 .ax-attach{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}.ax-drop{border:1px dashed var(--ax-line);border-radius:var(--ax-r2);padding:var(--ax-s4);text-align:center;color:var(--ax-ink-3)}.ax-drop.over{background:var(--ax-sunken)}
 .ax-mic[aria-pressed=true]{background:var(--ax-bad);color:#fff;border-color:var(--ax-bad)}
+
+/* input: capability hints and context chips; output: summary line; speed: time estimate */
+.ax-hints{display:flex;flex-wrap:wrap;gap:6px}.ax-hints button{border:1px solid var(--ax-line);background:var(--ax-surface);border-radius:99px;padding:5px 11px;font-size:var(--ax-fs-1);cursor:pointer;color:var(--ax-ink-2)}.ax-hints button:hover{background:var(--ax-sunken);color:var(--ax-ink)}
+.ax-ctx{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.ax-chip{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 4px 0 9px;border-radius:99px;background:var(--ax-ai-soft);color:var(--ax-ink-2);font-size:var(--ax-fs-1)}.ax-chip button{border:0;background:none;cursor:pointer;color:var(--ax-ink-3);width:18px;height:18px;border-radius:50%;line-height:1}.ax-chip button:hover{background:var(--ax-surface)}
+.ax-eta{font-size:var(--ax-fs-1);color:var(--ax-ink-3)}
+.ax-summary{font-weight:600;padding:10px 12px;border-radius:var(--ax-r2);background:var(--ax-sunken)}
