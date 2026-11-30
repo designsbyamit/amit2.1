@@ -1116,7 +1116,7 @@ pre.code{white-space:pre-wrap;font:var(--fw-reg) 13px/1.6 var(--ff-mono);backgro
   <nav class="nav" id="nav" aria-label="Main">
    <a href="#home">Home</a><a href="#practice">Practice</a><a href="#kit">Experience Kit</a>
   </nav>
-  <div class="depth-ctl"><span class="xs">Depth</span><div class="seg" role="group" aria-label="Depth" id="depth-seg"></div><button type="button" class="theme-btn" id="theme-btn" aria-label="Switch light or dark theme"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.5v2.2M10 16.3v2.2M1.5 10h2.2M16.3 10h2.2M4 4l1.6 1.6M14.4 14.4L16 16M4 16l1.6-1.6M14.4 5.6L16 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <div class="depth-ctl"><button type="button" class="theme-btn" id="theme-btn" aria-label="Switch light or dark theme"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.5v2.2M10 16.3v2.2M1.5 10h2.2M16.3 10h2.2M4 4l1.6 1.6M14.4 14.4L16 16M4 16l1.6-1.6M14.4 5.6L16 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
  </div>
 </header>
 <main id="app"></main>
@@ -1142,7 +1142,7 @@ const PHC={frame:['var(--c-frame)','var(--c-frame-ink)','var(--c-frame-tint)','v
 const TAGC={s:'var(--c-shape-dot)',o:'var(--c-realise-dot)',g:'var(--c-frame-dot)',i:'var(--c-ink-3)',a:'var(--c-proposal)'};
 const P='axf3-';
 const LS={get(k,d){try{const v=localStorage.getItem(P+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(P+k,JSON.stringify(v))}catch(e){}}};
-let depth=LS.get('depth',1),work=LS.get('work',{}),checks=LS.get('checks',{}),exSel=LS.get('ex','urban');
+let depth=2,work=LS.get('work',{}),checks=LS.get('checks',{}),exSel=LS.get('ex','urban');
 const app=document.getElementById('app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const byId=id=>M.find(m=>m.id===id),idx=id=>M.findIndex(m=>m.id===id);
@@ -1164,8 +1164,8 @@ function ring(m,bg){const p=prog(m);return `<span class="ring ${p===100?'done':'
 
 /* ---------- depth ---------- */
 const dseg=document.getElementById('depth-seg');
-function paintDepth(){dseg.innerHTML=LEVELS.map(l=>`<button type="button" data-depth="${l.id}" aria-pressed="${l.id===depth}">${l.name}</button>`).join('')}
-dseg.addEventListener('click',e=>{const b=e.target.closest('[data-depth]');if(b)setDepth(+b.dataset.depth)});
+function paintDepth(){if(!dseg)return;dseg.innerHTML=LEVELS.map(l=>`<button type="button" data-depth="${l.id}" aria-pressed="${l.id===depth}">${l.name}</button>`).join('')}
+if(dseg)dseg.addEventListener('click',e=>{const b=e.target.closest('[data-depth]');if(b)setDepth(+b.dataset.depth)});
 function setDepth(n){if(n===depth)return;depth=n;LS.set('depth',n);paintDepth();render(false);toast(n===1?'Essentials: the non-negotiables':'Deep: everything that matters')}
 
 /* ---------- pictures ---------- */
@@ -1726,7 +1726,7 @@ function stepKit(s){const c=chOf(s),[ap,aid,hum,mom]=s.ai;
  return `<div class="sp-ai" style="margin-top:0"><div class="sp-split"><p class="over" style="margin-bottom:var(--sp-3)">Who does what</p><div class="sb"><span class="x" style="width:${ap}%"></span><span class="y" style="width:${100-ap}%"></span></div><div class="sp-sl"><span><b class="ai-c">AI ${ap}%</b> ${aid}</span><span><b class="hu-c">You ${100-ap}%</b> ${hum} <span class="badge badge--soft">${mom}</span></span></div></div><div class="sp-meta"><span><small>AI skill</small><a class="mono" href="#kit-skills">${c.skill}</a></span><span><small>Tool stack</small>${s.tools.join(' · ')}</span></div></div>
  <div class="sp-prompt"><div class="between"><small class="over">Starting prompt</small><button type="button" class="btn btn--sm" id="sp-copy">${I.copy} Copy</button></div><pre class="code">${esc(s.prompt)}</pre>${fb('spfall')}</div>
  ${(s.fwr||[]).length?`<p class="over" style="margin-top:var(--sp-7)">Use with</p><div class="sp-fw">${s.fwr.map(k=>`<a class="card card--link" href="${FWL[k]}"><small>Experience Kit</small><b>${D.FW[k].name}</b><span>${D.FW[k].use}</span></a>`).join('')}</div>`:''}
- ${s.tool?`<div style="margin-top:var(--sp-7)">${disc('Try the tool',depth>1,toolHTML(s.tool))}</div>`:''}`}
+ ${s.tool?`<div style="margin-top:var(--sp-7)">${disc('Try the tool',false,toolHTML(s.tool))}</div>`:''}`}
 function bindStep(s){
  const ta=document.getElementById('sp-note');if(ta)ta.addEventListener('input',()=>{work['p-'+s.id]=ta.value;LS.set('work',work);const sv=document.getElementById('ws-saved');sv.textContent='Saved';clearTimeout(sv._t);sv._t=setTimeout(()=>sv.textContent='Saves in this browser',1200)});
  const cp=document.getElementById('sp-copy');if(cp)cp.addEventListener('click',()=>copyText(s.prompt,'spfall'));
