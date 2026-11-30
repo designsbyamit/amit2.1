@@ -45,9 +45,12 @@ button.o[aria-pressed="true"] .k{color:var(--on-signal)}
 <script>
 (function(){
 var S='dde-2026-12-01';
-var Q=[['q1','How would you describe your experience with design?',['New to design','Some exposure','Regular practitioner','Designer or design leader']],
-['q3','How familiar are you with designing agentic experiences?',['New to it','Exploring','Prototyped one','Shipped one']],
-['q4','Which part of building an agent feels least clear today?',['Reframing the problem','Discovering the opportunities','Scoping the agent','Designing the touchpoints','Building the prototype','Evaluating and testing']]];
+var Q=[['f1','Your last moment with an AI assistant was…',['Pure magic','Helpful enough','Confidently wrong','I gave up and did it myself']],
+['f2','A customer asks for “an AI agent”. What do they most likely want?',['An AI agent','The work done faster','Something to show their boss','Fewer spreadsheets']],
+['f3','Where does the real work actually happen?',['In the official process','In spreadsheets','In email threads','In one person’s head']],
+['f4','How much would you let an agent do with your inbox?',['Read it, nothing more','Draft replies for me','Send the routine ones','Run it, I’m on holiday']],
+['f5','The best interface for an agent is…',['A chat box','One button that does it','No interface at all','It depends on the moment']],
+['f6','An agent is right 95% of the time. Ship it?',['Yes, ship it','Depends what the 5% breaks','Only with an undo','Never']]];
 var store={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 var voter=store.get('axf-voter',null);if(!voter){voter='v'+Math.random().toString(36).slice(2)+Date.now().toString(36);store.set('axf-voter',voter)}
 var mine=store.get('axf-poll-'+S,{});

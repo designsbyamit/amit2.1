@@ -12,6 +12,12 @@ const POLLS: Record<string, Record<string, string[]>> = {
     q2: ['a', 'b', 'c', 'd'],
     q3: ['a', 'b', 'c', 'd'],
     q4: ['a', 'b', 'c', 'd', 'e', 'f'],
+    f1: ['a', 'b', 'c', 'd'],
+    f2: ['a', 'b', 'c', 'd'],
+    f3: ['a', 'b', 'c', 'd'],
+    f4: ['a', 'b', 'c', 'd'],
+    f5: ['a', 'b', 'c', 'd'],
+    f6: ['a', 'b', 'c', 'd'],
   },
 }
 const clip = (v: unknown, n: number) => (typeof v === 'string' ? v.trim().slice(0, n) : '')
