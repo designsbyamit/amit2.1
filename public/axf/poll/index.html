@@ -46,7 +46,6 @@ button.o[aria-pressed="true"] .k{color:var(--on-signal)}
 (function(){
 var S='dde-2026-12-01';
 var Q=[['q1','How would you describe your experience with design?',['New to design','Some exposure','Regular practitioner','Designer or design leader']],
-['q2','How confident are you applying basic design principles?',['Not yet','Somewhat','Confident','Very confident']],
 ['q3','How familiar are you with designing agentic experiences?',['New to it','Exploring','Prototyped one','Shipped one']],
 ['q4','Which part of building an agent feels least clear today?',['Reframing the problem','Discovering the opportunities','Scoping the agent','Designing the touchpoints','Building the prototype','Evaluating and testing']]];
 var store={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
