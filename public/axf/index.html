@@ -883,6 +883,164 @@ pre.code{white-space:pre-wrap;font:var(--fw-reg) 13px/1.6 var(--ff-mono);backgro
 .chn-t small{display:block;color:var(--c-ink-3);font-size:var(--fs-1);line-height:1.35;margin-top:4px}
 @media(max-width:900px){.chn.big{grid-template-columns:minmax(0,1fr);gap:var(--sp-6)}.chn.big ol{grid-auto-flow:row;grid-auto-columns:auto}.chn.big li a{display:grid;grid-template-columns:22px minmax(0,1fr) 80px;align-items:center;gap:var(--sp-3)}.chn.big .chn-n{order:1}.chn.big .chn-t{order:2}.chn.big .chn-bar{order:3;justify-self:end;width:calc(8px + var(--h) * 72px);height:8px}}
 .hm .chn.big{margin-top:var(--sp-8)}
+
+/* ============ guide v4: chapters and step pages ============ */
+.prt-box{display:block;height:64px;border-radius:var(--r-2);background:var(--c-sunken)}
+.ld{padding:clamp(40px,6vw,88px) var(--gutter)}
+.ld h1{font-size:clamp(2.25rem,4.6vw,4rem);max-width:20ch;margin-top:var(--sp-5)}
+.ld .lede{margin-top:var(--sp-5);max-width:62ch}
+.ld-act{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-4);margin-top:var(--sp-8)}
+.ld-ex{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap}
+.ld-foot{margin-top:var(--sp-6)}
+.stg{padding:clamp(28px,4vw,56px) var(--gutter) var(--sp-9)}
+.stg h1{font-size:clamp(2rem,3.6vw,3.25rem);margin-top:var(--sp-3)}
+.stg .lede{margin-top:var(--sp-3);max-width:60ch}
+.stg-ph{color:var(--phc)}
+.stg-io{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3);margin-top:var(--sp-5)}
+.stg-io>span:not(.fx-arr){display:flex;flex-direction:column;gap:2px;padding:var(--sp-3) var(--sp-4);border-radius:var(--r-2);background:var(--c-surface);font-size:var(--fs-2);max-width:360px}
+.stg-io small{font-family:var(--ff-mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--c-ink-3)}
+.stg-io .stg-to{box-shadow:inset 0 0 0 1px var(--phc)}
+.stg-tabs{margin-top:var(--sp-7)}
+.stg-body{margin-top:var(--sp-7);min-height:360px}
+.stg-nav{display:flex;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap;margin-top:var(--sp-9);padding-top:var(--sp-5);border-top:1px solid var(--c-line)}
+.stg .dk-text .over{color:var(--phc)}
+.stg .dk-h{font-size:clamp(1.75rem,3vw,2.75rem)}
+.hw-nav{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);margin-top:var(--sp-6)}
+.hw .dk-dots button[aria-selected=true]{background:var(--phc)}
+.do{display:grid;gap:var(--sp-7);max-width:860px}
+.do-ws{display:grid;gap:var(--sp-5)}
+.do-tool .over{margin-bottom:var(--sp-3)}
+.ex{max-width:1000px}
+.ex-top{display:flex;justify-content:space-between;align-items:end;gap:var(--sp-4);flex-wrap:wrap}
+.ex-b{margin-top:var(--sp-6)}
+.ex-b>.disc{margin-top:var(--sp-4)}
+.ex-card{padding:var(--sp-5) var(--sp-6);border-radius:var(--r-3);background:var(--c-surface);margin-bottom:var(--sp-6);box-shadow:inset 3px 0 0 var(--phc)}
+.ex-q{font-family:var(--ff-serif);font-weight:300;font-size:clamp(1.25rem,2.2vw,1.75rem);line-height:1.3;margin-top:var(--sp-2)}
+.ex-ch{list-style:none;padding:0;display:grid;gap:var(--sp-3)}
+.ex-ch li,.ex-sc{display:grid;grid-template-columns:32px 1fr;gap:var(--sp-4);padding:var(--sp-4) var(--sp-5);background:var(--c-surface);border-radius:var(--r-2)}
+.ex-ch b{font-weight:var(--fw-semi)}.ex-ch small{margin-inline-start:var(--sp-3);font-family:var(--ff-mono);font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;color:var(--c-ink-3)}
+.ex-ch p{margin-top:6px;color:var(--c-ink-2)}
+.ex-n{font-family:var(--ff-mono);color:var(--phc);font-size:.9rem}
+.ex-ideas{display:grid;gap:var(--sp-3)}
+.ex-row{display:grid;grid-template-columns:180px 1fr;gap:var(--sp-4);padding:var(--sp-4);background:var(--c-surface);border-radius:var(--r-2)}
+.ex-rh b{display:block}.ex-rh small{color:var(--c-ink-3);font-size:var(--fs-1)}
+.ex-ri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-2)}
+.ex-ri span{padding:var(--sp-3);border-radius:var(--r-1);background:var(--c-sunken);font-size:var(--fs-2);line-height:1.35;display:flex;flex-direction:column;gap:6px}
+.ex-ri span.pick{background:rgb(var(--signal-rgb)/.12);box-shadow:inset 0 0 0 1px rgb(var(--signal-rgb)/.4)}
+.ex-ri small{font-family:var(--ff-mono);font-size:.64rem;letter-spacing:.05em;text-transform:uppercase;color:var(--c-ink-3)}
+.ex-lens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-3)}
+.ex-lens div{padding:var(--sp-4);background:var(--c-surface);border-radius:var(--r-2);font-size:var(--fs-2)}
+.ex-lens p{color:var(--c-ink-2);margin-top:4px}
+.ex-stories{display:grid;gap:var(--sp-3)}
+.ex-story{font-size:var(--fs-4);line-height:1.45}
+.ex-sc dl{display:grid;grid-template-columns:110px 1fr;gap:6px var(--sp-4);margin-top:var(--sp-3);font-size:var(--fs-2)}
+.ex-sc dt{font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;color:var(--c-ink-3);padding-top:3px}
+.ex-sc dd{margin:0;color:var(--c-ink-2)}
+.ex-pick{margin-top:var(--sp-3)}
+.ex-st{margin-top:var(--sp-5)}
+.ex-meta{display:flex;flex-wrap:wrap;gap:var(--sp-3);margin-top:var(--sp-4)}
+.ex-meta span{display:flex;flex-direction:column;gap:2px;padding:var(--sp-3) var(--sp-4);background:var(--c-surface);border-radius:var(--r-2);font-size:var(--fs-2);flex:1;min-width:220px}
+.ex-meta small{font-family:var(--ff-mono);font-size:.64rem;letter-spacing:.05em;text-transform:uppercase;color:var(--c-ink-3)}
+.ex-screen{margin-top:var(--sp-5);overflow-x:auto}
+.yw{display:grid;gap:var(--sp-4);margin-top:var(--sp-8)}
+.yw-s{padding:var(--sp-4) var(--sp-5);border-radius:var(--r-2);background:var(--c-surface);box-shadow:inset 3px 0 0 var(--phc)}
+.yw-s a{text-decoration:none;font-weight:var(--fw-med)}
+.yw-s p{margin-top:var(--sp-2)}
+.tpl{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-5);text-decoration:none}
+.tpl small{color:var(--c-ink-3);font-size:var(--fs-1);line-height:1.4}
+.fx-tree{display:grid;gap:var(--sp-4)}
+.fx-branches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;position:relative;padding-top:var(--sp-4);border-top:1px solid var(--c-line-strong)}
+.fx-branches span{padding:var(--sp-3) var(--sp-2);border-radius:var(--r-1);background:var(--c-sunken);font-size:var(--fs-2);text-align:center}
+.fx-mom{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.fx-mom div{display:flex;flex-direction:column;gap:2px;padding:var(--sp-3);border-radius:var(--r-1);background:var(--c-sunken);font-size:var(--fs-2)}
+.fx-mom small{font-size:.68rem;color:var(--c-ink-3)}
+.fx-story p{font-size:var(--fs-4);line-height:1.4}.fx-story p+p{margin-top:var(--sp-3)}.fx-story p.sm{font-size:var(--fs-3)}
+.fx-k.ai{color:var(--c-ai)}
+.fx-ss{display:grid;grid-template-columns:1fr auto 1.2fr;gap:var(--sp-3);align-items:center}
+.fx-ia .fx-row{margin-top:var(--sp-2)}
+.chn-t em{display:block;font-style:normal;font-family:var(--ff-mono);font-size:.66rem;letter-spacing:.05em;text-transform:uppercase;color:var(--phc);margin-top:6px}
+.chn-sn{font-family:var(--ff);font-size:var(--fs-1)}
+.chn-n{display:flex;gap:6px;white-space:nowrap}
+.chn:not(.big){align-items:stretch}.chn:not(.big) .chn-ph{justify-content:space-between}
+.sdots{list-style:none;padding:0;margin:0 0 var(--sp-6);display:flex;flex-wrap:wrap;gap:6px}
+.sdots a{display:inline-flex;gap:4px;padding:4px 10px;border-radius:var(--r-pill);font:500 11px/1.4 var(--ff-mono);color:var(--c-ink-3);text-decoration:none;background:var(--c-surface)}
+.sdots a span{font-family:var(--ff);font-weight:400;display:none}
+.sdots li.on a{background:var(--phc);color:#16181d}.sdots li.on a span{display:inline}
+.sdots li.done a{box-shadow:inset 0 0 0 1px var(--phc)}
+.sp-crumb{text-decoration:none;display:inline-block}
+.sp-id{font-family:var(--ff-mono);font-size:.45em;color:var(--phc);vertical-align:middle;margin-right:.2em}
+.sp-sec{margin-top:var(--sp-9);padding-top:var(--sp-6);border-top:1px solid var(--c-line)}
+.sp-how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.sp-ai{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--sp-5);margin-top:var(--sp-4)}
+.sp-split .sb{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--c-sunken)}
+.sb .x{background:var(--c-ai)}.sb .y{background:var(--c-signal)}
+.sp-sl{display:grid;gap:var(--sp-2);margin-top:var(--sp-3);font-size:var(--fs-2);color:var(--c-ink-2)}
+.ai-c{color:var(--c-ai);font-weight:var(--fw-semi)}.hu-c{color:var(--c-signal-ink);font-weight:var(--fw-semi)}
+.sp-meta{display:grid;gap:var(--sp-3)}
+.sp-meta span{display:flex;flex-direction:column;gap:2px;font-size:var(--fs-2);padding:var(--sp-3) var(--sp-4);background:var(--c-surface);border-radius:var(--r-2)}
+.sp-meta small{font-family:var(--ff-mono);font-size:.64rem;letter-spacing:.05em;text-transform:uppercase;color:var(--c-ink-3)}
+.sp-prompt{margin-top:var(--sp-5)}
+.sp-prompt pre{margin-top:var(--sp-3);white-space:pre-wrap}
+.sp-sec .disc{margin-top:var(--sp-5)}
+#sp-note{margin-top:var(--sp-3);width:100%}
+.cp-out{display:grid;grid-template-columns:1.2fr 1.4fr 1fr;gap:var(--sp-3);margin-top:var(--sp-6)}
+.cp-out>div{padding:var(--sp-4) var(--sp-5);background:var(--c-surface);border-radius:var(--r-2);display:flex;flex-direction:column;gap:var(--sp-2);font-size:var(--fs-2)}
+.cp-out>div:first-child{box-shadow:inset 0 0 0 1px var(--phc)}
+.cp-out small{font-family:var(--ff-mono);font-size:.64rem;letter-spacing:.05em;text-transform:uppercase;color:var(--c-ink-3)}
+.cp-steps{list-style:none;padding:0;margin-top:var(--sp-7);display:grid;gap:var(--sp-3)}
+.cp-steps a{display:grid;grid-template-columns:48px 1fr auto;gap:var(--sp-4);padding:var(--sp-5);text-decoration:none;align-items:start}
+.cp-id{font-family:var(--ff-mono);color:var(--phc);font-size:1rem}
+.cp-b b{display:block;font-weight:var(--fw-med);font-size:var(--fs-4)}
+.cp-b small{display:block;color:var(--c-ink-2);margin-top:4px;font-size:var(--fs-2)}
+.cp-io{display:block;margin-top:var(--sp-3);font-size:var(--fs-1);color:var(--c-ink-3)}
+.cp-io i{font-style:normal;font-family:var(--ff-mono);font-size:.64rem;letter-spacing:.05em;text-transform:uppercase;color:var(--phc);margin:0 6px 0 0}.cp-io i+i,.cp-io i:nth-of-type(2){margin-left:14px}
+.gmap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-7);margin-top:var(--sp-8)}
+.gm-ph h2{font-size:var(--fs-5);padding-bottom:var(--sp-3);border-bottom:2px solid var(--phc)}
+.gm-ch{margin-top:var(--sp-6)}
+.gm-cn{display:flex;gap:var(--sp-3);font-weight:var(--fw-med);text-decoration:none;font-size:var(--fs-4)}
+.gm-cn span{font-family:var(--ff-mono);color:var(--phc)}
+.gm-ch>p{margin-top:4px}
+.gm-ch ol{list-style:none;padding:0;margin-top:var(--sp-3);display:grid;gap:2px}
+.gm-ch li a{display:flex;gap:var(--sp-3);padding:6px var(--sp-2);border-radius:var(--r-1);text-decoration:none;font-size:var(--fs-2);color:var(--c-ink-2)}
+.gm-ch li a:hover{background:var(--c-surface);color:var(--c-ink)}
+.gm-ch li.done a{color:var(--c-ink)}
+.gm-id{font-family:var(--ff-mono);font-size:.78rem;color:var(--c-ink-3);min-width:2em}
+.jr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--sp-2);margin-top:var(--sp-4)}
+.jr-s{background:var(--c-surface);border-radius:var(--r-2);padding:var(--sp-4);font-size:var(--fs-2);display:flex;flex-direction:column;gap:var(--sp-2)}
+.jr-n{font-family:var(--ff-mono);color:var(--phc)}
+.jr-s p{color:var(--c-ink-2)}
+.jr-p{margin-top:auto;padding-top:var(--sp-3);border-top:1px solid var(--c-line);font-size:var(--fs-1);color:var(--c-ink)}
+.jr-p small{display:block;font-family:var(--ff-mono);font-size:.62rem;letter-spacing:.05em;text-transform:uppercase;color:var(--c-proposal);margin-bottom:2px}
+.ex-list{padding-inline-start:1.2em;display:grid;gap:var(--sp-2);margin-top:var(--sp-3);color:var(--c-ink-2)}
+.nar{list-style:none;padding:0;display:grid;gap:var(--sp-3)}
+.nar li{display:grid;grid-template-columns:32px 1fr;gap:var(--sp-4);padding:var(--sp-4) var(--sp-5);background:var(--c-surface);border-radius:var(--r-2)}
+.nar p{margin-top:var(--sp-2);color:var(--c-ink-2);font-size:var(--fs-2)}
+.nar small{display:block;font-family:var(--ff-mono);font-size:.62rem;letter-spacing:.05em;text-transform:uppercase;color:var(--c-ink-3)}
+.ld-act{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-4);margin-top:var(--sp-8)}
+.ld-ex{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap}
+@media(max-width:900px){.sp-how,.sp-ai,.cp-out,.gmap{grid-template-columns:minmax(0,1fr)}.jr{grid-template-columns:minmax(0,1fr)}.ex-lens{grid-template-columns:repeat(2,minmax(0,1fr))}.ex-row{grid-template-columns:minmax(0,1fr)}.chn-sn{display:none}}
+@media(max-width:560px){.cp-steps a{grid-template-columns:36px 1fr}.cp-steps .badge{display:none}.ex-lens{grid-template-columns:minmax(0,1fr)}.fx-ss{grid-template-columns:minmax(0,1fr)}.fx-ss .fx-arr{transform:rotate(90deg);justify-self:center}.fx-branches{grid-template-columns:repeat(2,minmax(0,1fr))}.stg-io>span:not(.fx-arr){max-width:none;flex:1}.ex-ch li,.ex-sc,.nar li{grid-template-columns:minmax(0,1fr)}.sp-id{display:block;font-size:.4em}}
+
+.sp-fw{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--sp-3);margin-top:var(--sp-4)}
+.sp-fw a{display:flex;flex-direction:column;gap:4px;padding:var(--sp-4);text-decoration:none;font-size:var(--fs-2);box-shadow:inset 3px 0 0 var(--phc)}
+.sp-fw small{font-family:var(--ff-mono);font-size:.62rem;letter-spacing:.05em;text-transform:uppercase;color:var(--c-ink-3)}
+.sp-fw span{color:var(--c-ink-3);font-size:var(--fs-1)}
+.fw-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--sp-3);margin-top:var(--sp-3)}
+.fw-k>div{padding:var(--sp-4);background:var(--c-surface);border-radius:var(--r-2);font-size:var(--fs-2)}
+.fw-k p{color:var(--c-ink-2);margin-top:4px}
+.fw-steps{list-style:none;padding:0;display:grid;gap:var(--sp-3);margin-top:var(--sp-3)}
+.fw-steps li{display:grid;grid-template-columns:32px 1fr;gap:var(--sp-4);padding:var(--sp-4) var(--sp-5);background:var(--c-surface);border-radius:var(--r-2)}
+.fw-steps p{color:var(--c-ink-2);margin-top:4px}.fw-steps small{display:block;margin-top:6px;font-family:var(--ff-mono);font-size:.68rem;color:var(--c-ink-3)}
+.fw-pat{columns:2;padding-inline-start:1.4em;margin-top:var(--sp-3);line-height:1.9}
+.fx-j8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.fx-j8 div{padding:var(--sp-3);border-radius:var(--r-1);background:var(--c-sunken);font-size:var(--fs-1);display:flex;flex-direction:column;gap:4px;min-height:86px}
+.fx-j8 small{font-family:var(--ff-mono);color:var(--c-ink-3)}
+.fx-j8 b{font-weight:var(--fw-med);font-size:var(--fs-2)}
+.fx-j8 em{font-style:normal;margin-top:auto;font-family:var(--ff-mono);font-size:.6rem;letter-spacing:.04em;text-transform:uppercase}
+.fx-j8 .s-c em{color:var(--c-ai)}.fx-j8 .s-t em{color:var(--c-realise-dot)}.fx-j8 .s-s em{color:var(--c-shape-dot)}
+.fx-three.q4{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:560px){.fx-j8{grid-template-columns:repeat(2,minmax(0,1fr))}.fw-pat{columns:1}}
+.ex-b{min-width:0;overflow-x:auto}
 </style>
 </head>
 <body>
@@ -890,13 +1048,13 @@ pre.code{white-space:pre-wrap;font:var(--fw-reg) 13px/1.6 var(--ff-mono);backgro
  <div class="wrap">
   <a class="logo" href="#home" aria-label="Agentic Experience Handbook home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="5.2" r="3.4" fill="#7D98FF"/><circle cx="21.6" cy="18.4" r="3.4" fill="#C79BE8"/><circle cx="6.4" cy="18.4" r="3.4" fill="#C8F55A"/></svg>AXF <small>Handbook</small></a>
   <nav class="nav" id="nav" aria-label="Main">
-   <a href="#home">Start</a><a href="#guide">Guide</a><a href="#examples">Examples</a><a href="#kit">Toolkit</a><a href="#guardrails">Guardrails</a>
+   <a href="#guide">Guide</a><a href="#refs">References</a>
   </nav>
   <div class="depth-ctl"><span class="xs">Depth</span><div class="seg" role="group" aria-label="Depth" id="depth-seg"></div><button type="button" class="theme-btn" id="theme-btn" aria-label="Switch light or dark theme"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.5v2.2M10 16.3v2.2M1.5 10h2.2M16.3 10h2.2M4 4l1.6 1.6M14.4 14.4L16 16M4 16l1.6-1.6M14.4 5.6L16 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
  </div>
 </header>
 <main id="app"></main>
-<footer class="foot band-s"><div class="wrap"><span>Build agents people love and trust. Frame, Shape, Realise.</span><span>Your work is saved in this browser. Copy your card to share it.</span></div></footer>
+<footer class="foot band-s"><div class="wrap"><span>Build agents people love and trust. Frame, Shape, Realise.</span><span>Your notes stay in this browser. <a href="#card">See everything you wrote</a>.</span></div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="data.js"></script>
 <script src="handbook.js"></script>
@@ -905,6 +1063,9 @@ pre.code{white-space:pre-wrap;font:var(--fw-reg) 13px/1.6 var(--ff-mono);backgro
 <script src="packs.js"></script><script src="packs2.js"></script>
 <script src="design.js"></script>
 <script src="steps.js"></script>
+<script src="examples2.js"></script>
+<script src="frameworks.js"></script>
+<script src="guide3.js"></script>
 <script>
 {
 const D=window.AXF,{PH,MOVES:M,G,GRP,ROUTER,PAT,GLOSS,SKILLS,CASES,LEVELS,LENSES,PERIMETER,BRIEFS,TAGS,RESEARCH,AGENTIC}=D;
@@ -985,19 +1146,6 @@ function route(){
  <ol class="stops">${M.filter(m=>m.ph===p).map(m=>`<li><a href="#m-${m.id}"><span class="stop ${prog(m)===100?'done':''}" aria-hidden="true">${prog(m)===100?'':idx(m.id)+1}</span><span class="lb">${m.name}</span></a></li>`).join('')}</ol></div>`).join('')}</section>
  <div class="loop"><svg viewBox="0 0 44 20" aria-hidden="true"><path d="M40 4H10a6 6 0 0 0 0 12h14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M20 12l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Realise loops back to Frame. Real use teaches you something about the problem, so the next round starts sharper.</span></div>`;
 }
-function home(){const next=STEPS.find(x=>stepProg(x)<100)||STEPS[0];const started=STEPS.some(x=>stepProg(x)>0);
- return `<section class="hm"><div class="wrap">
-  <span class="over">Agentic Experience Handbook</span>
-  <h1 style="margin-top:var(--sp-5);max-width:20ch;font-size:clamp(2.25rem,4.6vw,4rem)">From a problem statement to a built experience people love and trust.</h1>
-  <p class="lede">Eight steps across Frame, Shape and Realise. Each one turns what you have into what the next one needs: reframe the problem, gather evidence, choose the opportunity, explore and choose a direction, map the agent flow, design the interaction, prototype a thin slice and test it with people.</p>
-  ${chain(null,true)}
-  <div class="cluster"><a class="btn btn--primary" href="#s-${started?next.id:'intro'}">${started?'Continue: '+next.name:'Start the guide'} ${I.arrow}</a><a class="btn" href="#examples">Three worked examples</a></div>
-  <p class="hm-links"><span>Also here:</span><a href="#kit">Toolkit</a><a href="#guardrails">Guardrails</a><a href="#plan">Plan my use case</a><a href="#card">Your agent card</a></p>
-  <p class="small muted" style="margin-top:var(--sp-4)">The companion to the session Designing Delightful Agentic Experiences, open to anyone.</p>
- </div></section>`;
-}
-
-
 /* ---------- plan my use case ---------- */
 const PLANQ=[['users','Can you talk to the people who will use it?',[['yes','Yes'],['no','No, not directly']]],['build','What are you building?',[['new','Something new'],['enhance','An add-on to an existing system']]],['data','What data do you have?',[['own','Shared by the customer'],['public','Public data only'],['none','None yet']]]];
 const PLANX={
@@ -1259,14 +1407,9 @@ function dPage(id,key){const c=CASES[id],P=D.PACK.steps,i=P.findIndex(s=>s[0]===
 
 
 /* ---------- printable template pack ---------- */
-function printPage(){return `<section class="band prt"><div class="wrap" style="max-width:900px"><span class="over">Template pack</span><h1 style="margin-top:12px">The twelve templates, blank and filled</h1><p class="lede" style="margin-top:12px">Each page has the template as it appears on the FigJam board, then the same template filled in for the Collections example.</p>
- ${M.map((m,i)=>`<article class="prt-p"><span class="over">${PH[m.ph].name} · ${stepById(M2S[m.id]).name} · Worksheet ${i+1} of 12</span><h2 style="margin-top:8px">${m.name}</h2><p class="lede" style="margin-top:6px">${m.q}</p>
-  <h4 style="margin-top:20px">Must do</h4><ol class="small" style="padding-left:18px;margin-top:6px">${m.must.map(x=>`<li>${x}</li>`).join('')}</ol>
-  <div class="prt-g"><div><h4>Template</h4>${m.fields.map(f=>`<div class="prt-f"><b>${f.label}</b>${f.hint?`<small>${f.hint}</small>`:''}<i></i></div>`).join('')}</div>
-  <div><h4>Filled: Collections</h4><ul class="list small">${(CASES.collections.e[m.id]||[]).map(lineHTML).join('')}</ul></div></div></article>`).join('')}
+function printPage(){return `<section class="band prt"><div class="wrap" style="max-width:900px"><span class="over">Template pack</span><h1 style="margin-top:12px">23 steps, from problem statement to a validated solution</h1><p class="lede" style="margin-top:12px">One page per step: what goes in, how to do it, what comes out, the starting prompt, and room for your notes.</p>
+ ${STS.map(s=>{const c=chOf(s);return `<div class="prt-p"><span class="over">${PHL[c.ph]} · Chapter ${c.n} · ${c.name}</span><h2 style="margin-top:8px">${s.id} ${s.name}</h2><p class="small" style="margin-top:6px">${s.what}</p><p class="small" style="margin-top:10px"><b>Input:</b> ${s.input}<br><b>Output:</b> ${s.output}</p><ol class="small" style="margin-top:10px;padding-left:1.2em">${s.how.map(h=>`<li>${h}</li>`).join('')}</ol><p class="small" style="margin-top:10px"><b>Skill:</b> ${c.skill} · <b>Tools:</b> ${s.tools.join(', ')}</p><pre class="code" style="margin-top:10px;white-space:pre-wrap">${esc(s.prompt)}</pre><div class="prt-f"><b>Your notes</b><i style="height:160px"></i></div></div>`}).join('')}
  </div></section>`}
-
-/* ---------- toolkit ---------- */
 const KT=[['tools','Decision tools'],['templates','Worksheets'],['skills','AI skills'],['patterns','Patterns'],['words','Shared words'],['system','Design system']];
 function kitPage(t){return `<section class="band" style="padding-bottom:0"><div class="wrap"><span class="over">Toolkit</span><h1 style="margin-top:var(--sp-3)">Everything you need to make it loved and trusted</h1><nav class="tabs" style="margin-top:var(--sp-7)" aria-label="Toolkit sections">${KT.map(k=>`<a href="#kit-${k[0]}" ${k[0]===t?'aria-current="page"':''}>${k[1]}</a>`).join('')}</nav></div></section><section class="band" style="padding-top:var(--sp-8)"><div class="wrap">${({tools:kitTools,templates:kitTemplates,skills:kitSkills,patterns:kitPatterns,words:kitWords,system:kitSystem})[t]()}</div></section>`}
 function kitTools(){return `<div class="stack">${toolHTML('reframe')}${toolHTML('research')}${toolHTML('bar')}</div><div class="g2" style="margin-top:var(--sp-5);align-items:start"><div class="stack">${toolHTML('agentcheck')}${toolHTML('fails')}</div><div class="stack">${toolHTML('autonomy')}${toolHTML('router')}${toolHTML('mix')}</div></div>`}
@@ -1315,10 +1458,12 @@ function bindGuard(){const t=LS.get('ticks',{});const upd=()=>{const n=G.filter(
 const pio='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('go');pio.unobserve(en.target)}}),{threshold:.35}):null;
 function startPicto(){app.querySelectorAll('.pg').forEach(g=>pio?pio.observe(g):g.classList.add('go'))}
 /* ---------- router ---------- */
-/* ---------- the guide: decks ---------- */
-const STEPS=D.STEPS,INTRO=D.INTRO,CLOSE=D.CLOSE,M2S=D.MOVE2STEP;
-const stepById=id=>STEPS.find(s=>s.id===id);
-const deckById=id=>id==='intro'?INTRO:id==='close'?CLOSE:stepById(id);
+/* ---------- the guide: 6 chapters, 23 steps, one page each ---------- */
+const G3=D.G3,CHS=G3.CHAPTERS,STS=G3.STEPS;
+const STEPS=STS;
+const stepById=id=>STS.find(s=>s.id===id);
+const chOf=s=>CHS[s.ch-1];
+const M2S={};Object.entries(G3.OLD).forEach(([k,v])=>{if(byId(k))M2S[k]=v});
 const PHL={frame:'Frame',shape:'Shape',realise:'Realise'};
 const chip=(t,c='')=>`<span class="fx-chip ${c}">${t}</span>`;
 const arrow='<span class="fx-arr" aria-hidden="true"><svg viewBox="0 0 24 12"><path d="M1 6h20M16 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
@@ -1371,68 +1516,131 @@ const FIG={
  card:()=>`<div class="fx-ui"><div class="fx-ui-h">Agent card · Urban trees</div><ul class="fx-card">${['Problem','Evidence','Done means','Autonomy','Guardrails','Pilot'].map(x=>`<li><span>${x}</span><i></i></li>`).join('')}</ul></div>`,
  commit:()=>`<div class="fx-col">${['Reframe one brief','Map one flow','Test one prototype with one person'].map((x,i)=>chip(x,i===0?'on':'')).join('')}</div>`
 };
-function deckDots(d,i,n){return `<div class="dk-dots" role="tablist" aria-label="Slides">${Array.from({length:n},(_,j)=>`<button type="button" role="tab" data-go="${j}" aria-label="Slide ${j+1} of ${n}" aria-selected="${j===i}"></button>`).join('')}</div>`}
-function deckSlides(d){const s=d.slides.filter(x=>!x.only||depth>1);return STEPS.includes(d)?s.concat([{doit:true}]):s}
-function slideHTML(d,s,i,n){
- if(s.doit)return doitHTML(d);
- return `<div class="dk-stage"><div class="dk-text"><span class="over">${s.k}</span><h1 class="dk-h">${s.h}</h1><p class="dk-p">${s.p}</p>${s.deep&&depth>1?`<details class="disc dk-deep"><summary>${PM}Go deeper</summary><div class="disc-b"><p class="small">${s.deep}</p></div></details>`:''}</div><figure class="dk-fig" aria-hidden="${s.f==='path'?'false':'true'}">${FIG[s.f]?FIG[s.f]():''}</figure></div>`;
-}
-function doitHTML(st){const ms=st.moves.map(byId);
- return `<div class="dk-do"><span class="over">Do it</span><h1 class="dk-h">${st.name}: your turn.</h1><p class="dk-p">${st.q}</p>
- <div class="cluster" style="margin-top:var(--sp-4)">${st.fw.map(f=>`<span class="badge badge--soft">${f}</span>`).join('')}</div>
- ${st.tool?`<div class="dk-tool">${toolHTML(st.tool)}</div>`:''}
- ${st.tool2&&depth>1?`<div class="dk-tool">${toolHTML(st.tool2)}</div>`:''}
- <details class="disc" id="dk-ws" ${st.tool?'':'open'}><summary>${PM}Your worksheet</summary><div class="disc-b">${ms.map(m=>`<div class="ws-m" data-m="${m.id}">${ms.length>1?`<h4>${m.name}</h4>`:''}<div class="ws">${m.fields.map(f=>`<div class="field"><label for="w-${m.id}-${f.k}">${f.label}</label>${f.hint?`<span class="hint">${f.hint}</span>`:''}<textarea class="area" id="w-${m.id}-${f.k}" data-mf="${m.id}|${f.k}" rows="2">${esc(W(m.id)[f.k]||'')}</textarea></div>`).join('')}</div></div>`).join('')}<div class="ws-bar"><button type="button" class="btn" id="dk-prompt">${I.spark} Copy AI prompt</button><span class="small muted" id="ws-saved">Saves in this browser as you type</span></div>${fb('wsfall')}</div></details>
- <div class="dk-ex"><h3>See it done</h3><div class="dk-exl">${CIDS.map(id=>`<a class="card card--link" href="#d-${id}-${st.ex[0]}"><small>${CASES[id].short||CASES[id].title}</small>${st.ex.map(k=>D.PACK.steps.find(x=>x[0]===k)[2]).join(', ')}</a>`).join('')}</div>${st.proto?`<p class="small" style="margin-top:var(--sp-3)">Or click through a working prototype: ${CIDS.map(id=>`<a href="#solution-${id}">${CASES[id].short||CASES[id].title}</a>`).join(' · ')}</p>`:''}</div>
- ${depth>1?disc('Method, red flags and guardrails',false,ms.map(m=>`${ms.length>1?`<h4 style="margin-top:var(--sp-5)">${m.name}</h4>`:''}<p class="over" style="margin-top:var(--sp-4)">Method</p><ol class="num">${m.steps.map(x=>`<li><span>${x}</span></li>`).join('')}</ol><p class="over" style="margin-top:var(--sp-4)">Red flags</p><ul class="list">${m.flags.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')+`<p class="over" style="margin-top:var(--sp-5)">Guardrails that apply</p><ul class="list small">${[...new Set(ms.flatMap(m=>m.g))].map(n=>`<li><a href="#guardrails">${n}. ${G[n-1].name}</a>: ${G[n-1].rule}</li>`).join('')}</ul>`):''}
- </div>`}
-function deckPage(d,i){const sl=deckSlides(d),n=sl.length;i=Math.max(0,Math.min(i,n-1));const si=STEPS.indexOf(d);const ph=d.ph||'frame';const [bg]=PHC[ph];
- const prevStep=si>0?STEPS[si-1]:si===0?INTRO:d===CLOSE?STEPS[STEPS.length-1]:null,nextStep=si>=0?(STEPS[si+1]||CLOSE):d===INTRO?STEPS[0]:null;
- const back=i>0?`<button type="button" class="btn" data-go="${i-1}">${I.back||'←'} Back</button>`:prevStep?`<a class="btn" href="#s-${prevStep.id}">${I.back||'←'} ${prevStep.name}</a>`:`<a class="btn" href="#home">Home</a>`;
- const next=i<n-1?`<button type="button" class="btn btn--primary" data-go="${i+1}">Next ${I.arrow}</button>`:nextStep?`<a class="btn btn--primary" href="#s-${nextStep.id}">${si>=0&&nextStep!==CLOSE&&nextStep.ph!==d.ph?PHL[nextStep.ph]+': ':''}${nextStep.name} ${I.arrow}</a>`:`<a class="btn btn--primary" href="#card">Open my agent card ${I.arrow}</a>`;
- return `<section class="deck ph-${si>=0?d.ph:'none'}" id="deck" data-deck="${d.id}" data-i="${i}" data-n="${n}" style="--phc:${si>=0?`var(--c-${d.ph}-dot)`:'var(--c-signal-ink)'}">
- <div class="dk-top"><div class="wrap dk-topin"><a href="#guide" class="dk-crumb">${si>=0?`<span class="dk-ph">${PHL[d.ph]}</span> Step ${si+1} of ${STEPS.length}`:'Guide'}</a><span class="dk-name">${d.name}</span><div class="dk-prog" aria-hidden="true">${sl.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div></div></div>
- <div class="wrap dk-body"><div class="dk-slide" id="dk-slide">${slideHTML(d,sl[i],i,n)}</div></div>
- <nav class="dk-nav" aria-label="Slide navigation"><div class="wrap dk-navin">${back}${deckDots(d,i,n)}${next}</div></nav>
- </section>`}
+Object.assign(FIG,{
+ ia:()=>`<div class="fx-ia"><span class="over">Objects</span><div class="fx-row">${['Tree','Defect','Work request','Crew job','Invoice'].map(x=>chip(x,'on')).join('')}</div><span class="over" style="margin-top:var(--sp-4)">Where they live</span><div class="fx-row">${['Asset register','Camera platform','Field service','Finance'].map(x=>chip(x)).join('')}</div></div><p class="fx-cap">The agent works on the same objects, in the systems that own them.</p>`,
+ tree:()=>`<div class="fx-tree"><div class="fx-quote on">How might we help coordinators act on the riskiest tree defects first, with evidence crews and finance can trust?</div><div class="fx-branches">${D.CH.urban.map(c=>`<span>${c[0]}</span>`).join('')}</div></div>`,
+ story:()=>`<div class="fx-story">${[['Moment 1','The coordinator opens a short report of last night\'s scan'],['The agent says','37 defects found, 4 need you'],['Hands back','High-impact work waits for approval']].map(r=>`<p class="sm"><span class="fx-k">${r[0]}</span>${r[1]}</p>`).join('')}</div>`,
+ storyscreen:()=>`<div class="fx-ss"><div class="fx-quote">Agent flow: prepare high-impact work, then wait</div>${arrow}<div class="fx-ui"><div class="fx-ui-h"><span class="ai">Agent</span> 2 high-impact jobs ready</div><ol><li>Remove hanging limb, school frontage</li><li>Crown lift over footpath</li></ol><div class="fx-ui-b"><span class="b2">Edit</span><span class="b1">Approve</span></div></div></div>`
+});
+Object.assign(FIG,{
+ taxo:()=>`<div class="fx-auto">${D.FW.taxonomy.dims.map(d=>`<div><span><b>${d[0]}</b> ${d[1]}</span><span></span><small>${d[3]}</small></div>`).join('')}</div>`,
+ journey8:()=>`<div class="fx-j8">${D.FW.quality.journey.map((j,i)=>`<div class="s-${j[2]==='Conversation'?'c':j[2]==='Space'?'s':'t'}"><small>${i+1}</small><b>${j[0]}</b><em>${j[2]}</em></div>`).join('')}</div><p class="fx-cap">Eight stages across three surfaces: conversation, assistants and tasks, space.</p>`,
+ quality4:()=>`<div class="fx-three q4">${D.FW.quality.dims.map(d=>`<div><b>${d[0]}</b><p>${d[1]}</p></div>`).join('')}</div>`
+});
+/* generated skills: one per chapter, one prompt per step */
+SKILLS.length=0;CHS.forEach(c=>{const ss=STS.filter(s=>s.ch===c.n);SKILLS.push({id:c.skill,name:c.skill,moves:`Chapter ${c.n}`,desc:`${c.name}: ${c.sum} Use when working on ${ss.map(s=>s.name.toLowerCase()).join(', ')}.`,body:`# ${c.name}\n\nOutcome: ${c.outcome}.\n\nRules: never invent facts, numbers or research. Label everything as real, public, synthetic or proposal. Ask one question at a time when facts are missing. A person decides at every key decision.\n\n`+ss.map(s=>`## ${s.id} ${s.name}\n${s.what}\nInput: ${s.input}\nOutput: ${s.output}\nSteps:\n${s.how.map((h,i)=>`${i+1}. ${h}`).join('\n')}\nPrompt:\n${s.prompt}`).join('\n\n')})});
+let exCase=LS.get('ex','urban');
+const EXL=[['urban','Urban trees'],['collections','Collections'],['rca','8D quality']];
+const note=id=>(work['p-'+id]||'');
+const stepDone=s=>note(s.id).trim().length>0;
+const chProg=c=>{const ss=STS.filter(s=>s.ch===c.n);return Math.round(100*ss.filter(stepDone).length/ss.length)};
 function chain(cur,big){const mx=6;
- return `<nav class="chn ${big?'big':''}" aria-label="The eight steps">${['frame','shape','realise'].map(p=>`<div class="chn-ph" style="--phc:var(--c-${p}-dot)"><span class="chn-pl">${PHL[p]}</span><ol>${STEPS.filter(s=>s.ph===p).map(s=>{const n=STEPS.indexOf(s)+1,on=s.id===cur,done=stepProg(s)===100;return `<li class="${on?'on':''} ${done?'done':''}"><a href="#s-${s.id}" title="${n}. ${s.name}"><span class="chn-bar" style="--h:${s.w/mx}"></span><span class="chn-n">${n}</span>${big?`<span class="chn-t"><b>${s.name}</b><small>${s.out}</small></span>`:''}</a></li>`}).join('')}</ol></div>`).join('')}</nav>`}
-function guidePage(){return `<section class="band"><div class="wrap"><span class="over">The guide</span><h1 style="margin-top:var(--sp-4)">Three moves, eight steps.</h1><p class="lede" style="margin-top:var(--sp-4)">Follow them in order, or start at the step you are stuck on. Each one takes a few minutes to read and ends with something to do.</p>
- <a class="gd-intro card card--link" href="#s-intro"><span class="over">Before you start</span><b>${INTRO.name}</b><span class="small muted">${INTRO.q}</span></a>
- <div style="margin-top:var(--sp-6)">${chain(null,true)}</div>
- <a class="gd-intro card card--link" href="#s-close"><span class="over">After the last step</span><b>${CLOSE.name}</b><span class="small muted">${CLOSE.q}</span></a>
+ return `<nav class="chn ${big?'big':''}" aria-label="The six chapters">${['frame','shape','realise'].map(p=>`<div class="chn-ph" style="--phc:var(--c-${p}-dot)"><span class="chn-pl">${PHL[p]}</span><ol>${CHS.filter(c=>c.ph===p).map(c=>{const on=c.n===cur,done=chProg(c)===100;return `<li class="${on?'on':''} ${done?'done':''}"><a href="#c-${c.id}" ${on?'aria-current="step"':''} title="${c.n}. ${c.name}"><span class="chn-bar" style="--h:${c.w/mx}"></span><span class="chn-n">${c.n}${big?'':`<span class="chn-sn">${c.name}</span>`}</span>${big?`<span class="chn-t"><b>${c.name}</b><small>${c.outcome}</small><em>${STS.filter(s=>s.ch===c.n).length} steps</em></span>`:''}</a></li>`}).join('')}</ol></div>`).join('')}</nav>`}
+function stepDots(s){const ss=STS.filter(x=>x.ch===s.ch);return `<ol class="sdots">${ss.map(x=>`<li class="${x.id===s.id?'on':''} ${stepDone(x)?'done':''}"><a href="#p-${x.id}" title="${x.id} ${x.name}">${x.id}<span> ${x.name}</span></a></li>`).join('')}</ol>`}
+function home(){const next=STS.find(s=>!stepDone(s))||STS[0];const started=STS.some(stepDone);
+ return `<section class="hm"><div class="wrap">
+  <span class="over">Agentic Experience Handbook</span>
+  <h1 style="margin-top:var(--sp-5);max-width:20ch;font-size:clamp(2.25rem,4.6vw,4rem)">From a problem statement to a built experience people love and trust.</h1>
+  <p class="lede">Six chapters across Frame, Shape and Realise. Each one ends in an outcome the next one builds on. Every step has its own page: what it is, what goes in, how to do it, what comes out, and the prompt, skill and tools that do most of the work with you.</p>
+  ${chain(null,true)}
+  <div class="ld-act"><div class="cluster" style="margin:0"><a class="btn btn--primary" href="#p-${started?next.id:'1.1'}">${started?`Continue: ${next.id} ${next.name}`:'Start with step 1.1'} ${I.arrow}</a><a class="btn" href="#guide">All 23 steps</a></div><div class="ld-ex"><span class="small muted">Worked example</span><span class="seg" role="group" aria-label="Example">${EXL.map(e=>`<button type="button" data-ex="${e[0]}" aria-pressed="${exCase===e[0]}">${e[1]}</button>`).join('')}</span></div></div>
+  <p class="small muted" style="margin-top:var(--sp-6)">The companion to the session Designing Delightful Agentic Experiences, open to anyone. Your notes stay in this browser; <a href="#card">see everything you wrote</a>.</p>
  </div></section>`}
-function stepProg(s){const ms=s.moves.map(byId);const t=ms.reduce((a,m)=>a+m.fields.length,0),f=ms.reduce((a,m)=>a+filledCount(m),0);return t?Math.round(100*f/t):0}
-function deckGo(j){const el=document.getElementById('deck');if(!el)return;const d=deckById(el.dataset.deck);const n=+el.dataset.n;j=Math.max(0,Math.min(j,n-1));history.replaceState(null,'',`#s-${d.id}${j?'/'+(j+1):''}`);const y=window.scrollY;app.innerHTML=`<div>${deckPage(d,j)}</div>`;bindDeck(d,j,true);startPicto();if(y>200)window.scrollTo(0,0)}
-function bindDeck(d,i,moved){
- const el=document.getElementById('deck');
- el.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){deckGo(+b.dataset.go)}});
- const sl=document.getElementById('dk-slide');if(moved&&sl)sl.classList.add('in');
- app.querySelectorAll('[data-mf]').forEach(t=>t.addEventListener('input',()=>{const [mid,k]=t.dataset.mf.split('|');const w=work[mid]=work[mid]||{};w[k]=t.value;LS.set('work',work);const sv=document.getElementById('ws-saved');if(sv){sv.textContent='Saved';clearTimeout(sv._t);sv._t=setTimeout(()=>sv.textContent='Saves in this browser as you type',1200)}}));
- const pb=document.getElementById('dk-prompt');if(pb){const st=d;pb.addEventListener('click',()=>copyText(st.moves.map(id=>buildPrompt(byId(id))).join('\n\n---\n\n'),'wsfall'))}
- if(STEPS.includes(d))bindTools(byId(d.moves[0]));
- app.querySelectorAll('[data-setdepth]').forEach(b=>b.addEventListener('click',()=>setDepth(+b.dataset.setdepth)));
+function bindHome(){app.querySelectorAll('[data-ex]').forEach(b=>b.addEventListener('click',()=>{exCase=b.dataset.ex;LS.set('ex',exCase);render(false)}))}
+function guidePage(){return `<section class="band"><div class="wrap"><span class="over">The guide</span><h1 style="margin-top:var(--sp-4)">Six chapters, 23 steps.</h1><p class="lede" style="margin-top:var(--sp-4)">Frame and Shape often run in parallel. Start at the step you need.</p>
+ <div class="gmap">${['frame','shape','realise'].map(p=>`<div class="gm-ph" style="--phc:var(--c-${p}-dot)"><h2>${PHL[p]}</h2>${CHS.filter(c=>c.ph===p).map(c=>`<div class="gm-ch"><a class="gm-cn" href="#c-${c.id}"><span>${c.n}</span>${c.name}</a><p class="small muted">${c.outcome}</p><ol>${STS.filter(s=>s.ch===c.n).map(s=>`<li class="${stepDone(s)?'done':''}"><a href="#p-${s.id}"><span class="gm-id">${s.id}</span>${s.name}</a></li>`).join('')}</ol></div>`).join('')}</div>`).join('')}</div></div></section>`}
+function chapterPage(c){const ss=STS.filter(s=>s.ch===c.n);
+ return `${chain(c.n)}<section class="stg" style="--phc:var(--c-${c.ph}-dot)"><div class="wrap">
+ <span class="over"><span class="stg-ph">${PHL[c.ph]}</span> · Chapter ${c.n} of ${CHS.length}</span>
+ <h1>${c.name}</h1><p class="lede">${c.sum}</p>
+ <div class="cp-out"><div><small>Outcome</small><b>${c.outcome}</b></div><div><small>Deliverables</small><span class="cluster">${c.del.map(d=>`<span class="badge badge--soft">${d}</span>`).join('')}</span></div><div><small>AI skill</small><span class="mono">${c.skill}</span> <a class="small" href="#refs-skills">Get it</a></div></div>
+ <ol class="cp-steps">${ss.map(s=>`<li><a class="card card--link" href="#p-${s.id}"><span class="cp-id">${s.id}</span><span class="cp-b"><b>${s.name}</b><small>${s.what.split('. ')[0]}.</small><span class="cp-io"><i>In</i> ${s.input}<i>Out</i> ${s.output}</span></span>${stepDone(s)?`<span class="badge badge--soft">Notes</span>`:''}</a></li>`).join('')}</ol>
+ <div class="stg-nav">${c.n>1?`<a class="btn" href="#c-${CHS[c.n-2].id}">${I.back||'←'} ${CHS[c.n-2].name}</a>`:`<a class="btn" href="#home">The big picture</a>`}<a class="btn btn--primary" href="#p-${ss[0].id}">Start with ${ss[0].id} ${I.arrow}</a></div>
+ </div></section>`}
+/* examples inside a step */
+const tg=k=>D.PACK.helpers.tag(k);
+function reframeLine(id){const r=(CASES[id].e.untangle||[]).find(x=>x.startsWith('~ Reframe'));if(!r)return'';const s=r.replace('~ Reframe: ','');const i=s.indexOf(' Within:');return `<p class="ex-q">${i>0?s.slice(0,i):s}</p>${i>0?`<p class="small muted">${s.slice(i+1)}</p>`:''}`}
+function designStory(id,i){const S=D.SOL[id],st=S.steps[i],sr=D.STORIES[id][i];
+ return `<div class="ex-st"><p class="ex-story">As a ${sr[0]}, I want ${sr[1]}, so that ${sr[2]}.</p><div class="ex-meta"><span><small>Pattern</small>${st.pattern}</span><span><small>Guardrail</small>${st.guard}</span></div><div class="ex-screen"><div class="p-frame"><div class="p-chrome"><i></i><i></i><i></i><span>${S.app}</span></div><div class="scr">${st.screen()}</div></div></div><p class="small muted" style="margin-top:var(--sp-3)">${st.sees}</p></div>`}
+function exStep(s,id){const S=D.SOL[id],C=D.CH[id],k=s.ex.kind;
+ if(s.ex.key)return dContent(id,s.ex.key)+`<div class="cluster" style="margin-top:var(--sp-5)"><a class="btn btn--sm btn--ghost" href="#d-${id}-${s.ex.key}">Open it as a full deliverable ${I.arrow}</a></div>`;
+ switch(k){
+ case'people':return `<ul class="ex-list">${(CASES[id].e.people||[]).map(x=>`<li>${x.replace(/^~ /,'')}${x.startsWith('~ ')?' '+tg('proposal'):''}</li>`).join('')}</ul>`;
+ case'nuance':return `<div class="ex-card"><span class="over">First reframe</span>${reframeLine(id)}</div><h3 class="h3">Nuances of the problem</h3><ul class="ex-list">${G3.NUANCE[id].map(x=>`<li>${x}</li>`).join('')}</ul>`;
+ case'journey':return `<p class="small muted">Current-state journey, from the brief and the evidence ${tg('synthetic')}</p><div class="jr">${G3.JOURNEY[id].map((j,i)=>`<div class="jr-s"><span class="jr-n">${i+1}</span><b>${j[0]}</b><p>${j[1]}</p><div class="jr-p"><small>Pain point</small>${j[2]} ${tg(j[3])}</div></div>`).join('')}</div>`+disc('The personas behind it',false,dContent(id,'personas'));
+ case'areas':return `<ol class="ex-ch">${C.map((c,i)=>`<li><span class="ex-n">${i+1}</span><div><b>${c[0]}</b><small>${c[1]}</small><p>${c[2]}</p></div></li>`).join('')}</ol><p class="small muted" style="margin-top:var(--sp-3)">${tg('proposal')} Each maps to a pain point in the journey.</p>`;
+ case'final':return `<div class="ex-card"><span class="over">Final problem statement</span>${reframeLine(id)}</div><h3 class="h3">Scenarios in scope</h3><div class="cluster" style="margin-top:var(--sp-3)">${C.map(c=>`<span class="badge badge--soft">${c[0]}: ${c[1]}</span>`).join('')}</div>`;
+ case'jobs':return `<ol class="ex-ch">${S.steps.map((st,i)=>`<li><span class="ex-n">${i+1}</span><div><b>${st.t}</b><p>${st.agent}</p></div></li>`).join('')}</ol><p class="small muted" style="margin-top:var(--sp-3)">${tg('proposal')}</p>`;
+ case'direction':{const d=D.DIR[id];return `<div class="ex-card"><span class="over">Validated scope ${tg('proposal')}</span><p class="ex-q">${d.d}</p></div><div class="ex-lens">${d.lens.map(l=>`<div><b>${l[0]}</b><p>${l[1]}</p></div>`).join('')}</div><div class="callout" style="margin-top:var(--sp-5)"><b>Riskiest assumption.</b> ${d.risk}</div>`}
+ case'narrative':return `<ol class="nar">${S.steps.map((st,i)=>`<li><span class="ex-n">${i+1}</span><div><b>${st.t}</b><p><small>The person sees</small>${st.sees}</p><p><small>The agent</small>${st.agent}</p></div></li>`).join('')}</ol>`;
+ case'screens':return `<p class="small muted">Pick a moment of the golden path.</p><div class="cluster ex-pick">${D.STORIES[id].map((sr,i)=>`<button type="button" class="chip" data-story="${i}" aria-pressed="${i===0}">${S.steps[i].t}</button>`).join('')}</div><div id="exb">${designStory(id,0)}</div>`;
+ case'prototype':return `${designStory(id,0)}<div class="cluster" style="margin-top:var(--sp-5)"><a class="btn btn--primary btn--sm" href="#solution-${id}">Click through the whole prototype ${I.arrow}</a></div>`;
+ }return''}
+function stepPage(s){const c=chOf(s),i=STS.indexOf(s),prev=STS[i-1],next=STS[i+1];const [ap,aid,hum,mom]=s.ai;
+ return `${chain(c.n)}<section class="stg sp" style="--phc:var(--c-${c.ph}-dot)"><div class="wrap">
+ ${stepDots(s)}
+ <a class="over sp-crumb" href="#c-${c.id}"><span class="stg-ph">${PHL[c.ph]}</span> · Chapter ${c.n} · ${c.name}</a>
+ <h1><span class="sp-id">${s.id}</span> ${s.name}</h1>
+ <p class="lede">${s.what}</p>
+ <div class="stg-io"><span class="stg-from"><small>Input</small>${s.input}</span>${arrow}<span class="stg-to"><small>Output</small>${s.output}</span></div>
+ <div class="sp-sec sp-how"><div><h2 class="h3">How to do it</h2><ol class="num" style="margin-top:var(--sp-4)">${s.how.map(h=>`<li><span>${h}</span></li>`).join('')}</ol>${s.template?`<h3 class="h3" style="margin-top:var(--sp-6)">Data template</h3><div class="tw-s" style="margin-top:var(--sp-3)">${D.PACK.helpers.t(['Bucket','Collect'],G3.DATA_TEMPLATE)}</div>`:''}<div class="cluster" style="margin-top:var(--sp-5)"><span class="xs muted">Frameworks</span>${s.fw.map(f=>`<span class="badge badge--soft">${f}</span>`).join('')}</div>${(s.fwr||[]).length?`<div class="sp-fw">${s.fwr.map(k=>`<a class="card card--link" href="#fw-${k}"><small>Framework</small><b>${D.FW[k].name}</b><span>${D.FW[k].use}</span></a>`).join('')}</div>`:''}</div><figure class="dk-fig" aria-hidden="true">${FIG[s.fig]?FIG[s.fig]():''}</figure></div>
+ <div class="sp-sec"><h2 class="h3">Do it with AI</h2>
+  <div class="sp-ai"><div class="sp-split"><div class="sb"><span class="x" style="width:${ap}%"></span><span class="y" style="width:${100-ap}%"></span></div><div class="sp-sl"><span><b class="ai-c">AI ${ap}%</b> ${aid}</span><span><b class="hu-c">You ${100-ap}%</b> ${hum} <span class="badge badge--soft">${mom}</span></span></div></div>
+  <div class="sp-meta"><span><small>Skill</small><a class="mono" href="#refs-skills">${c.skill}</a></span><span><small>Tool stack</small>${s.tools.join(' · ')}</span></div></div>
+  <div class="sp-prompt"><div class="between"><small class="over">Starting prompt</small><button type="button" class="btn btn--sm" id="sp-copy">${I.copy} Copy</button></div><pre class="code">${esc(s.prompt)}</pre>${fb('spfall')}</div>
+  ${s.tool?disc('Try the tool',depth>1,toolHTML(s.tool)):''}
+ </div>
+ <div class="sp-sec"><div class="between"><h2 class="h3">Your notes</h2><span class="small muted" id="ws-saved">Saves in this browser</span></div><textarea class="area" id="sp-note" rows="5" aria-label="Your notes for ${s.name}" placeholder="${esc(s.output)}">${esc(note(s.id))}</textarea></div>
+ <div class="sp-sec ex"><div class="ex-top"><div><h2 class="h3">See it done</h2><p class="small muted" style="margin-top:4px">${s.output}, in a worked example.</p></div><span class="seg" role="group" aria-label="Example">${EXL.map(e=>`<button type="button" data-ex="${e[0]}" aria-pressed="${exCase===e[0]}">${e[1]}</button>`).join('')}</span></div><div class="ex-b">${exStep(s,exCase)}</div></div>
+ <div class="stg-nav">${prev?`<a class="btn" href="#p-${prev.id}">${I.back||'←'} ${prev.id} ${prev.name}</a>`:`<a class="btn" href="#c-${c.id}">Chapter ${c.n}</a>`}${next?`<a class="btn btn--primary" href="#p-${next.id}">${next.ch!==s.ch?`Chapter ${next.ch}: `:''}${next.id} ${next.name} ${I.arrow}</a>`:`<a class="btn btn--primary" href="#card">See everything you wrote ${I.arrow}</a>`}</div>
+ </div></section>`}
+function bindStep(s){
+ const ta=document.getElementById('sp-note');ta.addEventListener('input',()=>{work['p-'+s.id]=ta.value;LS.set('work',work);const sv=document.getElementById('ws-saved');sv.textContent='Saved';clearTimeout(sv._t);sv._t=setTimeout(()=>sv.textContent='Saves in this browser',1200)});
+ document.getElementById('sp-copy').addEventListener('click',()=>copyText(s.prompt,'spfall'));
+ app.querySelectorAll('[data-ex]').forEach(b=>b.addEventListener('click',()=>{exCase=b.dataset.ex;LS.set('ex',exCase);const y=window.scrollY;render(false);window.scrollTo(0,y)}));
+ app.querySelectorAll('[data-story]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('exb').innerHTML=designStory(exCase,+b.dataset.story);app.querySelectorAll('[data-story]').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+ if(s.tool)bindTools(byId('untangle'));
 }
-document.addEventListener('keydown',e=>{const el=document.getElementById('deck');if(!el)return;if(e.target.closest('input,textarea,select,[contenteditable]'))return;const i=+el.dataset.i;if(e.key==='ArrowRight'){if(i<+el.dataset.n-1)deckGo(i+1)}else if(e.key==='ArrowLeft'){if(i>0)deckGo(i-1)}});
+
+function fwPage(f){const T=D.PACK.helpers.t,L=a=>`<ul class="list">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`,K=a=>`<div class="fw-k">${a.map(x=>`<div><b>${x[0]}</b><p>${x[1]}</p></div>`).join('')}</div>`,H=t=>`<h2 class="h3" style="margin-top:var(--sp-8)">${t}</h2>`;let b='';
+ if(f.id==='taxonomy')b=`${H('What is an AI agent?')}<p>${f.what.t}</p><div class="cluster" style="margin-top:var(--sp-3)">${f.what.seq.map(x=>`<span class="badge badge--soft">${x}</span>`).join(arrow)}</div>${H('Taxonomy dimensions: how we classify agents')}${T(['','Dimension','Core question','Levels'],f.dims)}${H('Ontology: the building blocks')}${K(f.onto)}<p class="small muted" style="margin-top:var(--sp-3)">${f.relate}</p>${H('Governance')}<div class="g2" style="margin-top:var(--sp-3)"><div><p class="over">Roles and ownership</p>${K(f.roles)}</div><div><p class="over">Governance dimensions</p>${K(f.gov)}</div></div>${H('Multi-agent concepts')}${K(f.multi)}${H('Points to pay attention to')}${L(f.watch)}${H('The agent design check: before you build, ask')}${K(f.check)}`;
+ if(f.id==='narrative')b=`${H('The five-step narrative framework')}<ol class="fw-steps">${f.steps.map((x,i)=>`<li><span class="ex-n">${i+1}</span><div><b>${x[0]}</b><p>${x[1]}</p><small>Output: ${x[2]}</small></div></li>`).join('')}</ol>${H('Key principles')}${L(f.principles)}${H('The narrative across the journey')}<p>For each of the eight journey stages, write: ${f.rows.join(', ').toLowerCase()}.</p><div style="margin-top:var(--sp-3)">${T(['Stage','What happens','Surface'],D.FW.quality.journey)}</div>${H('Failure catalogue')}<p>Columns: ${f.catalog.join(', ').toLowerCase()}. ${f.always}</p>${H('Failure-to-UI mapping')}${T(['Failure type','Surface','The person sees','Action or recovery'],f.failUI)}<p class="small muted" style="margin-top:var(--sp-3)">Route people to the right surface by severity, clarity and the decision needed.</p>${H('Design checklist')}${L(f.checklist)}${H('Points to watch')}${L(f.watch)}`;
+ if(f.id==='quality')b=`${H('What defines an agentic experience')}${K(f.pillars)}${H('The agent journey: eight stages')}${T(['Stage','What happens','Surface'],f.journey)}${H('The three surfaces')}${T(['Surface','Mode','Posture'],f.surfaces)}${H('Quality evaluation dimensions')}${T(['Dimension','What it means','Example metrics','What good looks like','Signals and data'],f.dims)}${H('The 11 AgentUX patterns')}<ol class="fw-pat">${f.patterns.map(x=>`<li>${x}</li>`).join('')}</ol><p class="small muted" style="margin-top:var(--sp-3)">Use them as a design reference and as a test checklist.</p>${H('Common issues to watch')}${L(f.issues)}<div class="g2" style="margin-top:var(--sp-3)"><div>${H('Intent and understanding')}${K(f.intent)}</div><div>${H('Performance')}${K(f.perf)}</div></div>${H('Guide for improving quality')}${L(f.improve)}${H('Audit and review checklist')}${L(f.audit)}`;
+ const used=STS.filter(s=>(s.fwr||[]).includes(f.id));
+ return `<section class="band"><div class="wrap" style="max-width:1000px"><a class="over" href="#refs-frameworks" style="text-decoration:none">References · Framework</a><h1 style="margin-top:var(--sp-3)">${f.name}</h1><p class="lede" style="margin-top:var(--sp-3)">${f.sub}. ${f.why}</p><div class="cluster" style="margin-top:var(--sp-5)"><span class="xs muted">Used in</span>${used.map(s=>`<a class="badge badge--soft" href="#p-${s.id}">${s.id} ${s.name}</a>`).join('')}</div>${b}<div class="callout" style="margin-top:var(--sp-8)">${f.take}</div></div></section>`}
+function refFrameworks(){return `<p class="lede" style="margin-top:0">Three frameworks the steps use. Each opens on its own page.</p><div class="g3" style="margin-top:var(--sp-6)">${Object.values(D.FW).map(f=>`<a class="card card--link tpl" href="#fw-${f.id}"><b>${f.name}</b><small>${f.sub}</small><small>${f.use}</small></a>`).join('')}</div>`}
+function notesPage(){return `<section class="band"><div class="wrap" style="max-width:900px"><span class="over">Your work</span><h1 style="margin-top:var(--sp-3)">Everything you wrote, step by step.</h1><p class="lede" style="margin-top:var(--sp-3)">Copy it into your docs, share it with your team, or give it to an AI as context.</p><div class="cluster" style="margin-top:var(--sp-5)"><button type="button" class="btn btn--primary" id="copy-all">${I.copy} Copy all</button><button type="button" class="btn btn--ghost" id="clear-all">Start over</button></div>${fb('allfall')}
+ ${CHS.map(c=>`<div class="yw" style="--phc:var(--c-${c.ph}-dot)"><h2 class="h3" style="margin-top:var(--sp-8)">${c.n}. ${c.name}</h2>${STS.filter(s=>s.ch===c.n).map(s=>`<div class="yw-s"><a href="#p-${s.id}"><span class="gm-id">${s.id}</span> ${s.name}</a>${note(s.id).trim()?`<p class="small">${esc(note(s.id)).replace(/\n/g,'<br>')}</p>`:`<p class="small muted">Nothing yet</p>`}</div>`).join('')}</div>`).join('')}</div></section>`}
+function bindNotes(){document.getElementById('copy-all').addEventListener('click',()=>copyText(CHS.map(c=>`# ${c.n}. ${c.name}\n`+STS.filter(s=>s.ch===c.n).map(s=>`## ${s.id} ${s.name}\n${note(s.id).trim()||'(not yet)'}`).join('\n\n')).join('\n\n'),'allfall'));const cw=document.getElementById('clear-all');let armed=false;cw.addEventListener('click',()=>{if(!armed){armed=true;cw.textContent='Click again to clear everything';setTimeout(()=>{armed=false;if(document.body.contains(cw))cw.textContent='Start over'},3500);return}STS.forEach(s=>delete work['p-'+s.id]);LS.set('work',work);render(false)})}
+const RT=[['frameworks','Frameworks'],['tools','Tools'],['prompts','Prompts'],['skills','AI skills'],['templates','Templates'],['patterns','Patterns'],['guardrails','Guardrails'],['words','Shared words'],['data','Data'],['system','Design system']];
+function refPrompts(){return CHS.map(c=>`<h3 class="h3" style="margin-top:var(--sp-7)">${c.n}. ${c.name}</h3>`+STS.filter(s=>s.ch===c.n).map(s=>disc(`${s.id} ${s.name}`,false,`<pre class="code">${esc(s.prompt)}</pre><div class="cluster" style="margin-top:var(--sp-3)"><button type="button" class="btn btn--sm" data-cp="${s.id}">${I.copy} Copy</button><a class="btn btn--sm btn--ghost" href="#p-${s.id}">Open the step</a></div>`)).join('')).join('')+fb('rpfall')}
+function refTemplates(){return `<div class="card figjam"><div><h3>The template pack</h3><p class="small muted" style="margin-top:var(--sp-1)">Every step on one page: input, how, output, prompt, and room for your notes.</p></div><div class="cluster"><a class="btn btn--primary" href="AXF-template-pack.pdf" download>PDF</a><a class="btn" href="#print">View online</a></div></div><h3 class="h3" style="margin-top:var(--sp-7)">Data template, for step 2.1</h3><div style="margin-top:var(--sp-3)">${D.PACK.helpers.t(['Bucket','Collect'],G3.DATA_TEMPLATE)}</div>`}
+function refData(){return `<p class="lede" style="margin-top:0">The datasets behind the worked examples: public data, and synthetic data calibrated to it.</p>${['urban','collections','rca'].map(id=>{const pk=D.PACK[id];return `<h3 class="h3" style="margin-top:var(--sp-7)">${CASES[id].short||CASES[id].title}</h3><div style="margin-top:var(--sp-3)">${(pk.data||[]).map(x=>D.PACK.helpers.file(x.name,x.file,x.rows)).join('')}</div>`}).join('')}`}
+function refsPage(t){return `<section class="band" style="padding-bottom:0"><div class="wrap"><span class="over">References</span><h1 style="margin-top:var(--sp-3)">Everything the steps use, in one place.</h1><nav class="tabs" style="margin-top:var(--sp-7)" aria-label="References">${RT.map(k=>`<a href="#refs-${k[0]}" ${k[0]===t?'aria-current="page"':''}>${k[1]}</a>`).join('')}</nav></div></section>${t==='guardrails'?guardPage():`<section class="band" style="padding-top:var(--sp-8)"><div class="wrap">${({frameworks:refFrameworks,tools:kitTools,prompts:refPrompts,skills:kitSkills,templates:refTemplates,patterns:kitPatterns,words:kitWords,data:refData,system:kitSystem})[t]()}</div></section>`}`}
+function bindRefs(t){if(t==='guardrails'){bindGuard();return}bindKit();app.querySelectorAll('[data-cp]').forEach(b=>b.addEventListener('click',()=>copyText(stepById(b.dataset.cp).prompt,'rpfall')))}
 
 function render(anim){
- const h=(location.hash||'#home').slice(1);let html,bind=null,nk='home';
- const sm=h.match(/^s-([a-z]+)(?:\/(\d+))?$/);
- if(h.startsWith('m-')&&byId(h.slice(2))){location.replace('#s-'+M2S[h.slice(2)]);return}
- if(sm&&deckById(sm[1])){const d=deckById(sm[1]),i=(+sm[2]||1)-1;html=deckPage(d,i);bind=()=>bindDeck(d,i);nk='guide'}
- else if(h==='guide'||h==='handbook'){html=guidePage();nk='guide'}
- else if(h==='card'){html=cover();bind=bindCover;nk='guide'}
- else if(h==='plan'){html=`<div style="padding-top:var(--sp-6)">${planSection()}</div>`;bind=bindPlan;nk='home'}
- else if(PH[h]){location.replace('#guide');return}
- else if(h==='examples'){html=examplesPage();nk='examples'}
- else if(h.startsWith('case-')&&CASES[h.slice(5)]){const id=h.slice(5);html=casePage(id,'d');nk='examples'}
- else if(h.startsWith('sheets-')&&CASES[h.slice(7)]){const id=h.slice(7);html=casePage(id,'j');bind=()=>bindCase(id);nk='examples'}
- else if(/^d-(collections|urban|rca)-/.test(h)){const pr=h.split('-');const id=pr[1],key=pr.slice(2).join('-');if(D.PACK.steps.some(s=>s[0]===key)){html=dPage(id,key);nk='examples'}else html=home()}
- else if(h.startsWith('solution-')&&CASES[h.slice(9)]){html=casePage(h.slice(9),'s');bind=bindProto;nk='examples'}
- else if(h==='kit'||h.startsWith('kit-')){const t=KT.some(k=>'kit-'+k[0]===h)?h.slice(4):'tools';html=kitPage(t);bind=bindKit;nk='kit'}
- else if(h==='print'){html=printPage();nk='kit'}
- else if(h==='guardrails'){html=guardPage();bind=bindGuard;nk='guardrails'}
- else{html=home()}
+ const h=(location.hash||'#home').slice(1);let html,bind=null,nk='guide';
+ const sm=h.match(/^s-([a-z0-9.]+)/),pm=h.match(/^p-(\d\.\d)$/),cm=h.match(/^c-([a-z]+)$/);
+ const go=t=>{location.replace(t==='guide'?'#guide':t==='card'?'#card':'#p-'+t)};
+ if(sm){const x=sm[1];go(stepById(x)?x:(G3.OLD[x]||'guide'));return}
+ if(h.startsWith('m-')){go(G3.OLD[h.slice(2)]||'guide');return}
+ if(h==='kit'||h.startsWith('kit-')){location.replace('#refs-'+((h.slice(4)==='templates'?'templates':h.slice(4))||'tools'));return}
+ if(h==='guardrails'){location.replace('#refs-guardrails');return}
+ if(h==='plan'||h==='handbook'||PH[h]){location.replace('#guide');return}
+ if(pm&&stepById(pm[1])){const s=stepById(pm[1]);html=stepPage(s);bind=()=>bindStep(s)}
+ else if(cm&&CHS.find(c=>c.id===cm[1])){html=chapterPage(CHS.find(c=>c.id===cm[1]))}
+ else if(h==='guide'){html=guidePage()}
+ else if(h==='card'){html=notesPage();bind=bindNotes}
+ else if(h==='examples'){html=examplesPage()}
+ else if(h.startsWith('case-')&&CASES[h.slice(5)]){const id=h.slice(5);html=casePage(id,'d')}
+ else if(h.startsWith('sheets-')&&CASES[h.slice(7)]){const id=h.slice(7);html=casePage(id,'j');bind=()=>bindCase(id)}
+ else if(/^d-(collections|urban|rca)-/.test(h)){const pr=h.split('-');const id=pr[1],key=pr.slice(2).join('-');if(D.PACK.steps.some(s=>s[0]===key)){html=dPage(id,key)}else{html=home();bind=bindHome}}
+ else if(h.startsWith('solution-')&&CASES[h.slice(9)]){html=casePage(h.slice(9),'s');bind=bindProto}
+ else if(h==='refs'||h.startsWith('refs-')){const t=RT.some(k=>'refs-'+k[0]===h)?h.slice(5):'frameworks';html=refsPage(t);bind=()=>bindRefs(t);nk='refs'}
+ else if(h.startsWith('fw-')&&D.FW[h.slice(3)]){html=fwPage(D.FW[h.slice(3)]);nk='refs'}
+ else if(h==='print'){html=printPage();nk='refs'}
+ else{html=home();bind=bindHome;nk=''}
  const y=window.scrollY;
  app.innerHTML=`<div class="${anim===false?'':'view'}">${html}</div>`;
  document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+nk?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
