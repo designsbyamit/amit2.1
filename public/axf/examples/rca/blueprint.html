@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prototype blueprint</title><style>
+.axk{--bg:#111;--sf:#1b1b1b;--sk:#232323;--ink:#f1efe8;--ink2:#c9c6bd;--ink3:#8f8c84;--line:#2e2e2e;--acc:#c6f36d;--hum:#7d98ff;--agt:#c79be8;--sys:#4fd1bc;--warn:#f0b452;
+ font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+@media(prefers-color-scheme:light){.axk.auto{--bg:#faf9f6;--sf:#fff;--sk:#f1efe9;--ink:#1a1a1a;--ink2:#444;--ink3:#777;--line:#e3e0d8;--acc:#4d7c0f}}
+body.axk{background:var(--bg);margin:0;padding:40px clamp(16px,4vw,56px)}
+.axk *{box-sizing:border-box}.axk h1{font:300 clamp(28px,4vw,40px)/1.15 Georgia,serif;margin:0 0 8px}
+.axk h2{font-size:20px;font-weight:600;margin:40px 0 12px}.axk h3{font-size:16px;font-weight:600;margin:0 0 6px}
+.axk p{margin:0 0 8px;color:var(--ink2)}.axk .ov{font:500 11px/1.4 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.axk .lede{font-size:17px;max-width:760px}.axk .g{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.axk .c{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:16px}.axk .c.key{background:var(--sk)}
+.axk ul{margin:6px 0 0;padding-left:18px}.axk li{margin:2px 0;color:var(--ink2)}
+.axk .t{border:1px solid var(--line);border-radius:12px;overflow:auto;max-width:100%}
+.axk table{border-collapse:collapse;width:100%;font-size:13.5px}.axk th,.axk td{text-align:left;vertical-align:top;padding:9px 11px;border-bottom:1px solid var(--line)}
+.axk th{font:500 11px ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);background:var(--sf)}
+.axk tr:last-child td{border-bottom:0}.axk td.h{color:var(--ink3);font-weight:500;white-space:nowrap}
+.axk .tag{display:inline-block;font:500 10.5px ui-monospace,monospace;padding:2px 7px;border-radius:99px;background:var(--sk);color:var(--ink3);margin-left:6px;vertical-align:1px}
+.axk .tag.pass{color:#9fdc63}.axk .tag.fail{color:#ff8a7a}.axk .tag.partial,.axk .tag.open{color:var(--warn)}
+.axk .probe{background:var(--sf);border:1px dashed var(--line);border-radius:12px;padding:14px 16px}
+.axk .j{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(170px,1fr);gap:8px;overflow-x:auto;padding-bottom:6px}
+.axk .j>div{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.axk .j .opp{margin-top:auto;background:var(--acc);color:#111;border-radius:8px;padding:8px 10px;font-size:13px;font-weight:500}
+.axk .feel{height:6px;border-radius:3px;background:var(--line);position:relative}.axk .feel i{position:absolute;top:-3px;width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.axk .sl{overflow-x:auto}.axk .sl table td{min-width:150px}.axk .lane{font-weight:600;white-space:nowrap}
+.axk .lane.human{color:var(--hum)}.axk .lane.agent{color:var(--agt)}.axk .lane.system{color:var(--sys)}
+.axk .st{display:block;background:var(--sk);border-radius:8px;padding:7px 9px;margin:3px 0;font-size:13px}
+.axk .st.decision,.axk .st.approval{background:var(--acc);color:#111}.axk .st.handoff{outline:1px dashed var(--ink3)}
+.axk .bar{display:flex;gap:4px;flex-wrap:wrap}.axk .chip{font-size:12px;background:var(--sk);border-radius:6px;padding:3px 8px;color:var(--ink2)}
+.axk .lvl{display:flex;gap:3px}.axk .lvl i{width:16px;height:6px;border-radius:2px;background:var(--line)}.axk .lvl i.on{background:var(--acc)}
+.axk .tree{list-style:none;padding-left:0}.axk .tree ul{list-style:none;padding-left:18px;border-left:1px solid var(--line);margin-left:6px}
+.axk .muted{color:var(--ink3)}.axk .foot{margin-top:48px;font-size:12px;color:var(--ink3)}
+</style></head><body class="axk auto"><span class="ov">AXF · Prototype blueprint</span><h1>Prototype blueprint</h1><h2>Page layouts</h2><p>Design system: AXF UI</p><div class="t"><table><thead><tr><th>Screen</th><th>Layout type</th><th>Regions</th></tr></thead><tbody><tr><td class="h">8D workspace</td><td>object detail with agent panel</td><td>D-step rail, step content, similar cases, agent panel</td></tr><tr><td class="h">Supplier upload</td><td>form</td><td>drop zone, mapped fields, gaps</td></tr></tbody></table></div><h2>UI elements</h2><div class="t"><table><thead><tr><th>Element</th><th>Used for</th><th>AI</th></tr></thead><tbody><tr><td class="h">Fishbone diagram</td><td>Root cause with the proposed branch</td><td>yes</td></tr><tr><td class="h">Similar case card</td><td>Past case with its root cause</td><td>yes</td></tr><tr><td class="h">Approval bar</td><td>Approve each D-step</td><td></td></tr><tr><td class="h">Drop zone</td><td>Supplier PDFs and scans</td><td></td></tr></tbody></table></div><h2>AI interaction patterns</h2><div class="t"><table><thead><tr><th>Screen</th><th>Patterns</th></tr></thead><tbody><tr><td class="h">8D workspace</td><td>Plan and approve, Confidence signalling, Audit trail</td></tr><tr><td class="h">Supplier upload</td><td>Structured error recovery</td></tr></tbody></table></div><h2>Multimodal input and output</h2><div class="t"><table><thead><tr><th>Mode</th><th>Input or output</th><th>Where and why</th></tr></thead><tbody><tr><td class="h">File and image</td><td>input</td><td>Supplier PDFs, scans and photos of the part</td></tr><tr><td class="h">Text</td><td>input</td><td>Engineer edits</td></tr><tr><td class="h">Diagram</td><td>output</td><td>Fishbone</td></tr><tr><td class="h">Document</td><td>output</td><td>The 8D report</td></tr></tbody></table></div><h2>Scenarios the prototype plays</h2><ul><li>Happy path: Similar case found, D1 to D5 approved.</li><li>Failure: No similar case; the copilot says so.</li><li>Rejection: Engineer rejects the proposed root cause and picks the alternative.</li></ul><p class="foot">Generated by the Agentic Experience Handbook kit. Labels: snapshot, file, public, research, inferred, synthetic, confirmed, proposal.</p></body></html>
