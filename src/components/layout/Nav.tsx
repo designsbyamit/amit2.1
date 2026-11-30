@@ -8,6 +8,9 @@ import Logo from './Logo'
 import NameRoles from './RoleRotator'
 import ThemeToggle from '../ds/ThemeToggle'
 
+/** Static pages served outside the React app (for example the handbook at /axf/). */
+const isStatic = (to: string) => /^\/axf(\/|$)/.test(to)
+
 type MenuKey = 'Works' | 'Leadership' | 'Practice' | 'Grow'
 // Every item except About opens a menu: three pages, then the way to the section's own page.
 const navItems: { label: string; to: string; menu?: MenuKey; quiet?: boolean }[] = [
@@ -37,6 +40,7 @@ function MobileNav({ pathname }: { pathname: string }) {
   const row = (key: string, cover: React.ReactNode, title: string, sub: string | undefined, to: string, soon?: boolean) => {
     const here = isHere(to)
     const ext = /^https?:/.test(to)
+    const stat = isStatic(to)
     const inner = (
       <>
         <div className="w-label-col shrink-0 overflow-hidden rounded-2" style={{ opacity: soon ? 0.8 : 1 }}>{cover}</div>
@@ -50,7 +54,7 @@ function MobileNav({ pathname }: { pathname: string }) {
     )
     const cls = 'flex items-center gap-3 rounded-3 border p-2.5 transition-colors'
     const style = { borderColor: here ? 'var(--signal-ink)' : 'var(--line-1)', background: 'var(--surface-1)' }
-    return <li key={key}>{soon ? <div className={cls} style={style}>{inner}</div> : (ext ? <a href={to} target="_blank" rel="noopener noreferrer" className={`${cls} active:bg-surface-2`} style={style}>{inner}<span className="sr-only"> (opens in a new tab)</span></a> : <Link to={to} className={`${cls} active:bg-surface-2`} style={style} aria-current={here ? 'page' : undefined}>{inner}</Link>)}</li>
+    return <li key={key}>{soon ? <div className={cls} style={style}>{inner}</div> : (ext ? <a href={to} target="_blank" rel="noopener noreferrer" className={`${cls} active:bg-surface-2`} style={style}>{inner}<span className="sr-only"> (opens in a new tab)</span></a> : stat ? <a href={to} className={`${cls} active:bg-surface-2`} style={style}>{inner}</a> : <Link to={to} className={`${cls} active:bg-surface-2`} style={style} aria-current={here ? 'page' : undefined}>{inner}</Link>)}</li>
   }
   const allBtn = (label: string, to: string) => <li key="all"><Link to={to} className="btn btn-secondary w-full justify-center">{label}{arrowSvg}</Link></li>
 
@@ -155,7 +159,14 @@ export default function Nav() {
     <div className="container-site grid-site py-8">
       <p className="col-span-12 text-overline text-ink-3 mb-5">{heading}</p>
       {tiles.map(t => (
-        <Link key={t.key} to={t.to} className="relative col-span-3 group flex flex-col gap-3 rounded-3 p-3 -m-3 self-start hover:bg-surface-2 transition-colors">
+        isStatic(t.to)
+          ? <a key={t.key} href={t.to} className="relative col-span-3 group flex flex-col gap-3 rounded-3 p-3 -m-3 self-start hover:bg-surface-2 transition-colors">
+          {t.all && <span aria-hidden="true" className="absolute top-0 bottom-0" style={{ left: -3, width: 1, background: 'var(--line-2)' }} />}
+          {t.cover}
+          <span className="text-label text-signal-ink">{t.kicker}</span>
+          <span className={`${titleCls} ${t.all ? 'inline-flex items-center gap-2' : ''}`}>{t.title}{t.all && arrowSvg}</span>
+        </a>
+          : <Link key={t.key} to={t.to} className="relative col-span-3 group flex flex-col gap-3 rounded-3 p-3 -m-3 self-start hover:bg-surface-2 transition-colors">
           {t.all && <span aria-hidden="true" className="absolute top-0 bottom-0" style={{ left: -3, width: 1, background: 'var(--line-2)' }} />}
           {t.cover}
           <span className="text-label text-signal-ink">{t.kicker}</span>

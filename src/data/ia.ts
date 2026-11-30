@@ -45,6 +45,7 @@ export const growItems: MenuItem[] = [
 
 /** Practice: the frameworks and playbooks on the Practice page that have a page of their own. */
 export const practiceItems: MenuItem[] = [
+  { label: 'Agentic Experience Handbook', to: '/axf/', kind: 'Handbook', mark: 'toolkit', tone: 'graphite' },
   { label: 'AI-Native Frameworks', to: '/resources/ai-native-patterns', kind: 'Playbook', mark: 'compositional', tone: 'teal' },
   { label: 'Dual Fluency', to: '/resources/dual-fluency', kind: 'Playbook', mark: 'persona', tone: 'cobalt' },
   { label: 'Conversation Experience', to: '/resources/conversation-experience', kind: 'Playbook', mark: 'convai', tone: 'plum' },

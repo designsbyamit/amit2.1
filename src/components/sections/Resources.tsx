@@ -36,6 +36,23 @@ interface Resource {
 
 const resources: Resource[] = [
   {
+    id: 'agentic-experience-handbook',
+    motif: 'phases',
+    tone: 'graphite',
+    kind: 'Handbook',
+    topics: ['agentic', 'AI skills', 'prototyping'],
+    title: 'Agentic Experience Handbook',
+    type: ['Interactive Handbook', 'AI Skills'],
+    description: 'A practical path for builders and designers to take an agentic challenge from a one-page brief to a validated prototype. Eight chapters across Frame, Shape and Build, each with an AI skill for Claude Code and Codex, worked examples from three cases, and an AI design system.',
+    outcomes: ['A visual brief and research', 'An AI solution plan and swim lanes', 'An agent narrative and a working prototype', 'A validation report'],
+    tags: ['AI', 'UX', 'Agentic Design', 'Prototyping'],
+    filterTags: ['AI', 'UX', 'Workshops'],
+    imageId: 'photo-1639322537504-6427a16b0a28',
+    imageAlt: 'Abstract particle network',
+    previewUrl: '/axf/',
+    previewLabel: 'Open the handbook',
+  },
+  {
     id: 'ai-native-patterns',
     motif: 'spark',
     tone: 'teal',
