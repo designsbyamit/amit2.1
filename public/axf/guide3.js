@@ -91,4 +91,11 @@ set('6.2',{how:['Give people a situation, not a task list. Include a bad day.','
  prompt:'Write a 30-minute test script for these hypotheses, with scenarios including one bad day. Use the 11 AgentUX patterns as a checklist and watch for the common issues in the quality framework. Afterwards, summarise what people did, not what they said, by quality dimension.\n\n[hypotheses]'});
 set('6.3',{fw:['Evals','Red-teaming','Intent metrics'],fwr:['quality'],how:['Turn each failure into a case: input, expected behaviour, severity, quality dimension.','Add red-team cases: hidden instructions, overreach, leaks.','Track intent capture, resolution and drift.','Run them on every change.']});
 set('6.4',{how:['Pick a small group and a time box.','Watch the signals weekly: intent resolution, response time (P50 and P95), throughput, availability, cost per outcome.','Agree the stop rule before you start.','Decide: widen, fix or stop.'],fw:['Pilot','Performance metrics','Stop rule'],fwr:['quality']});
+
+/* AgentUX patterns applied */
+['4.1','4.2','4.3'].forEach(id=>{const x=S(id);x.fwr=[...new Set([...(x.fwr||[]),'patterns'])]});
+set('4.1',{fwr:['narrative','patterns','quality']});
+const s32=S('3.2');s32.how=s32.how.concat(['Check the risk class: is it high-risk under the EU AI Act (Annex III)? If yes, the extra artefacts and gates apply.']);s32.fwr=['taxonomy','patterns'];s32.fw=s32.fw.concat(['Risk classification']);
+const s54=S('5.4');s54.how=s54.how.concat(['If the agent is high-risk, pass the compliance gates before anyone uses it.']);s54.fwr=['patterns'];s54.fw=['Guardrails','Compliance gates'];
+const s62=S('6.2');s62.fwr=['quality','patterns'];
 })();
