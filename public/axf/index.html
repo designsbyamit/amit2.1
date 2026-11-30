@@ -1153,6 +1153,16 @@ pre.code{white-space:pre-wrap;font:var(--fw-reg) 13px/1.6 var(--ff-mono);backgro
 .ex-d .axk h1{display:none}.ex-d .axk .opp{color:#111}
 .tbl{width:100%;border-collapse:collapse;font-size:var(--fs-2)}.tbl th,.tbl td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--c-line)}.tbl th{font:500 .68rem var(--ff-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--c-ink-3)}
 .t-wrap{overflow-x:auto;max-width:100%}
+
+/* footer sticks to the bottom; the side navigation runs the full height */
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+body>.foot{flex:none;margin-top:0}
+#app{flex:1 0 auto;display:flex;flex-direction:column;max-width:none;width:100%}
+#app>.view{flex:1 0 auto;display:flex;flex-direction:column}
+#app .view>*{flex:none}#app .view>.lay{flex:1 0 auto;align-items:stretch}
+#app .view>.hm2{flex:1 0 auto}
+.lay{width:100%!important;margin-left:0!important;margin-right:0!important}
+@media print{body{display:block}}
 </style>
 <link rel="stylesheet" href="examples/axk.css">
 </head>
@@ -1765,7 +1775,7 @@ function home(){const L=D.LENSES,nm=['Functionality','Viability','Usability','De
  <dl class="hm2-l">${L.map((l,i)=>`<div><dt>${nm[i]}<small>${l.ask}</small></dt><dd>${l.d}</dd></div>`).join('')}</dl>
  <div class="cluster" style="margin-top:var(--sp-7)"><a class="btn btn--primary" href="#practice">Start practising ${I.arrow}</a><a class="btn" href="#kit">Open the Experience Kit</a></div></div><figure class="hm2-v">${venn()}</figure></div></div></section>`}
 /* practice overview, sections, chapters */
-function practicePage(){return layout(practiceSide('practice'),`<span class="over">Practice</span><h1 class="pg-h">From a problem statement to a validated solution.</h1><p class="lede">Three sections, ${CHS.length} chapters, ${STS.length} steps, from the challenge snapshot to a validated prototype. Each chapter has one AI skill for Claude Code or Codex that builds its deliverable.</p><div class="pr-secs">${SECS.map(p=>`<a class="card card--link pr-sec" href="#practice-${p}" style="--phc:var(--c-${p}-dot)"><span class="over">${PHL[p]}</span><b>${SECQ[p]}</b><small>${CHS.filter(c=>c.ph===p).map(c=>c.name).join(' · ')}</small></a>`).join('')}</div>`)}
+function practicePage(){return layout(practiceSide('practice'),`<span class="over">Practice</span><h1 class="pg-h">From a problem statement to a validated solution.</h1><p class="lede">Three sections, ${['','one','two','three','four','five','six','seven','eight','nine','ten'][CHS.length]||CHS.length} chapters, ${STS.length} steps, from the challenge snapshot to a validated prototype. Each chapter has one AI skill for Claude Code or Codex that builds its deliverable.</p><div class="pr-secs">${SECS.map(p=>`<a class="card card--link pr-sec" href="#practice-${p}" style="--phc:var(--c-${p}-dot)"><span class="over">${PHL[p]}</span><b>${SECQ[p]}</b><small>${CHS.filter(c=>c.ph===p).map(c=>c.name).join(' · ')}</small></a>`).join('')}</div>`)}
 function sectionPage(p){const cs=CHS.filter(c=>c.ph===p);return layout(practiceSide('sec-'+p),`<div style="--phc:var(--c-${p}-dot)"><span class="over stg-ph">Practice · Section</span><h1 class="pg-h">${PHL[p]}</h1><p class="lede">${SECQ[p]}</p><ol class="cp-steps">${cs.map(c=>`<li><a class="card card--link" href="#c-${c.id}"><span class="cp-id">${c.n}</span><span class="cp-b"><b>${c.name}</b><small>${c.sum}</small><span class="cp-io"><i>Outcome</i> ${c.outcome}</span></span></a></li>`).join('')}</ol></div>`)}
 function chapterPage(c){const ss=STS.filter(s=>s.ch===c.n);
  return layout(practiceSide('c-'+c.id),`<div style="--phc:var(--c-${c.ph}-dot)"><span class="over"><span class="stg-ph">${PHL[c.ph]}</span> · Chapter ${c.n} of ${CHS.length}</span><h1 class="pg-h">${c.name}</h1><p class="lede">${c.sum}</p>
