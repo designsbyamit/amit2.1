@@ -35,7 +35,7 @@ section.field.frame{background-color:#1B2350;}
 section.field.shape{background-color:#33203F;}
 section.field.build{background-color:#0F3B3A;}
 
-h1,h2{font-family:'Bodoni Moda', 'Bodoni Moda Variable', 'Didot', serif; font-weight:400; margin:0; color:var(--ink);}
+h1,h2{font-family:'Bodoni Moda', 'Bodoni 72', 'Bodoni Moda Variable', serif; font-weight:400; margin:0; color:var(--ink);}
 h3{font-family:'Geist', 'Geist Variable', 'Helvetica Neue', sans-serif; font-weight:500; margin:0; color:var(--ink); letter-spacing:-0.3px;}
 h1{font-size:120px; line-height:1.02; letter-spacing:-4px;}
 h2{font-size:72px; line-height:1.06; letter-spacing:-2px;}
@@ -118,6 +118,38 @@ table{font-family:'Geist', 'Geist Variable', 'Helvetica Neue', sans-serif; font-
 @keyframes rise{from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:translateY(0);}}
 .in{animation:rise 600ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay:calc(var(--i, 0) * 90ms);}
 
+/* vertical swim lanes */
+.sl{display:grid; grid-template-columns:44px 440px 440px 300px 380px; gap:7px 10px; margin-top:16px; align-items:stretch;}
+.sl-h{font-family:'Geist Mono', 'Geist Mono Variable', 'SFMono-Regular', monospace; font-size:24px; letter-spacing:1.5px; padding:0 4px 4px;}
+.rn{font-family:'Geist Mono', 'Geist Mono Variable', 'SFMono-Regular', monospace; font-size:24px; color:#666666; align-self:center; text-align:right;}
+.sbx{border-radius:8px; padding:6px 14px; display:flex; flex-direction:column; gap:2px; border:1px solid transparent;}
+.sbx.person{background:#1B2350; border-color:rgba(125,152,255,0.55);}
+.sbx.agent{background:#33203F; border-color:rgba(199,155,232,0.55);}
+.sbx-t{display:flex; justify-content:space-between; align-items:center; gap:10px;}
+.sbx-t p{font-size:25px; color:#EDEDED; font-weight:500; line-height:1.25;}
+.sn{font-family:'Geist Mono', 'Geist Mono Variable', 'SFMono-Regular', monospace; color:#C8F55A; margin-right:12px;}
+.lvl{font-family:'Geist Mono', 'Geist Mono Variable', 'SFMono-Regular', monospace; font-size:24px; color:#DADADA; border:1px solid rgba(237,237,237,0.25); border-radius:999px; padding:0 10px; white-space:nowrap;}
+.sbx .out{font-size:24px; color:#C6C6C6; line-height:1.25;}
+.sbx .out span{font-family:'Geist Mono', 'Geist Mono Variable', 'SFMono-Regular', monospace; color:#A3A3A3; margin-right:8px;}
+.hnd{border:1px dashed rgba(200,245,90,0.55); border-radius:8px; display:flex; align-items:center; padding:0 14px;}
+.hnd p{font-size:24px; color:#C8F55A; line-height:1.25;}
+.sysc{background:rgba(15,59,58,0.55); border-radius:8px; display:flex; align-items:center; padding:0 14px;}
+.sysc p{font-size:24px; color:#9FE3D6; line-height:1.25;}
+.flc{border:1px solid rgba(255,138,122,0.6); background:rgba(255,138,122,0.08); border-radius:8px; display:flex; align-items:center; padding:4px 14px;}
+.flc p{font-size:24px; color:#F3C4BC; line-height:1.25;}
+.flc b{color:#FF8A7A; font-weight:500;}
+.fragment{opacity:0;}
+.fragment.visible{opacity:1;}
+
+/* pattern cards, as in the portfolio's pattern guide */
+.pc{background:#222222; border-radius:6px; padding:26px; display:flex; flex-direction:column; gap:6px;}
+.pc h3{font-size:30px; font-weight:600; margin-bottom:4px;}
+.pc p{font-size:24px; color:#C6C6C6; line-height:1.4;}
+.pc .pn{font-family:'Geist Mono', 'Geist Mono Variable', 'SFMono-Regular', monospace; font-size:24px; color:#C79BE8;}
+.pc .pl{font-family:'Geist Mono', 'Geist Mono Variable', 'SFMono-Regular', monospace; font-size:24px; letter-spacing:1.5px; color:#A3A3A3; margin-top:10px;}
+.pc .pex{margin-top:auto; padding:16px; border-radius:4px; background:#282828; display:flex; flex-direction:column; gap:10px;}
+.pc.lime{background:#C8F55A; justify-content:center;}
+
 html,body{margin:0; height:100%; background:#111111; overflow:hidden;}
 *{box-sizing:border-box;}
 table{border-collapse:collapse;}
@@ -128,6 +160,8 @@ th{color:#A3A3A3; font-weight:400; font-family:'Geist Mono Variable','Geist Mono
 #deck > section{position:absolute; inset:0; width:1920px; height:1080px; display:none;}
 #deck > section.on{display:flex;}
 #deck > section aside{display:none;}
+h1,h2{font-family:'Bodoni 72','Bodoni Moda Variable','Bodoni Moda',Didot,'Bodoni MT',Georgia,serif; font-weight:300;}
+.fragment{transition:opacity 400ms cubic-bezier(.16,1,.3,1);} section.fail-on .fragment{opacity:1;} .fail-toggle{cursor:pointer;} section.fail-on .fail-toggle{background:#FF8A7A; color:#0F1013; border-color:#FF8A7A;}
 .foot{bottom:48px;} .foot p{font-size:20px;} .foot .fd{width:6px; height:6px;}
 .res-bar{transition:width 600ms cubic-bezier(.16,1,.3,1);}
 #nav{position:absolute; right:20px; bottom:16px; display:flex; align-items:center; gap:6px; font-family:'Geist Mono Variable','Geist Mono',monospace; font-size:13px; color:#A3A3A3; background:rgba(26,26,26,.72); border:1px solid rgba(237,237,237,.10); border-radius:999px; padding:4px; backdrop-filter:blur(8px);}
@@ -410,56 +444,17 @@ th{color:#A3A3A3; font-weight:400; font-family:'Geist Mono Variable','Geist Mono
 <div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>00:23 to 00:25. This is step 4 of the guide, the happy-path narrative, written across the eight stages of the agent journey. For each stage: what happens, what the person wants, what they do and what the agent does.</aside>
 </section>
-<section id="swimlane" class="shape">
-<p class="eyebrow">THE AGENT FLOW</p>
-<h2>Swim lanes: who does what, step by step</h2>
-<div class="lanes">
-<div></div><p class="k m">ASSEMBLE</p><p class="k m">PRIORITISE</p><p class="k m">PICK</p><p class="k m">DECIDE</p><p class="k m">DRAFT</p><p class="k m">SEND</p><p class="k m">FOLLOW UP</p>
-<div class="lane-h" style="border-left:4px solid #7D98FF;"><p>Meera, collection specialist</p></div>
-<div class="empty"></div><div class="empty"></div><div class="box person"><p class="s">3</p><p>Opens the top customer, reads the reason</p></div><div class="box person"><p class="s">4b</p><p>Accepts or changes the action</p></div><div class="box person"><p class="s">5b</p><p>Edits, approves intent</p></div><div class="box person"><p class="s">6</p><p>Sends</p><p class="chip" style="align-self:flex-start;">Person only</p></div><div class="empty"></div>
-<div class="lane-h" style="border-left:4px solid #C79BE8;"><p>Collections agent</p></div>
-<div class="box agent"><p class="s">1</p><p>Gathers context overnight</p><p class="chip" style="align-self:flex-start;">Level 3</p></div><div class="box agent"><p class="s">2</p><p>Ranks by customer, with reasons</p><p class="chip" style="align-self:flex-start;">Level 3</p></div><div class="empty"></div><div class="box agent"><p class="s">4a</p><p>Proposes next action, with confidence</p><p class="chip" style="align-self:flex-start;">Level 1</p></div><div class="box agent"><p class="s">5a</p><p>Drafts in policy</p><p class="chip" style="align-self:flex-start;">Level 2</p></div><div class="empty"></div><div class="box agent"><p class="s">7</p><p>Logs, watches, cooldown</p><p class="chip" style="align-self:flex-start;">Level 3</p></div>
-<div class="lane-h" style="border-left:4px solid #4FD1BC;"><p>Systems</p></div>
-<div class="box sys"><p class="s"></p><p>ERP, email, dispute log: read</p></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="box sys"><p class="s"></p><p>Email sent, contact logged</p></div><div class="box sys"><p class="s"></p><p>ERP: payment, promise</p></div>
+<section id="swimlane" class="shape" style="padding-top:60px;">
+<div class="row" style="justify-content:space-between; align-items:flex-end;">
+<div><p class="eyebrow">THE AGENT FLOW · OUTCOME: THE RIGHT CUSTOMER, THE RIGHT THING, ONCE</p><h2 style="font-size:60px;">Who does what, with what, and what comes out</h2></div>
+<p class="pill out fail-toggle" data-toggle="fail-on">Show failure paths</p>
 </div>
-<p class="small" style="margin-top:20px;">Autonomy levels: 0 inform · 1 suggest · 2 act on approval · 3 act and report · 4 act alone</p>
-<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
-<aside>00:27 to 00:30. Lanes are the persona’s role, the agent and the systems. Follow the numbers: every lane change is a handoff, and every agent box carries its autonomy level. The highest-impact, least reversible step, sending, stays in Meera’s lane.</aside>
-</section>
-<section id="narr-ex1" class="shape">
-<p class="eyebrow">EXAMPLE · COLLECTIONS AGENT</p>
-<h2>Outcome, responsibilities, handoffs</h2>
-<div class="card raised" style="margin-top:28px; padding:24px 28px; border-color:#C79BE8;"><p class="k">01 OUTCOME ANCHOR</p><p style="color:#EDEDED; font-size:32px;">Meera contacts the right customer, about the right thing, once, without rebuilding context.</p></div>
-<div class="row" style="margin-top:20px; gap:20px; align-items:stretch;">
-<div class="card grow" style="padding:24px;"><p class="k">02 RESPONSIBILITY MAP</p>
-<table style="margin-top:4px; font-size:24px;"><tr><th>Job</th><th>Owner</th></tr>
-<tr><td>Gather context overnight</td><td>Agent</td></tr><tr><td>Rank customers, with reasons</td><td>Agent</td></tr>
-<tr><td>Choose the next action</td><td>Agent suggests, Meera decides</td></tr><tr><td>Draft the email</td><td>Agent</td></tr>
-<tr><td>Approve and send</td><td>Meera</td></tr><tr><td>Log and watch for payment</td><td>Agent and ERP</td></tr></table></div>
-<div class="card grow" style="padding:24px;"><p class="k">03 HANDOFF MAP</p>
-<table style="margin-top:4px; font-size:24px;"><tr><th>Handoff</th><th>Context it carries</th></tr>
-<tr><td>Agent → Meera: worklist</td><td>Rank, reason, sources</td></tr>
-<tr><td>Meera → agent: decision</td><td>Chosen action, intent</td></tr>
-<tr><td>Agent → Meera: draft</td><td>Draft, policy check</td></tr>
-<tr><td>Meera → email</td><td>Approved message</td></tr></table></div>
+<div class="sl">
+<p></p><p class="sl-h" style="color:#7D98FF;">MEERA, SPECIALIST</p><p class="sl-h" style="color:#C79BE8;">COLLECTIONS AGENT</p><p class="sl-h" style="color:#4FD1BC;">SYSTEMS AND DATA</p><p class="sl-h fragment" style="color:#FF8A7A;">IF IT FAILS</p>
+<p class="rn">1</p><div></div><div class="sbx agent"><div class="sbx-t"><p><span class="sn">1</span>Gather context overnight</p><span class="lvl">L3</span></div><p class="out"><span>Out</span> context for each customer</p></div><div class="sysc"><p>&#8594; open items, disputes, email</p></div><div class="flc fragment"><p><b>Email unreadable.</b> Banner: partial context, and why</p></div><p class="rn">2</p><div></div><div class="sbx agent"><div class="sbx-t"><p><span class="sn">2</span>Rank customers by risk</p><span class="lvl">L3</span></div><p class="out"><span>Out</span> ranked list with reasons</p></div><div class="sysc"><p>+ payment history, promises</p></div><div class="flc fragment"><p><b>Data a day old.</b> Shows the data time and a warning</p></div><p class="rn">3</p><div class="sbx person"><div class="sbx-t"><p><span class="sn">3</span>Pick the top customer</p></div><p class="out"><span>Out</span> customer chosen</p></div><div class="hnd"><p>&#8592; Hands over rank, reason, sources</p></div><div></div><div></div><p class="rn">4</p><div class="hnd"><p>Hands over the chosen customer &#8594;</p></div><div class="sbx agent"><div class="sbx-t"><p><span class="sn">4</span>Propose the next action</p><span class="lvl">L1</span></div><p class="out"><span>Out</span> action with confidence</p></div><div class="sysc"><p>+ collection policy</p></div><div class="flc fragment"><p><b>Low confidence.</b> A decision prompt with both options</p></div><p class="rn">5</p><div class="sbx person"><div class="sbx-t"><p><span class="sn">5</span>Accept or change it</p></div><p class="out"><span>Out</span> decided action</p></div><div class="hnd"><p>&#8592; Hands over action, confidence, evidence</p></div><div></div><div></div><p class="rn">6</p><div class="hnd"><p>Hands over the decision &#8594;</p></div><div class="sbx agent"><div class="sbx-t"><p><span class="sn">6</span>Draft the email</p><span class="lvl">L2</span></div><p class="out"><span>Out</span> draft within policy</p></div><div class="sysc"><p>+ templates, tone rules</p></div><div class="flc fragment"><p><b>Invoice disputed.</b> Draft held, dispute linked</p></div><p class="rn">7</p><div class="sbx person"><div class="sbx-t"><p><span class="sn">7</span>Edit and send</p><span class="lvl">Person only</span></div><p class="out"><span>Out</span> email sent</p></div><div class="hnd"><p>&#8592; Hands over draft and policy check</p></div><div class="sysc"><p>&#8592; contact logged</p></div><div></div><p class="rn">8</p><div></div><div class="sbx agent"><div class="sbx-t"><p><span class="sn">8</span>Follow up</p><span class="lvl">L3</span></div><p class="out"><span>Out</span> next contact date</p></div><div class="sysc"><p>+ payments, promises</p></div><div class="flc fragment"><p><b>Too soon to contact.</b> Blocked until the cooldown ends</p></div>
 </div>
 <div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
-<aside>00:25. Read the outcome anchor first: everything else serves it. Choosing and sending stay with Meera. A handoff without context is where agent experiences break.</aside>
-</section>
-<section id="narr-ex2" class="shape">
-<p class="eyebrow">EXAMPLE · COLLECTIONS AGENT</p>
-<h2>Failure catalogue and failure UI</h2>
-<table style="margin-top:36px; font-size:24px;">
-<tr><th style="width:14%;">Failure point</th><th style="width:24%;">What might go wrong</th><th style="width:10%;">Impact</th><th style="width:20%;">Who recovers</th><th>What Meera sees</th></tr>
-<tr><td>Assemble</td><td>The email trail can’t be read</td><td>Medium</td><td>Meera refreshes access</td><td>A banner: partial context, and why</td></tr>
-<tr><td>Prioritise</td><td>Data is a day old</td><td>High</td><td>Meera</td><td>The data time, and a warning</td></tr>
-<tr><td>Decide</td><td>Low confidence in the next action</td><td>Medium</td><td>Meera</td><td>A decision prompt with both options</td></tr>
-<tr><td>Communicate</td><td>The invoice is disputed</td><td>High</td><td>Agent holds, Meera decides</td><td>The draft held, the dispute linked</td></tr>
-<tr><td>Follow through</td><td>A second contact too soon</td><td>High</td><td>Agent blocks</td><td>Cooldown, until a date</td></tr>
-</table>
-<p class="lede" style="font-size:28px; margin-top:28px;">For every failure: what happens, who does what, what the person sees, and how it is resolved.</p>
-<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
-<aside>00:26 to 00:27. Steps 3 and 5 of the guide. Each failure is routed by how serious it is: silent and recoverable becomes a status note; needs judgement becomes a decision prompt; blocking becomes an error with an explanation. Silent failures, like a skipped customer, are worse than loud ones.</aside>
+<aside>00:27 to 00:30. Read it top to bottom. Each box says what comes out. What goes in arrives from the left or right: from the other lane as a handoff (the lime lines say exactly what is handed over), or from systems and data on the right. Step 2 uses step 1’s output plus payment history; that is why it needs more than the step before. L1 to L3 are autonomy levels; sending stays with Meera. Then click Show failure paths (or advance once in the deck) to reveal what happens when each agent step fails, and how it is handled.</aside>
 </section>
 <section id="m4" class="field shape" data-transition="fade">
 <div class="row" style="align-items:center; gap:60px;">
@@ -488,23 +483,30 @@ th{color:#A3A3A3; font-weight:400; font-family:'Geist Mono Variable','Geist Mono
 <aside>00:31 to 00:32. Read the handoff labels: each screen exists because the work changes hands there. Worklist after the agent ranks; workspace where Meera decides; draft review where she approves; follow-ups after she sends. Not every agent needs a chat box; most of this lives where Meera already works.</aside>
 </section>
 <section id="pat1" class="shape">
-<p class="eyebrow">AGENTUX PATTERNS · CHOOSE WHAT YOUR USE CASE NEEDS</p>
+<p class="eyebrow">AGENTUX PATTERNS · 1 OF 4</p>
 <h2>Patterns people see first</h2>
-<div class="grid g4" style="margin-top:36px; gap:16px;"><div class="card in" style="--i:0; padding:22px; gap:12px;"><p class="mono" style="font-size:24px; color:#C79BE8;">00</p><h3 style="font-size:28px;">AI identity disclosure</h3><div class="mock"><div class="m-row"><span class="ai">AI</span><p>Collections assistant</p></div><p>Hi, I’m an AI assistant. I can help with your worklist.</p></div><p style="font-size:24px; margin-top:auto;">Always, from the first moment.</p></div><div class="card in" style="--i:1; padding:22px; gap:12px;"><p class="mono" style="font-size:24px; color:#C79BE8;">01</p><h3 style="font-size:28px;">Plan and approve</h3><div class="mock"><p><b>Plan · 3 steps</b></p><p>1 Read open items</p><p>2 Draft reminder</p><p>3 Send after you approve</p><div class="m-row"><span class="mbtn">Approve</span><span class="mbtn ghost">Edit</span></div></div><p style="font-size:24px; margin-top:auto;">Before any high-impact action.</p></div><div class="card in" style="--i:2; padding:22px; gap:12px;"><p class="mono" style="font-size:24px; color:#C79BE8;">02</p><h3 style="font-size:28px;">Tool-use disclosure</h3><div class="mock"><p>Used to rank this customer:</p><div class="m-row"><span class="chip">ERP open items</span><span class="chip">Email</span><span class="chip">Disputes</span></div></div><p style="font-size:24px; margin-top:auto;">When a result must trace to its source.</p></div><div class="card in" style="--i:3; padding:22px; gap:12px;"><p class="mono" style="font-size:24px; color:#C79BE8;">03</p><h3 style="font-size:28px;">Confidence signalling</h3><div class="mock"><p>3 exact and 2 possible matches.</p><div class="m-row"><span class="chip" style="border-color:#C8F55A;">Exact 3</span><span class="chip" style="border-color:#E8B04B;">Possible 2</span></div><p>How would you like to proceed?</p></div><p style="font-size:24px; margin-top:auto;">When people decide how carefully to check.</p></div></div>
+<div class="grid g3" style="margin-top:36px; gap:20px; align-items:stretch;"><div class="pc in" style="--i:0;"><p class="pn">00</p><h3>AI identity disclosure</h3><p class="pl">WHAT IT IS</p><p>Make clear the person is working with an AI agent, not a human.</p><p class="pl">WHY IT MATTERS</p><p>Sets the right expectations from the start.</p><div class="pex"><p class="pl" style="margin-top:0;">EXAMPLE</p><div class="mock"><div class="m-row"><span class="ai">AI</span><p>Collections assistant</p></div><p>Hi, I’m an AI assistant. I can help with your worklist.</p></div></div></div><div class="pc in" style="--i:1;"><p class="pn">01</p><h3>Plan and approve</h3><p class="pl">WHAT IT IS</p><p>Show the plan, or the steps, before any high-consequence action.</p><p class="pl">WHY IT MATTERS</p><p>People can correct it before it acts.</p><div class="pex"><p class="pl" style="margin-top:0;">EXAMPLE</p><div class="mock"><p><b>Plan · 3 steps</b></p><p>1 Read open items · 2 Draft reminder · 3 Send after you approve</p><div class="m-row"><span class="mbtn">Approve</span><span class="mbtn ghost">Edit</span></div></div></div></div><div class="pc in" style="--i:2;"><p class="pn">02</p><h3>Tool-use disclosure</h3><p class="pl">WHAT IT IS</p><p>Show which tools, systems or data the agent uses while it works.</p><p class="pl">WHY IT MATTERS</p><p>Wrong outputs can be traced to their source.</p><div class="pex"><p class="pl" style="margin-top:0;">EXAMPLE</p><div class="mock"><p>Used to rank this customer</p><div class="m-row"><span class="chip">ERP open items</span><span class="chip">Email</span><span class="chip">Disputes</span></div></div></div></div></div>
 <div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
-<aside>00:32. Each pattern is shown as the UI it becomes. Plan and approve: never a generic “Are you sure?”; show what will happen, to whom, and whether it can be undone.</aside>
+<aside>00:32. Each card is a pattern from the handbook with the UI it becomes. Plan and approve: never a generic “Are you sure?”; show what will happen, to whom, and whether it can be undone.</aside>
 </section>
 <section id="pat2" class="shape">
-<p class="eyebrow">AGENTUX PATTERNS · CHOOSE WHAT YOUR USE CASE NEEDS</p>
-<h2>Patterns that keep people in control</h2>
-<div class="grid g4" style="margin-top:36px; gap:16px;"><div class="card in" style="--i:0; padding:22px; gap:12px;"><p class="mono" style="font-size:24px; color:#C79BE8;">04</p><h3 style="font-size:28px;">Activity stream</h3><div class="mock"><div class="m-row"><span class="dot"></span><p>Read 48 open items</p></div><div class="m-row"><span class="dot"></span><p>Checked disputes</p></div><div class="m-row"><span class="dot live"></span><p>Drafting 2 of 5</p></div></div><p style="font-size:24px; margin-top:auto;">For long or background work.</p></div><div class="card in" style="--i:1; padding:22px; gap:12px;"><p class="mono" style="font-size:24px; color:#C79BE8;">05</p><h3 style="font-size:28px;">Reversibility and undo</h3><div class="mock"><p>Reminder scheduled for 10:00.</p><div class="m-row"><span class="mbtn ghost">Undo</span></div></div><p style="font-size:24px; margin-top:auto;">Right after the agent acts.</p></div><div class="card in" style="--i:2; padding:22px; gap:12px;"><p class="mono" style="font-size:24px; color:#C79BE8;">06</p><h3 style="font-size:28px;">Structured error recovery</h3><div class="mock"><p>I couldn’t read the email trail.</p><p style="color:#A3A3A3;">Reason: access expired.</p><div class="m-row"><span class="mbtn">Refresh access</span></div></div><p style="font-size:24px; margin-top:auto;">Whenever inputs or access fail.</p></div><div class="card in" style="--i:3; padding:22px; gap:12px;"><p class="mono" style="font-size:24px; color:#C79BE8;">07</p><h3 style="font-size:28px;">Scoped permissions</h3><div class="mock"><p>I can view and draft.</p><p>I cannot send or change credit limits.</p></div><p style="font-size:24px; margin-top:auto;">When people delegate work to it.</p></div></div>
+<p class="eyebrow">AGENTUX PATTERNS · 2 OF 4</p>
+<h2>Patterns that build trust</h2>
+<div class="grid g3" style="margin-top:36px; gap:20px; align-items:stretch;"><div class="pc in" style="--i:0;"><p class="pn">03</p><h3>Confidence signalling</h3><p class="pl">WHAT IT IS</p><p>Show how confident the agent is, or where it is unsure.</p><p class="pl">WHY IT MATTERS</p><p>People know how carefully to check.</p><div class="pex"><p class="pl" style="margin-top:0;">EXAMPLE</p><div class="mock"><p>3 exact and 2 possible matches. How would you like to proceed?</p><div class="m-row"><span class="chip" style="border-color:#C8F55A;">Exact 3</span><span class="chip" style="border-color:#E8B04B;">Possible 2</span></div></div></div></div><div class="pc in" style="--i:1;"><p class="pn">04</p><h3>Activity stream</h3><p class="pl">WHAT IT IS</p><p>A live, step-by-step summary of what the agent is doing.</p><p class="pl">WHY IT MATTERS</p><p>Reassures people during long or parallel work.</p><div class="pex"><p class="pl" style="margin-top:0;">EXAMPLE</p><div class="mock"><div class="m-row"><span class="dot"></span><p>Read 48 open items</p></div><div class="m-row"><span class="dot"></span><p>Checked disputes</p></div><div class="m-row"><span class="dot live"></span><p>Drafting 2 of 5</p></div></div></div></div><div class="pc in" style="--i:2;"><p class="pn">05</p><h3>Reversibility and undo</h3><p class="pl">WHAT IT IS</p><p>Let people roll back, redo or cancel what the agent did.</p><p class="pl">WHY IT MATTERS</p><p>Mistakes are easy to put right, so people try it.</p><div class="pex"><p class="pl" style="margin-top:0;">EXAMPLE</p><div class="mock"><p>Reminder scheduled for 10:00.</p><div class="m-row"><span class="mbtn ghost">Undo</span></div></div></div></div></div>
 <div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
-<aside>00:33. Structured error recovery is the one teams forget: explain the error and give one concrete next step, never a dead end.</aside>
+<aside>00:33. Confidence signalling tells people which values are a guess. Undo is what lets people try the agent at all.</aside>
 </section>
 <section id="pat3" class="shape">
-<p class="eyebrow">AGENTUX PATTERNS · CHOOSE WHAT YOUR USE CASE NEEDS</p>
-<h2>Patterns for long and shared work</h2>
-<div class="grid g4" style="margin-top:36px; gap:16px;"><div class="card in" style="--i:0; padding:22px; gap:12px;"><p class="mono" style="font-size:24px; color:#C79BE8;">08</p><h3 style="font-size:28px;">Interruption and resumption</h3><div class="mock"><p>Paused · 4 of 7 customers done</p><div class="meter"><div style="width:57%;"></div></div><div class="m-row"><span class="mbtn">Resume</span></div></div><p style="font-size:24px; margin-top:auto;">During long-running work.</p></div><div class="card in" style="--i:1; padding:22px; gap:12px;"><p class="mono" style="font-size:24px; color:#C79BE8;">09</p><h3 style="font-size:28px;">Multi-agent coordination</h3><div class="mock"><p>Dispute agent handed the task to the Collections agent.</p><p style="color:#A3A3A3;">Credit note confirmed.</p></div><p style="font-size:24px; margin-top:auto;">When several agents share the work.</p></div><div class="card in" style="--i:2; padding:22px; gap:12px;"><p class="mono" style="font-size:24px; color:#C79BE8;">10</p><h3 style="font-size:28px;">Audit trail</h3><div class="mock"><p>10:44 Ranked worklist</p><p>10:46 Draft approved by you</p><p>10:47 Sent by you</p></div><p style="font-size:24px; margin-top:auto;">For compliance and root causes.</p></div><div class="card lime" style="padding:24px; justify-content:center;"><h3 style="font-size:30px;">Pick by risk</h3><p style="font-size:26px;">Low risk needs little ceremony. High risk needs a plan, a gate and a way back.</p></div></div>
+<p class="eyebrow">AGENTUX PATTERNS · 3 OF 4</p>
+<h2>Patterns that keep people in control</h2>
+<div class="grid g3" style="margin-top:36px; gap:20px; align-items:stretch;"><div class="pc in" style="--i:0;"><p class="pn">06</p><h3>Structured error recovery</h3><p class="pl">WHAT IT IS</p><p>Explain errors clearly and suggest one concrete next step.</p><p class="pl">WHY IT MATTERS</p><p>No dead ends when inputs or access fail.</p><div class="pex"><p class="pl" style="margin-top:0;">EXAMPLE</p><div class="mock"><p>I couldn’t read the email trail. Reason: access expired.</p><div class="m-row"><span class="mbtn">Refresh access</span></div></div></div></div><div class="pc in" style="--i:1;"><p class="pn">07</p><h3>Scoped permissions</h3><p class="pl">WHAT IT IS</p><p>State what the agent can and cannot do on your behalf.</p><p class="pl">WHY IT MATTERS</p><p>Protects against accidental actions.</p><div class="pex"><p class="pl" style="margin-top:0;">EXAMPLE</p><div class="mock"><p>I can view and draft. I cannot send or change credit limits.</p></div></div></div><div class="pc in" style="--i:2;"><p class="pn">08</p><h3>Interruption and resumption</h3><p class="pl">WHAT IT IS</p><p>Let people pause, adjust and resume without losing work.</p><p class="pl">WHY IT MATTERS</p><p>Keeps a person in the loop in long work.</p><div class="pex"><p class="pl" style="margin-top:0;">EXAMPLE</p><div class="mock"><p>Paused · 4 of 7 customers done</p><div class="meter"><div style="width:57%;"></div></div><div class="m-row"><span class="mbtn">Resume</span></div></div></div></div></div>
+<div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
+<aside>00:34. Structured error recovery is the one teams forget: one concrete next step, never a dead end.</aside>
+</section>
+<section id="pat4" class="shape">
+<p class="eyebrow">AGENTUX PATTERNS · 4 OF 4</p>
+<h2>Patterns for shared and audited work</h2>
+<div class="grid g3" style="margin-top:36px; gap:20px; align-items:stretch;"><div class="pc in" style="--i:0;"><p class="pn">09</p><h3>Multi-agent coordination</h3><p class="pl">WHAT IT IS</p><p>Show roles and handoffs when several agents share the work.</p><p class="pl">WHY IT MATTERS</p><p>Responsibilities stay clear across boundaries.</p><div class="pex"><p class="pl" style="margin-top:0;">EXAMPLE</p><div class="mock"><p>Dispute agent handed the task to the Collections agent. Credit note confirmed.</p></div></div></div><div class="pc in" style="--i:1;"><p class="pn">10</p><h3>Audit trail</h3><p class="pl">WHAT IT IS</p><p>Keep a record of inputs, steps and reasons.</p><p class="pl">WHY IT MATTERS</p><p>Essential for audits and finding root causes.</p><div class="pex"><p class="pl" style="margin-top:0;">EXAMPLE</p><div class="mock"><p>10:44 Ranked worklist</p><p>10:46 Draft approved by you</p><p>10:47 Sent by you</p></div></div></div><div class="pc lime"><p class="pn" style="color:#0F1013;">PICK BY RISK</p><h3 style="color:#0F1013;">Choose what your use case needs</h3><p style="color:#0F1013;">Low risk needs little ceremony. High risk needs a plan, a gate and a way back.</p></div></div>
 <div class="foot"><div class="fd"></div><p>Invent for customers · Amit Kumar Tiwari</p></div>
 <aside>00:34. Teams pick only the patterns their touchpoints need. The full set doubles as the test checklist in milestone 6. Then open Activity 1.</aside>
 </section>
@@ -641,6 +643,7 @@ function show(j,push){j=Math.max(0,Math.min(n-1,j));if(S[i]!==S[j])svgs(S[i],fal
  var a=s.querySelector('aside');notes.textContent=a?a.textContent:'';
  if(push!==false)history.replaceState(null,'',location.pathname+location.search+'#'+(i+1));
  poll();}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-toggle]');if(!t)return;var s=t.closest('section');var on=s.classList.toggle(t.getAttribute('data-toggle'));t.textContent=on?'Hide failure paths':'Show failure paths';});
 function fromHash(){var m=location.hash.match(/^#(\d+)$/);return m?parseInt(m[1],10)-1:0;}
 /* live poll results */
 var timer=null;
