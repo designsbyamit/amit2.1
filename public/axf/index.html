@@ -1107,6 +1107,18 @@ pre.code{white-space:pre-wrap;font:var(--fw-reg) 13px/1.6 var(--ff-mono);backgro
 @media(max-width:560px){.fx-states{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .main .badge{white-space:normal;height:auto;min-height:22px}.main .stg-nav .btn{white-space:normal;height:auto;min-height:var(--ctl-h-sm);padding-top:8px;padding-bottom:8px;text-align:left}.st-tabs{overflow-x:auto!important;max-width:100%}
 .main .cluster>.badge{max-width:100%;min-width:0;display:inline-block;line-height:1.4;padding-top:3px;padding-bottom:3px}
+
+/* session deck inside the Kit */
+.sess-frame{position:relative;aspect-ratio:16/10;margin-top:var(--sp-6);border:1px solid var(--c-line);border-radius:var(--r-3);overflow:hidden;background:var(--c-bg)}
+.sess-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sess-h{margin-top:var(--sp-9);font-size:var(--fs-5)}
+.sess-out{list-style:none;padding:0;margin:var(--sp-5) 0 0;display:grid;gap:var(--sp-3)}
+.sess-out li{display:flex;align-items:center;gap:var(--sp-4)}
+.sess-out .card{flex:1;display:flex;align-items:center;gap:var(--sp-4);padding:var(--sp-4)}
+.sess-n{font-family:var(--ff-mono);color:var(--c-signal-ink);min-width:2ch}
+.sess-t{display:flex;flex-direction:column;gap:var(--sp-1)}
+.sess-t small{color:var(--c-ink-3);font-size:var(--fs-1)}
+@media (max-width:700px){.sess-out li{flex-direction:column;align-items:stretch;gap:var(--sp-2)}.sess-out li>a.small{align-self:flex-end}}
 </style>
 </head>
 <body>
@@ -1741,9 +1753,15 @@ function examplePage(s,id){const c=chOf(s);
  return layout(practiceSide('p-'+s.id),`<div class="sp" style="--phc:var(--c-${c.ph}-dot)"><a class="over sp-crumb" href="#p-${s.id}"><span class="stg-ph">${PHL[c.ph]}</span> · ${s.id} ${s.name}</a><h1 class="pg-h">Example: ${s.name}</h1><p class="lede">${id?`How ${EXC.find(e=>e[0]===id)[1]} did this step.`:'Choose a worked example.'}</p>${pick}${body}<div class="stg-nav"><a class="btn" href="#p-${s.id}">${I.back||'←'} Back to the step</a>${(()=>{const n=STS[STS.indexOf(s)+1];return n&&id?`<a class="btn btn--primary" href="#x-${n.id}/${id}">Next example: ${n.id} ${n.name} ${I.arrow}</a>`:''})()}</div></div>`)}
 function bindExample(){app.querySelectorAll('[data-story]').forEach(b=>b.addEventListener('click',()=>{const id=location.hash.split('/')[1];document.getElementById('exb').innerHTML=designStory(id,+b.dataset.story);app.querySelectorAll('[data-story]').forEach(x=>x.setAttribute('aria-pressed',x===b))}))}
 /* the Experience Kit */
-const KIT=[['tools','Tools',()=>kitTools()],['skills','AI skills',()=>kitSkills()],['prompts','Prompts',()=>refPrompts()],['templates','Templates',null,[['pack','Template pack and data template',()=>refTemplates()],['narrative','Agent narrative template',()=>fwPage(D.FW.narrative,1)],['quality','Quality evaluation template',()=>fwPage(D.FW.quality,1)]]],['patterns','Patterns',()=>fwPage(D.FW.patterns,1)],['guardrails','Guardrails',()=>guardPage()],['data','Data',()=>refData()],['taxonomy','Taxonomy',null,[['agents','Agent taxonomy and ontology',()=>fwPage(D.FW.taxonomy,1)],['words','Shared words',()=>kitWords()]]],['system','Design system',()=>kitSystem()]];
+const KIT=[['session','Session deck',()=>kitSession()],['tools','Tools',()=>kitTools()],['skills','AI skills',()=>kitSkills()],['prompts','Prompts',()=>refPrompts()],['templates','Templates',null,[['pack','Template pack and data template',()=>refTemplates()],['narrative','Agent narrative template',()=>fwPage(D.FW.narrative,1)],['quality','Quality evaluation template',()=>fwPage(D.FW.quality,1)]]],['patterns','Patterns',()=>fwPage(D.FW.patterns,1)],['guardrails','Guardrails',()=>guardPage()],['data','Data',()=>refData()],['taxonomy','Taxonomy',null,[['agents','Agent taxonomy and ontology',()=>fwPage(D.FW.taxonomy,1)],['words','Shared words',()=>kitWords()]]],['system','Design system',()=>kitSystem()]];
+function kitSession(){const P=[['0','Good design and the ingredients of a good agentic experience',1,''],['1','Reframe the problem',8,'reframe'],['2','Discover the opportunities',11,'discover'],['3','Scope the agent, with an example case',14,'agent'],['4','Design the interaction, then Activity 1: map your agent flow',19,'interaction'],['5','Build the prototype',24,'prototype'],['6','Evaluate the agent and test with people, then Activity 2',26,'test']];
+ return `<p class="lede">The 70-minute session that goes with this handbook. Good design first, then the six chapters, with two activities. Move with the arrow keys; press N for speaker notes.</p>
+ <div class="sess-frame"><iframe src="session.html?embed=1" title="Session deck: Designing Delightful Agentic Experiences" loading="lazy" allowfullscreen></iframe></div>
+ <div class="cluster" style="margin-top:var(--sp-5)"><a class="btn btn--primary" href="session.html" target="_blank" rel="noopener">Present full screen ${I.arrow}</a></div>
+ <h2 class="sess-h">What it covers</h2>
+ <ol class="sess-out">${P.map(p=>`<li><a class="card card--link" href="session.html#${p[2]}" target="_blank" rel="noopener"><span class="sess-n">${p[0]}</span><span class="sess-t">${p[1]}<small>From slide ${p[2]}</small></span></a>${p[3]?`<a class="small" href="#c-${p[3]}">Read the chapter</a>`:''}</li>`).join('')}</ol>`}
 function kitSide(cur,kid){return side(`<a class="sn-top ${!cur?'on':''}" href="#kit">Kit overview</a><ul class="sn-kit">${KIT.map(k=>`<li><a class="sn-ch ${cur===k[0]&&!kid?'on':''}" href="#kit-${k[0]}">${k[1]}</a>${k[3]?`<ul>${k[3].map(x=>`<li><a class="sn-st ${cur===k[0]&&kid===x[0]?'on':''}" href="#kit-${k[0]}/${x[0]}">${x[1]}</a></li>`).join('')}</ul>`:''}</li>`).join('')}</ul>`,'Experience Kit')}
-function kitHome(){return layout(kitSide(),`<span class="over">Agentic Experience Kit</span><h1 class="pg-h">Everything the practice uses, in one place.</h1><p class="lede">Tools, AI skills, prompts, templates, patterns, guardrails, data, taxonomy and the design system.</p><div class="pr-secs">${KIT.map(k=>`<a class="card card--link pr-sec" href="#kit-${k[0]}"><b>${k[1]}</b>${k[3]?`<small>${k[3].map(x=>x[1]).join(' · ')}</small>`:''}</a>`).join('')}</div>`)}
+function kitHome(){return layout(kitSide(),`<span class="over">Agentic Experience Kit</span><h1 class="pg-h">Everything the practice uses, in one place.</h1><p class="lede">The session deck, tools, AI skills, prompts, templates, patterns, guardrails, data, taxonomy and the design system.</p><div class="pr-secs">${KIT.map(k=>`<a class="card card--link pr-sec" href="#kit-${k[0]}"><b>${k[1]}</b>${k[3]?`<small>${k[3].map(x=>x[1]).join(' · ')}</small>`:''}</a>`).join('')}</div>`)}
 function kitView(id,kid){const k=KIT.find(x=>x[0]===id);let title=k[1],r=k[2];if(k[3]){const x=k[3].find(y=>y[0]===kid)||k[3][0];kid=x[0];title=x[1];r=x[2]}
  return layout(kitSide(id,kid),`<div class="kit-v"><span class="over">Experience Kit${k[3]?' · '+k[1]:''}</span><h1 class="pg-h">${title}</h1><div class="kit-b">${r()}</div></div>`)}
 function bindKitView(id){if(id==='guardrails')bindGuard();else{bindKit();app.querySelectorAll('[data-cp]').forEach(b=>b.addEventListener('click',()=>copyText(stepById(b.dataset.cp).prompt,'rpfall')))}}

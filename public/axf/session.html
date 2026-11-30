@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session deck: Designing Delightful Agentic Experiences</title>
+<meta name="description" content="The 70-minute session deck for the Agentic Experience Handbook: good design, then six chapters and two activities.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ---- slide styles: the same deck.css the session deck uses ---- */
+:root{
+  --bg:#1A1A1A; --s1:#222222; --s2:#2A2A2A; --s3:#323232;
+  --ink:#EDEDED; --ink2:#C6C6C6; --ink3:#A3A3A3; --line:#383838;
+  --signal:#C8F55A; --on-signal:#0F1013;
+  --frame:#7D98FF; --shape:#C79BE8; --realise:#4FD1BC;
+  --frame-bg:#1B2350; --shape-bg:#33203F; --realise-bg:#0F3B3A;
+  --accent:#C8F55A; --tint:#2A2A2A;
+}
+body{font-family:'Geist', Arial, sans-serif; color:var(--ink); background:var(--bg);}
+section{padding:120px 128px 160px; background:var(--bg); color:var(--ink); display:flex; flex-direction:column; box-sizing:border-box;}
+section.frame{--accent:#7D98FF; --tint:#1B2350;}
+section.shape{--accent:#C79BE8; --tint:#33203F;}
+section.realise{--accent:#4FD1BC; --tint:#0F3B3A;}
+section.ch{padding:128px; justify-content:center;}
+section.ch.frame{background:#1B2350;}
+section.ch.shape{background:#33203F;}
+section.ch.realise{background:#0F3B3A;}
+
+h1,h2{font-family:'Bodoni Moda', Georgia, serif; font-weight:400; margin:0; color:var(--ink);}
+h3{font-family:'Geist', Arial, sans-serif; font-weight:600; margin:0; color:var(--ink);}
+h1{font-size:112px; line-height:1.04; letter-spacing:-1px;}
+h2{font-size:68px; line-height:1.08; letter-spacing:-0.5px;}
+h3{font-size:32px; line-height:1.2;}
+p,li{font-size:28px; line-height:1.4; margin:0; color:var(--ink2);}
+ul,ol{margin:0; padding-left:36px;}
+li{margin-bottom:10px;}
+b{color:var(--ink); font-weight:600;}
+.eyebrow{font-family:'Geist Mono', 'Courier New', monospace; font-size:24px; font-weight:500; letter-spacing:2px; color:var(--accent); margin-bottom:24px;}
+.lede{font-size:34px; line-height:1.4; color:var(--ink2); max-width:1400px; margin-top:32px;}
+.small{font-size:24px; line-height:1.4; color:var(--ink3);}
+.mono{font-family:'Geist Mono', 'Courier New', monospace;}
+
+.foot{position:absolute; left:128px; bottom:64px; width:1664px; display:flex; justify-content:space-between;}
+.foot p{font-family:'Geist Mono', 'Courier New', monospace; font-size:24px; color:#8F8F8F;}
+
+.row{display:flex; gap:28px;}
+.grow{flex:1;}
+.cards{display:grid; gap:24px; margin-top:48px;}
+.c2{grid-template-columns:1fr 1fr;}
+.c3{grid-template-columns:1fr 1fr 1fr;}
+.c4{grid-template-columns:1fr 1fr 1fr 1fr;}
+.c5{grid-template-columns:1fr 1fr 1fr 1fr 1fr;}
+.card{background:var(--s1); border:2px solid var(--line); border-radius:14px; padding:32px; display:flex; flex-direction:column; gap:12px;}
+.card.tint{background:var(--tint); border-color:var(--tint);}
+.card p{font-size:26px;}
+.k{font-family:'Geist Mono', 'Courier New', monospace; font-size:24px; font-weight:500; letter-spacing:1px; color:var(--accent);}
+.k.frame{color:#7D98FF;} .k.shape{color:#C79BE8;} .k.realise{color:#4FD1BC;} .k.signal{color:#C8F55A;} .k.mute{color:#A3A3A3;}
+
+.pill{display:inline-block; background:var(--signal); color:var(--on-signal); font-family:'Geist Mono', 'Courier New', monospace; font-size:26px; font-weight:500; padding:10px 22px; border-radius:999px;}
+.prompt{background:var(--s2); border-left:6px solid var(--accent); border-radius:10px; padding:24px 30px; margin-top:auto;}
+.prompt p{font-family:'Geist Mono', 'Courier New', monospace; font-size:24px; line-height:1.5; color:var(--ink2);}
+
+table{font-size:26px; color:var(--ink); width:100%; margin-top:44px;}
+
+.step{display:flex; gap:28px; align-items:flex-start; padding:22px 0; border-top:2px solid var(--line);}
+.step .t{font-family:'Geist Mono', 'Courier New', monospace; font-size:30px; font-weight:500; color:var(--signal); width:130px; flex-shrink:0; line-height:1.3;}
+.step h3{font-size:32px;}
+.step p{font-size:26px;}
+
+.bar{height:16px; border-radius:8px; background:var(--accent);}
+.track{height:16px; border-radius:8px; background:var(--s3); flex:1; display:flex;}
+
+@keyframes rise{from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);}}
+.in{animation:rise 500ms ease-out both; animation-delay:calc(var(--i, 0) * 100ms);}
+
+/* ---- viewer ---- */
+html,body{margin:0; height:100%; background:#111111; overflow:hidden;}
+*{box-sizing:border-box;}
+p,h1,h2,h3{margin:0;}
+table{border-collapse:collapse;}
+th,td{text-align:left; padding:.4em .6em; border-bottom:2px solid #383838; vertical-align:top;}
+th{color:#A3A3A3; font-weight:500; font-family:'Geist Mono','Courier New',monospace; font-size:22px; letter-spacing:1px;}
+#stage{position:absolute; inset:0 0 56px 0; display:flex; align-items:center; justify-content:center; overflow:hidden;}
+.embed #stage{inset:0 0 48px 0;}
+#deck{position:relative; width:1920px; height:1080px; transform-origin:center center; flex:none;}
+#deck > section{position:absolute; inset:0; width:1920px; height:1080px; display:none;}
+#deck > section.on{display:flex;}
+#deck > section aside{display:none;}
+#bar{position:absolute; left:0; right:0; bottom:0; height:56px; display:flex; align-items:center; gap:8px; padding:0 16px; background:#1A1A1A; border-top:1px solid #2E2E2E; font-family:'Geist',Arial,sans-serif; color:#C6C6C6; font-size:14px;}
+.embed #bar{height:48px;}
+#bar button,#bar a{font:inherit; color:#EDEDED; background:#262626; border:1px solid #363636; border-radius:8px; height:34px; min-width:34px; padding:0 12px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:6px;}
+#bar button:hover,#bar a:hover{border-color:#C8F55A;}
+#bar button:focus-visible,#bar a:focus-visible{outline:2px solid #7D98FF; outline-offset:2px;}
+#bar .sp{flex:1;}
+#count{font-family:'Geist Mono','Courier New',monospace; min-width:64px; text-align:center;}
+#title{white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:40vw; color:#A3A3A3;}
+#prog{position:absolute; left:0; bottom:56px; height:3px; background:#C8F55A; transition:width 200ms;}
+.embed #prog{bottom:48px;}
+#notes{position:absolute; right:16px; bottom:72px; width:min(520px,calc(100vw - 32px)); max-height:45vh; overflow:auto; background:#222222; border:1px solid #383838; border-radius:12px; padding:18px 20px; font-family:'Geist',Arial,sans-serif; font-size:15px; line-height:1.55; color:#DADADA; display:none; box-shadow:0 24px 48px rgb(0 0 0/.45);}
+#notes.on{display:block;}
+#notes b{display:block; font-family:'Geist Mono','Courier New',monospace; font-size:12px; letter-spacing:1px; color:#C8F55A; margin-bottom:8px; font-weight:500;}
+.embed .full-only{display:none !important;}
+#bar button,#bar a{white-space:nowrap;}
+@media (max-width:640px){ #title{display:none;} #bar{gap:6px; padding:0 10px;} #bar button,#bar a{padding:0 10px;} .kit-long{display:none;} }
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+@media (prefers-reduced-motion: reduce){ .in{animation:none !important;} #prog{transition:none;} }
+</style>
+</head>
+<body>
+<div id="stage" aria-roledescription="slide deck"><div id="deck">
+<section id="cover" data-transition="fade" style="padding:128px; justify-content:space-between;">
+<p class="eyebrow in" style="--i:0">AN INTERACTIVE ENABLEMENT SESSION · 70 MINUTES</p>
+<div>
+<h1 class="in" style="--i:1; max-width:1500px; font-size:128px;">Designing delightful agentic experiences</h1>
+<p class="lede in" style="--i:2">From a problem statement to an agent people love and trust: six chapters, two activities, one agent of your own.</p>
+</div>
+<div class="row in" style="--i:3; gap:16px; align-items:center;">
+<p class="pill" style="background:#7D98FF;">FRAME</p>
+<p class="pill" style="background:#C79BE8;">SHAPE</p>
+<p class="pill" style="background:#4FD1BC;">BUILD</p>
+<p class="small" style="margin-left:16px;">[Presenter name] · [Date]</p>
+</div>
+<aside>00:00. Open the room two minutes early with this slide up. Paste three links in the chat: the poll, the board and the handbook. One sentence to open: in 70 minutes every team designs an agent for its own FDE challenge, and the AI does most of the typing.</aside>
+</section>
+<section id="pulse">
+<p class="eyebrow">0 · ROOM PULSE · 3 MINUTES</p>
+<h2>Where is the room today?</h2>
+<div class="cards c2" style="margin-top:40px;">
+<div class="card in" style="--i:0"><p class="k">Q1 · DESIGN EXPERIENCE</p><h3>How would you describe your experience with design?</h3><p>New to design · Some exposure · Regular practitioner · Design leader</p></div>
+<div class="card in" style="--i:1"><p class="k">Q2 · DESIGN CONFIDENCE</p><h3>How confident are you applying basic design principles?</h3><p>1 Not yet · 2 Somewhat · 3 Confident · 4 Very confident</p></div>
+<div class="card in" style="--i:2"><p class="k">Q3 · AGENTIC FAMILIARITY</p><h3>How familiar are you with designing agentic experiences?</h3><p>New to it · Exploring · Prototyped one · Shipped one</p></div>
+<div class="card in" style="--i:3"><p class="k">Q4 · BIGGEST UNKNOWN</p><h3>Which chapter feels least clear today?</h3><p>Reframe · Discover · Scope · Interaction · Build · Evaluate</p></div>
+</div>
+<div class="foot"><p>Poll link in the chat</p><p>00:01 · Good design</p></div>
+<aside>00:01 to 00:04. Launch all four polls at once and give 90 seconds. Read the results in one line each. Tuning: if most people are new to design, slow down on the example case in chapter 3. Whatever wins Q4 gets an extra minute in its chapter.</aside>
+</section>
+<section id="gooddesign">
+<p class="eyebrow">0 · GOOD DESIGN</p>
+<h2>Good design, in any product</h2>
+<div class="cards c3">
+<div class="card in" style="--i:0"><h3>Useful</h3><p>It solves a real job, not a demo.</p></div>
+<div class="card in" style="--i:1"><h3>Usable</h3><p>People finish the task without help.</p></div>
+<div class="card in" style="--i:2"><h3>Clear</h3><p>People see what is happening and why.</p></div>
+<div class="card in" style="--i:3"><h3>Consistent</h3><p>It behaves the same way every time.</p></div>
+<div class="card in" style="--i:4"><h3>Accessible</h3><p>It works for everyone, whatever their abilities.</p></div>
+<div class="card in" style="--i:5"><h3>Honest</h3><p>It says what it knows and what it does.</p></div>
+</div>
+<div class="foot"><p>Designing delightful agentic experiences</p><p>00:04 · Good design</p></div>
+<aside>00:04. Sixty seconds. Most people already know these; the point is to share the words. Everything that follows applies them to something that acts on its own.</aside>
+</section>
+<section id="shift">
+<p class="eyebrow">0 · WHAT MAKES IT AGENTIC</p>
+<h2 style="max-width:1500px;">An agent acts. The experience decides whether people let it.</h2>
+<table>
+<tr><th style="width:42%;">Task automation…</th><th>An agentic experience…</th></tr>
+<tr><td>Runs a fixed script and stops</td><td>Pursues an outcome: plans, uses tools, asks when unsure</td></tr>
+<tr><td>Output is predictable</td><td>Output is probable, and can be confidently wrong</td></tr>
+<tr><td>An error is a bug</td><td>Uncertainty is a state you design for</td></tr>
+<tr><td>Control lives in the screen</td><td>Control is decided per action: who says yes?</td></tr>
+<tr><td>Trust comes from consistency</td><td>Trust comes from visibility, a way out and a track record</td></tr>
+</table>
+<div class="foot"><p>Designing delightful agentic experiences</p><p>00:05 · Good design</p></div>
+<aside>00:05. Building the agent is half the work. The other half is what people see, decide and control while it works for them. Make it concrete with one example from the room, such as an agent that drafts a supplier email: who decides whether it is sent?</aside>
+</section>
+<section id="lenses">
+<p class="eyebrow">0 · THE GOAL</p>
+<h2 style="max-width:1500px;">Loved and trusted, through four lenses</h2>
+<div class="row" style="margin-top:48px; gap:40px; align-items:stretch;">
+<div class="cards c2 grow" style="margin-top:0;">
+<div class="card in" style="--i:0; border-color:#7D98FF;"><p class="k frame">WORKS</p><h3>Does it do the job, reliably?</h3></div>
+<div class="card in" style="--i:1; border-color:#C79BE8;"><p class="k shape">WORTH IT</p><h3>Is the value bigger than the effort and the risk?</h3></div>
+<div class="card in" style="--i:2; border-color:#4FD1BC;"><p class="k realise">USABLE</p><h3>Can people understand and control it?</h3></div>
+<div class="card in" style="--i:3; border-color:#E8B04B;"><p class="k" style="color:#E8B04B;">WANTED</p><h3>Would people choose it over today?</h3></div>
+</div>
+<div class="card tint" style="width:520px; justify-content:center; background:#2A2A2A;">
+<p style="font-size:30px; color:#EDEDED;">People <b style="color:#C8F55A;">love</b> an agent that is easy and worth using.</p>
+<p style="font-size:30px; color:#EDEDED;">They <b style="color:#C8F55A;">trust</b> one that works and keeps them in control.</p>
+<p class="small">A direction that fails one lens fails.</p>
+</div>
+</div>
+<div class="foot"><p>Designing delightful agentic experiences</p><p>00:06 · Good design</p></div>
+<aside>00:06. These four lenses come back three times today: when we scope the agent, when we choose a direction, and when we evaluate it. Love comes from usable and worth it; trust comes from works and control.</aside>
+</section>
+<section id="ingredients">
+<p class="eyebrow">0 · INGREDIENTS</p>
+<h2>Six ingredients of a good agentic experience</h2>
+<div class="cards c3">
+<div class="card in" style="--i:0"><h3>Goal driven</h3><p>Works towards an outcome the person defines.</p></div>
+<div class="card in" style="--i:1"><h3>Right autonomy</h3><p>Plans and acts with the independence each action has earned.</p></div>
+<div class="card in" style="--i:2"><h3>Interactive</h3><p>Collaborates with people and adapts to what they say.</p></div>
+<div class="card in" style="--i:3"><h3>Context aware</h3><p>Understands the data, the systems and the intent.</p></div>
+<div class="card in" style="--i:4"><h3>Trustworthy</h3><p>Transparent, safe, secure and accountable.</p></div>
+<div class="card in" style="--i:5"><h3>Improving</h3><p>Recovers from failure and gets better over time.</p></div>
+</div>
+<p class="lede" style="margin-top:36px;"><b>Agency is a dial, not a switch.</b> Most good agents prepare the work, and a person decides.</p>
+<div class="foot"><p>From the agentic experience quality framework</p><p>00:07 · Good design</p></div>
+<aside>00:07. These six pillars are what you will evaluate in chapter 6. Pause on the dial: set it per action, not per agent. We come back to this in chapter 3.</aside>
+</section>
+<section id="path">
+<p class="eyebrow">0 · THE NEXT 70 MINUTES</p>
+<h2>Three phases, six chapters, two activities</h2>
+<div class="row" style="gap:12px; margin-top:64px; align-items:stretch;">
+<div class="card in" style="--i:0; flex:1; padding:24px; background:#1B2350; border-color:#1B2350;"><p class="k frame">1 · 00:09</p><h3 style="font-size:28px;">Reframe the problem</h3></div>
+<div class="card in" style="--i:1; flex:1; padding:24px; background:#1B2350; border-color:#1B2350;"><p class="k frame">2 · 00:15</p><h3 style="font-size:28px;">Discover the opportunities</h3></div>
+<div class="card in" style="--i:2; flex:1; padding:24px; background:#33203F; border-color:#33203F;"><p class="k shape">3 · 00:22</p><h3 style="font-size:28px;">Scope the agent</h3><p class="small">+ example case</p></div>
+<div class="card in" style="--i:3; flex:1; padding:24px; background:#33203F; border-color:#33203F;"><p class="k shape">4 · 00:30</p><h3 style="font-size:28px;">Design the interaction</h3><p class="pill" style="font-size:24px; align-self:flex-start;">Activity 1</p></div>
+<div class="card in" style="--i:4; flex:1; padding:24px; background:#0F3B3A; border-color:#0F3B3A;"><p class="k realise">5 · 00:50</p><h3 style="font-size:28px;">Build</h3></div>
+<div class="card in" style="--i:5; flex:1; padding:24px; background:#0F3B3A; border-color:#0F3B3A;"><p class="k realise">6 · 00:55</p><h3 style="font-size:28px;">Evaluate and test</h3><p class="pill" style="font-size:24px; align-self:flex-start;">Activity 2</p></div>
+</div>
+<p class="lede" style="margin-top:48px;">Chapters 1 to 3 are presented. Chapter 4 ends in Activity 1, chapter 6 is Activity 2. Every chapter has a page, a prompt and an AI skill in the handbook, so nothing here needs to be memorised.</p>
+<div class="foot"><p>Designing delightful agentic experiences</p><p>00:08 · Good design</p></div>
+<aside>00:08. Thirty seconds. Chapters 1 to 3 are presented, with one worked example. Chapter 4 ends in Activity 1, where every team maps an agent flow for its own challenge. Chapter 6 is Activity 2, where teams test that flow on a bad day. Close at 01:06.</aside>
+</section>
+<section id="ch1" class="ch frame" data-transition="fade">
+<p class="eyebrow mono" style="color:#EDEDED;">CHAPTER 1 · 00:09</p>
+<h1 style="max-width:1500px;">Reframe the problem</h1>
+<p class="lede" style="color:#DADDE3;">Discover the real problem behind the request, fast.</p>
+<div class="row" style="margin-top:56px; gap:16px;">
+<p class="pill" style="background:#EDEDED;">Outcome: a first reframe</p>
+<p class="pill" style="background:transparent; color:#EDEDED; border:2px solid #EDEDED;">AI skill: axf-reframe</p>
+</div>
+<aside>00:09. The most expensive bug in agent work is the wrong problem, solved beautifully. Three steps: sort the brief, probe the problem, write the first reframe.</aside>
+</section>
+<section id="sort" class="frame">
+<p class="eyebrow">1.1 · SORT THE BRIEF</p>
+<h2>A request for an agent is a proposition, not a problem</h2>
+<div class="cards c5" style="margin-top:44px;">
+<div class="card in" style="--i:0"><p class="k">STRUGGLE</p><p>“Collectors rebuild context before every call.”</p></div>
+<div class="card in" style="--i:1"><p class="k">GOAL</p><p>“Get paid sooner without hurting relationships.”</p></div>
+<div class="card in" style="--i:2"><p class="k">FACT</p><p>“Every action is scoped to one company code.”</p></div>
+<div class="card tint in" style="--i:3"><p class="k">PROPOSITION</p><p>“Add an AI assistant to the collections app.”</p></div>
+<div class="card in" style="--i:4"><p class="k">ASSUMPTION</p><p>“Collectors want a chatbot.”</p></div>
+</div>
+<p class="lede" style="margin-top:36px;">Keep the facts: they shape the design. Park the propositions: they are someone’s solution.</p>
+<div class="prompt"><p>Tag every line of this brief as struggle, goal, fact, proposition or assumption. Flag any proposition written as a requirement. Add nothing that is not in the brief.</p></div>
+<div class="foot"><p>Example: the Collections case in the handbook</p><p>00:10 · Reframe</p></div>
+<aside>00:10. Briefs mix five kinds of line in one breath. If you don’t separate them, you design for the constraint or the pre-chosen technology instead of the person. The constraint test for every fact: does it change what a person sees, waits for or decides? If yes, keep it in the reframe. Optional: run the prompt live on a real brief from the room.</aside>
+</section>
+<section id="reframe" class="frame">
+<p class="eyebrow">1.2 TO 1.3 · PROBE, THEN REFRAME</p>
+<h2>Ask why until you reach a person</h2>
+<div class="row" style="margin-top:44px; gap:28px; align-items:stretch;">
+<div class="card in" style="--i:0; flex:1;"><p class="k">THE TEMPLATE</p><p><b>[Who]</b> struggles to <b>[job]</b> because <b>[cause]</b>, costing <b>[cost]</b>.</p><p>How might we <b>[outcome]</b>, within <b>[facts]</b>?</p><p class="small">No technology in it. One reframe for now; discovery refines it.</p></div>
+<div class="card tint in" style="--i:1; flex:1.5;"><p class="k">FIRST REFRAME, COLLECTIONS</p><p style="color:#EDEDED;">Collection specialists struggle to decide whom to contact, about what and when, because context is spread across the ERP, email and spreadsheets, costing hours of rework and customers contacted twice.</p><p class="k mute" style="margin-top:12px;">NUANCES</p><p>Actions are scoped to one company code; collectors think in customers. Nothing reaches a customer without a person deciding.</p></div>
+</div>
+<div class="foot"><p>Designing delightful agentic experiences</p><p>00:12 · Reframe</p></div>
+<aside>00:12 to 00:15. Probe first: who is affected, why it happens, since when, what it costs, and what you still don’t know. Then the reframe. Point out three things in the example: it names a person, it names a moment, and it says what the problem costs. The nuances are what make it hard; they travel with the reframe into every later chapter.</aside>
+</section>
+<section id="ch2" class="ch frame" data-transition="fade">
+<p class="eyebrow mono" style="color:#EDEDED;">CHAPTER 2 · 00:15</p>
+<h1 style="max-width:1500px;">Discover the opportunities</h1>
+<p class="lede" style="color:#DADDE3;">The research lab: dump the evidence, let AI build personas and journeys, check them with someone real, and arrive at the final problem statement.</p>
+<div class="row" style="margin-top:56px; gap:16px;">
+<p class="pill" style="background:#EDEDED;">Outcome: the final problem statement</p>
+<p class="pill" style="background:transparent; color:#EDEDED; border:2px solid #EDEDED;">AI skill: axf-discover</p>
+</div>
+<aside>00:15. Discovery used to take weeks. With AI as a research lab it takes days, as long as a real person still confirms what the AI produced.</aside>
+</section>
+<section id="lab" class="frame">
+<p class="eyebrow">2.1 TO 2.7 · THE RESEARCH LAB</p>
+<h2>AI does the gathering. People confirm and decide.</h2>
+<div style="margin-top:36px;">
+<div class="row" style="gap:24px; padding-bottom:8px;"><p class="k mute" style="width:64px;"></p><p class="k mute" style="width:520px;">STEP</p><p class="k mute" style="flex:1;">SHARE THE AI DOES</p><p class="k mute" style="width:430px;">YOU KEEP</p></div>
+<div class="row in" style="--i:0; align-items:center; gap:24px; padding:12px 0; border-top:2px solid #383838;">
+<p class="mono" style="width:64px; color:#7D98FF; font-size:24px;">2.1</p>
+<p style="width:520px; color:#EDEDED;">Dump the evidence</p>
+<div class="track"><div class="bar" style="width:60%; background:#7D98FF;"></div></div>
+<p class="mono" style="width:80px; text-align:right; font-size:24px;">60%</p>
+<p class="small" style="width:430px;">Choosing sources and access</p>
+</div>
+<div class="row in" style="--i:1; align-items:center; gap:24px; padding:12px 0; border-top:2px solid #383838;">
+<p class="mono" style="width:64px; color:#7D98FF; font-size:24px;">2.2</p>
+<p style="width:520px; color:#EDEDED;">Generate personas and journeys</p>
+<div class="track"><div class="bar" style="width:75%; background:#7D98FF;"></div></div>
+<p class="mono" style="width:80px; text-align:right; font-size:24px;">75%</p>
+<p class="small" style="width:430px;">Editing what doesn’t ring true</p>
+</div>
+<div class="row in" style="--i:2; align-items:center; gap:24px; padding:12px 0; border-top:2px solid #383838;">
+<p class="mono" style="width:64px; color:#7D98FF; font-size:24px;">2.3</p>
+<p style="width:520px; color:#EDEDED;">Validate with someone real</p>
+<div class="track"><div class="bar" style="width:10%; background:#7D98FF;"></div></div>
+<p class="mono" style="width:80px; text-align:right; font-size:24px;">10%</p>
+<p class="small" style="width:430px;">Running the review</p>
+</div>
+<div class="row in" style="--i:3; align-items:center; gap:24px; padding:12px 0; border-top:2px solid #383838;">
+<p class="mono" style="width:64px; color:#7D98FF; font-size:24px;">2.4</p>
+<p style="width:520px; color:#EDEDED;">Find opportunity areas</p>
+<div class="track"><div class="bar" style="width:60%; background:#7D98FF;"></div></div>
+<p class="mono" style="width:80px; text-align:right; font-size:24px;">60%</p>
+<p class="small" style="width:430px;">Picking the areas that matter</p>
+</div>
+<div class="row in" style="--i:4; align-items:center; gap:24px; padding:12px 0; border-top:2px solid #383838;">
+<p class="mono" style="width:64px; color:#7D98FF; font-size:24px;">2.5</p>
+<p style="width:520px; color:#EDEDED;">Break it down into scenarios</p>
+<div class="track"><div class="bar" style="width:40%; background:#7D98FF;"></div></div>
+<p class="mono" style="width:80px; text-align:right; font-size:24px;">40%</p>
+<p class="small" style="width:430px;">Deciding the breakdown</p>
+</div>
+<div class="row in" style="--i:5; align-items:center; gap:24px; padding:12px 0; border-top:2px solid #383838;">
+<p class="mono" style="width:64px; color:#7D98FF; font-size:24px;">2.6</p>
+<p style="width:520px; color:#EDEDED;">Prioritise and set scope</p>
+<div class="track"><div class="bar" style="width:20%; background:#7D98FF;"></div></div>
+<p class="mono" style="width:80px; text-align:right; font-size:24px;">20%</p>
+<p class="small" style="width:430px;">Setting scope and who owns what</p>
+</div>
+<div class="row in" style="--i:6; align-items:center; gap:24px; padding:12px 0; border-top:2px solid #383838;">
+<p class="mono" style="width:64px; color:#7D98FF; font-size:24px;">2.7</p>
+<p style="width:520px; color:#EDEDED;">Write the final problem statement</p>
+<div class="track"><div class="bar" style="width:40%; background:#7D98FF;"></div></div>
+<p class="mono" style="width:80px; text-align:right; font-size:24px;">40%</p>
+<p class="small" style="width:430px;">Owning the wording</p>
+</div>
+</div>
+<div class="foot"><p>Synthetic users find hypotheses. Real people confirm them.</p><p>00:16 · Discover</p></div>
+<aside>00:16. Walk down the bars. AI is strongest at gathering and drafting (2.1, 2.2, 2.4) and weakest exactly where judgement lives (2.3, 2.6). Build personas only from real evidence, trace every line to a source, and keep a visible list of what still needs a real person. The scenarios from 2.5 come back in chapter 6 as your test cases.</aside>
+</section>
+<section id="journey" class="frame">
+<p class="eyebrow">EXAMPLE · CURRENT-STATE JOURNEY, COLLECTIONS</p>
+<h2>Pain points become opportunities</h2>
+<div class="cards c5" style="margin-top:40px; gap:16px;">
+<div class="card in" style="--i:0; padding:24px;"><p class="k">PREPARE</p><p style="font-size:24px;">Context spread across ERP, email and spreadsheets</p></div>
+<div class="card in" style="--i:1; padding:24px;"><p class="k">PRIORITISE</p><p style="font-size:24px;">Work is organised by company code; collectors think in customers</p></div>
+<div class="card tint in" style="--i:2; padding:24px;"><p class="k">INVESTIGATE</p><p style="font-size:24px;">Most time goes into rebuilding context, not deciding</p></div>
+<div class="card in" style="--i:3; padding:24px;"><p class="k">CONTACT</p><p style="font-size:24px;">Contacting a customer twice damages the relationship</p></div>
+<div class="card in" style="--i:4; padding:24px;"><p class="k">FOLLOW UP</p><p style="font-size:24px;">Disputed invoices are paid late far more often</p></div>
+</div>
+<div class="card tint" style="margin-top:32px;"><p class="k">FINAL PROBLEM STATEMENT</p><p style="color:#EDEDED;">How might we help collection specialists decide whom to contact, about what and when, without rebuilding context, so customers are contacted once, about the right thing? In scope: prioritising and preparing contact. Facts: one company code per action; a person sends.</p></div>
+<div class="foot"><p>Adapted from the Collections case in the handbook</p><p>00:19 · Discover</p></div>
+<aside>00:19 to 00:22. The journey here was built by AI from the case evidence and checked against the brief. Show how the first reframe sharpened: the scope is now explicit (prioritise and prepare, not send), and the facts it must respect are named. This statement is what chapter 3 answers to.</aside>
+</section>
+<section id="ch3" class="ch shape" data-transition="fade">
+<p class="eyebrow mono" style="color:#EDEDED;">CHAPTER 3 · 00:22</p>
+<h1 style="max-width:1500px;">Scope the agent</h1>
+<p class="lede" style="color:#DADDE3;">Decide what the agent does, check it is the right size, ground it in real data, and map how it works on a good day.</p>
+<div class="row" style="margin-top:56px; gap:16px;">
+<p class="pill" style="background:#EDEDED;">Outcome: an agent blueprint</p>
+<p class="pill" style="background:transparent; color:#EDEDED; border:2px solid #EDEDED;">AI skill: axf-agent</p>
+</div>
+<aside>00:22. Now we design the agent itself. Five steps, then the Collections blueprint as a worked example.</aside>
+</section>
+<section id="scope" class="shape">
+<p class="eyebrow">3.1 TO 3.5 · FIVE STEPS TO A BLUEPRINT</p>
+<h2>From the problem to the agent blueprint</h2>
+<div class="cards c5" style="gap:16px;">
+<div class="card in" style="--i:0; padding:26px;"><p class="k">3.1</p><h3 style="font-size:28px;">Write its jobs</h3><p style="font-size:24px;">When [situation], the agent should [job], so that [person] can [outcome]. Plus what it must never do.</p></div>
+<div class="card in" style="--i:1; padding:26px;"><p class="k">3.2</p><h3 style="font-size:28px;">Validate and classify</h3><p style="font-size:24px;">Right-size it. Classify autonomy, reasoning, scope, mode, stage. Name the riskiest assumption.</p></div>
+<div class="card in" style="--i:2; padding:26px;"><p class="k">3.3</p><h3 style="font-size:28px;">Ground it</h3><p style="font-size:24px;">Objects, the systems that own them, what it reads and writes, with whose permission.</p></div>
+<div class="card in" style="--i:3; padding:26px;"><p class="k">3.4</p><h3 style="font-size:28px;">Tell its story</h3><p style="font-size:24px;">Outcome anchor, who does which job, handoffs, and a failure catalogue.</p></div>
+<div class="card tint in" style="--i:4; padding:26px;"><p class="k">3.5</p><h3 style="font-size:28px;">Map the flow</h3><p style="font-size:24px;">The happy path, step by step, with an autonomy level per action.</p></div>
+</div>
+<div class="card" style="margin-top:28px; flex-direction:row; align-items:center; gap:24px;"><p class="k" style="white-space:nowrap;">RIGHT-SIZE FIRST</p><p style="color:#EDEDED;">Form → rule → automation → assistant → agent. Use the simplest thing that works.</p></div>
+<div class="foot"><p>Designing delightful agentic experiences</p><p>00:23 · Scope</p></div>
+<aside>00:23. Two minutes. The point of 3.2 is honesty: an agent is the most powerful option and the least predictable, so it has to earn its place. Use an agent only when a step needs several actions across tools and the next action depends on what it finds.</aside>
+</section>
+<section id="autonomy" class="shape">
+<p class="eyebrow">3.5 · AUTONOMY</p>
+<h2>Autonomy is set per action</h2>
+<div class="cards c5" style="margin-top:40px; gap:16px;">
+<div class="card in" style="--i:0; padding:26px;"><p class="k">LEVEL 0</p><h3 style="font-size:28px;">Inform</h3><p style="font-size:24px;">Reads and shows.</p></div>
+<div class="card in" style="--i:1; padding:26px;"><p class="k">LEVEL 1</p><h3 style="font-size:28px;">Suggest</h3><p style="font-size:24px;">Accept or dismiss, reason shown.</p></div>
+<div class="card tint in" style="--i:2; padding:26px;"><p class="k">LEVEL 2</p><h3 style="font-size:28px;">Act on approval</h3><p style="font-size:24px;">Exact preview, then a yes.</p></div>
+<div class="card in" style="--i:3; padding:26px;"><p class="k">LEVEL 3</p><h3 style="font-size:28px;">Act and report</h3><p style="font-size:24px;">Log, undo, run limits.</p></div>
+<div class="card in" style="--i:4; padding:26px;"><p class="k">LEVEL 4</p><h3 style="font-size:28px;">Act alone</h3><p style="font-size:24px;">Kill switch, named owner.</p></div>
+</div>
+<div class="row" style="margin-top:28px; gap:24px;">
+<div class="card grow"><p class="k">RATE EACH ACTION</p><p>Impact if wrong, ease of undo, track record. If it can’t be undone, a person approves.</p></div>
+<div class="card grow"><p class="k">ROUTE ON TWO DIALS</p><p>High severity always reaches a person. Low confidence goes to review. Only safe and certain work runs alone.</p></div>
+</div>
+<div class="foot"><p>Start one level lower than feels necessary</p><p>00:25 · Scope</p></div>
+<aside>00:25. The idea that matters most today. A product doesn’t have one autonomy level; each action has its own, and each level needs different UI. Enforce levels in code at the tool layer, not in the prompt: a prompt is a request, a permission check is a guarantee. Say what evidence moves an action up a level.</aside>
+</section>
+<section id="case-jobs" class="shape">
+<p class="eyebrow">EXAMPLE CASE · COLLECTIONS AGENT · PART 1</p>
+<h2>Its jobs, its limits, its ground</h2>
+<div class="cards c3" style="margin-top:40px;">
+<div class="card in" style="--i:0"><p class="k">JOBS</p><p>When the worklist opens, <b>rank customers by risk with a reason</b>, so the collector starts with who matters.</p><p>When a customer is picked, <b>rebuild the context with sources</b>.</p><p>When contact is due, <b>draft the message</b> for the collector to review.</p></div>
+<div class="card in" style="--i:1"><p class="k">MUST NEVER</p><p>Send anything to a customer.</p><p>Act outside the collector’s company codes.</p><p class="k" style="margin-top:12px;">CLASSIFIED AS</p><p>Assisted autonomy · planning · domain scope · embedded in the worklist · prototype</p></div>
+<div class="card in" style="--i:2"><p class="k">GROUNDED IN</p><p><b>Objects:</b> customer, invoice, company code, dispute, promise to pay, contact log.</p><p><b>Reads:</b> open items, disputes, history, email. <b>Writes:</b> drafts and notes only, within the collector’s scope.</p></div>
+</div>
+<div class="foot"><p>Illustrative blueprint, adapted from the Collections case</p><p>00:27 · Scope</p></div>
+<aside>00:27. Read the jobs aloud: each is one job, one outcome, and each ends in a person. The must-never list is the most important box on the card; it becomes a permission check in chapter 5. The classification makes sure product, design and engineering expect the same thing.</aside>
+</section>
+<section id="case-flow" class="shape">
+<p class="eyebrow">EXAMPLE CASE · COLLECTIONS AGENT · PART 2</p>
+<h2>The happy path, with autonomy per action</h2>
+<p class="lede" style="margin-top:20px; font-size:30px;"><b>Outcome anchor:</b> the collector contacts the right customer, about the right thing, once.</p>
+<table style="margin-top:28px;">
+<tr><th style="width:20%;">Step</th><th style="width:38%;">Agent does</th><th style="width:27%;">Person does</th><th>Level</th></tr>
+<tr><td>Prepare</td><td>Ranks the worklist by risk, with a reason</td><td>Scans the ranked list</td><td>3 Act and report</td></tr>
+<tr><td>Investigate</td><td>Rebuilds the customer context, with sources</td><td>Checks what matters</td><td>3 Act and report</td></tr>
+<tr><td>Recommend</td><td>Proposes next action and timing, with confidence</td><td>Accepts or changes it</td><td>1 Suggest</td></tr>
+<tr><td>Draft</td><td>Drafts the message in the customer’s context</td><td>Edits it</td><td>2 Act on approval</td></tr>
+<tr><td>Send</td><td>Nothing</td><td>Sends</td><td>Person only</td></tr>
+<tr><td>Follow up</td><td>Logs the contact, watches for payment</td><td>Is told when to act</td><td>3 Act and report</td></tr>
+</table>
+<div class="foot"><p>Illustrative blueprint, adapted from the Collections case</p><p>00:28 · Scope</p></div>
+<aside>00:28 to 00:30. This table is exactly what teams will draw in Activity 1. Point at the Send row: the highest-impact, least reversible action stays with a person, whatever the model can do. Ask the room: which row would you move up a level after a month of good results, and what evidence would you need?</aside>
+</section>
+<section id="ch4" class="ch shape" data-transition="fade">
+<p class="eyebrow mono" style="color:#EDEDED;">CHAPTER 4 · 00:30</p>
+<h1 style="max-width:1500px;">Design the interaction</h1>
+<p class="lede" style="color:#DADDE3;">Turn the flow into screens people understand, trust and control, including when things go wrong.</p>
+<div class="row" style="margin-top:56px; gap:16px;">
+<p class="pill" style="background:#EDEDED;">Outcome: designed workflows</p>
+<p class="pill" style="background:transparent; color:#EDEDED; border:2px solid #EDEDED;">AI skill: axf-interaction</p>
+</div>
+<aside>00:30. Five minutes of input, then Activity 1. The three ideas: eight stages across three surfaces, eleven patterns, and routing every failure to the right place.</aside>
+</section>
+<section id="surfaces" class="shape">
+<p class="eyebrow">4.1 · THE AGENT JOURNEY</p>
+<h2>Eight stages, three surfaces</h2>
+<div class="row" style="margin-top:40px; gap:10px; align-items:stretch;">
+<div style="flex:1; display:grid; grid-template-columns:1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr; gap:10px;">
+<div class="card in" style="--i:0; padding:20px; background:#1B2350; border-color:#1B2350;"><p class="mono" style="font-size:24px; color:#EDEDED;">1</p><p style="font-size:24px; color:#EDEDED;">Define goal</p></div><div class="card in" style="--i:1; padding:20px; background:#1B2350; border-color:#1B2350;"><p class="mono" style="font-size:24px; color:#EDEDED;">2</p><p style="font-size:24px; color:#EDEDED;">Plan created</p></div><div class="card in" style="--i:2; padding:20px; background:#1B2350; border-color:#1B2350;"><p class="mono" style="font-size:24px; color:#EDEDED;">3</p><p style="font-size:24px; color:#EDEDED;">Execution started</p></div><div class="card in" style="--i:3; padding:20px; background:#33203F; border-color:#33203F;"><p class="mono" style="font-size:24px; color:#EDEDED;">4</p><p style="font-size:24px; color:#EDEDED;">In progress</p></div><div class="card in" style="--i:4; padding:20px; background:#33203F; border-color:#33203F;"><p class="mono" style="font-size:24px; color:#EDEDED;">5</p><p style="font-size:24px; color:#EDEDED;">Output available</p></div><div class="card in" style="--i:5; padding:20px; background:#0F3B3A; border-color:#0F3B3A;"><p class="mono" style="font-size:24px; color:#EDEDED;">6</p><p style="font-size:24px; color:#EDEDED;">Human decision</p></div><div class="card in" style="--i:6; padding:20px; background:#1B2350; border-color:#1B2350;"><p class="mono" style="font-size:24px; color:#EDEDED;">7</p><p style="font-size:24px; color:#EDEDED;">Final output reviewed</p></div><div class="card in" style="--i:7; padding:20px; background:#0F3B3A; border-color:#0F3B3A;"><p class="mono" style="font-size:24px; color:#EDEDED;">8</p><p style="font-size:24px; color:#EDEDED;">Complete</p></div>
+</div></div>
+<div class="cards c3" style="margin-top:28px;">
+<div class="card" style="border-color:#7D98FF;"><p class="k frame">CONVERSATION</p><h3>“I drive the work”</h3><p>Define intent, clarify, approve, intervene.</p></div>
+<div class="card" style="border-color:#C79BE8;"><p class="k shape">ASSISTANTS AND TASKS</p><h3>“I monitor the work”</h3><p>Track progress, status, delays and events.</p></div>
+<div class="card" style="border-color:#4FD1BC;"><p class="k realise">SPACE</p><h3>“I work with the outcome”</h3><p>Review, refine and decide on the result.</p></div>
+</div>
+<div class="foot"><p>Colour shows the main surface for each stage</p><p>00:31 · Interaction</p></div>
+<aside>00:31. Not every agent needs a chat box. Each stage of the journey has a natural surface: conversation to drive, assistants and tasks to monitor long-running work, and a space to work with the outcome. Sending everything to the conversation creates noise. Ask: where does this person already work?</aside>
+</section>
+<section id="patterns" class="shape">
+<p class="eyebrow">4.1 TO 4.2 · AGENTUX PATTERNS</p>
+<h2>Eleven patterns for trust and control</h2>
+<div class="cards c4" style="margin-top:36px; gap:14px;">
+<div class="card in" style="--i:0; padding:22px;"><p class="k">00</p><h3 style="font-size:26px;">AI identity disclosure</h3><p style="font-size:24px;">Say it is an AI.</p></div>
+<div class="card tint in" style="--i:1; padding:22px;"><p class="k">01</p><h3 style="font-size:26px;">Plan and approve</h3><p style="font-size:24px;">The plan before high-impact actions.</p></div>
+<div class="card in" style="--i:2; padding:22px;"><p class="k">02</p><h3 style="font-size:26px;">Tool-use disclosure</h3><p style="font-size:24px;">Which tools and data it used.</p></div>
+<div class="card tint in" style="--i:3; padding:22px;"><p class="k">03</p><h3 style="font-size:26px;">Confidence signalling</h3><p style="font-size:24px;">How sure it is, and why.</p></div>
+<div class="card in" style="--i:4; padding:22px;"><p class="k">04</p><h3 style="font-size:26px;">Activity stream</h3><p style="font-size:24px;">Live, step-by-step progress.</p></div>
+<div class="card in" style="--i:5; padding:22px;"><p class="k">05</p><h3 style="font-size:26px;">Reversibility and undo</h3><p style="font-size:24px;">Roll back straight away.</p></div>
+<div class="card tint in" style="--i:6; padding:22px;"><p class="k">06</p><h3 style="font-size:26px;">Structured error recovery</h3><p style="font-size:24px;">Explain, then one next step.</p></div>
+<div class="card in" style="--i:7; padding:22px;"><p class="k">07</p><h3 style="font-size:26px;">Scoped permissions</h3><p style="font-size:24px;">What it cannot do for you.</p></div>
+<div class="card in" style="--i:8; padding:22px;"><p class="k">08</p><h3 style="font-size:26px;">Interruption and resumption</h3><p style="font-size:24px;">Pause and resume, nothing lost.</p></div>
+<div class="card in" style="--i:9; padding:22px;"><p class="k">09</p><h3 style="font-size:26px;">Multi-agent coordination</h3><p style="font-size:24px;">Who handed what to whom.</p></div>
+<div class="card in" style="--i:10; padding:22px;"><p class="k">10</p><h3 style="font-size:26px;">Audit trail</h3><p style="font-size:24px;">Inputs, steps and reasons, kept.</p></div>
+<div class="card" style="padding:22px; background:#C8F55A; border-color:#C8F55A;"><h3 style="font-size:26px; color:#0F1013;">Pick by risk</h3><p style="font-size:24px; color:#0F1013;">Low risk, little ceremony. High risk, a plan, a gate and a way back.</p></div>
+</div>
+<div class="foot"><p>Also your test checklist in chapter 6</p><p>00:32 · Interaction</p></div>
+<aside>00:32 to 00:34. Don’t read all eleven. Stop on the three highlighted ones people use most: plan and approve (never a generic “Are you sure?”), confidence signalling (people need to know which values are a guess), and structured error recovery (never a dead end). The rest are reference for the activity.</aside>
+</section>
+<section id="failui" class="shape">
+<p class="eyebrow">4.3 · DESIGN FOR FAILURE</p>
+<h2>Route every failure to the right surface</h2>
+<table>
+<tr><th style="width:26%;">Failure</th><th style="width:22%;">Surface</th><th style="width:30%;">The person sees</th><th>The person does</th></tr>
+<tr><td>Silent, recoverable</td><td>Assistants and tasks</td><td>A status note: issue handled</td><td>Nothing</td></tr>
+<tr><td>Degraded outcome</td><td>Space</td><td>A banner: partial results</td><td>Reviews, decides next step</td></tr>
+<tr><td>Needs judgement</td><td>Conversation</td><td>A prompt: decision needed</td><td>Approves, adjusts, adds input</td></tr>
+<tr><td>Needs context</td><td>Conversation and space</td><td>A message with linked context</td><td>Opens details, decides</td></tr>
+<tr><td>Blocking</td><td>Conversation</td><td>An error with an explanation</td><td>Fixes it or escalates</td></tr>
+</table>
+<p class="lede" style="margin-top:32px;">For every failure: what happens, who does what, what the person sees, and how it is resolved.</p>
+<div class="foot"><p>From the agent narrative guide</p><p>00:34 · Interaction</p></div>
+<aside>00:34. One minute, then open Activity 1. Until now we designed the good day. One-size-fits-all error messages break trust, and the silent failures, such as a skipped customer, are worse than the loud ones. The job must still be possible without the AI, even if slower.</aside>
+</section>
+<section id="activity1" class="shape">
+<div class="row" style="justify-content:space-between; align-items:flex-start;">
+<div><p class="eyebrow">ACTIVITY 1 · BREAKOUT · 15 MINUTES</p><h2>Map your agent flow</h2></div>
+<p class="pill">00:35 → 00:50</p>
+</div>
+<div style="margin-top:28px;">
+<div class="step in" style="--i:0"><p class="t">2 min</p><div><h3>Pick a challenge</h3><p>One line each. Pick the most concrete, or a handbook example. Write: [who] struggles to [job] because [cause].</p></div></div>
+<div class="step in" style="--i:1"><p class="t">3 min</p><div><h3>Write its jobs</h3><p>When [situation], the agent should [job], so that [person] can [outcome]. Add one thing it must never do.</p></div></div>
+<div class="step in" style="--i:2"><p class="t">6 min</p><div><h3>Map the flow</h3><p>5 to 7 steps: agent does, person does, tool or data, autonomy 0 to 4, surface and pattern.</p></div></div>
+<div class="step in" style="--i:3"><p class="t">3 min</p><div><h3>Break it</h3><p>3 failures from the table: type, surface, what the person sees, how they get out.</p></div></div>
+</div>
+<div class="foot"><p>Prompts in your team frame · axf-agent, axf-interaction</p><p>Roles: owner, driver, AI pilot, skeptic</p></div>
+<aside>00:35. Auto-assign rooms of 4 to 6, automatic return at 15 minutes (14 working, 1 to return). Roles: the owner brings the challenge, the driver holds the pen, the AI pilot runs the prompts, the skeptic asks how do we know. Broadcast at 00:37 “write the jobs”, 00:40 “map the flow”, 00:46 “break it”. Listen for: one autonomy level for everything; something irreversible with no approval; everything in a chat box. The AI pilot pastes the challenge with the axf-agent prompt to draft the flow table; the team edits it. A team still choosing at 00:38 gets assigned a handbook example.</aside>
+</section>
+<section id="ch5" class="ch realise" data-transition="fade">
+<p class="eyebrow mono" style="color:#EDEDED;">CHAPTER 5 · 00:50</p>
+<h1 style="max-width:1500px;">Build the prototype</h1>
+<p class="lede" style="color:#DADDE3;">Build the designed experience on the real foundation, in increments.</p>
+<div class="row" style="margin-top:56px; gap:16px;">
+<p class="pill" style="background:#EDEDED;">Outcome: a working prototype</p>
+<p class="pill" style="background:transparent; color:#EDEDED; border:2px solid #EDEDED;">AI skill: axf-prototype</p>
+</div>
+<aside>00:50. Welcome teams back. Ask one team to read the action it will never let the agent take alone. Then five minutes on building.</aside>
+</section>
+<section id="build" class="realise">
+<p class="eyebrow">5.1 TO 5.4 · BUILD IN INCREMENTS</p>
+<h2>Start read-only. Add one write at a time.</h2>
+<div class="cards c4" style="margin-top:40px;">
+<div class="card in" style="--i:0"><p class="k">5.1 · FOUNDATION</p><h3>Wire the data</h3><p>Connect the ontology, tools and data from the spec. Read-only first. Log every call.</p></div>
+<div class="card in" style="--i:1"><p class="k">5.2 · UI</p><h3>Generate the screens</h3><p>From the designed frames, with your components. Wire the golden path to the agent.</p></div>
+<div class="card in" style="--i:2"><p class="k">5.3 · STATES</p><h3>Make failure real</h3><p>Every state and failure route from chapter 4, with one test per route.</p></div>
+<div class="card tint in" style="--i:3"><p class="k">5.4 · HARDEN</p><h3>Add the guardrails</h3><p>Permissions, limits per run, approval gates, logs. Close what it shouldn’t do.</p></div>
+</div>
+<div class="row" style="margin-top:28px; gap:24px;">
+<div class="card grow"><p class="k">LOWEST FIDELITY THAT ANSWERS YOUR QUESTION</p><p>Sketch → clickable → Wizard of Oz → thin slice through every layer</p></div>
+<div class="card grow"><p class="k">WRITE DOWN WHAT YOU FAKED</p><p>Every shortcut is an assumption. List them so test results are read honestly.</p></div>
+</div>
+<div class="foot"><p>AI writes about 70% of this. People own access, permissions and sign-off.</p><p>00:51 · Build</p></div>
+<aside>00:51 to 00:55. AI coding and design tools write most of the integration and front end; people review access, permissions and architecture, and sign off what the agent may and may not do. If you have a recorded demo of a prototype generated from a card, play 60 seconds of it here. The must-never list from chapter 3 becomes a permission check in 5.4.</aside>
+</section>
+<section id="ch6" class="ch realise" data-transition="fade">
+<p class="eyebrow mono" style="color:#EDEDED;">CHAPTER 6 · 00:55</p>
+<h1 style="max-width:1500px;">Evaluate the agent and test with people</h1>
+<p class="lede" style="color:#DADDE3;">Prove it works for people and fails well, then ship small.</p>
+<div class="row" style="margin-top:56px; gap:16px;">
+<p class="pill" style="background:#EDEDED;">Outcome: a decision to pilot, fix or stop</p>
+<p class="pill" style="background:transparent; color:#EDEDED; border:2px solid #EDEDED;">AI skill: axf-test</p>
+</div>
+<aside>00:55. Three minutes of input, then Activity 2.</aside>
+</section>
+<section id="quality" class="realise">
+<p class="eyebrow">6.1 · WHAT TO PROVE</p>
+<h2>Evaluate on four dimensions</h2>
+<div class="cards c4" style="margin-top:40px;">
+<div class="card in" style="--i:0"><p class="k">FUNCTIONAL</p><h3>Does it do the right things?</h3><p>Goal completion, plan accuracy, task success</p></div>
+<div class="card in" style="--i:1"><p class="k">TECHNICAL</p><h3>Is it reliable and fast?</h3><p>Latency, error rates, uptime and retries</p></div>
+<div class="card in" style="--i:2"><p class="k">BEHAVIOURAL</p><h3>Does it act appropriately?</h3><p>Asks when unsure, respects guardrails, clean handoffs</p></div>
+<div class="card in" style="--i:3"><p class="k">EXPERIENCE</p><h3>How does it feel to work with?</h3><p>Feels in control, status is clear, few corrections</p></div>
+</div>
+<div class="card tint" style="margin-top:28px;"><p class="k">HYPOTHESIS</p><p style="color:#EDEDED; font-size:30px;">We believe <b>[change]</b> for <b>[person]</b> will <b>[result]</b>. We will know when <b>[signal]</b>.</p></div>
+<div class="foot"><p>Designing delightful agentic experiences</p><p>00:56 · Evaluate</p></div>
+<aside>00:56. Must test: the core job, trust and control on high-impact actions, and the failure paths. Can test later: detail and polish. Each hypothesis gets a signal from one of the four dimensions.</aside>
+</section>
+<section id="test" class="realise">
+<p class="eyebrow">6.2 TO 6.4 · TEST, EVALS, PILOT</p>
+<h2>Test with people. Turn what breaks into evals.</h2>
+<div class="cards c3" style="margin-top:40px;">
+<div class="card in" style="--i:0"><p class="k">TEST WITH PEOPLE</p><p>Give a situation, not a task list. Include a bad day: low confidence, missing data, a wrong answer. Watch what they do, not what they say.</p></div>
+<div class="card in" style="--i:1"><p class="k">TURN FINDINGS INTO EVALS</p><p>Each breakdown becomes a case: input, expected behaviour, severity. Add attacks: hidden instructions, overreach, leaks. Run them on every change.</p></div>
+<div class="card in" style="--i:2"><p class="k">PILOT AND DECIDE</p><p>A small group, the old way still available, a weekly look at real runs, a stop rule agreed first. Then widen, fix or stop.</p></div>
+</div>
+<p class="lede" style="margin-top:32px; font-size:28px;"><b>Watch for:</b> misunderstood intent · wrong plan or tool · dead zones · overreach · lost context · poor output · no way to recover</p>
+<div class="foot"><p>Designing delightful agentic experiences</p><p>00:57 · Evaluate</p></div>
+<aside>00:57. Agents don’t behave the same way twice, so one good demo proves very little. People test the experience, evals test the agent, and you need both. Over-trust is as dangerous as under-trust: if nobody catches a planted wrong answer, strengthen the evidence cues. Then open Activity 2.</aside>
+</section>
+<section id="activity2" class="realise">
+<div class="row" style="justify-content:space-between; align-items:flex-start;">
+<div><p class="eyebrow">ACTIVITY 2 · SAME BREAKOUT · 8 MINUTES</p><h2>Give your agent a bad day</h2></div>
+<p class="pill">00:58 → 01:06</p>
+</div>
+<div style="margin-top:28px;">
+<div class="step in" style="--i:0"><p class="t">2 min</p><div><h3>Write two hypotheses</h3><p>We believe [change] for [person] will [result]; we will know when [signal]. One must be about trust or control.</p></div></div>
+<div class="step in" style="--i:1"><p class="t">3 min</p><div><h3>Act it out</h3><p>One person plays the user, one plays the agent, following your flow. The skeptic springs a bad day: low confidence, missing data or a wrong answer.</p></div></div>
+<div class="step in" style="--i:2"><p class="t">2 min</p><div><h3>Write the evals</h3><p>Every breakdown becomes a case: input, expected behaviour, severity, dimension. Add one attack.</p></div></div>
+</div>
+<div class="foot"><p>AI skill: axf-test · ask it for 20 more cases later</p><p>Back at 01:06 with your flow and three evals</p></div>
+<aside>00:58. Reopen the same breakout rooms with an automatic return at 8 minutes (7 working, 1 to return). Broadcast at 01:00 “act it out” and 01:03 “write the evals”. The act-out is a Wizard of Oz test: it shows in three minutes whether the flow from Activity 1 survives a bad day. Teams that finish early ask the AI for twenty more cases with the axf-test prompt.</aside>
+</section>
+<section id="close" style="padding:120px 128px 128px;">
+<p class="eyebrow">CLOSE · 4 MINUTES</p>
+<h2 style="max-width:1500px;">You were never just building an agent</h2>
+<p class="lede" style="margin-top:20px;">You were designing how people and an agent get something done together, and how that holds up on a bad day.</p>
+<div class="cards c3" style="margin-top:40px;">
+<div class="card in" style="--i:0"><p class="k">THIS WEEK</p><h3>Reframe one brief</h3><p>Rewrite a request as a problem with no technology in it.</p></div>
+<div class="card in" style="--i:1"><p class="k">THIS WEEK</p><h3>Map one flow</h3><p>Set an autonomy level for each action in your current build.</p></div>
+<div class="card in" style="--i:2"><p class="k">THIS WEEK</p><h3>Test with one person</h3><p>Give them a bad day and watch what they do.</p></div>
+</div>
+<div class="row" style="margin-top:auto; justify-content:space-between; align-items:center;">
+<p class="small">The handbook: every chapter, step, prompt, skill and template, in the Experience Kit.</p>
+<p class="pill">Thank you</p>
+</div>
+<aside>01:06 to 01:10. One team shares for two minutes: the agent’s job, the action it never takes alone, and the bad day that broke it. Then everyone types one action in the chat, in the form “This week I will…”. Paste the handbook link again and finish on time.</aside>
+</section>
+</div></div>
+<div id="prog" aria-hidden="true"></div>
+<div id="notes" role="region" aria-label="Speaker notes"></div>
+<nav id="bar" aria-label="Deck controls">
+<button id="prev" type="button" aria-label="Previous slide">&#8592;</button>
+<span id="count" aria-live="polite"></span>
+<button id="next" type="button" aria-label="Next slide">&#8594;</button>
+<span id="title"></span>
+<span class="sp"></span>
+<button id="nbtn" type="button" aria-pressed="false" title="Speaker notes (N)">Notes</button>
+<button id="fbtn" type="button" class="full-only" title="Full screen (F)">Full screen</button>
+<a id="open" href="session.html" target="_blank" rel="noopener" title="Open the deck on its own page">Present</a>
+<a class="full-only" href="./#kit-session">Kit<span class="kit-long">&nbsp;overview</span></a>
+</nav>
+<script>
+(function(){
+var embed=/[?&]embed=1/.test(location.search);if(embed)document.body.classList.add('embed');else document.getElementById('open').style.display='none';
+var S=[].slice.call(document.querySelectorAll('#deck > section')),T=["Designing delightful agentic experiences", "Where is the room today?", "Good design, in any product", "An agent acts. The experience decides whether people let it.", "Loved and trusted, through four lenses", "Six ingredients of a good agentic experience", "Three phases, six chapters, two activities", "Reframe the problem", "A request for an agent is a proposition, not a problem", "Ask why until you reach a person", "Discover the opportunities", "AI does the gathering. People confirm and decide.", "Pain points become opportunities", "Scope the agent", "From the problem to the agent blueprint", "Autonomy is set per action", "Its jobs, its limits, its ground", "The happy path, with autonomy per action", "Design the interaction", "Eight stages, three surfaces", "Eleven patterns for trust and control", "Route every failure to the right surface", "Map your agent flow", "Build the prototype", "Start read-only. Add one write at a time.", "Evaluate the agent and test with people", "Evaluate on four dimensions", "Test with people. Turn what breaks into evals.", "Give your agent a bad day", "You were never just building an agent"],n=S.length,i=0;
+var deck=document.getElementById('deck'),stage=document.getElementById('stage'),notes=document.getElementById('notes');
+function fit(){var r=stage.getBoundingClientRect();var k=Math.min(r.width/1920,r.height/1080);deck.style.transform='scale('+k+')';}
+function show(j,push){j=Math.max(0,Math.min(n-1,j));S[i].classList.remove('on');i=j;var s=S[i];s.classList.add('on');
+ [].forEach.call(s.querySelectorAll('.in'),function(e){e.style.animation='none';void e.offsetWidth;e.style.animation='';});
+ document.getElementById('count').textContent=(i+1)+' / '+n;document.getElementById('title').textContent=T[i];
+ document.getElementById('prog').style.width=((i+1)/n*100)+'%';
+ var a=s.querySelector('aside');notes.innerHTML='<b>SPEAKER NOTES · SLIDE '+(i+1)+'</b>'+(a?a.innerHTML:'No notes for this slide.');
+ document.getElementById('open').href='session.html#'+(i+1);
+ if(push!==false)history.replaceState(null,'',location.pathname+location.search+'#'+(i+1));}
+function fromHash(){var m=location.hash.match(/^#(\d+)$/);return m?parseInt(m[1],10)-1:0;}
+function toggleNotes(){var on=notes.classList.toggle('on');document.getElementById('nbtn').setAttribute('aria-pressed',on);}
+function full(){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();}
+document.getElementById('prev').onclick=function(){show(i-1)};document.getElementById('next').onclick=function(){show(i+1)};
+document.getElementById('nbtn').onclick=toggleNotes;document.getElementById('fbtn').onclick=full;
+document.addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||e.altKey)return;var k=e.key;
+ if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();show(i+1)}
+ else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(i-1)}
+ else if(k==='Home'){show(0)}else if(k==='End'){show(n-1)}
+ else if(k==='n'||k==='N'){toggleNotes()}else if((k==='f'||k==='F')&&!embed){full()}});
+var x0=null;stage.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+stage.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));x0=null});
+window.addEventListener('resize',fit);window.addEventListener('hashchange',function(){show(fromHash(),false)});
+fit();show(fromHash(),false);
+})();
+</script>
+</body>
+</html>
