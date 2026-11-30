@@ -858,6 +858,31 @@ pre.code{white-space:pre-wrap;font:var(--fw-reg) 13px/1.6 var(--ff-mono);backgro
 @media(max-width:900px){.dk-stage{grid-template-columns:minmax(0,1fr)}.dk-fig{min-height:0}.gd{grid-template-columns:minmax(0,1fr)}.dk-exl{grid-template-columns:minmax(0,1fr)}.dk-name{display:none}}
 @media(max-width:560px){.dk-h{font-size:clamp(1.75rem,8vw,2.25rem)}.dk-p{font-size:var(--fs-3)}.dk-dots{display:none}.dk-prog i{width:12px}.fx-spec,.fx-states{grid-template-columns:repeat(2,minmax(0,1fr))}.fx-steps,.fx-8{grid-template-columns:repeat(2,minmax(0,1fr))}.fx-three,.fx-path,.fx-two{grid-template-columns:minmax(0,1fr)}.fx-aff{grid-template-columns:minmax(0,1fr)}.fx-aff .fx-arr{transform:rotate(90deg);justify-self:center}.fx-sort div{grid-template-columns:14px 1fr}.fx-sort span{grid-column:2}.fx-auto div{grid-template-columns:1fr auto}.fx-auto small{grid-column:1/-1}.fx-ladder.h{grid-template-columns:repeat(2,minmax(0,1fr))}.fx-woz{grid-template-columns:minmax(0,1fr)}.fx-curtain{height:12px}.hm h1{font-size:clamp(2.5rem,12vw,3.5rem)}}
 @media(prefers-reduced-motion:reduce){.dk-slide.in{animation:none}}
+
+/* chain of steps */
+.chn{display:grid;grid-template-columns:3fr 3fr 2fr;gap:var(--sp-3);padding:var(--sp-3) var(--gutter);max-width:var(--maxw,1280px);margin:0 auto;width:100%}
+.chn:not(.big){border-bottom:1px solid var(--c-line);max-width:none}
+.chn-ph{display:flex;flex-direction:column;gap:6px;min-width:0}
+.chn-pl{font-family:var(--ff-mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--phc)}
+.chn ol{list-style:none;padding:0;margin:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;align-items:end}
+.chn li a{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--c-ink-3);padding:2px 0;border-radius:var(--r-1)}
+.chn-bar{display:block;width:100%;height:calc(6px + var(--h) * 22px);border-radius:3px;background:rgb(var(--ink-rgb)/.12);transition:background var(--t-fast)}
+.chn li.done .chn-bar{background:color-mix(in srgb,var(--phc) 45%,transparent)}
+.chn li.on .chn-bar{background:var(--phc)}
+.chn li a:hover .chn-bar{background:color-mix(in srgb,var(--phc) 70%,transparent)}
+.chn-n{font-family:var(--ff-mono);font-size:.7rem}
+.chn li.on .chn-n{color:var(--c-ink);font-weight:600}
+.chn.big{padding:0;margin-top:var(--sp-8);gap:var(--sp-5)}
+.chn.big ol{gap:var(--sp-3)}
+.chn.big .chn-pl{font-size:.75rem;padding-bottom:var(--sp-2);border-bottom:2px solid var(--phc)}
+.chn.big li a{align-items:stretch;gap:var(--sp-3);padding:var(--sp-2) 0}
+.chn.big .chn-bar{height:calc(12px + var(--h) * 120px);background:color-mix(in srgb,var(--phc) 30%,transparent)}
+.chn.big li a:hover .chn-bar{background:var(--phc)}
+.chn.big .chn-n{color:var(--phc);text-align:left}
+.chn-t b{display:block;font-weight:var(--fw-med);color:var(--c-ink);font-size:var(--fs-2);line-height:1.3}
+.chn-t small{display:block;color:var(--c-ink-3);font-size:var(--fs-1);line-height:1.35;margin-top:4px}
+@media(max-width:900px){.chn.big{grid-template-columns:minmax(0,1fr);gap:var(--sp-6)}.chn.big ol{grid-auto-flow:row;grid-auto-columns:auto}.chn.big li a{display:grid;grid-template-columns:22px minmax(0,1fr) 80px;align-items:center;gap:var(--sp-3)}.chn.big .chn-n{order:1}.chn.big .chn-t{order:2}.chn.big .chn-bar{order:3;justify-self:end;width:calc(8px + var(--h) * 72px);height:8px}}
+.hm .chn.big{margin-top:var(--sp-8)}
 </style>
 </head>
 <body>
@@ -960,13 +985,14 @@ function route(){
  <ol class="stops">${M.filter(m=>m.ph===p).map(m=>`<li><a href="#m-${m.id}"><span class="stop ${prog(m)===100?'done':''}" aria-hidden="true">${prog(m)===100?'':idx(m.id)+1}</span><span class="lb">${m.name}</span></a></li>`).join('')}</ol></div>`).join('')}</section>
  <div class="loop"><svg viewBox="0 0 44 20" aria-hidden="true"><path d="M40 4H10a6 6 0 0 0 0 12h14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M20 12l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Realise loops back to Frame. Real use teaches you something about the problem, so the next round starts sharper.</span></div>`;
 }
-function home(){
+function home(){const next=STEPS.find(x=>stepProg(x)<100)||STEPS[0];const started=STEPS.some(x=>stepProg(x)>0);
  return `<section class="hm"><div class="wrap">
   <span class="over">Agentic Experience Handbook</span>
-  <h1 style="margin-top:var(--sp-5)">Build agents people love and trust.</h1>
-  <p class="lede">A simple, hands-on guide for anyone building an agentic experience, designer or not. Frame the real problem, shape an experience people trust, and realise it with them.</p>
-  <div class="cluster"><a class="btn btn--primary" href="#s-intro">Start the guide ${I.arrow}</a><a class="btn" href="#guide">See the eight steps</a></div>
-  <p class="hm-links"><span>Also here:</span><a href="#examples">Three worked examples</a><a href="#kit">Toolkit</a><a href="#guardrails">Guardrails</a><a href="#plan">Plan my use case</a></p>
+  <h1 style="margin-top:var(--sp-5);max-width:20ch;font-size:clamp(2.25rem,4.6vw,4rem)">From a problem statement to a built experience people love and trust.</h1>
+  <p class="lede">Eight steps across Frame, Shape and Realise. Each one turns what you have into what the next one needs: reframe the problem, gather evidence, choose the opportunity, explore and choose a direction, map the agent flow, design the interaction, prototype a thin slice and test it with people.</p>
+  ${chain(null,true)}
+  <div class="cluster"><a class="btn btn--primary" href="#s-${started?next.id:'intro'}">${started?'Continue: '+next.name:'Start the guide'} ${I.arrow}</a><a class="btn" href="#examples">Three worked examples</a></div>
+  <p class="hm-links"><span>Also here:</span><a href="#kit">Toolkit</a><a href="#guardrails">Guardrails</a><a href="#plan">Plan my use case</a><a href="#card">Your agent card</a></p>
   <p class="small muted" style="margin-top:var(--sp-4)">The companion to the session Designing Delightful Agentic Experiences, open to anyone.</p>
  </div></section>`;
 }
@@ -1369,9 +1395,11 @@ function deckPage(d,i){const sl=deckSlides(d),n=sl.length;i=Math.max(0,Math.min(
  <div class="wrap dk-body"><div class="dk-slide" id="dk-slide">${slideHTML(d,sl[i],i,n)}</div></div>
  <nav class="dk-nav" aria-label="Slide navigation"><div class="wrap dk-navin">${back}${deckDots(d,i,n)}${next}</div></nav>
  </section>`}
+function chain(cur,big){const mx=6;
+ return `<nav class="chn ${big?'big':''}" aria-label="The eight steps">${['frame','shape','realise'].map(p=>`<div class="chn-ph" style="--phc:var(--c-${p}-dot)"><span class="chn-pl">${PHL[p]}</span><ol>${STEPS.filter(s=>s.ph===p).map(s=>{const n=STEPS.indexOf(s)+1,on=s.id===cur,done=stepProg(s)===100;return `<li class="${on?'on':''} ${done?'done':''}"><a href="#s-${s.id}" title="${n}. ${s.name}"><span class="chn-bar" style="--h:${s.w/mx}"></span><span class="chn-n">${n}</span>${big?`<span class="chn-t"><b>${s.name}</b><small>${s.out}</small></span>`:''}</a></li>`}).join('')}</ol></div>`).join('')}</nav>`}
 function guidePage(){return `<section class="band"><div class="wrap"><span class="over">The guide</span><h1 style="margin-top:var(--sp-4)">Three moves, eight steps.</h1><p class="lede" style="margin-top:var(--sp-4)">Follow them in order, or start at the step you are stuck on. Each one takes a few minutes to read and ends with something to do.</p>
  <a class="gd-intro card card--link" href="#s-intro"><span class="over">Before you start</span><b>${INTRO.name}</b><span class="small muted">${INTRO.q}</span></a>
- <div class="gd">${['frame','shape','realise'].map(p=>`<div class="gd-ph" style="--phc:var(--c-${p}-dot)"><h2>${PHL[p]}</h2><p class="small muted">${PH[p].q}</p><ol>${STEPS.filter(s=>s.ph===p).map(s=>{const pr=stepProg(s);return `<li><a class="card card--link" href="#s-${s.id}"><span class="gd-n">${STEPS.indexOf(s)+1}</span><span><b>${s.name}</b><small>${s.q}</small></span>${pr?`<span class="badge badge--soft">${pr}%</span>`:''}</a></li>`}).join('')}</ol></div>`).join('')}</div>
+ <div style="margin-top:var(--sp-6)">${chain(null,true)}</div>
  <a class="gd-intro card card--link" href="#s-close"><span class="over">After the last step</span><b>${CLOSE.name}</b><span class="small muted">${CLOSE.q}</span></a>
  </div></section>`}
 function stepProg(s){const ms=s.moves.map(byId);const t=ms.reduce((a,m)=>a+m.fields.length,0),f=ms.reduce((a,m)=>a+filledCount(m),0);return t?Math.round(100*f/t):0}
