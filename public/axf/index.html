@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agents People Love and Trust</title>
-<meta name="description" content="A hands-on handbook to build agents people love and trust: Frame, Shape, Realise.">
+<meta name="description" content="A hands-on handbook to build agents people love and trust: Frame, Shape, Build.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,300;6..96,400&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -1108,6 +1108,33 @@ pre.code{white-space:pre-wrap;font:var(--fw-reg) 13px/1.6 var(--ff-mono);backgro
 .main .badge{white-space:normal;height:auto;min-height:22px}.main .stg-nav .btn{white-space:normal;height:auto;min-height:var(--ctl-h-sm);padding-top:8px;padding-bottom:8px;text-align:left}.st-tabs{overflow-x:auto!important;max-width:100%}
 .main .cluster>.badge{max-width:100%;min-width:0;display:inline-block;line-height:1.4;padding-top:3px;padding-bottom:3px}
 
+/* v6 */
+.lay{max-width:none!important;padding-left:0!important;grid-template-columns:300px minmax(0,1fr)!important;padding-top:0!important}
+.side{top:64px!important;max-height:calc(100vh - 64px)!important;min-height:calc(100vh - 64px);padding:var(--sp-6) var(--sp-4) var(--sp-6) var(--gutter)!important;border-right:1px solid var(--c-line);background:var(--c-surface)}
+.side a:hover{background:var(--c-sunken)}
+.side a.on{background:var(--c-sunken)!important;box-shadow:none!important;font-weight:var(--fw-semi)}
+.main{padding-top:clamp(24px,3vw,40px);max-width:1040px}
+.leave{padding:var(--sp-5) var(--sp-6);border-radius:var(--r-3);background:var(--c-surface);margin-top:var(--sp-6)}
+.leave small{font-family:var(--ff-mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--c-ink-3)}
+.leave b{display:block;font-size:var(--fs-5);font-weight:var(--fw-med);margin-top:6px;line-height:1.3}
+.leave p{color:var(--c-ink-2);font-size:var(--fs-2);margin-top:var(--sp-3)}
+.ex-card,.sp-fw a,.yw-s,.pr-sec{box-shadow:none!important}
+.ex-cases a.on{box-shadow:none!important;background:var(--c-sunken);outline:1.5px solid var(--c-ink-3);outline-offset:-1.5px}
+.hm2{min-height:calc(100svh - 64px - 64px)!important;padding-top:clamp(28px,5vw,64px)!important;padding-bottom:clamp(28px,5vw,64px)!important}
+.foot .wrap{justify-content:flex-start}
+.venn .vl{font:600 14px var(--ff);fill:var(--c-ink)}.venn .vs{font:400 10px var(--ff);letter-spacing:0;text-transform:none;fill:var(--c-ink-3)}
+@media(max-width:960px){.lay{grid-template-columns:minmax(0,1fr)!important;padding-left:var(--gutter)!important}.side{min-height:0;border-right:0;background:none;padding:var(--sp-4) 0 0!important}.main{padding-top:0}}
+
+.hm2{min-height:0!important;padding-top:clamp(24px,4vw,48px)!important;padding-bottom:clamp(24px,4vw,40px)!important}
+.foot{padding-top:var(--sp-5)!important;padding-bottom:var(--sp-5)!important}
+.lay{background:linear-gradient(to right,var(--c-surface) 300px,var(--c-line) 300px,var(--c-line) 301px,transparent 301px)}
+.side{background:none!important;border-right:0!important;min-height:0!important}
+.stg-nav .btn,.stg-nav .btn--primary{background:none!important;border:0!important;color:var(--c-ink-2)!important;padding:var(--sp-2) 0!important;min-height:0;font-weight:var(--fw-med)}
+.stg-nav .btn:hover{color:var(--c-ink)!important;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:960px){.lay{background:none}}
+
+@media(min-width:961px){.hm2 h1{font-size:clamp(2.2rem,4vw,3.4rem)}.hm2 .lede{margin-top:var(--sp-4)}.hm2-l{margin-top:var(--sp-5)!important;row-gap:var(--sp-4)!important}.hm2 .cluster{margin-top:var(--sp-5)!important}.hm2-v svg{max-height:calc(100vh - 200px);width:100%}}
+@media(min-width:961px){.hm2{padding-top:24px!important;padding-bottom:24px!important}}
 /* session deck inside the Kit */
 .sess-frame{position:relative;aspect-ratio:16/10;margin-top:var(--sp-6);border:1px solid var(--c-line);border-radius:var(--r-3);overflow:hidden;background:var(--c-bg)}
 .sess-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -1132,7 +1159,7 @@ pre.code{white-space:pre-wrap;font:var(--fw-reg) 13px/1.6 var(--ff-mono);backgro
  </div>
 </header>
 <main id="app"></main>
-<footer class="foot band-s"><div class="wrap"><span>Build agents people love and trust. Frame, Shape, Build.</span><span>Your notes stay in this browser. <a href="#card">See everything you wrote</a>.</span></div></footer>
+<footer class="foot band-s"><div class="wrap"><span>Amit Kumar Tiwari · Agentic experience design</span></div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="data.js"></script>
 <script src="handbook.js"></script>
@@ -1143,8 +1170,8 @@ pre.code{white-space:pre-wrap;font:var(--fw-reg) 13px/1.6 var(--ff-mono);backgro
 <script src="steps.js"></script>
 <script src="examples2.js"></script>
 <script src="frameworks.js"></script>
-<script src="guide3.js"></script>
 <script src="caseio.js"></script>
+<script src="guide3.js"></script>
 <script>
 {
 const D=window.AXF,{PH,MOVES:M,G,GRP,ROUTER,PAT,GLOSS,SKILLS,CASES,LEVELS,LENSES,PERIMETER,BRIEFS,TAGS,RESEARCH,AGENTIC}=D;
@@ -1223,7 +1250,7 @@ function lensFig(){const L=LENSES;return `<div class="lensfig" role="img" aria-l
 function route(){
  return `<section class="route" aria-label="Three phases, twelve chapters">${PHS.map(p=>`<div class="line ${p}"><h2><a href="#${p}">${PH[p].name}</a></h2><p>${PH[p].q}</p>
  <ol class="stops">${M.filter(m=>m.ph===p).map(m=>`<li><a href="#m-${m.id}"><span class="stop ${prog(m)===100?'done':''}" aria-hidden="true">${prog(m)===100?'':idx(m.id)+1}</span><span class="lb">${m.name}</span></a></li>`).join('')}</ol></div>`).join('')}</section>
- <div class="loop"><svg viewBox="0 0 44 20" aria-hidden="true"><path d="M40 4H10a6 6 0 0 0 0 12h14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M20 12l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Realise loops back to Frame. Real use teaches you something about the problem, so the next round starts sharper.</span></div>`;
+ <div class="loop"><svg viewBox="0 0 44 20" aria-hidden="true"><path d="M40 4H10a6 6 0 0 0 0 12h14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M20 12l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Build loops back to Frame. Real use teaches you something about the problem, so the next round starts sharper.</span></div>`;
 }
 /* ---------- plan my use case ---------- */
 const PLANQ=[['users','Can you talk to the people who will use it?',[['yes','Yes'],['no','No, not directly']]],['build','What are you building?',[['new','Something new'],['enhance','An add-on to an existing system']]],['data','What data do you have?',[['own','Shared by the customer'],['public','Public data only'],['none','None yet']]]];
@@ -1304,7 +1331,7 @@ function reframeHTML(){
   <ul class="rf-lines" id="rf-lines"></ul>
   <form class="rf-add" id="rf-add"><label class="sr" for="rf-new">Add a line from your brief</label><input class="input" id="rf-new" placeholder="Add a line from your brief, then sort it"><button class="btn" type="submit">Add</button></form>
   <div class="rf-out" id="rf-out"></div>
-  <div class="callout" style="margin-top:var(--sp-5)"><h4>The constraint test</h4><p class="small" style="margin-top:var(--sp-1)">For every fact, ask: does it change what a person sees, waits for or decides? If yes, keep it in the reframe so the design respects it. If no, it is an implementation detail: note it for Realise and keep it out of the problem.</p></div>
+  <div class="callout" style="margin-top:var(--sp-5)"><h4>The constraint test</h4><p class="small" style="margin-top:var(--sp-1)">For every fact, ask: does it change what a person sees, waits for or decides? If yes, keep it in the reframe so the design respects it. If no, it is an implementation detail: note it for Build and keep it out of the problem.</p></div>
   <div class="ws-bar"><button type="button" class="btn btn--primary" id="rf-send">Send to my worksheet ${I.arrow}</button><span class="small muted">Fills why it fails, goals, facts, propositions and assumptions. Who and the job are yours to write.</span></div>
  </div></div>`;
 }
@@ -1486,8 +1513,8 @@ function dPage(id,key){const c=CASES[id],P=D.PACK.steps,i=P.findIndex(s=>s[0]===
 
 
 /* ---------- printable template pack ---------- */
-function printPage(){return `<section class="band prt"><div class="wrap" style="max-width:900px"><span class="over">Template pack</span><h1 style="margin-top:12px">23 steps, from problem statement to a validated solution</h1><p class="lede" style="margin-top:12px">One page per step: what goes in, how to do it, what comes out, the starting prompt, and room for your notes.</p>
- ${STS.map(s=>{const c=chOf(s);return `<div class="prt-p"><span class="over">${PHL[c.ph]} · Chapter ${c.n} · ${c.name}</span><h2 style="margin-top:8px">${s.id} ${s.name}</h2><p class="small" style="margin-top:6px">${s.what}</p><p class="small" style="margin-top:10px"><b>Input:</b> ${s.input}<br><b>Output:</b> ${s.output}</p><ol class="small" style="margin-top:10px;padding-left:1.2em">${s.how.map(h=>`<li>${h}</li>`).join('')}</ol><p class="small" style="margin-top:10px"><b>Skill:</b> ${c.skill} · <b>Tools:</b> ${s.tools.join(', ')}</p><pre class="code" style="margin-top:10px;white-space:pre-wrap">${esc(s.prompt)}</pre><div class="prt-f"><b>Your notes</b><i style="height:160px"></i></div></div>`}).join('')}
+function printPage(){return `<section class="band prt"><div class="wrap" style="max-width:900px"><span class="over">Template pack</span><h1 style="margin-top:12px">${STS.length} steps, from brief to a validated solution</h1><p class="lede" style="margin-top:12px">One page per step: what goes in, how to do it, what comes out and the starting prompt.</p>
+ ${STS.map(s=>{const c=chOf(s);return `<div class="prt-p"><span class="over">${PHL[c.ph]} · Chapter ${c.n} · ${c.name}</span><h2 style="margin-top:8px">${s.id} ${s.name}</h2><p class="small" style="margin-top:6px">${s.what}</p><p class="small" style="margin-top:10px"><b>Input:</b> ${s.input}<br><b>Output:</b> ${s.output}</p><ol class="small" style="margin-top:10px;padding-left:1.2em">${s.how.map(h=>`<li>${h}</li>`).join('')}</ol><p class="small" style="margin-top:10px"><b>Skill:</b> ${c.skill} · <b>Tools:</b> ${s.tools.join(', ')}</p><pre class="code" style="margin-top:10px;white-space:pre-wrap">${esc(s.prompt)}</pre></div>`}).join('')}
  </div></section>`}
 const KT=[['tools','Decision tools'],['templates','Worksheets'],['skills','AI skills'],['patterns','Patterns'],['words','Shared words'],['system','Design system']];
 function kitPage(t){return `<section class="band" style="padding-bottom:0"><div class="wrap"><span class="over">Toolkit</span><h1 style="margin-top:var(--sp-3)">Everything you need to make it loved and trusted</h1><nav class="tabs" style="margin-top:var(--sp-7)" aria-label="Toolkit sections">${KT.map(k=>`<a href="#kit-${k[0]}" ${k[0]===t?'aria-current="page"':''}>${k[1]}</a>`).join('')}</nav></div></section><section class="band" style="padding-top:var(--sp-8)"><div class="wrap">${({tools:kitTools,templates:kitTemplates,skills:kitSkills,patterns:kitPatterns,words:kitWords,system:kitSystem})[t]()}</div></section>`}
@@ -1511,7 +1538,7 @@ function kitSystem(){
  <div class="g2" style="margin-top:var(--sp-5);align-items:start">
   <div class="card card--pad stack"><h4>Buttons</h4><div class="cluster"><button class="btn btn--primary" type="button">Primary ${I.arrow}</button><button class="btn" type="button">Secondary</button><button class="btn btn--ghost" type="button">Ghost</button><button class="btn btn--sm" type="button">Small</button></div>
    <h4>Segmented control</h4><span class="seg"><button type="button" aria-pressed="true">Essentials</button><button type="button" aria-pressed="false">Deep</button></span>
-   <h4>Badges and markers</h4><div class="cluster"><span class="badge badge--frame">Frame</span><span class="badge badge--shape">Shape</span><span class="badge badge--realise">Realise</span><span class="badge badge--soft">Soft</span><span class="ai">AI output</span><span class="prop">proposal</span></div>
+   <h4>Badges and markers</h4><div class="cluster"><span class="badge badge--frame">Frame</span><span class="badge badge--shape">Shape</span><span class="badge badge--realise">Build</span><span class="badge badge--soft">Soft</span><span class="ai">AI output</span><span class="prop">proposal</span></div>
    <h4>Progress</h4><div class="cluster"><span class="ring" style="--p:35;--accent:var(--c-frame);--ring-bg:var(--c-surface)"></span><span class="ring done" style="--accent:var(--c-realise);--ring-bg:var(--c-surface)"></span><div class="meter" style="flex:1;min-width:120px"><i style="width:62%"></i></div></div></div>
   <div class="card card--pad stack"><h4>Field</h4><div class="field"><label for="ds-f">Who struggles</label><span class="hint">One role, as specific as you can.</span><textarea class="area" id="ds-f" rows="2">Maintenance coordinator</textarea></div>
    <h4>Check item</h4><label class="check" style="--accent:var(--c-frame)"><input type="checkbox" checked><span>Sort the brief before anything else</span></label>
@@ -1560,6 +1587,7 @@ const FIG={
  hmw:()=>`<div class="fx-sent big"><p><span class="fx-k">How might we</span> help maintenance coordinators act on the riskiest tree defects first, with evidence crews and finance can trust?</p></div><div class="cluster" style="margin-top:var(--sp-4)">${['Privacy-safe images only','Fleet routes only','Existing systems','A person reviews flagged defects'].map(x=>chip(x)).join('')}</div><p class="fx-cap">The facts that shape the experience stay visible.</p>`,
  rq:()=>`<ol class="fx-list">${['What triggers work today, and how long does it wait?','Where do crews lose time: travel, missing details or verification?','Which defects would a coordinator act on without checking?'].map(x=>`<li>${x}</li>`).join('')}</ol>`,
  evmap:()=>`<div class="fx-three">${[['Known','Has a source',['Requests wait a median 84 days (public data)','One in five is a duplicate (public data)'],'on'],['Believed','A hunch to test',['Coordinators trust camera evidence','Crews would accept AI-prepared jobs'],''],['Unknown','A gap to close',['The council\'s own wait times','How finance decides on evidence'],'dim']].map(c=>`<div class="${c[3]}"><b>${c[0]}</b><small>${c[1]}</small><ul>${c[2].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`,
+ pj:()=>`<div class="fx-steps">${[['Foundational data','Everything, in one AI project'],['Personas by role','Goals, pains, decisions'],['Journeys, visualised','Stages, pains, key moments'],['Confirmed','By someone who does the work']].map((r,i)=>`<div class="${i===3?'on':''}"><b>${i+1}</b><span>${r[0]}</span><small class="muted">${r[1]}</small></div>`).join('')}</div>`,
  lab:()=>`<div class="fx-steps">${RESEARCH.map((r,i)=>`<div><b>${i+1}</b><span>${r.name}</span></div>`).join('')}</div><p class="fx-cap">Each step labels its output: real, public, synthetic or confirmed.</p>`,
  synth:()=>`<div class="fx-two"><div><span class="over">Good for</span><div class="fx-col">${['Preparing interviews','Walking a prototype','Finding forgotten questions'].map(x=>chip(x,'on')).join('')}</div></div><div><span class="over">Not for</span><div class="fx-col">${['Proving demand','Setting targets','Replacing the people affected'].map(x=>chip(x,'dim')).join('')}</div></div></div>`,
  gaps:()=>`<ul class="fx-checks">${['Do coordinators trust camera evidence enough to skip a site visit?','Which defects would crews refuse to work from a photo?','What finance needs to approve an invoice'].map(x=>`<li><span class="fx-box"></span>${x}<small>Needs a real person</small></li>`).join('')}</ul>`,
@@ -1620,10 +1648,10 @@ function home(){const next=STS.find(s=>!stepDone(s))||STS[0];const started=STS.s
  return `<section class="hm"><div class="wrap">
   <span class="over">Agentic Experience Handbook</span>
   <h1 style="margin-top:var(--sp-5);max-width:20ch;font-size:clamp(2.25rem,4.6vw,4rem)">From a problem statement to a built experience people love and trust.</h1>
-  <p class="lede">Six chapters across Frame, Shape and Realise. Each one ends in an outcome the next one builds on. Every step has its own page: what it is, what goes in, how to do it, what comes out, and the prompt, skill and tools that do most of the work with you.</p>
+  <p class="lede">Six chapters across Frame, Shape and Build. Each one ends in an outcome the next one builds on. Every step has its own page: what it is, what goes in, how to do it, what comes out, and the prompt, skill and tools that do most of the work with you.</p>
   ${chain(null,true)}
   <div class="ld-act"><div class="cluster" style="margin:0"><a class="btn btn--primary" href="#p-${started?next.id:'1.1'}">${started?`Continue: ${next.id} ${next.name}`:'Start with step 1.1'} ${I.arrow}</a><a class="btn" href="#guide">All 23 steps</a></div><div class="ld-ex"><span class="small muted">Worked example</span><span class="seg" role="group" aria-label="Example">${EXL.map(e=>`<button type="button" data-ex="${e[0]}" aria-pressed="${exCase===e[0]}">${e[1]}</button>`).join('')}</span></div></div>
-  <p class="small muted" style="margin-top:var(--sp-6)">The companion to the session Designing Delightful Agentic Experiences, open to anyone. Your notes stay in this browser; <a href="#card">see everything you wrote</a>.</p>
+  <p class="small muted" style="margin-top:var(--sp-6)">The companion to the session Designing Delightful Agentic Experiences, open to anyone.</p>
  </div></section>`}
 function bindHome(){app.querySelectorAll('[data-ex]').forEach(b=>b.addEventListener('click',()=>{exCase=b.dataset.ex;LS.set('ex',exCase);render(false)}))}
 function guidePage(){return `<section class="band"><div class="wrap"><span class="over">The guide</span><h1 style="margin-top:var(--sp-4)">Six chapters, 23 steps.</h1><p class="lede" style="margin-top:var(--sp-4)">Frame and Shape often run in parallel. Start at the step you need.</p>
@@ -1633,7 +1661,7 @@ function chapterPage(c){const ss=STS.filter(s=>s.ch===c.n);
  <span class="over"><span class="stg-ph">${PHL[c.ph]}</span> · Chapter ${c.n} of ${CHS.length}</span>
  <h1>${c.name}</h1><p class="lede">${c.sum}</p>
  <div class="cp-out"><div><small>Outcome</small><b>${c.outcome}</b></div><div><small>Deliverables</small><span class="cluster">${c.del.map(d=>`<span class="badge badge--soft">${d}</span>`).join('')}</span></div><div><small>AI skill</small><span class="mono">${c.skill}</span> <a class="small" href="#refs-skills">Get it</a></div></div>
- <ol class="cp-steps">${ss.map(s=>`<li><a class="card card--link" href="#p-${s.id}"><span class="cp-id">${s.id}</span><span class="cp-b"><b>${s.name}</b><small>${s.what.split('. ')[0]}.</small><span class="cp-io"><i>In</i> ${s.input}<i>Out</i> ${s.output}</span></span>${stepDone(s)?`<span class="badge badge--soft">Notes</span>`:''}</a></li>`).join('')}</ol>
+ <ol class="cp-steps">${ss.map(s=>`<li><a class="card card--link" href="#p-${s.id}"><span class="cp-id">${s.id}</span><span class="cp-b"><b>${s.name}</b><small>${s.what.split('. ')[0]}.</small><span class="cp-io"><i>In</i> ${s.input}<i>Out</i> ${s.output}</span></span></a></li>`).join('')}</ol>
  <div class="stg-nav">${c.n>1?`<a class="btn" href="#c-${CHS[c.n-2].id}">${I.back||'←'} ${CHS[c.n-2].name}</a>`:`<a class="btn" href="#home">The big picture</a>`}<a class="btn btn--primary" href="#p-${ss[0].id}">Start with ${ss[0].id} ${I.arrow}</a></div>
  </div></section>`}
 /* examples inside a step */
@@ -1644,6 +1672,8 @@ function designStory(id,i){const S=D.SOL[id],st=S.steps[i],sr=D.STORIES[id][i];
 function exStep(s,id){const S=D.SOL[id],C=D.CH[id],k=s.ex.kind;
  if(s.ex.key)return dContent(id,s.ex.key)+`<div class="cluster" style="margin-top:var(--sp-5)"><a class="btn btn--sm btn--ghost" href="#d-${id}-${s.ex.key}">Open it as a full deliverable ${I.arrow}</a></div>`;
  switch(k){
+ case'reframe1':return dContent(id,'frame')+`<h3 class="h3" style="margin-top:var(--sp-6)">Nuances of the problem</h3><ul class="ex-list">${G3.NUANCE[id].map(x=>`<li>${x}</li>`).join('')}</ul>`;
+ case'scen':return `<ol class="ex-ch">${C.map((c,i)=>`<li><span class="ex-n">${i+1}</span><div><b>${c[0]}</b><small>${c[1]}</small><p>${c[2]}</p></div></li>`).join('')}</ol>`+disc('Priorities and scope',true,dContent(id,'approach'));
  case'people':return `<ul class="ex-list">${(CASES[id].e.people||[]).map(x=>`<li>${x.replace(/^~ /,'')}${x.startsWith('~ ')?' '+tg('proposal'):''}</li>`).join('')}</ul>`;
  case'nuance':return `<div class="ex-card"><span class="over">First reframe</span>${reframeLine(id)}</div><h3 class="h3">Nuances of the problem</h3><ul class="ex-list">${G3.NUANCE[id].map(x=>`<li>${x}</li>`).join('')}</ul>`;
  case'journey':return `<p class="small muted">Current-state journey, from the brief and the evidence ${tg('synthetic')}</p><div class="jr">${G3.JOURNEY[id].map((j,i)=>`<div class="jr-s"><span class="jr-n">${i+1}</span><b>${j[0]}</b><p>${j[1]}</p><div class="jr-p"><small>Pain point</small>${j[2]} ${tg(j[3])}</div></div>`).join('')}</div>`+disc('The personas behind it',false,dContent(id,'personas'));
@@ -1666,12 +1696,12 @@ function stepPage(s){const c=chOf(s),i=STS.indexOf(s),prev=STS[i-1],next=STS[i+1
  <div class="sp-sec"><h2 class="h3">Do it with AI</h2>
   <div class="sp-ai"><div class="sp-split"><div class="sb"><span class="x" style="width:${ap}%"></span><span class="y" style="width:${100-ap}%"></span></div><div class="sp-sl"><span><b class="ai-c">AI ${ap}%</b> ${aid}</span><span><b class="hu-c">You ${100-ap}%</b> ${hum} <span class="badge badge--soft">${mom}</span></span></div></div>
   <div class="sp-meta"><span><small>Skill</small><a class="mono" href="#refs-skills">${c.skill}</a></span><span><small>Tool stack</small>${s.tools.join(' · ')}</span></div></div>
-  <div class="sp-prompt"><div class="between"><small class="over">Starting prompt</small><button type="button" class="btn btn--sm" id="sp-copy">${I.copy} Copy</button></div><pre class="code">${esc(s.prompt)}</pre>${fb('spfall')}</div>
+  <div class="sp-prompt"><p class="over">Starting prompt</p><pre class="code">${esc(s.prompt)}</pre><p class="small" style="margin-top:var(--sp-4)">Paste it into ${s.tools[0]} with your files attached${/Claude Code|Codex/.test(s.tools.join())?', or into Claude Code or Codex when it touches code or data':''}. Work the result into the FigJam template, where your team can review it.</p><div class="cluster" style="margin-top:var(--sp-4)"><button type="button" class="btn btn--primary btn--sm" id="sp-copy">${I.copy} Copy prompt</button>${FIGJAM?`<a class="btn btn--sm" href="${esc(FIGJAM)}" target="_blank" rel="noopener">Open the FigJam template</a>`:''}</div>${fb('spfall')}</div>
   ${s.tool?disc('Try the tool',depth>1,toolHTML(s.tool)):''}
  </div>
- <div class="sp-sec"><div class="between"><h2 class="h3">Your notes</h2><span class="small muted" id="ws-saved">Saves in this browser</span></div><textarea class="area" id="sp-note" rows="5" aria-label="Your notes for ${s.name}" placeholder="${esc(s.output)}">${esc(note(s.id))}</textarea></div>
+ 
  <div class="sp-sec ex"><div class="ex-top"><div><h2 class="h3">See it done</h2><p class="small muted" style="margin-top:4px">${s.output}, in a worked example.</p></div><span class="seg" role="group" aria-label="Example">${EXL.map(e=>`<button type="button" data-ex="${e[0]}" aria-pressed="${exCase===e[0]}">${e[1]}</button>`).join('')}</span></div><div class="ex-b">${exStep(s,exCase)}</div></div>
- <div class="stg-nav">${prev?`<a class="btn" href="#p-${prev.id}">${I.back||'←'} ${prev.id} ${prev.name}</a>`:`<a class="btn" href="#c-${c.id}">Chapter ${c.n}</a>`}${next?`<a class="btn btn--primary" href="#p-${next.id}">${next.ch!==s.ch?`Chapter ${next.ch}: `:''}${next.id} ${next.name} ${I.arrow}</a>`:`<a class="btn btn--primary" href="#card">See everything you wrote ${I.arrow}</a>`}</div>
+ <div class="stg-nav">${prev?`<a class="btn" href="#p-${prev.id}">${I.back||'←'} ${prev.id} ${prev.name}</a>`:`<a class="btn" href="#c-${c.id}">Chapter ${c.n}</a>`}${next?`<a class="btn btn--primary" href="#p-${next.id}">${next.ch!==s.ch?`Chapter ${next.ch}: `:''}${next.id} ${next.name} ${I.arrow}</a>`:`<a class="btn btn--primary" href="#practice">Back to Practice</a>`}</div>
  </div></section>`}
 function bindStep(s){
  const ta=document.getElementById('sp-note');ta.addEventListener('input',()=>{work['p-'+s.id]=ta.value;LS.set('work',work);const sv=document.getElementById('ws-saved');sv.textContent='Saved';clearTimeout(sv._t);sv._t=setTimeout(()=>sv.textContent='Saves in this browser',1200)});
@@ -1695,7 +1725,7 @@ function notesPage(){return `<section class="band"><div class="wrap" style="max-
 function bindNotes(){document.getElementById('copy-all').addEventListener('click',()=>copyText(CHS.map(c=>`# ${c.n}. ${c.name}\n`+STS.filter(s=>s.ch===c.n).map(s=>`## ${s.id} ${s.name}\n${note(s.id).trim()||'(not yet)'}`).join('\n\n')).join('\n\n'),'allfall'));const cw=document.getElementById('clear-all');let armed=false;cw.addEventListener('click',()=>{if(!armed){armed=true;cw.textContent='Click again to clear everything';setTimeout(()=>{armed=false;if(document.body.contains(cw))cw.textContent='Start over'},3500);return}STS.forEach(s=>delete work['p-'+s.id]);LS.set('work',work);render(false)})}
 const RT=[['frameworks','Frameworks'],['tools','Tools'],['prompts','Prompts'],['skills','AI skills'],['templates','Templates'],['patterns','Patterns'],['guardrails','Guardrails'],['words','Shared words'],['data','Data'],['system','Design system']];
 function refPrompts(){return CHS.map(c=>`<h3 class="h3" style="margin-top:var(--sp-7)">${c.n}. ${c.name}</h3>`+STS.filter(s=>s.ch===c.n).map(s=>disc(`${s.id} ${s.name}`,false,`<pre class="code">${esc(s.prompt)}</pre><div class="cluster" style="margin-top:var(--sp-3)"><button type="button" class="btn btn--sm" data-cp="${s.id}">${I.copy} Copy</button><a class="btn btn--sm btn--ghost" href="#p-${s.id}">Open the step</a></div>`)).join('')).join('')+fb('rpfall')}
-function refTemplates(){return `<div class="card figjam"><div><h3>The template pack</h3><p class="small muted" style="margin-top:var(--sp-1)">Every step on one page: input, how, output, prompt, and room for your notes.</p></div><div class="cluster"><a class="btn btn--primary" href="AXF-template-pack.pdf" download>PDF</a><a class="btn" href="#print">View online</a></div></div><h3 class="h3" style="margin-top:var(--sp-7)">Data template, for step 2.1</h3><div style="margin-top:var(--sp-3)">${D.PACK.helpers.t(['Bucket','Collect'],G3.DATA_TEMPLATE)}</div>`}
+function refTemplates(){return `<div class="card figjam"><div><h3>The template pack</h3><p class="small muted" style="margin-top:var(--sp-1)">Every step on one page: input, how, output and prompt.</p></div><div class="cluster"><a class="btn btn--primary" href="AXF-template-pack.pdf" download>PDF</a><a class="btn" href="#print">View online</a></div></div><h3 class="h3" style="margin-top:var(--sp-7)">Data template, for step 2.1</h3><div style="margin-top:var(--sp-3)">${D.PACK.helpers.t(['Bucket','Collect'],G3.DATA_TEMPLATE)}</div>`}
 function refData(){return `<p class="lede" style="margin-top:0">The datasets behind the worked examples: public data, and synthetic data calibrated to it.</p>${['urban','collections','rca'].map(id=>{const pk=D.PACK[id];return `<h3 class="h3" style="margin-top:var(--sp-7)">${CASES[id].short||CASES[id].title}</h3><div style="margin-top:var(--sp-3)">${(pk.data||[]).map(x=>D.PACK.helpers.file(x.name,x.file,x.rows)).join('')}</div>`}).join('')}`}
 function refsPage(t){return `<section class="band" style="padding-bottom:0"><div class="wrap"><span class="over">References</span><h1 style="margin-top:var(--sp-3)">Everything the steps use, in one place.</h1><nav class="tabs" style="margin-top:var(--sp-7)" aria-label="References">${RT.map(k=>`<a href="#refs-${k[0]}" ${k[0]===t?'aria-current="page"':''}>${k[1]}</a>`).join('')}</nav></div></section>${t==='guardrails'?guardPage():`<section class="band" style="padding-top:var(--sp-8)"><div class="wrap">${({frameworks:refFrameworks,tools:kitTools,prompts:refPrompts,skills:kitSkills,templates:refTemplates,patterns:()=>`<p class="lede" style="margin-top:0">${D.FW.patterns.sub}.</p><div class="cluster" style="margin-top:var(--sp-4)"><a class="btn btn--primary" href="#fw-patterns">Open the full pattern guide ${I.arrow}</a></div><div class="fw-pats" style="margin-top:var(--sp-6)">${D.FW.patterns.list.map(p=>`<div><span class="ex-n">${p[0]}</span><b>${p[1]}</b><p>${p[2]}</p><div class="fw-ex"><small>Example</small>${p[4]}</div></div>`).join('')}</div>`,words:kitWords,data:refData,system:kitSystem})[t]()}</div></section>`}`}
 function bindRefs(t){if(t==='guardrails'){bindGuard();return}bindKit();app.querySelectorAll('[data-cp]').forEach(b=>b.addEventListener('click',()=>copyText(stepById(b.dataset.cp).prompt,'rpfall')))}
@@ -1706,21 +1736,20 @@ const SECS=['frame','shape','realise'];
 const SECQ={frame:'Understand the problem and the people, and arrive at the problem worth solving.',shape:'Scope the agent and design how people and the agent work together.',realise:'Build the prototype on the real foundation and prove it with people.'};
 function side(inner,label){return `<aside class="side" aria-label="${label}"><details class="side-d" ${innerWidth>960?'open':''}><summary>${label}</summary><nav>${inner}</nav></details></aside>`}
 function layout(sideHtml,main){return `<div class="wrap lay">${sideHtml}<div class="main">${main}</div></div>`}
-function practiceSide(cur){return side(`<a class="sn-top ${cur==='practice'?'on':''}" href="#practice">Practice overview</a>`+SECS.map(p=>`<div class="sn-sec" style="--phc:var(--c-${p}-dot)"><a class="sn-sh ${cur==='sec-'+p?'on':''}" href="#practice-${p}">${PHL[p]}</a><ul>${CHS.filter(c=>c.ph===p).map(c=>{const open=cur==='c-'+c.id||STS.some(s=>s.ch===c.n&&cur==='p-'+s.id);return `<li><a class="sn-ch ${cur==='c-'+c.id?'on':''}" href="#c-${c.id}"><span>${c.n}</span>${c.name}</a>${open?`<ul>${STS.filter(s=>s.ch===c.n).map(s=>`<li><a class="sn-st ${cur==='p-'+s.id?'on':''} ${stepDone(s)?'done':''}" href="#p-${s.id}"><span>${s.id}</span>${s.name}</a></li>`).join('')}</ul>`:''}</li>`}).join('')}</ul></div>`).join(''),'Practice')}
+function practiceSide(cur){return side(`<a class="sn-top ${cur==='practice'?'on':''}" href="#practice">Practice overview</a>`+SECS.map(p=>`<div class="sn-sec" style="--phc:var(--c-${p}-dot)"><a class="sn-sh ${cur==='sec-'+p?'on':''}" href="#practice-${p}">${PHL[p]}</a><ul>${CHS.filter(c=>c.ph===p).map(c=>{const open=cur==='c-'+c.id||STS.some(s=>s.ch===c.n&&cur==='p-'+s.id);const one=STS.filter(s=>s.ch===c.n);if(one.length===1)return `<li><a class="sn-ch ${cur==='c-'+c.id||cur==='p-'+one[0].id?'on':''}" href="#p-${one[0].id}"><span>${c.n}</span>${c.name}</a></li>`;return `<li><a class="sn-ch ${cur==='c-'+c.id?'on':''}" href="#c-${c.id}"><span>${c.n}</span>${c.name}</a>${open?`<ul>${STS.filter(s=>s.ch===c.n).map(s=>`<li><a class="sn-st ${cur==='p-'+s.id?'on':''}" href="#p-${s.id}"><span>${s.id}</span>${s.name}</a></li>`).join('')}</ul>`:''}</li>`}).join('')}</ul></div>`).join(''),'Practice')}
 /* home: what good agentic design is */
-function venn(){const L=D.LENSES,pos=[[150,150],[250,150],[150,250],[250,250]],col=['var(--c-frame-dot)','var(--c-shape-dot)','var(--c-realise-dot)','#E8B04B'],lab=[[70,78,'start'],[330,78,'end'],[70,334,'start'],[330,334,'end']],words=['Works','Worth it','Usable','Wanted'];
- return `<svg class="venn" viewBox="0 0 400 400" role="img" aria-label="Four overlapping circles: works, worth it, usable and wanted. Where all four overlap: loved and trusted, inside a great enterprise experience."><rect x="6" y="6" width="388" height="388" rx="28" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="4 6"/>${pos.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="112" fill="${col[i]}" fill-opacity=".16" stroke="${col[i]}" stroke-width="1.5"/>`).join('')}${lab.map((l,i)=>`<text x="${l[0]}" y="${l[1]}" text-anchor="${l[2]}" class="vl">${words[i]}</text><text x="${l[0]}" y="${l[1]+16}" text-anchor="${l[2]}" class="vs">${L[i].name}</text>`).join('')}<circle cx="200" cy="200" r="34" fill="var(--c-signal)"/><text x="200" y="196" text-anchor="middle" class="vc">Loved</text><text x="200" y="211" text-anchor="middle" class="vc">and trusted</text><text x="200" y="386" text-anchor="middle" class="vs">Inside a great enterprise experience</text></svg>`}
-function home(){const L=D.LENSES,words=['Works','Worth it','Usable','Wanted'];
- return `<section class="hm2"><div class="wrap"><div class="hm2-g"><div><span class="over">Agentic Experience Handbook</span><h1>Good agentic design: agents people love and trust.</h1><p class="lede">An agent earns love when it is easy and worth using, and trust when it works and keeps people in control. All four, together, inside a great enterprise experience.</p>
- <dl class="hm2-l">${L.map((l,i)=>`<div><dt>${words[i]}<small>${l.name}</small></dt><dd>${l.d}</dd></div>`).join('')}</dl>
- <div class="cluster" style="margin-top:var(--sp-7)"><a class="btn btn--primary" href="#practice">Start practising ${I.arrow}</a><a class="btn" href="#kit">Open the Experience Kit</a></div>
- <p class="small muted" style="margin-top:var(--sp-5)">The companion to the session Designing Delightful Agentic Experiences, open to anyone.</p></div><figure class="hm2-v">${venn()}</figure></div></div></section>`}
+function venn(){const L=D.LENSES,pos=[[150,150],[250,150],[150,250],[250,250]],lab=[[106,112],[294,112],[106,300],[294,300]],nm=['Functionality','Viability','Usability','Desirability'];
+ return `<svg class="venn" viewBox="0 0 400 400" role="img" aria-label="Four overlapping circles: functionality, viability, usability and desirability. Where all four overlap: good design, inside a great enterprise experience."><rect x="6" y="6" width="388" height="388" rx="28" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-dasharray="4 6"/>${pos.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="112" fill="currentColor" fill-opacity=".045" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/>`).join('')}${lab.map((l,i)=>`<text x="${l[0]}" y="${l[1]}" text-anchor="middle" class="vl">${nm[i]}</text><text x="${l[0]}" y="${l[1]+16}" text-anchor="middle" class="vs">${L[i].ask}</text>`).join('')}<circle cx="200" cy="200" r="36" fill="var(--c-signal)"/><text x="200" y="197" text-anchor="middle" class="vc">Good</text><text x="200" y="212" text-anchor="middle" class="vc">design</text><text x="200" y="382" text-anchor="middle" class="vs">Inside a great enterprise experience</text></svg>`}
+function home(){const L=D.LENSES,nm=['Functionality','Viability','Usability','Desirability'];
+ return `<section class="hm2"><div class="wrap"><div class="hm2-g"><div><span class="over">Agentic Experience Handbook · Companion to the session</span><h1>Good agentic design: agents people love and trust.</h1><p class="lede">People love an agent that is easy and worth using, and trust one that works and keeps them in control. Good design is where all four meet, inside a great enterprise experience.</p>
+ <dl class="hm2-l">${L.map((l,i)=>`<div><dt>${nm[i]}<small>${l.ask}</small></dt><dd>${l.d}</dd></div>`).join('')}</dl>
+ <div class="cluster" style="margin-top:var(--sp-7)"><a class="btn btn--primary" href="#practice">Start practising ${I.arrow}</a><a class="btn" href="#kit">Open the Experience Kit</a></div></div><figure class="hm2-v">${venn()}</figure></div></div></section>`}
 /* practice overview, sections, chapters */
 function practicePage(){return layout(practiceSide('practice'),`<span class="over">Practice</span><h1 class="pg-h">From a problem statement to a validated solution.</h1><p class="lede">Three sections, six chapters, 23 steps. Frame and Shape often run in parallel; start at the step you need.</p><div class="pr-secs">${SECS.map(p=>`<a class="card card--link pr-sec" href="#practice-${p}" style="--phc:var(--c-${p}-dot)"><span class="over">${PHL[p]}</span><b>${SECQ[p]}</b><small>${CHS.filter(c=>c.ph===p).map(c=>c.name).join(' · ')}</small></a>`).join('')}</div>`)}
 function sectionPage(p){const cs=CHS.filter(c=>c.ph===p);return layout(practiceSide('sec-'+p),`<div style="--phc:var(--c-${p}-dot)"><span class="over stg-ph">Practice · Section</span><h1 class="pg-h">${PHL[p]}</h1><p class="lede">${SECQ[p]}</p><ol class="cp-steps">${cs.map(c=>`<li><a class="card card--link" href="#c-${c.id}"><span class="cp-id">${c.n}</span><span class="cp-b"><b>${c.name}</b><small>${c.sum}</small><span class="cp-io"><i>Outcome</i> ${c.outcome}</span></span></a></li>`).join('')}</ol></div>`)}
 function chapterPage(c){const ss=STS.filter(s=>s.ch===c.n);
  return layout(practiceSide('c-'+c.id),`<div style="--phc:var(--c-${c.ph}-dot)"><span class="over"><span class="stg-ph">${PHL[c.ph]}</span> · Chapter ${c.n} of ${CHS.length}</span><h1 class="pg-h">${c.name}</h1><p class="lede">${c.sum}</p>
- <div class="cp-out"><div><small>Outcome</small><b>${c.outcome}</b></div><div><small>Deliverables</small><span class="cluster">${c.del.map(d=>`<span class="badge badge--soft">${d}</span>`).join('')}</span></div><div><small>AI skill</small><a class="mono" href="#kit-skills">${c.skill}</a></div></div>
+ <div class="leave"><small>You leave with</small><b>${c.outcome}</b><p>Made of: ${c.del.join(', ')}. AI skill for this chapter: <a class="mono" href="#kit-skills">${c.skill}</a>.</p></div>
  <ol class="cp-steps">${ss.map(s=>`<li><a class="card card--link" href="#p-${s.id}"><span class="cp-id">${s.id}</span><span class="cp-b"><b>${s.name}</b><small>${s.what.split('. ')[0]}.</small><span class="cp-io"><i>In</i> ${s.input}<i>Out</i> ${s.output}</span></span></a></li>`).join('')}</ol></div>`)}
 /* step page: consistent tabs */
 const FWL={taxonomy:'#kit-taxonomy/agents',narrative:'#kit-templates/narrative',quality:'#kit-templates/quality',patterns:'#kit-patterns'};
@@ -1728,15 +1757,14 @@ const STABS=[['intro','Intro'],['how','How to do it'],['kit','Practice kit']];
 function stepPage(s,tab){const c=chOf(s),i=STS.indexOf(s),prev=STS[i-1],next=STS[i+1];
  const body=tab==='how'?stepHow(s):tab==='kit'?stepKit(s):stepIntro(s);
  return layout(practiceSide('p-'+s.id),`<div class="sp" style="--phc:var(--c-${c.ph}-dot)"><a class="over sp-crumb" href="#c-${c.id}"><span class="stg-ph">${PHL[c.ph]}</span> · Chapter ${c.n} · ${c.name}</a><h1 class="pg-h"><span class="sp-id">${s.id}</span> ${s.name}</h1>
- <nav class="tabs st-tabs" aria-label="${s.name}">${STABS.map(t=>`<a href="#p-${s.id}${t[0]==='intro'?'':'/'+t[0]}" ${t[0]===tab?'aria-current="page"':''}>${t[1]}</a>`).join('')}<a class="tab-ex" href="#x-${s.id}">Example ${I.arrow}</a></nav>
+ <nav class="tabs st-tabs" aria-label="${s.name}">${STABS.map(t=>`<a href="#p-${s.id}${t[0]==='intro'?'':'/'+t[0]}" ${t[0]===tab?'aria-current="page"':''}>${t[1]}</a>`).join('')}<a href="#x-${s.id}">Example</a></nav>
  <div class="st-body">${body}</div>
- <div class="stg-nav">${prev?`<a class="btn" href="#p-${prev.id}">${I.back||'←'} ${prev.id} ${prev.name}</a>`:`<a class="btn" href="#c-${c.id}">Chapter ${c.n}</a>`}${next?`<a class="btn btn--primary" href="#p-${next.id}">${next.id} ${next.name} ${I.arrow}</a>`:`<a class="btn btn--primary" href="#card">See everything you wrote ${I.arrow}</a>`}</div></div>`)}
-function stepIntro(s){return `<p class="lede">${s.what}</p><div class="stg-io"><span class="stg-from"><small>Input</small>${s.input}</span>${arrow}<span class="stg-to"><small>Output</small>${s.output}</span></div><figure class="dk-fig" style="margin-top:var(--sp-7)" aria-hidden="true">${FIG[s.fig]?FIG[s.fig]():''}</figure><div class="cluster" style="margin-top:var(--sp-5)"><span class="xs muted">Frameworks</span>${s.fw.map(f=>`<span class="badge badge--soft">${f}</span>`).join('')}</div><div class="cluster" style="margin-top:var(--sp-6)"><a class="btn btn--primary" href="#p-${s.id}/how">How to do it ${I.arrow}</a><a class="btn" href="#x-${s.id}">See an example</a></div>`}
-function stepHow(s){return `<ol class="num">${s.how.map(h=>`<li><span>${h}</span></li>`).join('')}</ol>${s.template?`<h3 class="h3" style="margin-top:var(--sp-7)">Data template</h3><div style="margin-top:var(--sp-3)">${D.PACK.helpers.t(['Bucket','Collect'],G3.DATA_TEMPLATE)}</div>`:''}
- <div class="sp-sec"><div class="between"><h2 class="h3">Your notes</h2><span class="small muted" id="ws-saved">Saves in this browser</span></div><textarea class="area" id="sp-note" rows="5" aria-label="Your notes for ${s.name}" placeholder="${esc(s.output)}">${esc(note(s.id))}</textarea></div>`}
+ <div class="stg-nav">${prev?`<a class="btn" href="#p-${prev.id}">${I.back||'←'} ${prev.id} ${prev.name}</a>`:`<a class="btn" href="#c-${c.id}">Chapter ${c.n}</a>`}${next?`<a class="btn btn--primary" href="#p-${next.id}">${next.id} ${next.name} ${I.arrow}</a>`:`<a class="btn btn--primary" href="#practice">Back to Practice</a>`}</div></div>`)}
+function stepIntro(s){return `<p class="lede">${s.what}</p><div class="leave" style="margin-top:var(--sp-6)"><small>You leave with</small><b>${s.output}</b></div><figure class="dk-fig" style="margin-top:var(--sp-6)" aria-hidden="true">${FIG[s.fig]?FIG[s.fig]():''}</figure><p class="small muted" style="margin-top:var(--sp-5)">Frameworks: ${s.fw.join(', ')}</p>`}
+function stepHow(s){return `<ol class="num">${s.how.map(h=>`<li><span>${h}</span></li>`).join('')}</ol>${s.template?`<h3 class="h3" style="margin-top:var(--sp-7)">Data template</h3><div style="margin-top:var(--sp-3)">${D.PACK.helpers.t(['Bucket','Collect'],G3.DATA_TEMPLATE)}</div>`:''}`}
 function stepKit(s){const c=chOf(s),[ap,aid,hum,mom]=s.ai;
  return `<div class="sp-ai" style="margin-top:0"><div class="sp-split"><p class="over" style="margin-bottom:var(--sp-3)">Who does what</p><div class="sb"><span class="x" style="width:${ap}%"></span><span class="y" style="width:${100-ap}%"></span></div><div class="sp-sl"><span><b class="ai-c">AI ${ap}%</b> ${aid}</span><span><b class="hu-c">You ${100-ap}%</b> ${hum} <span class="badge badge--soft">${mom}</span></span></div></div><div class="sp-meta"><span><small>AI skill</small><a class="mono" href="#kit-skills">${c.skill}</a></span><span><small>Tool stack</small>${s.tools.join(' · ')}</span></div></div>
- <div class="sp-prompt"><div class="between"><small class="over">Starting prompt</small><button type="button" class="btn btn--sm" id="sp-copy">${I.copy} Copy</button></div><pre class="code">${esc(s.prompt)}</pre>${fb('spfall')}</div>
+ <div class="sp-prompt"><p class="over">Starting prompt</p><pre class="code">${esc(s.prompt)}</pre><p class="small" style="margin-top:var(--sp-4)">Paste it into ${s.tools[0]} with your files attached${/Claude Code|Codex/.test(s.tools.join())?', or into Claude Code or Codex when it touches code or data':''}. Work the result into the FigJam template, where your team can review it.</p><div class="cluster" style="margin-top:var(--sp-4)"><button type="button" class="btn btn--primary btn--sm" id="sp-copy">${I.copy} Copy prompt</button>${FIGJAM?`<a class="btn btn--sm" href="${esc(FIGJAM)}" target="_blank" rel="noopener">Open the FigJam template</a>`:''}</div>${fb('spfall')}</div>
  ${(s.fwr||[]).length?`<p class="over" style="margin-top:var(--sp-7)">Use with</p><div class="sp-fw">${s.fwr.map(k=>`<a class="card card--link" href="${FWL[k]}"><small>Experience Kit</small><b>${D.FW[k].name}</b><span>${D.FW[k].use}</span></a>`).join('')}</div>`:''}
  ${s.tool?`<div style="margin-top:var(--sp-7)">${disc('Try the tool',false,toolHTML(s.tool))}</div>`:''}`}
 function bindStep(s){
@@ -1786,7 +1814,7 @@ function render(anim){
  else if(h.startsWith('practice-')&&PHL[h.slice(9)]){html=sectionPage(h.slice(9))}
  else if(h==='kit'){html=kitHome();nk='kit'}
  else if(km&&KIT.find(k=>k[0]===km[1])){html=kitView(km[1],km[2]);bind=()=>bindKitView(km[1]);nk='kit'}
- else if(h==='card'){html=notesPage();bind=bindNotes}
+ else if(h==='card'){location.replace('#practice');return}
  else if(h==='examples'){html=examplesPage()}
  else if(h.startsWith('case-')&&CASES[h.slice(5)]){const id=h.slice(5);html=casePage(id,'d')}
  else if(h.startsWith('sheets-')&&CASES[h.slice(7)]){const id=h.slice(7);html=casePage(id,'j');bind=()=>bindCase(id)}

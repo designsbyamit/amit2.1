@@ -98,4 +98,52 @@ set('4.1',{fwr:['narrative','patterns','quality']});
 const s32=S('3.2');s32.how=s32.how.concat(['Check the risk class: is it high-risk under the EU AI Act (Annex III)? If yes, the extra artefacts and gates apply.']);s32.fwr=['taxonomy','patterns'];s32.fw=s32.fw.concat(['Risk classification']);
 const s54=S('5.4');s54.how=s54.how.concat(['If the agent is high-risk, pass the compliance gates before anyone uses it.']);s54.fwr=['patterns'];s54.fw=['Guardrails','Compliance gates'];
 const s62=S('6.2');s62.fwr=['quality','patterns'];
+
+/* v6: chapter 1 is one step with techniques; chapter 2 follows the research-lab flow */
+(function(){const ST=A.G3.STEPS,keep=ST.filter(x=>x.ch>2);
+const c1=A.G3.CHAPTERS[0],c2=A.G3.CHAPTERS[1];
+Object.assign(c1,{sum:'Find the real problem behind the request, quickly, before anyone proposes a solution.',outcome:'A reframed problem and the nuances that make it hard',del:['Problem frame']});
+Object.assign(c2,{sum:'Put all your research in one place, let AI build personas and journeys from it, read the opportunities from the journeys, and shape them into one problem with prioritised scenarios.',outcome:'A holistic problem statement, broken into prioritised scenarios and a scope',del:['Foundational data','Personas and journeys','Opportunity areas','Problem statement','Scenarios, priorities and scope']});
+const s1={id:'1.1',slug:'reframe',ch:1,name:'Reframe the problem',what:'Say the problem in the words of the person who has it, with no technology in it, and list what makes it hard. Three quick techniques get you there.',input:'The brief or challenge statement',output:'A reframed problem and its nuances',
+ how:['Sort the brief (ten minutes): tag each line as struggle, goal, fact, proposition or assumption, so a constraint or a ready-made solution does not drive the design.','Probe the problem: who is affected, why it happens, since when, what it costs. Ask why until you reach a person and a cause.','Write the reframe: [who] struggles to [job] because [cause], costing [cost]. How might we [outcome], within [facts]?','List the nuances: edge cases, conflicting goals, constraints people will feel, unknowns.'],
+ fw:['Problem framing','5 Whys','How might we'],tools:['Claude','Claude Research'],
+ prompt:'Help me reframe this brief.\n1. Tag every line as struggle, goal, fact, proposition or assumption. Flag propositions written as requirements.\n2. List who is affected and how, then ask me why, one question at a time, until we reach a person and a cause.\n3. Write three reframes: [who] struggles to [job] because [cause], costing [cost]. How might we [outcome], within [facts]? No technology in them.\n4. List the nuances: edge cases, conflicting goals, constraints, unknowns.\nAdd nothing that is not in the brief or my answers.\n\nBrief:\n[paste]',
+ ai:[50,'Sorts the brief, asks the probing questions, drafts reframes','Answers the probe, writes and owns the reframe','Foundational idea'],fig:'sort',tool:'reframe',ex:{kind:'reframe1'}};
+const c2s=[
+ {id:'2.1',slug:'foundational-data',ch:2,name:'Foundational data',what:'Put everything you know in one place inside your AI tool: research, interview notes and transcripts, recordings, photos and screenshots, documents, tickets, logs and data exports. Everything after this is built from it.',input:'The reframed problem, and all your research in any format',output:'One foundational data set, sorted by people, problem and system',
+  how:['Create a project in your AI tool, for example a Claude project, and upload everything: documents, spreadsheets, images, screenshots, transcripts, links.','Add the data template so the AI sorts it into people, problem and system.','Ask it to tag each item real, public or synthetic, with its source.','Let it list what is missing. Fill the gaps you can, and keep the rest visible.'],
+  fw:['Evidence mapping','Data template'],tools:['Claude Projects','Claude Research','Claude Code for large datasets','Codex'],
+  prompt:'This project holds all my research for [problem]. Sort everything into people, problem and system evidence using the data template. Tag each item real, public or synthetic, with its source. Then list what is missing to build reliable personas and journeys.',
+  ai:[60,'Reads every file and format, sorts and tags it, lists gaps','Chooses what goes in, gets access, decides what counts','Starting point'],fig:'evmap',template:true,ex:{key:'evidence'}},
+ {id:'2.2',slug:'personas-and-journeys',ch:2,name:'Personas and journeys',what:'AI builds a persona for each role and visualises each one\'s current journey from the foundational data, with every line traced to its source. A real person then confirms the journeys look right.',input:'The foundational data',output:'Personas by role and confirmed current-state journeys',
+  how:['Ask for one persona per role: goals, pains, decisions, what earns their trust.','Ask for each persona\'s current journey as a visual: stages, actions, pain points, key moments.','Check every line cites a source; delete what does not.','Show the journeys to someone who does the work and mark each line confirmed, corrected or open.'],
+  fw:['Personas','Journey mapping','Expert review'],tools:['Claude','FigJam AI','Figma MCP with Claude Code'],
+  prompt:'From the files in this project only, build one persona per role (goals, pains, decisions, what earns their trust) and a current-state journey for each: stages, actions, pain points, key moments. Draw each journey as a diagram I can check. Trace every line to its source and mark anything inferred.',
+  ai:[75,'Builds personas, draws journeys, traces sources','Confirms with someone who does the work','Risky validation'],fig:'pj',ex:{kind:'journey'}},
+ {id:'2.3',slug:'opportunity-areas',ch:2,name:'Opportunity areas',what:'Read the confirmed journeys for pain points and key moments, and let AI cluster them into areas where things could be better.',input:'Confirmed journeys',output:'Opportunity areas, each with its evidence',
+  how:['Mark the pain points and key moments on each journey.','Cluster them into opportunity areas.','For each area: who, where in the journey, the evidence, how big it is.','Drop areas with no evidence behind them.'],
+  fw:['Affinity mapping','Opportunity mapping'],tools:['Claude','FigJam AI'],
+  prompt:'From these journeys, find the pain points and key moments and cluster them into opportunity areas. For each: who it affects, where in the journey, the evidence, and how big it is.',
+  ai:[60,'Finds and clusters pain points','Picks the areas that matter','Judgement'],fig:'affinity',ex:{kind:'areas'}},
+ {id:'2.4',slug:'problem-statement',ch:2,name:'Problem statement',what:'Bring the opportunity areas together and restructure them into one holistic, end-to-end problem statement, replacing the first reframe with what discovery taught you.',input:'Opportunity areas and the first reframe',output:'A holistic problem statement',
+  how:['Lay the opportunity areas out along the end-to-end journey.','Write one statement that covers them: who, the job, the cause, the cost.','Note what changed from the first reframe.','List the facts it must respect.'],
+  fw:['Problem statement template'],tools:['Claude'],
+  prompt:'Combine these opportunity areas into one holistic, end-to-end problem statement: who, the job, the cause, the cost, and the facts it must respect. Then show what changed from my first reframe.',
+  ai:[40,'Drafts the statement from the areas','Owns the wording','Key decision'],fig:'tree',ex:{kind:'final'}},
+ {id:'2.5',slug:'scenarios-and-scope',ch:2,name:'Scenarios, priorities and scope',what:'Break the problem statement into scenarios, prioritise them, and set the scope: what is in, what is out, what comes later, and what stays with people.',input:'The problem statement',output:'Prioritised scenarios and a scope',
+  how:['Break the statement into three to six problem areas, each with its scenarios: who, the trigger, what happens today, what good looks like.','Score each scenario on impact and effort.','Put each in, out or later.','For those in: what stays with people, what can go to an agent.'],
+  fw:['Scenario writing','Impact and effort','Scope boundary'],tools:['Claude','FigJam'],
+  prompt:'Break this problem statement into three to six problem areas, each with its scenarios: who, the trigger, what happens today, what good looks like. Score each scenario on impact and effort, propose in, out and later, and what stays with people. Explain the trade-offs; I will decide.',
+  ai:[30,'Proposes scenarios and scores','Sets the priorities and the scope','Key decision'],fig:'impact',ex:{kind:'scen'}}];
+ST.length=0;[s1,...c2s,...keep].forEach(x=>ST.push(x));
+Object.assign(A.G3.OLD,{reframe:'1.1',evidence:'2.1',opportunity:'2.3',untangle:'1.1',people:'2.2',finish:'2.4'});
+const io=A.CASEIO;
+['urban','collections','rca'].forEach(c=>{const g=k=>io[k]&&io[k][c]||['',''];
+ io['1.1n']=io['1.1n']||{};io['1.1n'][c]=[g('1.1')[0],[g('1.1')[1],g('1.2')[1],g('1.3')[1]].join(' ')];
+ io['2.2n']=io['2.2n']||{};io['2.2n'][c]=[g('2.2')[0],g('2.2')[1]+' '+g('2.3')[1]];
+ io['2.3n']=io['2.3n']||{};io['2.3n'][c]=g('2.4');
+ io['2.4n']=io['2.4n']||{};io['2.4n'][c]=['The opportunity areas and the first reframe.',g('2.7')[1].replace('Wrote the final problem statement and named the five scenarios in scope.','Brought the five opportunity areas together into one end-to-end problem statement.')];
+ io['2.5n']=io['2.5n']||{};io['2.5n'][c]=['The problem statement.',g('2.5')[1]+' '+g('2.6')[1]];});
+['1.1','2.2','2.3','2.4','2.5'].forEach(k=>{io[k]=io[k+'n'];delete io[k+'n']});
+})();
 })();
