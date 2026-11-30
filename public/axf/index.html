@@ -1049,6 +1049,64 @@ pre.code{white-space:pre-wrap;font:var(--fw-reg) 13px/1.6 var(--ff-mono);backgro
 .fw-pats p{color:var(--c-ink-2)}
 .fw-ex{margin-top:auto;padding:var(--sp-3);border-radius:var(--r-1);background:var(--c-sunken);font-size:var(--fs-1)}
 .fw-ex small{display:block;margin:0 0 2px}
+
+/* ============ IA v5 ============ */
+.lay{display:grid;padding-left:var(--gutter);padding-right:var(--gutter);grid-template-columns:260px minmax(0,1fr);gap:clamp(24px,4vw,56px);padding-top:clamp(24px,3vw,40px);padding-bottom:var(--sp-9);align-items:start}
+.side{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;padding-right:4px}
+.side-d>summary{display:none}
+.side nav{display:grid;gap:var(--sp-4);font-size:var(--fs-2)}
+.side a{text-decoration:none;color:var(--c-ink-2);display:flex;gap:var(--sp-2);padding:6px var(--sp-2);border-radius:var(--r-1);line-height:1.35}
+.side a:hover{background:var(--c-surface);color:var(--c-ink)}
+.side a.on{background:var(--c-surface);color:var(--c-ink);font-weight:var(--fw-med);box-shadow:inset 2px 0 0 var(--phc,var(--c-signal))}
+.side ul{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+.side ul ul{margin:2px 0 6px 18px;border-left:1px solid var(--c-line);padding-left:6px}
+.sn-top{font-weight:var(--fw-med)}
+.sn-sh{font-family:var(--ff-mono);font-size:.72rem!important;letter-spacing:.08em;text-transform:uppercase;color:var(--phc)!important;margin-bottom:4px}
+.sn-ch span,.sn-st span{font-family:var(--ff-mono);font-size:.76rem;color:var(--c-ink-3);min-width:1.6em}
+.sn-st{font-size:var(--fs-1)}
+.sn-st.done span{color:var(--phc)}
+.sn-kit{margin-top:var(--sp-2)!important}
+.main{min-width:0}
+.pg-h{font-size:clamp(2rem,3.4vw,3rem);margin-top:var(--sp-3)}
+.main .lede{margin-top:var(--sp-3);max-width:62ch}
+.main .band{padding:0}.main .band .wrap{padding:0;max-width:none}.main .band h1:first-of-type{display:none}.main .band>.wrap>.over:first-child{display:none}
+.pr-secs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--sp-3);margin-top:var(--sp-7)}
+.pr-sec{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-5);text-decoration:none;box-shadow:inset 0 3px 0 var(--phc,var(--c-line-strong))}
+.pr-sec b{font-weight:var(--fw-med);line-height:1.35}.pr-sec small{color:var(--c-ink-3);font-size:var(--fs-1)}
+.st-tabs{margin-top:var(--sp-6)}
+.st-tabs .tab-ex{margin-inline-start:auto;color:var(--phc)}
+.st-body{margin-top:var(--sp-7);min-height:320px}
+.st-body .stg-io{margin-top:var(--sp-6)}
+.ex-cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3);margin-top:var(--sp-6)}
+.ex-cases a{display:flex;flex-direction:column;gap:4px;padding:var(--sp-4) var(--sp-5);text-decoration:none}
+.ex-cases a small{color:var(--c-ink-3);font-size:var(--fs-1)}
+.ex-cases a.on{box-shadow:inset 0 0 0 1.5px var(--phc)}
+.xb{display:grid;gap:var(--sp-4);margin-top:var(--sp-7)}
+.xb-s{display:grid;grid-template-columns:36px minmax(0,1fr);gap:var(--sp-4);padding:var(--sp-5) var(--sp-6);background:var(--c-surface);border-radius:var(--r-3)}
+.xb h2.h3{font-family:var(--ff);font-size:var(--fs-5);font-weight:var(--fw-semi);letter-spacing:0}
+.xb-s p{margin-top:var(--sp-2);color:var(--c-ink-2);max-width:72ch}
+.xb-n{font-family:var(--ff-mono);color:var(--phc);font-size:1.1rem}
+.xb-d{background:none;box-shadow:inset 0 0 0 1px var(--c-line-strong)}
+.xb .disc{margin-top:var(--sp-4)}
+.kit-b{margin-top:var(--sp-6)}
+.hm2{padding:clamp(40px,7vw,96px) var(--gutter);min-height:calc(100svh - 64px);display:flex;align-items:center}
+.hm2>.wrap{width:100%}
+.hm2-g{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.hm2 h1{font-size:clamp(2.25rem,4.2vw,3.75rem);margin-top:var(--sp-5);max-width:16ch}
+.hm2 .lede{margin-top:var(--sp-5)}
+.hm2-l{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4) var(--sp-6);margin-top:var(--sp-7)}
+.hm2-l dt{font-weight:var(--fw-semi)}.hm2-l dt small{font-family:var(--ff-mono);font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;color:var(--c-ink-3);margin-left:8px;font-weight:400}
+.hm2-l dd{margin:4px 0 0;color:var(--c-ink-2);font-size:var(--fs-2)}
+.hm2-v{margin:0}
+.venn{width:100%;height:auto;max-width:520px;display:block;margin:0 auto;color:var(--c-ink)}
+.venn .vl{font:500 15px var(--ff);fill:var(--c-ink)}.venn .vs{font:400 10.5px var(--ff-mono);letter-spacing:.05em;text-transform:uppercase;fill:var(--c-ink-3)}
+.venn .vc{font:600 10.5px var(--ff);fill:#16181d}
+@media(max-width:960px){.lay{grid-template-columns:minmax(0,1fr);gap:var(--sp-5)}.side{position:static;max-height:none}.side-d>summary{display:flex;justify-content:space-between;padding:var(--sp-3) var(--sp-4);background:var(--c-surface);border-radius:var(--r-2);cursor:pointer;font-weight:var(--fw-med);list-style:none}.side-d:not([open])>nav{display:none}.side-d>nav{margin-top:var(--sp-3)}.hm2-g{grid-template-columns:minmax(0,1fr)}.ex-cases{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.hm2-l{grid-template-columns:minmax(0,1fr)}.st-tabs{overflow-x:auto}.xb-s{grid-template-columns:minmax(0,1fr);padding:var(--sp-4)}}
+.main pre{white-space:pre-wrap;word-break:break-word}.main .dk-fig{min-width:0;max-width:100%;overflow-x:auto}.main{overflow-wrap:anywhere}
+@media(max-width:560px){.fx-states{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.main .badge{white-space:normal;height:auto;min-height:22px}.main .stg-nav .btn{white-space:normal;height:auto;min-height:var(--ctl-h-sm);padding-top:8px;padding-bottom:8px;text-align:left}.st-tabs{overflow-x:auto!important;max-width:100%}
+.main .cluster>.badge{max-width:100%;min-width:0;display:inline-block;line-height:1.4;padding-top:3px;padding-bottom:3px}
 </style>
 </head>
 <body>
@@ -1056,13 +1114,13 @@ pre.code{white-space:pre-wrap;font:var(--fw-reg) 13px/1.6 var(--ff-mono);backgro
  <div class="wrap">
   <a class="logo" href="#home" aria-label="Agentic Experience Handbook home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="5.2" r="3.4" fill="#7D98FF"/><circle cx="21.6" cy="18.4" r="3.4" fill="#C79BE8"/><circle cx="6.4" cy="18.4" r="3.4" fill="#C8F55A"/></svg>AXF <small>Handbook</small></a>
   <nav class="nav" id="nav" aria-label="Main">
-   <a href="#guide">Guide</a><a href="#refs">References</a>
+   <a href="#home">Home</a><a href="#practice">Practice</a><a href="#kit">Experience Kit</a>
   </nav>
   <div class="depth-ctl"><span class="xs">Depth</span><div class="seg" role="group" aria-label="Depth" id="depth-seg"></div><button type="button" class="theme-btn" id="theme-btn" aria-label="Switch light or dark theme"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.5v2.2M10 16.3v2.2M1.5 10h2.2M16.3 10h2.2M4 4l1.6 1.6M14.4 14.4L16 16M4 16l1.6-1.6M14.4 5.6L16 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
  </div>
 </header>
 <main id="app"></main>
-<footer class="foot band-s"><div class="wrap"><span>Build agents people love and trust. Frame, Shape, Realise.</span><span>Your notes stay in this browser. <a href="#card">See everything you wrote</a>.</span></div></footer>
+<footer class="foot band-s"><div class="wrap"><span>Build agents people love and trust. Frame, Shape, Build.</span><span>Your notes stay in this browser. <a href="#card">See everything you wrote</a>.</span></div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="data.js"></script>
 <script src="handbook.js"></script>
@@ -1074,6 +1132,7 @@ pre.code{white-space:pre-wrap;font:var(--fw-reg) 13px/1.6 var(--ff-mono);backgro
 <script src="examples2.js"></script>
 <script src="frameworks.js"></script>
 <script src="guide3.js"></script>
+<script src="caseio.js"></script>
 <script>
 {
 const D=window.AXF,{PH,MOVES:M,G,GRP,ROUTER,PAT,GLOSS,SKILLS,CASES,LEVELS,LENSES,PERIMETER,BRIEFS,TAGS,RESEARCH,AGENTIC}=D;
@@ -1610,12 +1669,13 @@ function bindStep(s){
  if(s.tool)bindTools(byId('untangle'));
 }
 
-function fwPage(f){const T=D.PACK.helpers.t,L=a=>`<ul class="list">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`,K=a=>`<div class="fw-k">${a.map(x=>`<div><b>${x[0]}</b><p>${x[1]}</p></div>`).join('')}</div>`,H=t=>`<h2 class="h3" style="margin-top:var(--sp-8)">${t}</h2>`;let b='';
+function fwPage(f,inner){const T=D.PACK.helpers.t,L=a=>`<ul class="list">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`,K=a=>`<div class="fw-k">${a.map(x=>`<div><b>${x[0]}</b><p>${x[1]}</p></div>`).join('')}</div>`,H=t=>`<h2 class="h3" style="margin-top:var(--sp-8)">${t}</h2>`;let b='';
  if(f.id==='taxonomy')b=`${H('What is an AI agent?')}<p>${f.what.t}</p><div class="cluster" style="margin-top:var(--sp-3)">${f.what.seq.map(x=>`<span class="badge badge--soft">${x}</span>`).join(arrow)}</div>${H('Taxonomy dimensions: how we classify agents')}${T(['','Dimension','Core question','Levels'],f.dims)}${H('Ontology: the building blocks')}${K(f.onto)}<p class="small muted" style="margin-top:var(--sp-3)">${f.relate}</p>${H('Governance')}<div class="g2" style="margin-top:var(--sp-3)"><div><p class="over">Roles and ownership</p>${K(f.roles)}</div><div><p class="over">Governance dimensions</p>${K(f.gov)}</div></div>${H('Multi-agent concepts')}${K(f.multi)}${H('Points to pay attention to')}${L(f.watch)}${H('The agent design check: before you build, ask')}${K(f.check)}`;
  if(f.id==='narrative')b=`${H('The five-step narrative framework')}<ol class="fw-steps">${f.steps.map((x,i)=>`<li><span class="ex-n">${i+1}</span><div><b>${x[0]}</b><p>${x[1]}</p><small>Output: ${x[2]}</small></div></li>`).join('')}</ol>${H('Key principles')}${L(f.principles)}${H('The narrative across the journey')}<p>For each of the eight journey stages, write: ${f.rows.join(', ').toLowerCase()}.</p><div style="margin-top:var(--sp-3)">${T(['Stage','What happens','Surface'],D.FW.quality.journey)}</div>${H('Failure catalogue')}<p>Columns: ${f.catalog.join(', ').toLowerCase()}. ${f.always}</p>${H('Failure-to-UI mapping')}${T(['Failure type','Surface','The person sees','Action or recovery'],f.failUI)}<p class="small muted" style="margin-top:var(--sp-3)">Route people to the right surface by severity, clarity and the decision needed.</p>${H('Design checklist')}${L(f.checklist)}${H('Points to watch')}${L(f.watch)}`;
- if(f.id==='quality')b=`${H('What defines an agentic experience')}${K(f.pillars)}${H('The agent journey: eight stages')}${T(['Stage','What happens','Surface'],f.journey)}${H('The three surfaces')}${T(['Surface','Mode','Posture'],f.surfaces)}${H('Quality evaluation dimensions')}${T(['Dimension','What it means','Example metrics','What good looks like','Signals and data'],f.dims)}${H('The 11 AgentUX patterns')}<ol class="fw-pat">${f.patterns.map(x=>`<li>${x}</li>`).join('')}</ol><p class="small muted" style="margin-top:var(--sp-3)">Use them as a design reference and as a test checklist. <a href="#fw-patterns">See each pattern</a>.</p>${H('Common issues to watch')}${L(f.issues)}<div class="g2" style="margin-top:var(--sp-3)"><div>${H('Intent and understanding')}${K(f.intent)}</div><div>${H('Performance')}${K(f.perf)}</div></div>${H('Guide for improving quality')}${L(f.improve)}${H('Audit and review checklist')}${L(f.audit)}`;
+ if(f.id==='quality')b=`${H('What defines an agentic experience')}${K(f.pillars)}${H('The agent journey: eight stages')}${T(['Stage','What happens','Surface'],f.journey)}${H('The three surfaces')}${T(['Surface','Mode','Posture'],f.surfaces)}${H('Quality evaluation dimensions')}${T(['Dimension','What it means','Example metrics','What good looks like','Signals and data'],f.dims)}${H('The 11 AgentUX patterns')}<ol class="fw-pat">${f.patterns.map(x=>`<li>${x}</li>`).join('')}</ol><p class="small muted" style="margin-top:var(--sp-3)">Use them as a design reference and as a test checklist. <a href="#kit-patterns">See each pattern</a>.</p>${H('Common issues to watch')}${L(f.issues)}<div class="g2" style="margin-top:var(--sp-3)"><div>${H('Intent and understanding')}${K(f.intent)}</div><div>${H('Performance')}${K(f.perf)}</div></div>${H('Guide for improving quality')}${L(f.improve)}${H('Audit and review checklist')}${L(f.audit)}`;
  if(f.id==='patterns')b=`${H('The patterns at a glance')}<div class="fw-pats">${f.list.map(p=>`<div><span class="ex-n">${p[0]}</span><b>${p[1]}</b><small>What it is</small><p>${p[2]}</p><small>Why it matters</small><p>${p[3]}</p><div class="fw-ex"><small>Example</small>${p[4]}</div></div>`).join('')}</div><p class="small muted" style="margin-top:var(--sp-3)">${f.core}</p>${H('Risk classification: what high risk triggers')}<div class="ex-card"><b>${f.risk.q}</b><div class="g2" style="margin-top:var(--sp-4)"><div><p class="over">No</p><p>${f.risk.no}</p></div><div><p class="over">Yes</p><p>${f.risk.yes}</p>${L(f.risk.areas)}</div></div><p class="xs muted" style="margin-top:var(--sp-4)">${f.risk.src}</p></div>${H('Artefacts for a high-risk agent')}${T(['','Artefact','What it holds'],f.artefacts)}${H('Compliance gates')}${T(['Gate','Milestone','Standard'],f.gates)}${H('Provider and deployer responsibilities')}<div class="g2" style="margin-top:var(--sp-3)"><div><p class="over">Provider, who builds the agent</p>${K(f.split.provider)}</div><div><p class="over">Deployer, who uses it</p>${K(f.split.deployer)}</div></div><p class="small muted" style="margin-top:var(--sp-3)">${f.split.both}</p>${H('Five design principles')}${K(f.principles)}`;
  const used=STS.filter(s=>(s.fwr||[]).includes(f.id));
+ if(inner)return `<p class="lede" style="margin-top:0">${f.sub}. ${f.why}</p><div class="cluster" style="margin-top:var(--sp-4)"><span class="xs muted">Used in</span>${used.map(s=>`<a class="badge badge--soft" href="#p-${s.id}">${s.id} ${s.name}</a>`).join('')}</div>${b}<div class="callout" style="margin-top:var(--sp-8)">${f.take}</div>`;
  return `<section class="band"><div class="wrap" style="max-width:1000px"><a class="over" href="#refs-frameworks" style="text-decoration:none">References · Framework</a><h1 style="margin-top:var(--sp-3)">${f.name}</h1><p class="lede" style="margin-top:var(--sp-3)">${f.sub}. ${f.why}</p><div class="cluster" style="margin-top:var(--sp-5)"><span class="xs muted">Used in</span>${used.map(s=>`<a class="badge badge--soft" href="#p-${s.id}">${s.id} ${s.name}</a>`).join('')}</div>${b}<div class="callout" style="margin-top:var(--sp-8)">${f.take}</div></div></section>`}
 function refFrameworks(){return `<p class="lede" style="margin-top:0">Three frameworks the steps use. Each opens on its own page.</p><div class="g3" style="margin-top:var(--sp-6)">${Object.values(D.FW).map(f=>`<a class="card card--link tpl" href="#fw-${f.id}"><b>${f.name}</b><small>${f.sub}</small><small>${f.use}</small></a>`).join('')}</div>`}
 function notesPage(){return `<section class="band"><div class="wrap" style="max-width:900px"><span class="over">Your work</span><h1 style="margin-top:var(--sp-3)">Everything you wrote, step by step.</h1><p class="lede" style="margin-top:var(--sp-3)">Copy it into your docs, share it with your team, or give it to an AI as context.</p><div class="cluster" style="margin-top:var(--sp-5)"><button type="button" class="btn btn--primary" id="copy-all">${I.copy} Copy all</button><button type="button" class="btn btn--ghost" id="clear-all">Start over</button></div>${fb('allfall')}
@@ -1628,28 +1688,94 @@ function refData(){return `<p class="lede" style="margin-top:0">The datasets beh
 function refsPage(t){return `<section class="band" style="padding-bottom:0"><div class="wrap"><span class="over">References</span><h1 style="margin-top:var(--sp-3)">Everything the steps use, in one place.</h1><nav class="tabs" style="margin-top:var(--sp-7)" aria-label="References">${RT.map(k=>`<a href="#refs-${k[0]}" ${k[0]===t?'aria-current="page"':''}>${k[1]}</a>`).join('')}</nav></div></section>${t==='guardrails'?guardPage():`<section class="band" style="padding-top:var(--sp-8)"><div class="wrap">${({frameworks:refFrameworks,tools:kitTools,prompts:refPrompts,skills:kitSkills,templates:refTemplates,patterns:()=>`<p class="lede" style="margin-top:0">${D.FW.patterns.sub}.</p><div class="cluster" style="margin-top:var(--sp-4)"><a class="btn btn--primary" href="#fw-patterns">Open the full pattern guide ${I.arrow}</a></div><div class="fw-pats" style="margin-top:var(--sp-6)">${D.FW.patterns.list.map(p=>`<div><span class="ex-n">${p[0]}</span><b>${p[1]}</b><p>${p[2]}</p><div class="fw-ex"><small>Example</small>${p[4]}</div></div>`).join('')}</div>`,words:kitWords,data:refData,system:kitSystem})[t]()}</div></section>`}`}
 function bindRefs(t){if(t==='guardrails'){bindGuard();return}bindKit();app.querySelectorAll('[data-cp]').forEach(b=>b.addEventListener('click',()=>copyText(stepById(b.dataset.cp).prompt,'rpfall')))}
 
+/* ---------- IA v5: Home, Practice (left nav), Experience Kit (left nav) ---------- */
+PHL.realise='Build';
+const SECS=['frame','shape','realise'];
+const SECQ={frame:'Understand the problem and the people, and arrive at the problem worth solving.',shape:'Scope the agent and design how people and the agent work together.',realise:'Build the prototype on the real foundation and prove it with people.'};
+function side(inner,label){return `<aside class="side" aria-label="${label}"><details class="side-d" ${innerWidth>960?'open':''}><summary>${label}</summary><nav>${inner}</nav></details></aside>`}
+function layout(sideHtml,main){return `<div class="wrap lay">${sideHtml}<div class="main">${main}</div></div>`}
+function practiceSide(cur){return side(`<a class="sn-top ${cur==='practice'?'on':''}" href="#practice">Practice overview</a>`+SECS.map(p=>`<div class="sn-sec" style="--phc:var(--c-${p}-dot)"><a class="sn-sh ${cur==='sec-'+p?'on':''}" href="#practice-${p}">${PHL[p]}</a><ul>${CHS.filter(c=>c.ph===p).map(c=>{const open=cur==='c-'+c.id||STS.some(s=>s.ch===c.n&&cur==='p-'+s.id);return `<li><a class="sn-ch ${cur==='c-'+c.id?'on':''}" href="#c-${c.id}"><span>${c.n}</span>${c.name}</a>${open?`<ul>${STS.filter(s=>s.ch===c.n).map(s=>`<li><a class="sn-st ${cur==='p-'+s.id?'on':''} ${stepDone(s)?'done':''}" href="#p-${s.id}"><span>${s.id}</span>${s.name}</a></li>`).join('')}</ul>`:''}</li>`}).join('')}</ul></div>`).join(''),'Practice')}
+/* home: what good agentic design is */
+function venn(){const L=D.LENSES,pos=[[150,150],[250,150],[150,250],[250,250]],col=['var(--c-frame-dot)','var(--c-shape-dot)','var(--c-realise-dot)','#E8B04B'],lab=[[70,78,'start'],[330,78,'end'],[70,334,'start'],[330,334,'end']],words=['Works','Worth it','Usable','Wanted'];
+ return `<svg class="venn" viewBox="0 0 400 400" role="img" aria-label="Four overlapping circles: works, worth it, usable and wanted. Where all four overlap: loved and trusted, inside a great enterprise experience."><rect x="6" y="6" width="388" height="388" rx="28" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="4 6"/>${pos.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="112" fill="${col[i]}" fill-opacity=".16" stroke="${col[i]}" stroke-width="1.5"/>`).join('')}${lab.map((l,i)=>`<text x="${l[0]}" y="${l[1]}" text-anchor="${l[2]}" class="vl">${words[i]}</text><text x="${l[0]}" y="${l[1]+16}" text-anchor="${l[2]}" class="vs">${L[i].name}</text>`).join('')}<circle cx="200" cy="200" r="34" fill="var(--c-signal)"/><text x="200" y="196" text-anchor="middle" class="vc">Loved</text><text x="200" y="211" text-anchor="middle" class="vc">and trusted</text><text x="200" y="386" text-anchor="middle" class="vs">Inside a great enterprise experience</text></svg>`}
+function home(){const L=D.LENSES,words=['Works','Worth it','Usable','Wanted'];
+ return `<section class="hm2"><div class="wrap"><div class="hm2-g"><div><span class="over">Agentic Experience Handbook</span><h1>Good agentic design: agents people love and trust.</h1><p class="lede">An agent earns love when it is easy and worth using, and trust when it works and keeps people in control. All four, together, inside a great enterprise experience.</p>
+ <dl class="hm2-l">${L.map((l,i)=>`<div><dt>${words[i]}<small>${l.name}</small></dt><dd>${l.d}</dd></div>`).join('')}</dl>
+ <div class="cluster" style="margin-top:var(--sp-7)"><a class="btn btn--primary" href="#practice">Start practising ${I.arrow}</a><a class="btn" href="#kit">Open the Experience Kit</a></div>
+ <p class="small muted" style="margin-top:var(--sp-5)">The companion to the session Designing Delightful Agentic Experiences, open to anyone.</p></div><figure class="hm2-v">${venn()}</figure></div></div></section>`}
+/* practice overview, sections, chapters */
+function practicePage(){return layout(practiceSide('practice'),`<span class="over">Practice</span><h1 class="pg-h">From a problem statement to a validated solution.</h1><p class="lede">Three sections, six chapters, 23 steps. Frame and Shape often run in parallel; start at the step you need.</p><div class="pr-secs">${SECS.map(p=>`<a class="card card--link pr-sec" href="#practice-${p}" style="--phc:var(--c-${p}-dot)"><span class="over">${PHL[p]}</span><b>${SECQ[p]}</b><small>${CHS.filter(c=>c.ph===p).map(c=>c.name).join(' · ')}</small></a>`).join('')}</div>`)}
+function sectionPage(p){const cs=CHS.filter(c=>c.ph===p);return layout(practiceSide('sec-'+p),`<div style="--phc:var(--c-${p}-dot)"><span class="over stg-ph">Practice · Section</span><h1 class="pg-h">${PHL[p]}</h1><p class="lede">${SECQ[p]}</p><ol class="cp-steps">${cs.map(c=>`<li><a class="card card--link" href="#c-${c.id}"><span class="cp-id">${c.n}</span><span class="cp-b"><b>${c.name}</b><small>${c.sum}</small><span class="cp-io"><i>Outcome</i> ${c.outcome}</span></span></a></li>`).join('')}</ol></div>`)}
+function chapterPage(c){const ss=STS.filter(s=>s.ch===c.n);
+ return layout(practiceSide('c-'+c.id),`<div style="--phc:var(--c-${c.ph}-dot)"><span class="over"><span class="stg-ph">${PHL[c.ph]}</span> · Chapter ${c.n} of ${CHS.length}</span><h1 class="pg-h">${c.name}</h1><p class="lede">${c.sum}</p>
+ <div class="cp-out"><div><small>Outcome</small><b>${c.outcome}</b></div><div><small>Deliverables</small><span class="cluster">${c.del.map(d=>`<span class="badge badge--soft">${d}</span>`).join('')}</span></div><div><small>AI skill</small><a class="mono" href="#kit-skills">${c.skill}</a></div></div>
+ <ol class="cp-steps">${ss.map(s=>`<li><a class="card card--link" href="#p-${s.id}"><span class="cp-id">${s.id}</span><span class="cp-b"><b>${s.name}</b><small>${s.what.split('. ')[0]}.</small><span class="cp-io"><i>In</i> ${s.input}<i>Out</i> ${s.output}</span></span></a></li>`).join('')}</ol></div>`)}
+/* step page: consistent tabs */
+const FWL={taxonomy:'#kit-taxonomy/agents',narrative:'#kit-templates/narrative',quality:'#kit-templates/quality',patterns:'#kit-patterns'};
+const STABS=[['intro','Intro'],['how','How to do it'],['kit','Practice kit']];
+function stepPage(s,tab){const c=chOf(s),i=STS.indexOf(s),prev=STS[i-1],next=STS[i+1];
+ const body=tab==='how'?stepHow(s):tab==='kit'?stepKit(s):stepIntro(s);
+ return layout(practiceSide('p-'+s.id),`<div class="sp" style="--phc:var(--c-${c.ph}-dot)"><a class="over sp-crumb" href="#c-${c.id}"><span class="stg-ph">${PHL[c.ph]}</span> · Chapter ${c.n} · ${c.name}</a><h1 class="pg-h"><span class="sp-id">${s.id}</span> ${s.name}</h1>
+ <nav class="tabs st-tabs" aria-label="${s.name}">${STABS.map(t=>`<a href="#p-${s.id}${t[0]==='intro'?'':'/'+t[0]}" ${t[0]===tab?'aria-current="page"':''}>${t[1]}</a>`).join('')}<a class="tab-ex" href="#x-${s.id}">Example ${I.arrow}</a></nav>
+ <div class="st-body">${body}</div>
+ <div class="stg-nav">${prev?`<a class="btn" href="#p-${prev.id}">${I.back||'←'} ${prev.id} ${prev.name}</a>`:`<a class="btn" href="#c-${c.id}">Chapter ${c.n}</a>`}${next?`<a class="btn btn--primary" href="#p-${next.id}">${next.id} ${next.name} ${I.arrow}</a>`:`<a class="btn btn--primary" href="#card">See everything you wrote ${I.arrow}</a>`}</div></div>`)}
+function stepIntro(s){return `<p class="lede">${s.what}</p><div class="stg-io"><span class="stg-from"><small>Input</small>${s.input}</span>${arrow}<span class="stg-to"><small>Output</small>${s.output}</span></div><figure class="dk-fig" style="margin-top:var(--sp-7)" aria-hidden="true">${FIG[s.fig]?FIG[s.fig]():''}</figure><div class="cluster" style="margin-top:var(--sp-5)"><span class="xs muted">Frameworks</span>${s.fw.map(f=>`<span class="badge badge--soft">${f}</span>`).join('')}</div><div class="cluster" style="margin-top:var(--sp-6)"><a class="btn btn--primary" href="#p-${s.id}/how">How to do it ${I.arrow}</a><a class="btn" href="#x-${s.id}">See an example</a></div>`}
+function stepHow(s){return `<ol class="num">${s.how.map(h=>`<li><span>${h}</span></li>`).join('')}</ol>${s.template?`<h3 class="h3" style="margin-top:var(--sp-7)">Data template</h3><div style="margin-top:var(--sp-3)">${D.PACK.helpers.t(['Bucket','Collect'],G3.DATA_TEMPLATE)}</div>`:''}
+ <div class="sp-sec"><div class="between"><h2 class="h3">Your notes</h2><span class="small muted" id="ws-saved">Saves in this browser</span></div><textarea class="area" id="sp-note" rows="5" aria-label="Your notes for ${s.name}" placeholder="${esc(s.output)}">${esc(note(s.id))}</textarea></div>`}
+function stepKit(s){const c=chOf(s),[ap,aid,hum,mom]=s.ai;
+ return `<div class="sp-ai" style="margin-top:0"><div class="sp-split"><p class="over" style="margin-bottom:var(--sp-3)">Who does what</p><div class="sb"><span class="x" style="width:${ap}%"></span><span class="y" style="width:${100-ap}%"></span></div><div class="sp-sl"><span><b class="ai-c">AI ${ap}%</b> ${aid}</span><span><b class="hu-c">You ${100-ap}%</b> ${hum} <span class="badge badge--soft">${mom}</span></span></div></div><div class="sp-meta"><span><small>AI skill</small><a class="mono" href="#kit-skills">${c.skill}</a></span><span><small>Tool stack</small>${s.tools.join(' · ')}</span></div></div>
+ <div class="sp-prompt"><div class="between"><small class="over">Starting prompt</small><button type="button" class="btn btn--sm" id="sp-copy">${I.copy} Copy</button></div><pre class="code">${esc(s.prompt)}</pre>${fb('spfall')}</div>
+ ${(s.fwr||[]).length?`<p class="over" style="margin-top:var(--sp-7)">Use with</p><div class="sp-fw">${s.fwr.map(k=>`<a class="card card--link" href="${FWL[k]}"><small>Experience Kit</small><b>${D.FW[k].name}</b><span>${D.FW[k].use}</span></a>`).join('')}</div>`:''}
+ ${s.tool?`<div style="margin-top:var(--sp-7)">${disc('Try the tool',depth>1,toolHTML(s.tool))}</div>`:''}`}
+function bindStep(s){
+ const ta=document.getElementById('sp-note');if(ta)ta.addEventListener('input',()=>{work['p-'+s.id]=ta.value;LS.set('work',work);const sv=document.getElementById('ws-saved');sv.textContent='Saved';clearTimeout(sv._t);sv._t=setTimeout(()=>sv.textContent='Saves in this browser',1200)});
+ const cp=document.getElementById('sp-copy');if(cp)cp.addEventListener('click',()=>copyText(s.prompt,'spfall'));
+ if(s.tool&&document.querySelector('.tool,[data-tool],.rf,.rs'))bindTools(byId('untangle'));
+}
+/* example page, separate from the step */
+const EXC=[['collections','Collections','Agentic accounts receivable for collection specialists'],['urban','Urban trees','Proactive maintenance of 680,000+ street trees'],['rca','8D quality','Root cause and corrective action across four plants']];
+function examplePage(s,id){const c=chOf(s);
+ const pick=`<div class="ex-cases">${EXC.map(e=>`<a class="card card--link ${id===e[0]?'on':''}" href="#x-${s.id}/${e[0]}" ${id===e[0]?'aria-current="page"':''}><b>${e[1]}</b><small>${e[2]}</small></a>`).join('')}</div>`;
+ let body='';if(id){const io=(D.CASEIO[s.id]||{})[id]||['',''];
+  body=`<div class="xb"><div class="xb-s"><span class="xb-n">1</span><div><h2 class="h3">Input: what we had</h2><p>${io[0]}</p></div></div><div class="xb-s"><span class="xb-n">2</span><div><h2 class="h3">What was done</h2><p>${io[1]}</p>${disc('The prompt used',false,`<pre class="code">${esc(s.prompt)}</pre>`)}</div></div><div class="xb-s xb-d"><span class="xb-n">3</span><div><h2 class="h3">Deliverable: ${s.output}</h2><div class="ex-b" style="margin-top:var(--sp-4)">${exStep(s,id)}</div></div></div></div>`}
+ return layout(practiceSide('p-'+s.id),`<div class="sp" style="--phc:var(--c-${c.ph}-dot)"><a class="over sp-crumb" href="#p-${s.id}"><span class="stg-ph">${PHL[c.ph]}</span> · ${s.id} ${s.name}</a><h1 class="pg-h">Example: ${s.name}</h1><p class="lede">${id?`How ${EXC.find(e=>e[0]===id)[1]} did this step.`:'Choose a worked example.'}</p>${pick}${body}<div class="stg-nav"><a class="btn" href="#p-${s.id}">${I.back||'←'} Back to the step</a>${(()=>{const n=STS[STS.indexOf(s)+1];return n&&id?`<a class="btn btn--primary" href="#x-${n.id}/${id}">Next example: ${n.id} ${n.name} ${I.arrow}</a>`:''})()}</div></div>`)}
+function bindExample(){app.querySelectorAll('[data-story]').forEach(b=>b.addEventListener('click',()=>{const id=location.hash.split('/')[1];document.getElementById('exb').innerHTML=designStory(id,+b.dataset.story);app.querySelectorAll('[data-story]').forEach(x=>x.setAttribute('aria-pressed',x===b))}))}
+/* the Experience Kit */
+const KIT=[['tools','Tools',()=>kitTools()],['skills','AI skills',()=>kitSkills()],['prompts','Prompts',()=>refPrompts()],['templates','Templates',null,[['pack','Template pack and data template',()=>refTemplates()],['narrative','Agent narrative template',()=>fwPage(D.FW.narrative,1)],['quality','Quality evaluation template',()=>fwPage(D.FW.quality,1)]]],['patterns','Patterns',()=>fwPage(D.FW.patterns,1)],['guardrails','Guardrails',()=>guardPage()],['data','Data',()=>refData()],['taxonomy','Taxonomy',null,[['agents','Agent taxonomy and ontology',()=>fwPage(D.FW.taxonomy,1)],['words','Shared words',()=>kitWords()]]],['system','Design system',()=>kitSystem()]];
+function kitSide(cur,kid){return side(`<a class="sn-top ${!cur?'on':''}" href="#kit">Kit overview</a><ul class="sn-kit">${KIT.map(k=>`<li><a class="sn-ch ${cur===k[0]&&!kid?'on':''}" href="#kit-${k[0]}">${k[1]}</a>${k[3]?`<ul>${k[3].map(x=>`<li><a class="sn-st ${cur===k[0]&&kid===x[0]?'on':''}" href="#kit-${k[0]}/${x[0]}">${x[1]}</a></li>`).join('')}</ul>`:''}</li>`).join('')}</ul>`,'Experience Kit')}
+function kitHome(){return layout(kitSide(),`<span class="over">Agentic Experience Kit</span><h1 class="pg-h">Everything the practice uses, in one place.</h1><p class="lede">Tools, AI skills, prompts, templates, patterns, guardrails, data, taxonomy and the design system.</p><div class="pr-secs">${KIT.map(k=>`<a class="card card--link pr-sec" href="#kit-${k[0]}"><b>${k[1]}</b>${k[3]?`<small>${k[3].map(x=>x[1]).join(' · ')}</small>`:''}</a>`).join('')}</div>`)}
+function kitView(id,kid){const k=KIT.find(x=>x[0]===id);let title=k[1],r=k[2];if(k[3]){const x=k[3].find(y=>y[0]===kid)||k[3][0];kid=x[0];title=x[1];r=x[2]}
+ return layout(kitSide(id,kid),`<div class="kit-v"><span class="over">Experience Kit${k[3]?' · '+k[1]:''}</span><h1 class="pg-h">${title}</h1><div class="kit-b">${r()}</div></div>`)}
+function bindKitView(id){if(id==='guardrails')bindGuard();else{bindKit();app.querySelectorAll('[data-cp]').forEach(b=>b.addEventListener('click',()=>copyText(stepById(b.dataset.cp).prompt,'rpfall')))}}
+
 function render(anim){
- const h=(location.hash||'#home').slice(1);let html,bind=null,nk='guide';
- const sm=h.match(/^s-([a-z0-9.]+)/),pm=h.match(/^p-(\d\.\d)$/),cm=h.match(/^c-([a-z]+)$/);
- const go=t=>{location.replace(t==='guide'?'#guide':t==='card'?'#card':'#p-'+t)};
+ const h=(location.hash||'#home').slice(1);let html,bind=null,nk='practice';
+ const sm=h.match(/^s-([a-z0-9.]+)/),pm=h.match(/^p-(\d\.\d)(?:\/(how|kit))?$/),xm=h.match(/^x-(\d\.\d)(?:\/(urban|collections|rca))?$/),cm=h.match(/^c-([a-z]+)$/),km=h.match(/^kit-([a-z]+)(?:\/([a-z]+))?$/);
+ const go=t=>{location.replace(t==='guide'?'#practice':t==='card'?'#card':'#p-'+t)};
+ const FWR={taxonomy:'kit-taxonomy/agents',narrative:'kit-templates/narrative',quality:'kit-templates/quality',patterns:'kit-patterns'};
+ const RR={frameworks:'kit',tools:'kit-tools',prompts:'kit-prompts',skills:'kit-skills',templates:'kit-templates',patterns:'kit-patterns',guardrails:'kit-guardrails',words:'kit-taxonomy/words',data:'kit-data',system:'kit-system'};
  if(sm){const x=sm[1];go(stepById(x)?x:(G3.OLD[x]||'guide'));return}
  if(h.startsWith('m-')){go(G3.OLD[h.slice(2)]||'guide');return}
- if(h==='kit'||h.startsWith('kit-')){location.replace('#refs-'+((h.slice(4)==='templates'?'templates':h.slice(4))||'tools'));return}
- if(h==='guardrails'){location.replace('#refs-guardrails');return}
- if(h==='plan'||h==='handbook'||PH[h]){location.replace('#guide');return}
- if(pm&&stepById(pm[1])){const s=stepById(pm[1]);html=stepPage(s);bind=()=>bindStep(s)}
+ if(h.startsWith('fw-')&&FWR[h.slice(3)]){location.replace('#'+FWR[h.slice(3)]);return}
+ if(h==='refs'||h.startsWith('refs-')){location.replace('#'+(RR[h.slice(5)]||'kit'));return}
+ if(h==='guardrails'){location.replace('#kit-guardrails');return}
+ if(h==='guide'||h==='plan'||h==='handbook'){location.replace('#practice');return}
+ if(PH[h]){location.replace('#practice-'+h);return}
+ if(pm&&stepById(pm[1])){const s=stepById(pm[1]);html=stepPage(s,pm[2]||'intro');bind=()=>bindStep(s)}
+ else if(xm&&stepById(xm[1])){html=examplePage(stepById(xm[1]),xm[2]);bind=bindExample}
  else if(cm&&CHS.find(c=>c.id===cm[1])){html=chapterPage(CHS.find(c=>c.id===cm[1]))}
- else if(h==='guide'){html=guidePage()}
+ else if(h==='practice'){html=practicePage()}
+ else if(h.startsWith('practice-')&&PHL[h.slice(9)]){html=sectionPage(h.slice(9))}
+ else if(h==='kit'){html=kitHome();nk='kit'}
+ else if(km&&KIT.find(k=>k[0]===km[1])){html=kitView(km[1],km[2]);bind=()=>bindKitView(km[1]);nk='kit'}
  else if(h==='card'){html=notesPage();bind=bindNotes}
  else if(h==='examples'){html=examplesPage()}
  else if(h.startsWith('case-')&&CASES[h.slice(5)]){const id=h.slice(5);html=casePage(id,'d')}
  else if(h.startsWith('sheets-')&&CASES[h.slice(7)]){const id=h.slice(7);html=casePage(id,'j');bind=()=>bindCase(id)}
- else if(/^d-(collections|urban|rca)-/.test(h)){const pr=h.split('-');const id=pr[1],key=pr.slice(2).join('-');if(D.PACK.steps.some(s=>s[0]===key)){html=dPage(id,key)}else{html=home();bind=bindHome}}
+ else if(/^d-(collections|urban|rca)-/.test(h)){const pr=h.split('-');const id=pr[1],key=pr.slice(2).join('-');if(D.PACK.steps.some(s=>s[0]===key)){html=dPage(id,key)}else{html=home();nk='home'}}
  else if(h.startsWith('solution-')&&CASES[h.slice(9)]){html=casePage(h.slice(9),'s');bind=bindProto}
- else if(h==='refs'||h.startsWith('refs-')){const t=RT.some(k=>'refs-'+k[0]===h)?h.slice(5):'frameworks';html=refsPage(t);bind=()=>bindRefs(t);nk='refs'}
- else if(h.startsWith('fw-')&&D.FW[h.slice(3)]){html=fwPage(D.FW[h.slice(3)]);nk='refs'}
- else if(h==='print'){html=printPage();nk='refs'}
- else{html=home();bind=bindHome;nk=''}
+ else if(h==='print'){html=printPage();nk='kit'}
+ else{html=home();nk='home'}
  const y=window.scrollY;
  app.innerHTML=`<div class="${anim===false?'':'view'}">${html}</div>`;
  document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+nk?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
