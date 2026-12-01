@@ -1,35 +1,10 @@
-import { motion } from 'framer-motion'
 import PageHeader from '../components/ui/PageHeader'
 import WorksBento from '../components/sections/WorksBento'
-import GrainOverlay from '../components/ui/GrainOverlay'
 import WorksCTA from '../components/sections/WorksCTA'
 import { Link } from 'react-router-dom'
-import { research } from '../data/ia'
+import { labs } from '../data/ia'
 import StoryField from '../components/ds/StoryField'
 import { shortStories } from '../data/shortStories'
-
-const microStories = [
-  {
-    label: 'Conversational AI · Engaze',
-    heading: 'Why we stopped designing flows and started designing principles',
-    body: 'In conversational AI, dialog flows only cover the happy path. The generative layer handles everything else. We recognised early that writing more flows was the wrong answer: instead, we defined five principles (trust, guidance, discoverability, cognitive simplicity, continuity) that taught the system how to behave in any situation. Those five principles outlasted every screen we designed.',
-  },
-  {
-    label: 'Service Design · Airline',
-    heading: 'The booking app was not the product. The passenger journey was.',
-    body: 'When a business wants to grow digital revenue 50-fold, every stakeholder sees a booking flow problem. Reframing it as a service ecosystem problem changed what we built. The pod structure that delivered the work was itself a design decision: when designers own journeys instead of features, they design for coherence rather than correctness.',
-  },
-  {
-    label: 'Enterprise UX',
-    heading: 'Introducing progressive disclosure into a system that resisted simplification',
-    body: 'Enterprise engineers had spent years learning to navigate complexity: removing it felt like a regression. Progressive disclosure was the solution: show less by default without removing anything. Expert users still had full control on demand. First-time users saw only what they needed. Nobody lost anything. Adoption followed.',
-  },
-  {
-    label: 'Agentic AI',
-    heading: 'In autonomous systems, what the agent doesn\'t show matters as much as what it does',
-    body: 'The instinct in agentic AI design is to surface everything: every step, every inference, every confidence score. But information overload defeats the purpose of automation. The principle we settled on: show the outcome, surface the reasoning only when it matters, and always preserve the human\'s ability to intervene. Trust is designed, not assumed.',
-  },
-]
 
 export default function Craft() {
   return (
@@ -37,7 +12,8 @@ export default function Craft() {
       <PageHeader
         label="Works"
         title="Work that matters at scale."
-        subtitle="Case studies across AI experiences, conversational design, enterprise UX, and large-scale design systems. Every project here is live in market today."
+        subtitle="This work goes beyond the solutions delivered. It reflects how I approach complexity, bring business and user needs together, and help teams make thoughtful decisions when the answers aren’t obvious."
+        image="/images/about/works-hero.webp" imagePosition="50% 30%" mono imageAlt="Amit presenting a user flow on a wall screen"
       />
 
       <WorksBento />
@@ -66,106 +42,58 @@ export default function Craft() {
         </div>
       </section>}
 
-      {/* Research: on the way */}
-      <section id="research" className="hairline-top section-y scroll-mt-24" aria-labelledby="rs-h">
+      {/* In my labs: ideas being explored, one card each */}
+      <section id="labs" className="hairline-top section-y scroll-mt-24" aria-labelledby="labs-h">
         <div className="container-site">
           <div className="grid-site gap-y-4 mb-10 md:mb-12">
-            <h2 id="rs-h" className="col-span-4 md:col-span-3 text-overline text-ink-3">Research</h2>
-            <p className="col-span-4 md:col-span-8 text-body-lg text-ink-2 max-w-2xl">In progress: {research.join(', ')}. Coming soon.</p>
+            <h2 id="labs-h" className="col-span-4 md:col-span-3 text-overline text-ink-3">In my labs</h2>
+            <p className="col-span-4 md:col-span-8 text-body-lg text-ink-2 max-w-2xl">Ideas I am exploring, not finished work. Each one is still taking shape.</p>
           </div>
-        </div>
-      </section>
-
-      {/* Philosophy */}
-      <section className="relative bg-black section-y px-6 md:px-12 border-t border-white border-opacity-[0.06]">
-        <GrainOverlay opacity={0.02} />
-        <div className="relative z-10 mx-auto max-w-7xl grid md:grid-cols-[1fr_2fr] gap-12 md:gap-20 items-start">
-          <motion.p
-            className="text-overline text-ink-3"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
-            Philosophy
-          </motion.p>
-          <div>
-            <motion.p
-              className="text-ink-2 mb-5"
-              style={{ fontSize: 'var(--fs-lede)', fontWeight: 300, lineHeight: 1.7, letterSpacing: 'var(--track-snug)' }}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            >
-              This work goes beyond the solutions delivered. It reflects how I approach complexity, bring business and user needs together, and help teams make thoughtful decisions when the answers aren’t obvious.
-            </motion.p>
-            <motion.p
-              className="text-body text-ink-3 mb-4"
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            >
-              Each project sits within a larger context: the constraints of the business, the needs of users, the realities of technology, and the organisational dynamics that shape what is possible. My role is to make sense of these forces, build alignment around what matters, and help turn ambiguity into direction.
-            </motion.p>
-            <motion.p
-              className="text-body text-ink-3"
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            >
-              The real measure of value of design isn’t just what we put into production. It’s the quality of the decisions we make, the thinking we leave behind, and the way those decisions influence products, teams and the organisation itself.
-            </motion.p>
-          </div>
-        </div>
-      </section>
-
-      {/* Design Decisions - Micro-Stories */}
-      <section className="relative bg-black section-y px-6 md:px-12">
-        <GrainOverlay opacity={0.02} />
-        <div className="relative z-10 mx-auto max-w-7xl">
-          <div className="border-t border-white pt-16 mb-0" style={{ borderColor: 'rgb(var(--ink-rgb) / 0.08)' }}>
-            <motion.p
-              className="text-overline text-ink-3"
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-            >
-              Design Decisions
-            </motion.p>
-          </div>
-
-          <div>
-            {microStories.map((story, i) => (
-              <motion.div
-                key={i}
-                className="border-t border-white mt-12"
-                style={{ borderColor: 'rgb(var(--ink-rgb) / 0.08)' }}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-5%' }}
-                transition={{ duration: 0.6, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <div className="py-10 md:py-12 grid md:grid-cols-[1fr_2fr] gap-8 md:gap-20">
-                  <div className="pt-1">
-                    <p className="text-label text-ink-3">{story.label}</p>
-                  </div>
-                  <div>
-                    <h3 className="text-heading text-white mb-4">{story.heading}</h3>
-                    <p className="text-body text-ink-3 max-w-2xl">{story.body}</p>
-                  </div>
+          <ul className="grid md:grid-cols-3 gap-6">
+            {labs.map(l => (
+              <li key={l.id} className="card !p-0 overflow-hidden flex flex-col">
+                <div className="bg-surface-1 aspect-[16/10] grid place-items-center border-b" style={{ borderColor: 'var(--line-1)' }}><LabPictogram id={l.id} /></div>
+                <div className="p-6 md:p-8 flex flex-col gap-3 flex-1">
+                  <p className="text-label text-signal-ink">Exploring</p>
+                  <h3 className="text-title text-ink">{l.title}</h3>
+                  <p className="text-body text-ink-2">{l.text}</p>
                 </div>
-              </motion.div>
+              </li>
             ))}
-            <div className="border-t border-white" style={{ borderColor: 'rgb(var(--ink-rgb) / 0.08)' }} />
-          </div>
+          </ul>
         </div>
       </section>
 
       <WorksCTA />
     </>
+  )
+}
+
+/** Minimal fine-line pictograms for the labs cards. Ink and signal tokens, so they read in both themes. */
+function LabPictogram({ id }: { id: string }) {
+  const ink = { stroke: 'rgb(var(--ink-rgb) / 0.7)', strokeWidth: 1.5, fill: 'none', strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
+  const dim = { ...ink, stroke: 'rgb(var(--ink-rgb) / 0.3)' }
+  const sig = { ...ink, stroke: 'rgb(var(--signal-ink-rgb))' }
+  return (
+    <svg viewBox="0 0 240 150" className="w-3/5 h-auto" aria-hidden="true">
+      {id === 'compositional' && <>
+        <rect x="52" y="28" width="136" height="94" rx="8" {...dim} />
+        <rect x="64" y="40" width="54" height="34" rx="4" {...ink} />
+        <rect x="126" y="40" width="50" height="34" rx="4" {...sig} />
+        <rect x="64" y="82" width="112" height="28" rx="4" {...ink} />
+        <path d="M16 75h24M200 75h24" {...dim} strokeDasharray="2 6" />
+      </>}
+      {id === 'maturity' && <>
+        <path d="M40 122h40v-24h40v-24h40v-24h40" {...ink} />
+        <path d="M40 122h160" {...dim} />
+        <circle cx="200" cy="50" r="6" {...sig} />
+        <path d="M60 110v-4M100 86v-4M140 62v-4" {...dim} />
+      </>}
+      {id === 'shape' && <>
+        <rect x="30" y="47" width="56" height="56" rx="2" {...ink} />
+        <rect x="100" y="47" width="56" height="56" rx="16" {...dim} strokeDasharray="3 5" />
+        <circle cx="198" cy="75" r="28" {...sig} />
+      </>}
+    </svg>
   )
 }

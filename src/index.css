@@ -202,6 +202,27 @@
   }
   span.chip { cursor: default; }
 
+  /* ── Story visuals: one quiet hairline everywhere, panels with a soft lift ── */
+  .story-v .border, .story-v .border-t, .story-v .border-b, .story-v .border-dashed { border-width: 0; border-style: solid; border-color: var(--line-1); }
+  .story-v .border { border-width: thin; }
+  .story-v .border-t { border-top-width: thin; }
+  .story-v .border-b { border-bottom-width: thin; }
+  .story-v .border-dashed { border-style: dashed; border-width: thin; border-color: var(--line-2); }
+  .panel {
+    border: 1px solid var(--line-1);
+    border-radius: var(--radius-3);
+    background: linear-gradient(180deg, rgb(var(--ink-rgb) / 0.04), rgb(var(--ink-rgb) / 0.012));
+    box-shadow: var(--shadow-panel-rim);
+  }
+  .panel-quiet { border: 1px solid var(--line-1); border-radius: var(--radius-3); background: transparent; }
+  .panel-signal {
+    border: 1px solid rgb(var(--signal-rgb) / 0.35);
+    border-radius: var(--radius-3);
+    background: linear-gradient(180deg, rgb(var(--signal-rgb) / 0.10), rgb(var(--signal-rgb) / 0.02));
+    box-shadow: var(--shadow-signal-rim);
+  }
+  .ui-field { border-radius: var(--radius-3); background: var(--field-paper); padding: clamp(0.75rem, 2.4vw, 2rem); }
+
   /* ── Cards ──────────────────────────────────────────────────────────── */
   .card {
     background: var(--surface-1);
@@ -454,7 +475,8 @@ h1[class], h2[class], h3[class], h4[class], h5[class], h6[class] {
 @media (prefers-reduced-motion: reduce) { .typed-caret { animation: none; opacity: 0; } }
 .typed-word { color: var(--signal); }
 html[data-theme='light'] .typed-word { color: var(--color-ink); background: linear-gradient(var(--signal), var(--signal)) 0 94% / 100% 0.07em no-repeat; }
-.hero-portrait.is-mono::after { display: none; }
+.hero-portrait.is-mono::after, .hero-portrait.is-plain::after { display: none; }
+.hero-portrait.is-plain img, html[data-theme='dark'] .hero-portrait.is-plain img, html[data-theme='light'] .hero-portrait.is-plain img { filter: none; }
 .hero-portrait.is-mono img, html[data-theme='dark'] .hero-portrait.is-mono img { filter: grayscale(1) contrast(1.08) brightness(.9); }
 html[data-theme='light'] .hero-portrait.is-mono img { filter: grayscale(1) contrast(1.04) brightness(1); }
 
@@ -506,7 +528,78 @@ html[data-theme='light'] .hero-portrait.is-mono img { filter: grayscale(1) contr
 
 /* The film in its dialog: picture plus a control bar. Below 768px of frame width the bar wraps to two rows, so the frame is the 16:9 picture plus room for the bar. */
 .film-wrap { container-type: inline-size; }
-.film-frame { aspect-ratio: 16 / 10.1; }
-@container (max-width: 767px) {
-  .film-frame { aspect-ratio: auto; height: calc(100cqw * 9 / 16 + var(--space-120)); }
+.film-frame { aspect-ratio: 16 / 9; }
+/* Project page headers: each project's mesh gradient (see data/caseTheme.ts). The mesh is deepened where the title sits, so text stays on a solid, dark ground. */
+html[data-theme='dark'] .case-hero { background-image: var(--mesh); background-size: cover; background-position: center; }
+
+/* Story hero: the page's own ground with a faint cool tinge in two corners. */
+.story-hero {
+  background:
+    radial-gradient(60% 90% at 92% -20%, rgb(var(--tinge-rgb) / var(--tinge-a)), transparent 70%),
+    radial-gradient(45% 70% at -10% 120%, rgb(var(--tinge-rgb) / calc(var(--tinge-a) * 0.5)), transparent 70%);
+}
+
+/* Home v2: the ambient field behind the opening scene and the scroll cue. */
+.h2-ambient {
+  background:
+    radial-gradient(40% 40% at 50% 55%, rgb(var(--signal-rgb) / 0.07), transparent 70%),
+    radial-gradient(rgb(var(--ink-rgb) / 0.07) 1px, transparent 1.2px);
+  background-size: 100% 100%, 28px 28px;
+  background-position: 50% 50%, 0 0;
+  mask-image: radial-gradient(70% 70% at 50% 50%, black 40%, transparent 100%);
+}
+.h2-cue-line { transform-origin: top; animation: h2-cue 2.4s var(--ease-out) infinite; }
+@keyframes h2-cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+@media (prefers-reduced-motion: reduce) { .h2-cue-line { animation: none; } }
+
+/* Home v3 (Signal): chapter rail */
+.sg-rail .sg-rail-name { opacity: 0; transition: opacity var(--dur-base) var(--ease-out); }
+.sg-rail .sg-rail-mark { width: var(--space-20); background: var(--field-line); transition: width var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out); }
+.sg-rail[data-on] .sg-rail-name { opacity: 1; }
+.sg-rail[data-on] .sg-rail-mark { width: var(--space-40); background: var(--on-field-accent); }
+
+/* Home v3 (Signal): the five doors at the end. A glass card that tilts towards the pointer;
+   a light gathers where the pointer rests and catches the edge nearest to it. */
+.sg-doors { scrollbar-width: none; perspective: 1100px; }
+.sg-doors::-webkit-scrollbar { display: none; }
+.lumen {
+  --mx: 50%; --my: 0%; --rx: 0deg; --ry: 0deg;
+  position: relative; display: flex; flex-direction: column; isolation: isolate; height: 100%;
+  min-height: calc(var(--space-160) + var(--space-20)); padding: var(--space-20);
+  border-radius: var(--radius-3); border: 1px solid transparent;
+  background:
+    linear-gradient(180deg, var(--field-graphite), rgb(var(--veil-rgb))) padding-box,
+    radial-gradient(60% 80% at var(--mx) var(--my), rgb(var(--signal-rgb) / 0.55), transparent 70%) border-box,
+    linear-gradient(var(--field-line), rgb(var(--on-field-strong-rgb) / 0.08)) border-box;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-3);
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform var(--dur-slow) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+  outline-color: var(--on-field-accent);
+}
+.lumen::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none;
+  background: radial-gradient(70% 60% at var(--mx) var(--my), rgb(var(--signal-rgb) / 0.22), transparent 70%);
+  opacity: 0.22; transition: opacity var(--dur-base) var(--ease-out);
+}
+.lumen[data-lit] { transition: transform var(--dur-fast) linear, box-shadow var(--dur-base) var(--ease-out); box-shadow: var(--shadow-4), var(--shadow-glow); }
+.lumen[data-lit]::before, .lumen:focus-visible::before { opacity: 1; }
+.lumen:focus-visible { outline: 2px solid var(--on-field-accent); outline-offset: 4px; }
+.lumen .lumen-depth { transform: translateZ(28px); transition: transform var(--dur-slow) var(--ease-out); }
+.lumen .lumen-arrow { transition: transform var(--dur-base) var(--ease-out); }
+.lumen:hover .lumen-arrow, .lumen:focus-visible .lumen-arrow { transform: translateX(var(--space-4)); }
+@media (min-width: 768px) { .lumen { min-height: calc(var(--space-160) + var(--space-40)); } }
+/* The same lit hairline edge for anything that already fills itself, such as the work frames. */
+.lumen-edge {
+  --mx: 50%; --my: 0%;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--field-ink), var(--field-ink)) padding-box,
+    radial-gradient(60% 80% at var(--mx) var(--my), rgb(var(--signal-rgb) / 0.55), transparent 70%) border-box,
+    linear-gradient(var(--field-line), rgb(var(--on-field-strong-rgb) / 0.08)) border-box;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lumen, .lumen[data-lit] { transform: none; transition: box-shadow var(--dur-base) var(--ease-out); }
+  .lumen .lumen-depth { transform: none; }
 }

@@ -1,11 +1,11 @@
 import { BrowserRouter, Routes, Route, useLocation, useNavigate, useParams, Navigate } from 'react-router-dom'
-import { Suspense, lazy, useEffect } from 'react'
+import { Suspense, lazy, useEffect, type ReactNode } from 'react'
 import LogoLoader from './components/ui/LogoLoader'
 import useRouteSeo from './seo/useRouteSeo'
 import { AnimatePresence, motion } from 'framer-motion'
 import Nav from './components/layout/Nav'
 import NdaGate from './components/case/NdaGate'
-import { gatedCases } from './data/nda'
+import { gatedCases, lockedCases, hiddenCases } from './data/nda'
 import { caseStudies } from './data/work'
 import Footer from './components/layout/Footer'
 import LicenseNote from './components/ui/LicenseNote'
@@ -18,6 +18,11 @@ import ContactProvider from './components/contact/ContactProvider'
 
 // Route-level code splitting: only the page being visited is downloaded.
 const Craft = lazy(() => import('./pages/Craft'))
+const HomeV2 = lazy(() => import('./pages/HomeV2'))
+const StoryPage = lazy(() => import('./pages/StoryPage'))
+const AgenticGuidePage = lazy(() => import('./pages/AgenticGuidePage'))
+const TravelStoryPage = lazy(() => import('./pages/TravelStoryPage'))
+const HomeV3 = lazy(() => import('./pages/HomeV3'))
 const LeadershipPage = lazy(() => import('./pages/LeadershipPage'))
 const LeadershipStoriesPage = lazy(() => import('./pages/LeadershipStoriesPage'))
 const LeadershipStoryPage = lazy(() => import('./pages/LeadershipStoryPage'))
@@ -32,6 +37,7 @@ const LibraryPage = lazy(() => import('./pages/grow/LibraryPage'))
 const LibraryEntryPage = lazy(() => import('./pages/grow/LibraryEntryPage'))
 const ReflectionsPage = lazy(() => import('./pages/ReflectionsPage'))
 const ShortStoryPage = lazy(() => import('./pages/ShortStoryPage'))
+const DesignHubPage = lazy(() => import('./pages/DesignHubPage'))
 const CommunityPage = lazy(() => import('./pages/CommunityPage'))
 const AboutPage = lazy(() => import('./pages/AboutPage'))
 const CaseStudyPage = lazy(() => import('./pages/CaseStudyPage'))
@@ -45,6 +51,9 @@ const AINativeGlossaryPage = lazy(() => import('./pages/AINativeGlossaryPage'))
 const LeadingDesignPage = lazy(() => import('./pages/LeadingDesignPage'))
 const LeadingChapterPage = lazy(() => import('./pages/LeadingChapterPage'))
 const SAPSearchStoryPage = lazy(() => import('./pages/SAPSearchStoryPage'))
+const SAPCollectionsStoryPage = lazy(() => import('./pages/SAPCollectionsStoryPage'))
+const SAPSignInStoryPage = lazy(() => import('./pages/SAPSignInStoryPage'))
+const SAPCompositionalStoryPage = lazy(() => import('./pages/SAPCompositionalStoryPage'))
 const SAPAgenticStoryPage = lazy(() => import('./pages/SAPAgenticStoryV2Page'))
 const AgenticFilmPage = lazy(() => import('./film/AgenticFilmPage'))
 const AgenticFilmV1Page = lazy(() => import('./film/archive/AgenticFilmV1Page'))
@@ -52,12 +61,14 @@ const AgenticFilmV2Page = lazy(() => import('./film/archive/AgenticFilmV2Page'))
 const AgenticFilmV3Page = lazy(() => import('./film/archive/AgenticFilmV3Page'))
 const AirlineStoryPage = lazy(() => import('./pages/AirlineStoryPage'))
 const ScmPrototype = lazy(() => import('./labs/scm/ScmPrototype'))
-const EngazePrototype = lazy(() => import('./labs/engaze/EngazePrototype'))
 const SearchPrototype = lazy(() => import('./labs/search/SearchPrototype'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 const EngazeStoryPage = lazy(() => import('./pages/EngazeStoryPage'))
 const EngazeFilmPage = lazy(() => import('./film/EngazeFilmPage'))
 const SearchFilmPage = lazy(() => import('./film/SearchFilmPage'))
+const CollectionsFilmPage = lazy(() => import('./film/CollectionsFilmPage'))
+const SignInFilmPage = lazy(() => import('./film/SignInFilmPage'))
+const CompositionalFilmPage = lazy(() => import('./film/CompositionalFilmPage'))
 const MentoringPage = lazy(() => import('./pages/MentoringPage'))
 const DesignSystemPage = lazy(() => import('./pages/DesignSystemPage'))
 const DesignSystemReferencePage = lazy(() => import('./pages/DesignSystemReferencePage'))
@@ -100,7 +111,7 @@ function LegacyHashRedirect() {
 /** The detailed case study for a project. Each of the larger projects has its own page; the rest use the standard one. */
 function CaseDetail() {
   const { id } = useParams<{ id: string }>()
-  const Page = ({ 'airline-app': AirlineStoryPage, engaze: EngazeStoryPage, 'sap-search': SAPSearchStoryPage, 'sap-agentic': SAPAgenticStoryPage } as Record<string, React.ComponentType>)[id ?? ''] ?? CaseStudyPage
+  const Page = ({ 'airline-app': AirlineStoryPage, engaze: EngazeStoryPage, 'sap-search': SAPSearchStoryPage, 'sap-agentic': SAPAgenticStoryPage, 'sap-collections': SAPCollectionsStoryPage, 'sap-signin': SAPSignInStoryPage, 'sap-compositional': SAPCompositionalStoryPage } as Record<string, React.ComponentType>)[id ?? ''] ?? CaseStudyPage
   const body = (
     <div className="relative">
       <BackToShort id={id ?? ''} />
@@ -110,8 +121,36 @@ function CaseDetail() {
   )
   // Case studies under NDA ask for an access code first.
   const cs = caseStudies.find(c => c.id === id)
-  if (id && gatedCases.includes(id) && cs) return <NdaGate id={id} title={cs.title}>{body}</NdaGate>
+  if (id && hiddenCases.includes(id)) return <Navigate to="/craft" replace />
+  if (id && gatedCases.includes(id) && cs) return <NdaGate id={id} title={cs.title} whole={lockedCases.includes(id)}>{body}</NdaGate>
   return body
+}
+
+/** Case studies under NDA in full: every page of the case asks for the code first. Hidden cases go back to Works. */
+/** One short version per case, always at /craft/<id>: the one-highlight story where the case has one, otherwise the playback. */
+function ShortVersion() {
+  const { id } = useParams<{ id: string }>()
+  if (id === 'sap-agentic') return <AgenticGuidePage variant="lucid" />
+  if (id === 'airline-app') return <TravelStoryPage />
+  if (id === 'engaze') return <StoryPage />
+  return <PlaybackPage />
+}
+function ToStatic({ to }: { to: string }) {
+  useEffect(() => { window.location.replace(`${import.meta.env.BASE_URL}${to}`) }, [to])
+  return null
+}
+function StoryRedirect() {
+  const { id } = useParams<{ id: string }>()
+  return <Navigate to={`/craft/${id}`} replace />
+}
+
+function Locked({ id: fixed, children }: { id?: string; children: ReactNode }) {
+  const { id: param } = useParams<{ id: string }>()
+  const id = fixed ?? param ?? ''
+  if (hiddenCases.includes(id)) return <Navigate to="/craft" replace />
+  const cs = caseStudies.find(c => c.id === id)
+  if (lockedCases.includes(id) && cs) return <NdaGate id={id} title={cs.title} whole>{children}</NdaGate>
+  return <>{children}</>
 }
 
 /** The page frame. A film opened in the case-study modal (?embed=1) has no site header, footer or progress line. */
@@ -140,20 +179,27 @@ function AnimatedRoutes() {
     <AnimatePresence mode="wait">
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<PageTransition><Home /></PageTransition>} />
+        <Route path="/home-v2" element={<HomeV2 />} />
+        <Route path="/home-v3" element={<HomeV3 />} />
         <Route path="/craft" element={<PageTransition><Craft /></PageTransition>} />
         <Route path="/craft/engaze/film" element={<PageTransition><EngazeFilmPage /></PageTransition>} />
-        <Route path="/craft/sap-search/film" element={<PageTransition><SearchFilmPage /></PageTransition>} />
+        <Route path="/craft/sap-collections/film" element={<PageTransition><Locked id="sap-collections"><CollectionsFilmPage /></Locked></PageTransition>} />
+        <Route path="/craft/sap-signin/film" element={<PageTransition><Locked id="sap-signin"><SignInFilmPage /></Locked></PageTransition>} />
+        <Route path="/craft/sap-compositional/film" element={<PageTransition><CompositionalFilmPage /></PageTransition>} />
+        <Route path="/craft/sap-search/film" element={<PageTransition><Locked id="sap-search"><SearchFilmPage /></Locked></PageTransition>} />
         <Route path="/craft/sap-agentic/story-v2" element={<Navigate to="/craft/sap-agentic/details" replace />} />
         <Route path="/craft/sap-agentic/film" element={<PageTransition><AgenticFilmPage /></PageTransition>} />
         <Route path="/craft/sap-agentic/film-v1" element={<PageTransition><AgenticFilmV1Page /></PageTransition>} />
         <Route path="/craft/sap-agentic/film-v2" element={<PageTransition><AgenticFilmV2Page /></PageTransition>} />
         <Route path="/craft/sap-agentic/film-v3" element={<PageTransition><AgenticFilmV3Page /></PageTransition>} />
         <Route path="/labs/order-confirmation" element={<ScmPrototype />} />
-        <Route path="/labs/engaze" element={<EngazePrototype />} />
-        <Route path="/labs/ai-search" element={<SearchPrototype />} />
+        <Route path="/labs/engaze" element={<ToStatic to="prototypes/engaze/" />} />
+        <Route path="/labs/ai-search" element={<Locked id="sap-search"><SearchPrototype /></Locked>} />
         <Route path="/craft/stories/:slug" element={<PageTransition><ShortStoryPage /></PageTransition>} />
         <Route path="/craft/:id/details" element={<PageTransition><CaseDetail /></PageTransition>} />
-        <Route path="/craft/:id" element={<PageTransition><PlaybackPage /></PageTransition>} />
+        <Route path="/craft/:id/story" element={<StoryRedirect />} />
+        <Route path="/craft/:id/story-lucid" element={<StoryRedirect />} />
+        <Route path="/craft/:id" element={<PageTransition><Locked><ShortVersion /></Locked></PageTransition>} />
         <Route path="/leadership" element={<PageTransition><LeadershipPage /></PageTransition>} />
         <Route path="/leadership/cases/:slug" element={<PageTransition><LeadershipCasePage /></PageTransition>} />
         <Route path="/learn" element={<PageTransition><LearnPage /></PageTransition>} />
@@ -167,6 +213,7 @@ function AnimatedRoutes() {
         <Route path="/leadership/stories" element={<PageTransition><LeadershipStoriesPage /></PageTransition>} />
         <Route path="/leadership/stories/:slug" element={<PageTransition><LeadershipStoryPage /></PageTransition>} />
         <Route path="/mentoring" element={<PageTransition><MentoringPage /></PageTransition>} />
+        <Route path="/community/design-hub" element={<PageTransition><DesignHubPage /></PageTransition>} />
         <Route path="/community" element={<PageTransition><CommunityPage /></PageTransition>} />
         <Route path="/reflections" element={<PageTransition><ReflectionsPage /></PageTransition>} />
         <Route path="/about" element={<PageTransition><AboutPage /></PageTransition>} />

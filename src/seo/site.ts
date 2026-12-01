@@ -3,10 +3,11 @@ declare const __SITE_URL__: string
 // The runtime hook (useRouteSeo) and the build-time page generator (tools/seo/build.ts) both read this.
 import { playbacks } from '../data/playbacks'
 import { shortStories } from '../data/shortStories'
-import { gatedCases } from '../data/nda'
+import { gatedCases, lockedCases, hiddenCases } from '../data/nda'
 import { caseStudies } from '../data/work'
 import { publishedStories, storySlug } from '../data/leadership'
 import { library } from '../data/library'
+import { films } from '../data/films'
 
 export const SITE = {
   /** Production is www; the staging branch (neo) is a beta that points at itself and is kept out of search. */
@@ -42,6 +43,7 @@ const base: RouteMeta[] = [
   { path: '/about', title: T('About'), description: 'Amit, a design leader, product thinker and technology enthusiast. 16+ years exploring the sweet spot between people, business and technology: enterprise experiences, AI-native products and design teams.', type: 'profile' },
   { path: '/mentoring', title: T('Mentoring'), description: 'Mentoring for designers who are growing: ways to book a session, templates to prepare with, and what mentees say.' },
   { path: '/community', title: T('Collective'), description: 'The community initiatives, events and collaborations that extend design practice beyond organisational walls.' },
+  { path: '/community/design-hub', title: T('Design Hub India'), description: 'Leading Design Hub India: a volunteer driven community of designers across India, with 14 events this year and 252+ members.' },
   { path: '/reflections', title: T('Reflections'), description: 'Essays and observations on where design, AI and the systems we are building go next.' },
   { path: '/resources', title: T('Resources'), description: 'Frameworks, templates, reading lists and thinking tools built from years of workshops, mentoring conversations and enterprise design challenges.' },
   { path: '/resources/hiring', title: T('How I hire: a hiring playbook for design teams'), description: 'A hiring system for design teams, built from scratch with HR: role definition, employer story, candidate and interviewer journeys, evaluation, candidate care and onboarding, with downloadable worksheets.', type: 'article', noindex: true },
@@ -49,7 +51,7 @@ const base: RouteMeta[] = [
   { path: '/resources/dual-fluency', title: T('Dual fluency'), description: 'A framework for designers working fluently with both people and AI systems.' },
   { path: '/resources/ai-native-patterns', title: T('AI-native design patterns'), description: 'Design patterns for AI-native products: how experiences change when software can reason.' },
   { path: '/resources/ai-native-patterns/glossary', title: T('AI-native glossary'), description: 'Plain-language definitions for the terms behind AI-native and agentic experience design, each with a mental model.' },
-  { path: '/resources/leading-design', title: T('Leading Design: a guide for design managers'), description: 'Stories, points and worksheets for new and mid-level design managers, in five chapters: building the team, growth and performance, rituals, design quality and AI maturity.' },
+  { path: '/resources/leading-design', title: T('Leading Design: a guide for design managers'), description: 'Stories, points and worksheets for new and mid-level design managers, in four chapters: building the team, growth and performance, rituals, design quality and AI maturity.' },
   { path: '/resources/leading-design/building-a-design-team', title: T('Building a design team'), description: 'Decide what the design team must become, then hire and onboard for it: team shape, a hiring experience designed for candidates and interviewers, and the first ninety days, with worksheets.', type: 'article' },
   { path: '/resources/leading-design/growth-and-performance-metrics', title: T('Growth and performance metrics for design teams'), description: 'Giving feedback people can use, managing performance against goals that matter, defining growth for everyone, and what takes over when leading by example runs out, with editable worksheets.', type: 'article' },
   { path: '/resources/leading-design/elevating-design-quality', title: T('Elevating design quality at the organisation'), description: 'Hold one standard across design teams and keep raising it: quality and consistency, three levels of excellence review with release gates, and a protected future-forward practice, with editable worksheets.', type: 'article' },
@@ -65,10 +67,23 @@ const base: RouteMeta[] = [
   { path: '/design-system/reference', title: T('Design system: full reference'), description: 'Principles, tokens, icons, illustration, pictograms, imagery, components, interaction and motion behind this site.', noindex: true },
 ]
 
-const projects: RouteMeta[] = playbacks.flatMap(p => {
+/** Pages that live outside the main menu: the home versions in review, the films and the working prototypes. */
+const extras: RouteMeta[] = [
+  { path: '/home-v2', title: base[0].title, description: base[0].description, noindex: true },
+  { path: '/home-v3', title: base[0].title, description: base[0].description, noindex: true },
+  ...Object.values(films).map(f => ({ path: f.to, title: T(`${f.title}: the film`), description: `A short film about ${f.title}.`, type: 'article' as const })),
+  ...['v1', 'v2', 'v3'].map(v => ({ path: `/craft/sap-agentic/film-${v}`, title: T(`Agentic Order Confirmations: the film (${v})`), description: 'An earlier cut of the film.', noindex: true })),
+  { path: '/labs/order-confirmation', title: T('Prototype: Agentic Order Confirmations'), description: 'A working prototype.', noindex: true },
+  { path: '/labs/engaze', title: T('Prototype: Engaze'), description: 'A working prototype.', noindex: true },
+  { path: '/labs/ai-search', title: T('Prototype: AI-Powered Search'), description: 'A working prototype.', noindex: true },
+]
+
+const projects: RouteMeta[] = playbacks.filter(p => !hiddenCases.includes(p.id)).flatMap(p => {
   const cs = caseStudies.find(c => c.id === p.id)
-  const out: RouteMeta[] = [{ path: `/craft/${p.id}`, title: T(p.headline), description: p.dek, image: `/og/${p.id}.jpg`, type: 'article' }]
+  const locked = lockedCases.includes(p.id)
+  const out: RouteMeta[] = [locked ? { path: `/craft/${p.id}`, title: T(`${cs?.shortTitle ?? p.headline}: access code`), description: 'This case study is shared by access code.', noindex: true } : { path: `/craft/${p.id}`, title: T(p.headline), description: p.dek, image: `/og/${p.id}.jpg`, type: 'article' }]
   if (cs && !gatedCases.includes(p.id)) out.push({ path: `/craft/${p.id}/details`, title: T(`${cs.shortTitle}: the detailed case study`), description: cs.tagline, image: `/og/${p.id}.jpg`, type: 'article' })
+  if (cs && gatedCases.includes(p.id)) out.push({ path: `/craft/${p.id}/details`, title: T(`${cs.shortTitle}: access code`), description: 'The detailed case study is shared by access code.', noindex: true })
   return out
 })
 
@@ -82,7 +97,7 @@ const stories: RouteMeta[] = publishedStories.map(s => ({
 
 const libraryRoutes: RouteMeta[] = library.map(e => ({ path: `/learn/library/${e.slug}`, title: T(e.title), description: e.summary, type: 'article' as const }))
 
-export const routes: RouteMeta[] = [...base, ...projects, ...shortStoryRoutes, ...stories, ...libraryRoutes]
+export const routes: RouteMeta[] = [...base, ...extras, ...projects, ...shortStoryRoutes, ...stories, ...libraryRoutes]
 const byPath = new Map(routes.map(r => [r.path, r]))
 const groups = [...routes.map(r => r.group).filter((g): g is string => !!g), '/leadership/cases/']
 

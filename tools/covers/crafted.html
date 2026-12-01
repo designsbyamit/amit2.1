@@ -1,0 +1,248 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Hand-composed static covers for the five newer cases. Each cover shows the story's main output, with its own palette.
+     Render: node tools/covers/crafted.mjs  (ONLY=<id> for one) -->
+<style>
+@font-face{font-family:'Outfit';src:url('../../public/prototypes/order-confirmations/outfit.woff2');font-weight:100 900}
+@font-face{font-family:'Geist';src:url('../../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2');font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#222;display:grid;gap:40px;padding:40px;width:1680px;font-family:Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.c{width:1600px;height:1000px;position:relative;overflow:hidden}
+.abs{position:absolute}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1.4px,transparent 1.6px);background-size:34px 34px;-webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 30%,transparent 75%)}
+svg{display:block}
+
+/* ---------- Agentic: indigo ---------- */
+#sap-agentic{background:radial-gradient(900px 620px at 37% 50%,#22307A 0%,#121B48 42%,#0B112E 75%,#080C21 100%)}
+#sap-agentic .card{position:absolute;background:#171D47;border:1.5px solid #3A4290;border-radius:22px;box-shadow:0 30px 60px rgba(3,5,20,.55),0 2px 0 rgba(255,255,255,.04) inset}
+#sap-agentic .doc{left:80px;width:370px;height:124px;display:flex;align-items:center;gap:22px;padding:0 28px}
+#sap-agentic .doc .ic{width:62px;height:62px;border-radius:14px;display:grid;place-items:center;flex:none}
+#sap-agentic .doc b{display:block;font:500 25px/1.15 Geist;color:#EEF0FF}
+#sap-agentic .doc span{display:block;font:500 17px/1 Geist;color:#8F97CF;margin-top:9px;letter-spacing:.04em}
+#sap-agentic .agent{position:absolute;left:540px;top:330px;width:260px;height:300px;border-radius:30px;background:#232A75;border:2.5px solid #8C93FF;box-shadow:0 0 0 10px rgba(124,132,255,.10),0 0 90px 10px rgba(110,118,255,.55),0 40px 80px rgba(3,5,20,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 26px}
+#sap-agentic .agent b{font:500 38px/1 Geist;color:#fff;margin-top:26px;letter-spacing:-.01em}
+#sap-agentic .agent span{font:400 18px/1.35 Geist;color:#B7BCF5;margin-top:16px}
+#sap-agentic .chk{left:890px;width:320px;height:140px;padding:26px 28px}
+#sap-agentic .chk b{font:500 25px/1 Geist;color:#EEF0FF;display:block}
+#sap-agentic .st{display:flex;align-items:center;gap:12px;margin-top:30px;font:500 21px/1 Geist}
+#sap-agentic .st i{flex:1;height:6px;border-radius:3px;background:#2C3470;margin-left:10px}
+#sap-agentic .dec{left:1265px;top:350px;width:250px;height:262px;padding:26px}
+#sap-agentic .dec b{font:500 26px/1 Geist;color:#EEF0FF;display:block;margin-top:18px}
+#sap-agentic .btn{height:52px;border-radius:12px;display:grid;place-items:center;font:600 19px/1 Geist;margin-top:16px}
+
+/* ---------- Search: copper ---------- */
+#sap-search{background:url('../../public/images/mesh/sap-search-cover.webp') center/cover}
+#sap-search .bar{position:absolute;left:230px;top:150px;width:1140px;height:116px;border-radius:30px;background:#15134A;border:2.5px solid #B4ABFF;box-shadow:0 0 0 9px rgba(180,171,255,.16),0 0 70px rgba(150,140,255,.5),0 30px 60px rgba(8,6,40,.5);display:flex;align-items:center;padding:0 36px;gap:26px}
+#sap-search .q{font:500 44px/1 Geist;color:#F3F1FF;letter-spacing:-.01em;flex:1}
+#sap-search .q i{display:inline-block;width:3px;height:46px;background:#B4ABFF;vertical-align:-9px;margin-left:5px}
+#sap-search .k{font:600 18px/1 Geist;color:#C9C4F5;background:#272466;border-radius:10px;padding:10px 14px}
+#sap-search .panel{position:absolute;left:230px;top:302px;width:1140px;height:560px;border-radius:30px;background:#131140;border:1.5px solid #34318A;box-shadow:0 50px 90px rgba(8,6,40,.55);padding:34px 36px}
+#sap-search .ov{display:flex;align-items:center;gap:14px;font:500 22px/1.2 Geist;color:#E6E2FF;background:#1E1B5A;border:1.5px solid #3F3B9E;border-radius:16px;padding:18px 22px}
+#sap-search .chips{display:flex;gap:12px;margin:26px 0 12px}
+#sap-search .chips span{font:500 19px/1 Geist;color:#D6D2FA;background:#221F5E;border-radius:999px;padding:13px 22px}
+#sap-search .chips span.on{background:#8C80FF;color:#fff}
+#sap-search .row{display:flex;align-items:center;gap:24px;padding:18px 22px;border-radius:18px}
+#sap-search .row.hot{background:#232062;box-shadow:0 0 0 1.5px #4D48B8 inset}
+#sap-search .ring{width:46px;height:46px;border-radius:12px;background:#221F5E;display:grid;place-items:center;flex:none}
+#sap-search .ring i{width:20px;height:20px;border-radius:50%;border:2.5px solid #A7A0E8}
+#sap-search .t{flex:1;min-width:0}
+#sap-search .t b{display:block;font:500 25px/1.1 Geist;color:#F3F1FF;white-space:nowrap}
+#sap-search .t span{display:block;font:400 18px/1 Geist;color:#9F9AD6;margin-top:9px}
+#sap-search .src{width:190px;display:flex;align-items:center;gap:12px;font:500 19px/1 Geist;color:#D6D2FA}
+#sap-search .src i{width:14px;height:14px;border-radius:50%}
+#sap-search .act{width:150px;height:50px;border-radius:999px;display:grid;place-items:center;font:600 19px/1 Geist;color:#E6E2FF;border:1.5px solid #4D48B8}
+#sap-search .act.p{background:#8C80FF;border-color:#8C80FF;color:#fff}
+
+/* ---------- Collections: jade ---------- */
+#sap-collections{background:url('../../public/images/mesh/sap-collections-cover.webp') center/cover}
+#sap-collections .wl{position:absolute;left:70px;top:150px;width:900px;height:700px;border-radius:26px;background:#fff;box-shadow:0 60px 100px rgba(0,0,0,.5);transform:perspective(1800px) rotateY(16deg) rotateX(4deg);transform-origin:0 50%;overflow:hidden;font-family:Outfit;color:#0F1115}
+#sap-collections .wl .bar{height:64px;display:flex;align-items:center;gap:12px;padding:0 30px;box-shadow:0 1px 0 #E3E3DF;font:600 19px/1 Outfit}
+#sap-collections .wl .bar .m{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#6B4CF0,#3D2AB8);display:grid;place-items:center;color:#fff;font:700 18px/1 Outfit;position:relative}
+#sap-collections .wl .bar .m:after{content:'';position:absolute;right:5px;bottom:5px;width:6px;height:6px;border-radius:50%;background:#9EF0DA}
+#sap-collections .wl .bar .sep{width:1.5px;height:22px;background:#CDCDC7;margin:0 4px}
+#sap-collections .wl .bar .n{font-weight:500;color:#383B44}
+#sap-collections .wl .in{padding:28px 36px 0;background:#F6F6F4;height:100%}
+#sap-collections .wl h3{font:600 30px/1.1 Outfit;letter-spacing:-.02em}
+#sap-collections .wl .sub{font:400 18px/1 Outfit;color:#666A74;margin-top:10px}
+#sap-collections .wl .tb{margin-top:24px;background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(15,17,21,.05),0 0 0 1px rgba(15,17,21,.06);padding:0 10px}
+#sap-collections .wl .hd,#sap-collections .wl .r{display:grid;grid-template-columns:1.6fr 1fr 1fr .9fr;align-items:center;gap:14px}
+#sap-collections .wl .hd{padding:16px 12px 14px;border-bottom:1px solid #E3E3DF;font:500 15px/1 Outfit;color:#666A74}
+#sap-collections .wl .r{padding:17px 12px;border-bottom:1px solid #EEEEEA;font:500 19px/1 Outfit;color:#0F1115;font-variant-numeric:tabular-nums}
+#sap-collections .wl .r:last-child{border-bottom:0}
+#sap-collections .wl .r small{display:block;font:400 15px/1 Outfit;color:#666A74;margin-top:7px}
+#sap-collections .wl .r .ns{color:#383B44;font-weight:400}
+#sap-collections .pr{display:inline-flex;align-items:center;gap:8px;font:500 15px/1 Outfit;border-radius:99px;padding:7px 12px}
+#sap-collections .pr i{width:8px;height:8px;border-radius:50%;background:currentColor}
+#sap-collections .nba{position:absolute;left:880px;top:270px;width:620px;height:470px;border-radius:24px;background:#fff;box-shadow:0 0 0 2px #5B3FE0,0 0 0 10px rgba(91,63,224,.22),0 50px 90px rgba(2,16,40,.5);padding:36px 40px;font-family:Outfit;color:#0F1115}
+#sap-collections .nba .ov{font:500 17px/1 Outfit;color:#4326C4;display:flex;align-items:center;gap:12px}
+#sap-collections .nba .ov b{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#7C5CFF,#22C7E8);display:grid;place-items:center}
+#sap-collections .nba h3{font:600 32px/1.22 Outfit;margin-top:22px;letter-spacing:-.02em}
+#sap-collections .nba ul{list-style:none;margin-top:22px;display:grid;gap:12px}
+#sap-collections .nba li{display:flex;gap:14px;font:400 20px/1.35 Outfit;color:#383B44}
+#sap-collections .nba li i{width:7px;height:7px;border-radius:50%;background:#5B3FE0;margin-top:11px;flex:none}
+#sap-collections .nba .btns{display:flex;gap:12px;margin-top:32px}
+#sap-collections .nba .btns span{height:54px;border-radius:12px;padding:0 28px;display:grid;place-items:center;font:500 20px/1 Outfit}
+#sap-collections .who{position:absolute;left:1180px;top:770px;display:flex;align-items:center;gap:14px;background:#fff;color:#0F1115;border-radius:999px;padding:12px 24px 12px 12px;font:500 19px/1 Outfit;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+#sap-collections .who i{width:38px;height:38px;border-radius:50%;background:#E1DCFB;color:#3B2A8F;display:grid;place-items:center;font:600 14px/1 Outfit;font-style:normal}
+
+/* ---------- Sign-in: cobalt ---------- */
+#sap-signin{background:url('../../public/images/mesh/sap-signin-cover.webp') center/cover}
+#sap-signin .tiles{position:absolute;inset:-40px;display:grid;grid-template-columns:repeat(22,64px);gap:20px;padding:30px;-webkit-mask-image:radial-gradient(ellipse at 50% 50%,transparent 26%,#000 60%)}
+#sap-signin .tiles i{width:64px;height:64px;border-radius:16px;background:#0F6773;border:1.5px solid #1A7C88}
+#sap-signin .tiles i:nth-child(7n){background:#126F7B}
+#sap-signin .tiles i:nth-child(11n){background:#1B8794;border-color:#2B9AA6}
+#sap-signin .card{position:absolute;top:170px;width:440px;height:640px;border-radius:26px;background:#FFFFFF;box-shadow:0 60px 110px rgba(2,30,36,.55),0 0 0 1px rgba(255,255,255,.4);padding:46px 42px}
+#sap-signin .logo{width:84px;height:42px;border-radius:7px;background:#1F3A5F}
+#sap-signin h4{font:600 32px/1.1 Geist;color:#0E1B33;margin-top:38px;letter-spacing:-.01em}
+#sap-signin .lab{font:500 17px/1 Geist;color:#556580;margin-top:34px}
+#sap-signin .in{height:58px;border-radius:12px;border:1.5px solid #B7C2D3;margin-top:12px;display:flex;align-items:center;padding:0 18px;font:400 20px/1 Geist;color:#0E1B33}
+#sap-signin .in.f{border:2px solid #0F7C8C;box-shadow:0 0 0 4px rgba(15,124,140,.15)}
+#sap-signin .cta{height:58px;border-radius:12px;background:#0F5F6E;color:#fff;font:600 20px/1 Geist;display:grid;place-items:center;margin-top:34px}
+#sap-signin .lnk{font:500 17px/1 Geist;color:#0F6E7E;margin-top:22px;text-align:center}
+#sap-signin .chip{display:inline-flex;align-items:center;gap:10px;margin-top:24px;background:#EEF3FB;border-radius:999px;padding:10px 16px 10px 10px;font:500 17px/1 Geist;color:#0E1B33}
+#sap-signin .chip i{width:28px;height:28px;border-radius:50%;background:#C7D3E6}
+
+/* ---------- Compositional: violet ---------- */
+#sap-compositional{background:url('../../public/images/mesh/sap-compositional-cover.webp') center/cover}
+#sap-compositional .prompt{position:absolute;left:90px;top:120px;display:flex;align-items:center;gap:16px;background:#F6F1FF;border-radius:999px;padding:20px 30px 20px 20px;font:500 25px/1 Geist;color:#1E1240;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+#sap-compositional .prompt i{width:44px;height:44px;border-radius:50%;background:#7B4DFF;display:grid;place-items:center}
+#sap-compositional .stack{position:absolute;left:110px;top:380px;width:480px;height:520px}
+#sap-compositional .pl{position:absolute;left:0;width:400px;height:400px;border-radius:40px;transform:rotateX(58deg) rotateZ(-42deg);transform-origin:50% 50%;box-shadow:0 30px 50px rgba(0,0,0,.45)}
+#sap-compositional .stage3d{position:absolute;inset:0;perspective:2400px}
+#sap-compositional .tag{position:absolute;left:600px;flex-direction:row-reverse;font:600 18px/1 Geist;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:14px;color:#FFFFFF;text-shadow:0 1px 2px rgba(30,15,80,.4)}
+#sap-compositional .tag i{width:60px;height:1.5px;background:#E4DAFF}
+#sap-compositional .ui{position:absolute;left:930px;top:250px;width:560px;height:545px;border-radius:28px;background:#FBF9FF;box-shadow:0 0 0 9px rgba(160,120,255,.14),0 0 90px rgba(140,90,255,.45),0 60px 100px rgba(0,0,0,.55);padding:36px}
+#sap-compositional .ui h5{font:600 26px/1.15 Geist;color:#1E1240}
+#sap-compositional .ui .kp{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+#sap-compositional .ui .kp div{background:#F1ECFF;border-radius:16px;padding:20px}
+#sap-compositional .ui .kp b{display:block;font:600 36px/1 Geist;color:#1E1240}
+#sap-compositional .ui .kp span{display:block;font:400 16px/1.2 Geist;color:#5E5480;margin-top:10px}
+#sap-compositional .bars{display:flex;align-items:flex-end;gap:16px;height:170px;margin-top:28px;padding:0 6px;border-bottom:1.5px solid #E2DAF5}
+#sap-compositional .bars i{flex:1;border-radius:8px 8px 0 0;background:#C9B8F7}
+#sap-compositional .bars i.h{background:#7B4DFF}
+#sap-compositional .ins{margin-top:24px;font:400 18px/1.4 Geist;color:#3C3360;display:flex;gap:12px}
+#sap-compositional .ok{position:absolute;left:1380px;top:212px;display:flex;align-items:center;gap:10px;background:#1E9E6A;color:#fff;border-radius:999px;padding:13px 20px 13px 14px;font:600 18px/1 Geist;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+</style></head><body>
+
+<!-- 1 · Agentic: documents in, the agent works, three checks, a person decides -->
+<div class="c" id="sap-agentic">
+  <div class="dots"></div>
+  <svg class="abs" style="inset:0" width="1600" height="1000" viewBox="0 0 1600 1000" fill="none" stroke="#5961C8" stroke-width="2.5">
+    <path d="M450 322H492Q506 322 506 336V466Q506 480 520 480H540"/><path d="M450 480H540"/><path d="M450 638H492Q506 638 506 624V494Q506 480 520 480"/>
+    <path d="M800 480H846"/><path d="M846 480Q860 480 860 466V300Q860 286 874 286H890"/><path d="M846 480H890"/><path d="M846 480Q860 480 860 494V660Q860 674 874 674H890"/>
+    <path d="M1210 286H1222Q1236 286 1236 300V466Q1236 480 1250 480H1265"/><path d="M1210 480H1265"/><path d="M1210 674H1222Q1236 674 1236 660V494Q1236 480 1250 480"/>
+    <g fill="#C9CDFF" stroke="none"><circle cx="520" cy="480" r="7"/><circle cx="846" cy="480" r="7"/><circle cx="1250" cy="480" r="7"/></g>
+    <g fill="none" stroke="#9AA2FF" stroke-width="10" opacity=".25"><circle cx="520" cy="480" r="9"/><circle cx="846" cy="480" r="9"/><circle cx="1250" cy="480" r="9"/></g>
+  </svg>
+  <div class="card doc" style="top:260px"><span class="ic" style="background:#E0524F"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg></span><div><b>Order confirmation</b><span>PDF</span></div></div>
+  <div class="card doc" style="top:418px"><span class="ic" style="background:#3F7BE8"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg></span><div><b>Purchase order</b><span>DOC</span></div></div>
+  <div class="card doc" style="top:576px"><span class="ic" style="background:#2E9E5B"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg></span><div><b>Past orders</b><span>XLS</span></div></div>
+  <div class="agent">
+    <svg width="74" height="74" viewBox="0 0 24 24" fill="none" stroke="#D9DCFF" stroke-width="1.4" stroke-linejoin="round"><path d="M10 3l1.6 4.6L16 9.2l-4.4 1.6L10 15.4l-1.6-4.6L4 9.2l4.4-1.6z"/><path d="M17.5 13.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>
+    <b>AI Agent</b><span>Parsing, comparing and assessing risk</span>
+  </div>
+  <div class="card chk" style="top:216px"><b>Price and terms</b><div class="st" style="color:#6FE0A0"><svg width="30" height="30" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#2FB874"/><path d="M7 12.5l3.2 3L17 8.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Matched<i></i></div></div>
+  <div class="card chk" style="top:410px"><b>Quantity and dates</b><div class="st" style="color:#6FE0A0"><svg width="30" height="30" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#2FB874"/><path d="M7 12.5l3.2 3L17 8.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Matched<i></i></div></div>
+  <div class="card chk" style="top:604px;border-color:#7C6A3A"><b>Delivery and logistics</b><div class="st" style="color:#FFC85A"><svg width="32" height="30" viewBox="0 0 26 24"><path d="M13 2L25 22H1z" fill="#F5B83D" stroke="#F5B83D" stroke-width="2" stroke-linejoin="round"/><path d="M13 9v6" stroke="#3A2A05" stroke-width="2.4" stroke-linecap="round"/><circle cx="13" cy="18.5" r="1.4" fill="#3A2A05"/></svg>Needs review<i></i></div></div>
+  <div class="card dec">
+    <svg width="46" height="46" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.5" fill="#2E3680"/><circle cx="12" cy="9.5" r="3.4" fill="none" stroke="#DADDFF" stroke-width="1.8"/><path d="M5.8 18.5c1.3-2.6 3.5-3.9 6.2-3.9s4.9 1.3 6.2 3.9" fill="none" stroke="#DADDFF" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <b>Your decision</b>
+    <div class="btn" style="background:#5B3FE0;color:#fff;margin-top:26px;box-shadow:0 1px 2px rgba(67,38,196,.4)">Accept</div>
+    <div class="btn" style="border:1.5px solid #8C93FF;color:#E4E6FF">Reject</div>
+  </div>
+</div>
+
+<!-- 2 · Search: one query, results you can act on -->
+<div class="c" id="sap-search">
+  <div class="bar">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C9C4F5" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg>
+    <div class="q">purchase<i></i></div><span class="k">⌘ K</span>
+  </div>
+  <div class="panel">
+    <div class="ov"><svg width="26" height="26" viewBox="0 0 24 24" fill="#B4ABFF"><path d="M12 3l1.9 5.2 5.1 1.8-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.8z"/></svg>Two items need you today: one approval and one follow up.</div>
+    <div class="chips"><span class="on">All</span><span>Orders</span><span>Travel</span><span>Contracts</span></div>
+    <div class="row"><span class="ring"><i></i></span><span class="t"><b>PO 4500012345 · Northwind Office Supplies</b><span>Purchase order · Updated today</span></span><span class="src"><i style="background:#8C80FF"></i>Procurement</span><span class="act">Follow up</span></div>
+    <div class="row hot"><span class="ring"><i style="border-color:#B4ABFF"></i></span><span class="t"><b>PR 7800098765 · IT equipment request</b><span>Purchase requisition · Awaiting you</span></span><span class="src"><i style="background:#8C80FF"></i>Procurement</span><span class="act p">Approve</span></div>
+    <div class="row"><span class="ring"><i></i></span><span class="t"><b>Business trip · SFO → BLR</b><span>Travel request · Approved</span></span><span class="src"><i style="background:#5FD3B0"></i>Travel</span><span class="act">Open</span></div>
+    <div class="row"><span class="ring"><i></i></span><span class="t"><b>Contract CNT-2026-001 · Facilities</b><span>Contract · Expires in 41 days</span></span><span class="src"><i style="background:#E7D27A"></i>Contracts</span><span class="act">Open</span></div>
+  </div>
+</div>
+
+<!-- 3 · Collections: the worklist behind, the agent's recommendation in front, a person approves -->
+<div class="c" id="sap-collections">
+  <div class="dots"></div>
+  <div class="wl"><div class="bar"><span class="m">T</span>Tervana<span class="sep"></span><span class="n">Collections Assistant</span></div><div class="in">
+    <h3>My collection worklist</h3><div class="sub">48 customers · 12 need action today</div>
+    <div class="tb"><div class="hd"><span>Customer</span><span>Overdue</span><span>Priority</span><span>Next step</span></div>
+    <div class="r"><span>Northwind Traders<small>3 company codes</small></span><span>€182,400</span><span><span class="pr" style="background:#FCE9E9;color:#A61E24"><i style="background:#D93D42"></i>Very high</span></span><span class="ns">Reminder</span></div>
+    <div class="r"><span>Blue Harbor Foods<small>2 company codes</small></span><span>€96,150</span><span><span class="pr" style="background:#FCF1E0;color:#8A5507"><i style="background:#D98E1F"></i>High</span></span><span class="ns">Call</span></div>
+    <div class="r"><span>Kestrel Logistics<small>1 company code</small></span><span>€64,900</span><span><span class="pr" style="background:#FCF1E0;color:#8A5507"><i style="background:#D98E1F"></i>High</span></span><span class="ns">Dispute</span></div>
+    <div class="r"><span>Alder and Finch<small>4 company codes</small></span><span>€41,280</span><span><span class="pr" style="background:#F0F0ED;color:#383B44"><i style="background:#A0A3AB"></i>Medium</span></span><span class="ns">Wait</span></div>
+    <div class="r"><span>Copperline Retail<small>2 company codes</small></span><span>€27,640</span><span><span class="pr" style="background:#F0F0ED;color:#383B44"><i style="background:#A0A3AB"></i>Medium</span></span><span class="ns">Reminder</span></div></div>
+  </div></div>
+  <div class="nba">
+    <div class="ov"><b><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 3l1.9 5.2 5.1 1.8-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.8z"/></svg></b>Agent recommendation</div>
+    <h3>Send Northwind a reminder with the two open credit notes</h3>
+    <ul>
+      <li><i></i>Three invoices are 45 days past due</li>
+      <li><i></i>Two credit notes can offset part of the balance</li>
+      <li><i></i>No contact in the last 14 days</li>
+    </ul>
+    <div class="btns"><span style="background:#5B3FE0;color:#fff">Accept and draft</span><span style="box-shadow:inset 0 0 0 1.5px #CDCDC7;color:#0F1115">Edit</span></div>
+  </div>
+  <div class="who"><i>MR</i>A person decides</div>
+</div>
+
+<!-- 4 · Sign-in: many apps around, one sign-in card, its three steps -->
+<div class="c" id="sap-signin">
+  <div class="tiles" id="tiles"></div>
+  <div class="card" style="left:110px;transform:perspective(2000px) rotateY(24deg) scale(.86);transform-origin:100% 50%">
+    <div class="logo"></div><h4>Sign in</h4>
+    <div class="lab">Email or user name</div><div class="in">dana.lee@company.com</div>
+    <div class="cta">Continue</div><div class="lnk">Need help signing in?</div>
+  </div>
+  <div class="card" style="left:1050px;transform:perspective(2000px) rotateY(-24deg) scale(.86);transform-origin:0 50%">
+    <div class="logo"></div><h4>Welcome back, Dana</h4>
+    <div class="chip"><i></i>dana.lee@company.com</div>
+    <div style="margin-top:40px;display:grid;gap:16px">
+      <div style="height:22px;border-radius:6px;background:#E6ECF5;width:88%"></div>
+      <div style="height:22px;border-radius:6px;background:#E6ECF5;width:70%"></div>
+      <div style="height:22px;border-radius:6px;background:#E6ECF5;width:80%"></div>
+    </div>
+    <div class="cta" style="background:#E3F3F5;color:#0F5F6E;margin-top:60px">Sign out</div>
+  </div>
+  <div class="card" style="left:580px;top:150px;height:680px;z-index:2">
+    <div class="logo"></div><h4>Enter your password</h4>
+    <div class="chip"><i></i>dana.lee@company.com</div>
+    <div class="lab" style="margin-top:28px">Password</div><div class="in f">••••••••••<span style="margin-left:auto;font-size:16px;color:#556580">Show</span></div>
+    <div style="display:flex;align-items:center;gap:12px;margin-top:22px;font:500 17px/1 Geist;color:#0E1B33"><span style="width:24px;height:24px;border-radius:6px;background:#0F5F6E;display:grid;place-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4L19 7"/></svg></span>Stay signed in</div>
+    <div class="cta">Sign in</div><div class="lnk">Forgot password?</div>
+  </div>
+</div>
+
+<!-- 5 · Compositional: an intent, the layers that do one job each, a validated composition -->
+<div class="c" id="sap-compositional">
+  <div class="dots"></div>
+  <div class="prompt"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 3l1.9 5.2 5.1 1.8-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.8z"/></svg></i>Help me understand why attrition is rising</div>
+  <div class="stack"><div class="stage3d">
+    <div class="pl" style="top:180px;background:#2A1658;border:2px solid #4B2D8F"></div>
+    <div class="pl" style="top:110px;background:#3A1E78;border:2px solid #6440B8"></div>
+    <div class="pl" style="top:40px;background:#4E29A0;border:2px solid #8A62E6"></div>
+    <div class="pl" style="top:-30px;background:#6B3BD6;border:2.5px solid #C2A8FF;box-shadow:0 0 70px rgba(160,120,255,.55),0 30px 50px rgba(0,0,0,.45)"></div>
+  </div></div>
+  <div class="tag" style="top:538px">Guardrails<i></i></div>
+  <div class="tag" style="top:608px">Design system<i></i></div>
+  <div class="tag" style="top:678px">IXO<i></i></div>
+  <div class="tag" style="top:748px">LLM<i></i></div>
+  
+  <div class="ui">
+    <h5>Attrition is rising in two teams</h5>
+    <div class="kp"><div><b>14.2%</b><span>Attrition, last 12 months</span></div><div><b>+3.1</b><span>Points since last year</span></div></div>
+    <div class="bars"><i style="height:38%"></i><i style="height:46%"></i><i style="height:42%"></i><i class="h" style="height:88%"></i><i style="height:50%"></i><i class="h" style="height:76%"></i></div>
+    <div class="ins"><svg width="22" height="22" viewBox="0 0 24 24" fill="#7B4DFF" style="flex:none;margin-top:2px"><path d="M12 3l1.9 5.2 5.1 1.8-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.8z"/></svg>Most exits follow a manager change within six months.</div>
+  </div>
+  <div class="ok"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M7 12.5l3.2 3L17 8.8" fill="none" stroke="#1E9E6A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Validated</div>
+</div>
+
+<script>const t=document.getElementById('tiles');t.innerHTML='<i></i>'.repeat(22*14)</script>
+</body></html>

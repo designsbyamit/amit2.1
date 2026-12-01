@@ -11,16 +11,21 @@ export const NAMES = {
 export const bigFiveIds = ['sap-agentic', 'sap-search', 'engaze', 'airline-app', 'dnetworx']
 export const bigFive = bigFiveIds.map(id => caseStudies.find(c => c.id === id)).filter((c): c is NonNullable<typeof c> => !!c)
 
+/** Works page groups: the selected work in display order, then the case studies shared by access code. */
+export const pillars: { name: string; ids: string[] }[] = [
+  { name: 'Selected work', ids: ['sap-agentic', 'sap-compositional', 'engaze', 'airline-app', 'dnetworx'] },
+]
+export const previousWorkIds = ['sap-search', 'sap-signin', 'sap-collections']
+
 /** Works dropdown and Works page: all six case studies, in the site display order, numbered 01 to 06. */
 export const menuWorks = caseStudies
 
-/** Research that is on the way. Shown as coming soon, never as a half-finished page. */
-export const research = [
-  'Compositional Design',
-  'AI Maturity in Design Organisations',
-  'The Shifting Shape of Design by AI',
-  'Agentic AI Interventions in FinTech',
-]
+/** In my labs: ideas still being explored. Shown as cards, never as half-finished pages. */
+export const labs = [
+  { id: 'compositional', title: 'Compositional Design', text: 'How AI can compose experiences inside a design language an organisation defines, and stay inspectable.' },
+  { id: 'maturity', title: 'AI Maturity', text: 'How design organisations move from trying AI to building it into the way they work.' },
+  { id: 'shape', title: 'The Shifting Shape of Design in the AI Era', text: 'What changes in the designer’s role, skills and craft as AI takes on more of the making.' },
+] as const
 
 import type { MarkName } from '../components/marks/Marks'
 import type { FieldTone } from '../components/ds/MediaFrame'
@@ -36,6 +41,14 @@ export const growItems: MenuItem[] = [
   { label: 'Portfolio Guide', to: '/learn/portfolio', kind: 'Guide', mark: 'portfolio', tone: 'plum' },
   { label: 'Library', to: '/learn/library', kind: 'Articles', mark: 'notes', tone: 'cobalt' },
   { label: 'AlphaVector', to: '', href: 'https://alphavector.designsbyamit.com/', kind: 'Find your direction', mark: 'wingspan', tone: 'graphite' },
+]
+
+/** Practice: the frameworks and playbooks on the Practice page that have a page of their own. */
+export const practiceItems: MenuItem[] = [
+  { label: 'Agentic Experience Handbook', to: '/axf/', kind: 'Handbook', mark: 'toolkit', tone: 'graphite' },
+  { label: 'AI-Native Frameworks', to: '/resources/ai-native-patterns', kind: 'Playbook', mark: 'compositional', tone: 'teal' },
+  { label: 'Dual Fluency', to: '/resources/dual-fluency', kind: 'Playbook', mark: 'persona', tone: 'cobalt' },
+  { label: 'Conversation Experience', to: '/resources/conversation-experience', kind: 'Playbook', mark: 'convai', tone: 'plum' },
 ]
 
 export const leadershipItems: MenuItem[] = [

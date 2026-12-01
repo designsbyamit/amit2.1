@@ -10,21 +10,34 @@ export interface Flow { id: string; label: string; title: string; summary: strin
 const B = import.meta.env.BASE_URL
 
 export const sapSearch = {
-  title: 'AI-Powered Global Search Experience',
+  title: 'AI-Powered Search: One Vision for Discovery',
   kicker: 'Cross-application experience',
   pillars: ['Consistent', 'User friendly', 'Contextual'],
   intro: 'Experience seamless efficiency with new search across all applications.',
   prototype: `${B}prototypes/sap-search/index.html`,
 
   vision: {
-    title: 'Search as a design-system capability, defined once for every product.',
-    intro: 'Every product had grown its own search. Rather than improve them one at a time, I treated search as a shared piece of the design system: one AI search component, one results layout and a common set of patterns, so what is learned and fixed in one place is felt across every product.',
+    title: 'We started by listening, then wrote the vision.',
+    intro: 'Before designing anything, we met line of business stakeholders to find the challenges and understand what search should offer. The vision and principles were written from those conversations, in Figma, and the work was then shared across three groups.',
     cards: [
-      { label: 'Defined once', title: 'Inherited everywhere', body: 'The component, the results layout and the patterns are the same wherever a person searches, whether the question is about travel, procurement, goals or contingent workforce.' },
-      { label: 'A standard', title: 'Adopted, not rebuilt', body: 'Product teams take the search experience from the design system instead of designing their own, so design standards govern AI-surfaced discovery across the suite.' },
-      { label: 'Trust', title: 'Transparent by design', body: 'Every AI answer shows its reasoning and its confidence, because enterprise users already sceptical of AI punish evasion faster than uncertainty.' },
+      { label: 'Group 1 · 2 designers', title: 'Pre-search and querying', body: 'What happens before results: entry points, type-ahead, natural language and how a question is shaped.' },
+      { label: 'Group 2 · 3 designers', title: 'Search and results', body: 'The results themselves: layout, grouping, filters, explanations and actions on each row.' },
+      { label: 'Group 3 · 3 designers', title: 'Results to products and applications', body: 'How a result becomes the next step inside a product, with the context carried across.' },
     ],
-    why: 'Because it lives in the design system, the impact compounds. Every product that adopts the component inherits the interaction and the trust patterns, and every improvement made once reaches all of them. That reach, not any single screen, is what the work delivers.',
+    why: 'Two questions stayed hard, and they are still worth asking. How does search hand over to the conversational assistant? And how much information should the results show before they stop being scannable? The direction was tested and validated, and a Figma prototype was built.',
+  },
+
+  transition: {
+    title: 'From a result to the next step.',
+    intro: 'Search ends where the work begins. Every result links to the right place to continue, so the person never has to guess where to go next.',
+    items: [
+      { t: 'A change to an invoice', d: 'The result leads into the procurement app, where invoicing happens.' },
+      { t: 'A question that needs follow up', d: 'Someone asks about the education policy, gets the results, and wants to know more. The result carries an action to continue in the conversational assistant, and the conversation carries on there.' },
+    ],
+  },
+  consistency: {
+    title: 'How three groups stayed consistent.',
+    intro: 'The groups worked very closely and built on UI5 and the enterprise web UI kit throughout. Every document was reviewed for familiar, consistent interaction patterns, so the pieces fit together without a separate rulebook.',
   },
 
   challenges: [
@@ -88,14 +101,14 @@ export const sapSearch = {
     { id: 'component', label: '01', title: 'The search component', hash: 'home', summary: 'One AI search field in the shell bar of every product: its anatomy and spacing, its five states, and how suggestions and type-ahead behave from the first focus to Enter.',
       screens: [] },
     { id: 'results', label: '02', title: 'Search results', hash: 'po', summary: '"Pending POs": 14 results and $1.8M impacted. The live prototype uses the one results layout shared by every product: AI overview, filters, tabs, and actions on each row.',
-      screens: [{ id: '2-1', name: 'Search results default' }, { id: '2-2', name: 'Documents tab' }, { id: '2-3', name: 'Product cards' }, { id: '2-4', name: 'Detail side panel' }] },
-    { id: 'travel', label: '03', title: 'Use case: Business travel → Concur', hash: 'travel', summary: 'From "flight to Bangalore" to a policy-compliant booking. AI recommends the preferred route and hotel, then hands off to Concur with the trip already filled in.',
-      screens: [{ id: '3-1', name: 'Search home' }, { id: '3-2', name: 'Travel type-ahead' }, { id: '3-3', name: 'Travel results' }, { id: '3-4', name: 'Opening Concur' }, { id: '3-5', name: 'Concur booking screen' }] },
-    { id: 'procurement', label: '04', title: 'Use case: Procurement → Ariba', hash: 'buy', summary: 'An AI comparison of two catalog items, then straight into Ariba with the preferred contract, supplier and quantity ready for a requisition.',
-      screens: [{ id: '4-1', name: 'Search home' }, { id: '4-2', name: 'Procurement type-ahead' }, { id: '4-3', name: 'Comparison + products' }, { id: '4-4', name: 'Opening Ariba' }, { id: '4-5', name: 'Ariba procurement screen' }] },
-    { id: 'goals', label: '05', title: 'Use case: SuccessFactors goals', hash: 'goals', summary: "A manager searches for a team member's goals, sees progress and risk at a glance, and edits a goal without leaving the flow.",
-      screens: [{ id: '5-1', name: 'Search home' }, { id: '5-2', name: 'SF type-ahead' }, { id: '5-3', name: 'Team member goals' }, { id: '5-4', name: 'Goal draft' }] },
-    { id: 'sow', label: '06', title: 'Use case: Fieldglass SOW status', hash: 'sow', summary: 'A plain-language question ("current status and end date of SOW IDs for CyberSecure Ltd?") returns an AI overview of every SOW, then the records themselves, already sorted into at-risk and expiring, with staffing actions on each row.',
       screens: [] },
-  ].map(f => ({ ...f, screens: f.screens.map(sc => ({ ...sc, img: `${B}images/case-studies/sap-search/${sc.id}.webp` })) })) as Flow[],
+    { id: 'travel', label: '03', title: 'Use case: Business travel', hash: 'travel', summary: 'From "flight to Bangalore" to a policy-compliant booking. AI recommends the preferred route and hotel, then hands off to the travel app with the trip already filled in.',
+      screens: [] },
+    { id: 'procurement', label: '04', title: 'Use case: Procurement', hash: 'buy', summary: 'An AI comparison of two catalog items, then straight into the procurement app with the preferred contract, supplier and quantity ready for a requisition.',
+      screens: [] },
+    { id: 'goals', label: '05', title: 'Use case: Goals', hash: 'goals', summary: "A manager searches for a team member's goals, sees progress and risk at a glance, and edits a goal without leaving the flow.",
+      screens: [] },
+    { id: 'sow', label: '06', title: 'Use case: Statement of work status', hash: 'sow', summary: 'A plain-language question ("current status and end date of SOW IDs for CyberSecure Ltd?") returns an AI overview of every SOW, then the records themselves, already sorted into at-risk and expiring, with staffing actions on each row.',
+      screens: [] },
+  ] as Flow[],
 }

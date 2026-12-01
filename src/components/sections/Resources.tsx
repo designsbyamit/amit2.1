@@ -36,6 +36,23 @@ interface Resource {
 
 const resources: Resource[] = [
   {
+    id: 'agentic-experience-handbook',
+    motif: 'phases',
+    tone: 'graphite',
+    kind: 'Handbook',
+    topics: ['agentic', 'AI skills', 'prototyping'],
+    title: 'Agentic Experience Handbook',
+    type: ['Interactive Handbook', 'AI Skills'],
+    description: 'A practical path for builders and designers to take an agentic challenge from a one-page brief to a validated prototype. Eight chapters across Frame, Shape and Build, each with an AI skill for Claude Code and Codex, worked examples from three cases, and an AI design system.',
+    outcomes: ['A visual brief and research', 'An AI solution plan and swim lanes', 'An agent narrative and a working prototype', 'A validation report'],
+    tags: ['AI', 'UX', 'Agentic Design', 'Prototyping'],
+    filterTags: ['AI', 'UX', 'Workshops'],
+    imageId: 'photo-1639322537504-6427a16b0a28',
+    imageAlt: 'Abstract particle network',
+    previewUrl: '/axf/',
+    previewLabel: 'Open the handbook',
+  },
+  {
     id: 'ai-native-patterns',
     motif: 'spark',
     tone: 'teal',
@@ -81,7 +98,7 @@ const resources: Resource[] = [
     topics: ['leadership', 'managing design', 'hiring'],
     title: 'Leading Design',
     type: ['Guide', 'Worksheets'],
-    description: 'Stories, points and worksheets for new and mid-level design managers, in five chapters, with frameworks where they help. Start with building a design team: team shape, hiring and the first ninety days.',
+    description: 'Stories, points and worksheets for new and mid-level design managers, in four chapters, with frameworks where they help. Start with building a design team: team shape, hiring and the first ninety days.',
     outcomes: ['A team shaped on purpose', 'A hiring experience people respect', 'Editable worksheets with filled examples', 'A guide that grows chapter by chapter'],
     tags: ['Leadership', 'Hiring', 'Management', 'Design'],
     filterTags: ['Leadership', 'Career Growth'],
@@ -230,7 +247,7 @@ function ResourceCard({ resource, index }: { resource: Resource; index: number }
           ? <Link to={resource.internalUrl} tabIndex={-1} className="block transition-transform duration-300 hover:-translate-y-1"><ResourceCover title={resource.title.split(':')[0]} kind={resource.kind} motif={resource.motif} tone={resource.tone} index={index + 1} /></Link>
           : (resource.previewUrl && !resource.readingList)
             ? <a href={resource.previewUrl} tabIndex={-1} aria-hidden="true" className="block transition-transform duration-300 hover:-translate-y-1"
-                {...(/^https?:/.test(resource.previewUrl) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}><ResourceCover title={resource.title.split(':')[0]} kind={resource.kind} motif={resource.motif} tone={resource.tone} index={index + 1} /></a>
+                {...(/^(https?:|\/axf(\/|$))/.test(resource.previewUrl) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}><ResourceCover title={resource.title.split(':')[0]} kind={resource.kind} motif={resource.motif} tone={resource.tone} index={index + 1} /></a>
             : resource.readingList
               ? <button type="button" tabIndex={-1} aria-hidden="true" onClick={() => setExpanded(e => !e)} className="block w-full text-left transition-transform duration-300 hover:-translate-y-1"><ResourceCover title={resource.title.split(':')[0]} kind={resource.kind} motif={resource.motif} tone={resource.tone} index={index + 1} /></button>
               : <ResourceCover title={resource.title.split(':')[0]} kind={resource.kind} motif={resource.motif} tone={resource.tone} index={index + 1} />}

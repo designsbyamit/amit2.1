@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
+import { heroClass, heroStyle } from '../data/caseTheme'
 import { motion } from 'framer-motion'
 import Breadcrumb from '../components/ds/Breadcrumb'
-import Button from '../components/ds/Button'
+import CaseThumb from '../components/ds/CaseThumb'
 import { caseStudies } from '../data/work'
 import { sapAgenticV2 as S } from '../data/sapAgenticV2'
 import { story as T, type Chapter } from '../data/sapAgenticV2Story'
@@ -11,13 +12,15 @@ import ContractV2 from '../components/agentic/v2/ContractV2'
 import SwimlaneV2 from '../components/agentic/v2/SwimlaneV2'
 import FlowDiagramV2 from '../components/agentic/v2/FlowDiagramV2'
 import FlowPlayerV2 from '../components/agentic/v2/FlowPlayerV2'
+import { agenticShot } from '../data/sapAgenticV2'
+import { lucidRings } from '../data/agenticLucidRings'
 import RiskLogic from '../components/agentic/v2/RiskLogic'
 import PatternLoop from '../components/agentic/v2/Patterns'
 import RiskVisual from '../components/agentic/RiskVisual'
 import AutonomyLadder from '../components/agentic/AutonomyLadder'
 
 const cs = caseStudies.find(c => c.id === 'sap-agentic')!
-const shot = (id: string) => `${import.meta.env.BASE_URL}images/case-studies/sap-agentic/${id}.webp`
+const shot = agenticShot
 
 function Section({ id, children, tone = 'base' }: { id?: string; children: React.ReactNode; tone?: 'base' | 'raised' }) {
   return (
@@ -49,13 +52,20 @@ export default function SAPAgenticStoryV2Page() {
   const C = T.chapters
   return (
     <div className="bg-surface-0 min-h-screen">
-      <header style={{ paddingTop: 'var(--header-h)' }}>
+      <header className={heroClass(cs.id)} style={{ paddingTop: 'var(--header-h)', ...heroStyle(cs.id) }}>
         <div className="container-site relative pt-10 md:pt-14 pb-16 md:pb-24">
-          <Breadcrumb items={[{ label: 'Works', to: '/craft' }, { label: 'Agentic Order Confirmation' }]} />
-          <p className="text-label text-ink-3 mt-10">{cs.category}</p>
-          <h1 className="text-display-xl text-white mt-5 max-w-5xl lg:max-w-[62%]">{T.hero.title}</h1>
-          <p className="text-body-lg text-ink-2 mt-6 max-w-measure-xl">{T.hero.strap}</p>
-          <div className="mt-8"><Button to="/craft/sap-agentic/film" arrow>Watch the 2-minute film</Button></div>
+          <Breadcrumb items={[{ label: 'Works', to: '/craft' }, { label: 'Agentic Order Confirmations' }]} />
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center mt-10">
+            <div className="lg:col-span-5">
+              <p className="text-label text-ink-3 ">{cs.category}</p>
+              <h1 className="text-display-l text-white mt-5">{cs.title}</h1>
+              <p className="text-body-lg text-ink-2 mt-6 max-w-measure-xl">{T.hero.strap}</p>
+            </div>
+            <figure className="lg:col-span-7 m-0">
+              <div className="rounded-2xl overflow-hidden" style={{ boxShadow: 'var(--shadow-3)' }}><CaseThumb id={cs.id} live flush /></div>
+              <figcaption className="text-caption text-ink-3 mt-3">The order confirmation flow: the agent reads and routes, people decide at three gates.</figcaption>
+            </figure>
+          </div>
           <dl className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-14 pt-8 hairline-top max-w-5xl">
             {T.hero.facts.map(([k, v]) => (
               <div key={k}><dt className="text-label text-ink-3">{k}</dt><dd className="v2-item text-white mt-2">{v}</dd></div>
@@ -128,7 +138,7 @@ export default function SAPAgenticStoryV2Page() {
         <Head c={C.flow} />
         <FlowDiagramV2 />
         <div className="mt-20">
-          <FlowPlayerV2 imgs={imgs} title="Order 1505899" intro="Real screens from the prototype, played in order." />
+          <FlowPlayerV2 imgs={imgs} title="Order 1505899" intro="Real screens from the prototype, played in order." rings={lucidRings} />
         </div>
       </Section>
 

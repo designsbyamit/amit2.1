@@ -1,0 +1,96 @@
+/* AXF UI: a small AI design system for agentic prototypes.
+   Tokens first, then layouts, then everyday elements, then AI elements.
+   Map the tokens to your own design system if you have one: change the values, keep the names. */
+:root{
+ --ax-bg:#f7f6f2;--ax-surface:#fff;--ax-sunken:#efede7;--ax-ink:#1b1b1b;--ax-ink-2:#4a4a4a;--ax-ink-3:#7a776f;--ax-line:#e2dfd6;
+ --ax-accent:#2f5bd3;--ax-accent-ink:#fff;--ax-ai:#7a4fd0;--ax-ai-soft:#f1ebfc;--ax-ok:#2e7d32;--ax-warn:#a86a00;--ax-bad:#b3261e;
+ --ax-r1:6px;--ax-r2:10px;--ax-r3:14px;--ax-s1:4px;--ax-s2:8px;--ax-s3:12px;--ax-s4:16px;--ax-s5:24px;--ax-s6:32px;
+ --ax-f:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--ax-mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+ --ax-fs-1:12px;--ax-fs-2:14px;--ax-fs-3:16px;--ax-fs-4:20px;--ax-fs-5:28px;--ax-ease:cubic-bezier(.2,.7,.2,1);--ax-dur:180ms;
+}
+@media(prefers-color-scheme:dark){:root{--ax-bg:#141414;--ax-surface:#1d1d1d;--ax-sunken:#262626;--ax-ink:#f1efe8;--ax-ink-2:#c9c6bd;--ax-ink-3:#8f8c84;--ax-line:#303030;--ax-accent:#8fb0ff;--ax-accent-ink:#111;--ax-ai:#c8a6ff;--ax-ai-soft:#2a2238}}
+*{box-sizing:border-box}body{margin:0;background:var(--ax-bg);color:var(--ax-ink);font:var(--ax-fs-2)/1.5 var(--ax-f)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ax-accent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- layouts ---------- */
+.ax-app{display:grid;grid-template-rows:56px minmax(0,1fr);height:100vh}
+.ax-head{display:flex;align-items:center;gap:var(--ax-s4);padding:0 var(--ax-s5);border-bottom:1px solid var(--ax-line);background:var(--ax-surface)}
+.ax-head .ax-title{font-weight:600}.ax-head .ax-sp{flex:1}
+.ax-body{display:grid;grid-template-columns:220px minmax(0,1fr) 380px;min-height:0;overflow:hidden}
+.ax-body.no-nav{grid-template-columns:minmax(0,1fr) 380px}.ax-body.no-panel{grid-template-columns:220px minmax(0,1fr)}
+.ax-nav{border-right:1px solid var(--ax-line);padding:var(--ax-s4);display:flex;flex-direction:column;gap:2px;background:var(--ax-surface)}
+.ax-nav a{padding:8px 10px;border-radius:var(--ax-r1);color:var(--ax-ink-2);text-decoration:none}.ax-nav a[aria-current]{background:var(--ax-sunken);color:var(--ax-ink);font-weight:600}
+.ax-main{padding:var(--ax-s5);overflow:auto;min-width:0}
+.ax-panel{border-left:1px solid var(--ax-line);background:var(--ax-surface);display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.ax-split{display:grid;grid-template-columns:minmax(260px,1fr) 2fr;gap:var(--ax-s4)}
+.ax-dash{display:grid;gap:var(--ax-s4);grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.ax-stack>*+*{margin-top:var(--ax-s4)}
+.ax-composer,.ax-scope,.ax-agent-head{flex:none}
+@media(max-width:1000px){.ax-app{height:auto;min-height:100vh}.ax-body{overflow:visible}.ax-panel{min-height:70vh}.ax-body,.ax-body.no-nav,.ax-body.no-panel{grid-template-columns:1fr}.ax-nav{display:none}.ax-panel{border-left:0;border-top:1px solid var(--ax-line)}.ax-split{grid-template-columns:1fr}}
+
+/* ---------- everyday elements ---------- */
+.ax-card{background:var(--ax-surface);border:1px solid var(--ax-line);border-radius:var(--ax-r3);padding:var(--ax-s4)}
+.ax-h1{font-size:var(--ax-fs-5);font-weight:600;margin:0 0 var(--ax-s2)}.ax-h2{font-size:var(--ax-fs-4);font-weight:600;margin:0 0 var(--ax-s2)}
+.ax-muted{color:var(--ax-ink-3)}.ax-label{font:500 11px var(--ax-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ax-ink-3)}
+.ax-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:var(--ax-r2);border:1px solid var(--ax-line);background:var(--ax-surface);cursor:pointer}
+.ax-btn:hover{background:var(--ax-sunken)}.ax-btn.primary{background:var(--ax-accent);border-color:var(--ax-accent);color:var(--ax-accent-ink)}
+.ax-btn.ghost{border-color:transparent;background:none}.ax-btn.sm{height:30px;padding:0 10px;font-size:var(--ax-fs-1)}
+.ax-btn[disabled]{opacity:.5;cursor:not-allowed}
+.ax-table{width:100%;border-collapse:collapse;background:var(--ax-surface);border:1px solid var(--ax-line);border-radius:var(--ax-r3);overflow:hidden}
+.ax-table th,.ax-table td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--ax-line);vertical-align:top}
+.ax-table th{font:500 11px var(--ax-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ax-ink-3);background:var(--ax-sunken)}
+.ax-table tr[aria-selected=true] td{background:var(--ax-sunken)}
+.ax-tag{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:99px;background:var(--ax-sunken);font-size:var(--ax-fs-1);color:var(--ax-ink-2)}
+.ax-tag.ok{color:var(--ax-ok)}.ax-tag.warn{color:var(--ax-warn)}.ax-tag.bad{color:var(--ax-bad)}
+.ax-field{display:flex;flex-direction:column;gap:4px}.ax-field input,.ax-field select,.ax-field textarea{border:1px solid var(--ax-line);border-radius:var(--ax-r2);padding:8px 10px;background:var(--ax-surface)}
+.ax-tabs{display:flex;gap:2px;border-bottom:1px solid var(--ax-line)}.ax-tabs button{background:none;border:0;padding:10px 12px;cursor:pointer;color:var(--ax-ink-3)}.ax-tabs button[aria-selected=true]{color:var(--ax-ink);box-shadow:inset 0 -2px 0 var(--ax-ink)}
+.ax-kpi b{display:block;font-size:var(--ax-fs-5);font-weight:600}
+.ax-empty{text-align:center;padding:var(--ax-s6);color:var(--ax-ink-3)}
+
+/* ---------- AI elements ---------- */
+/* 00 identity: every AI output and the agent itself carry this mark */
+.ax-ai{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 7px;border-radius:99px;background:var(--ax-ai-soft);color:var(--ax-ai);font:600 11px var(--ax-mono);letter-spacing:.04em}
+.ax-ai::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.ax-agent-head{display:flex;align-items:center;gap:var(--ax-s3);padding:var(--ax-s4);border-bottom:1px solid var(--ax-line)}
+.ax-agent-head .ax-sp{flex:1}.ax-stage{font:500 11px var(--ax-mono);color:var(--ax-ink-3)}
+.ax-stream{flex:1;overflow:auto;padding:var(--ax-s4);display:flex;flex-direction:column;gap:var(--ax-s3)}
+.ax-msg{max-width:92%;padding:10px 12px;border-radius:var(--ax-r2);background:var(--ax-sunken)}.ax-msg.me{align-self:flex-end;background:var(--ax-accent);color:var(--ax-accent-ink)}
+/* 01 plan and approve */
+.ax-plan ol{margin:var(--ax-s2) 0;padding-left:20px}.ax-plan li{margin:4px 0}.ax-plan li[data-s=done]{color:var(--ax-ink-3);text-decoration:line-through}.ax-plan li[data-s=run]{font-weight:600}
+/* 02 tool use */
+.ax-tools{display:flex;flex-wrap:wrap;gap:4px}.ax-tool{font:500 11px var(--ax-mono);padding:2px 7px;border-radius:var(--ax-r1);border:1px solid var(--ax-line);color:var(--ax-ink-2)}
+/* 03 confidence */
+.ax-conf{display:inline-flex;align-items:center;gap:6px;font-size:var(--ax-fs-1);color:var(--ax-ink-2)}.ax-conf i{display:inline-flex;gap:2px}.ax-conf i b{width:10px;height:6px;border-radius:2px;background:var(--ax-line)}.ax-conf i b.on{background:var(--ax-ai)}
+/* 04 activity stream */
+.ax-activity{list-style:none;margin:0;padding:0;font-size:var(--ax-fs-1)}.ax-activity li{display:flex;gap:8px;padding:4px 0;color:var(--ax-ink-2)}.ax-activity li::before{content:"";flex:none;width:8px;height:8px;margin-top:5px;border-radius:50%;background:var(--ax-line)}.ax-activity li.run::before{background:var(--ax-ai);animation:ax-p 1s infinite alternate}.ax-activity li.done::before{background:var(--ax-ok)}.ax-activity li.fail::before{background:var(--ax-bad)}
+@keyframes ax-p{to{opacity:.3}}
+/* 05 undo */
+.ax-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:var(--ax-s3);align-items:center;background:var(--ax-ink);color:var(--ax-bg);padding:10px 14px;border-radius:var(--ax-r2)}.ax-toast button{background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer}
+/* 06 error recovery */
+.ax-error{border:1px solid var(--ax-bad);border-radius:var(--ax-r2);padding:var(--ax-s3)}.ax-error b{color:var(--ax-bad)}
+/* 07 scoped permissions */
+.ax-scope{font-size:var(--ax-fs-1);color:var(--ax-ink-3);padding:var(--ax-s2) var(--ax-s4);border-top:1px solid var(--ax-line)}
+/* 08 pause and resume: use .ax-btn with aria-pressed */
+/* 09 multi-agent handoff */
+.ax-handoff{display:flex;align-items:center;gap:6px;font-size:var(--ax-fs-1);color:var(--ax-ink-2)}.ax-handoff .ax-ai{background:var(--ax-sunken)}
+/* 10 audit trail */
+.ax-audit{font:12px/1.6 var(--ax-mono);color:var(--ax-ink-2);max-height:220px;overflow:auto;background:var(--ax-sunken);border-radius:var(--ax-r2);padding:var(--ax-s3)}
+/* output: draft is not done */
+.ax-output{border:1px solid var(--ax-line);border-radius:var(--ax-r3);background:var(--ax-surface);padding:var(--ax-s4)}.ax-output[data-state=draft]{border-style:dashed}
+.ax-output footer{display:flex;flex-wrap:wrap;gap:var(--ax-s2);margin-top:var(--ax-s3);align-items:center}
+.ax-sources{display:flex;flex-wrap:wrap;gap:4px;font-size:var(--ax-fs-1)}.ax-sources a{color:var(--ax-ink-2)}
+/* human decision */
+.ax-decision{background:var(--ax-ai-soft);border-radius:var(--ax-r3);padding:var(--ax-s4)}
+/* multimodal composer */
+.ax-composer{border-top:1px solid var(--ax-line);padding:var(--ax-s3)}.ax-composer .row{display:flex;gap:6px;align-items:flex-end}
+.ax-composer textarea{flex:1;resize:none;border:1px solid var(--ax-line);border-radius:var(--ax-r2);padding:8px 10px;background:var(--ax-surface);min-height:40px}
+.ax-attach{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}.ax-drop{border:1px dashed var(--ax-line);border-radius:var(--ax-r2);padding:var(--ax-s4);text-align:center;color:var(--ax-ink-3)}.ax-drop.over{background:var(--ax-sunken)}
+.ax-mic[aria-pressed=true]{background:var(--ax-bad);color:#fff;border-color:var(--ax-bad)}
+
+/* input: capability hints and context chips; output: summary line; speed: time estimate */
+.ax-hints{display:flex;flex-wrap:wrap;gap:6px}.ax-hints button{border:1px solid var(--ax-line);background:var(--ax-surface);border-radius:99px;padding:5px 11px;font-size:var(--ax-fs-1);cursor:pointer;color:var(--ax-ink-2)}.ax-hints button:hover{background:var(--ax-sunken);color:var(--ax-ink)}
+.ax-ctx{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.ax-chip{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 4px 0 9px;border-radius:99px;background:var(--ax-ai-soft);color:var(--ax-ink-2);font-size:var(--ax-fs-1)}.ax-chip button{border:0;background:none;cursor:pointer;color:var(--ax-ink-3);width:18px;height:18px;border-radius:50%;line-height:1}.ax-chip button:hover{background:var(--ax-surface)}
+.ax-eta{font-size:var(--ax-fs-1);color:var(--ax-ink-3)}
+.ax-summary{font-weight:600;padding:10px 12px;border-radius:var(--ax-r2);background:var(--ax-sunken)}
