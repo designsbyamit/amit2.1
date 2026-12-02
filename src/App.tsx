@@ -187,7 +187,7 @@ function AnimatedRoutes() {
         <Route path="/craft/engaze/film" element={<PageTransition><EngazeFilmPage /></PageTransition>} />
         <Route path="/craft/sap-collections/film" element={<PageTransition><Locked id="sap-collections"><CollectionsFilmPage /></Locked></PageTransition>} />
         <Route path="/craft/sap-signin/film" element={<PageTransition><Locked id="sap-signin"><SignInFilmPage /></Locked></PageTransition>} />
-        <Route path="/craft/sap-compositional/film" element={<PageTransition><Locked id="sap-compositional"><CompositionalFilmPage /></Locked></PageTransition>} />
+        <Route path="/craft/sap-compositional/film" element={<PageTransition><CompositionalFilmPage /></PageTransition>} />
         <Route path="/craft/sap-search/film" element={<PageTransition><Locked id="sap-search"><SearchFilmPage /></Locked></PageTransition>} />
         <Route path="/craft/sap-agentic/story-v2" element={<Navigate to="/craft/sap-agentic/details" replace />} />
         <Route path="/craft/sap-agentic/film" element={<PageTransition><AgenticFilmPage /></PageTransition>} />

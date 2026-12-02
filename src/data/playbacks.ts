@@ -200,8 +200,8 @@ export const playbacks: Playback[] = [
   },
   {
     id: 'sap-compositional',
-    headline: 'Giving AI a design language, with a check at every step',
-    dek: 'A point of view on compositional design systems: how AI can create experiences inside a design language the organisation defines.',
+    headline: 'Optimising the experience, so a copilot gets it right',
+    dek: 'How experience optimisation, with a design language and a check at every step, lets a copilot give more accurate, more anticipated results than a sloppy one.',
     roleNote: 'Research and point of view. Status: working hypothesis.',
     beats: {
       challenge: 'Generative interfaces jump from a prompt to arbitrary UI, with nothing to inspect on the way. Most of the confusion comes from collapsing five different things into one AI layer: the LLM, the design language, composition, the reasoning about the experience, and the guardrails.',

@@ -461,7 +461,7 @@ const allCaseStudies: CaseStudy[] = [
     number: '08',
     category: 'Design systems · AI design system · Research',
     title: 'Beyond compositions',
-    shortTitle: 'Compositional Design System',
+    shortTitle: 'Experience Optimisation',
     tagline: 'Intelligent Experience Orchestration for CompDS.',
     role: 'Design',
     domain: 'Design Systems · AI',
