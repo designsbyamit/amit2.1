@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import { easeOut, seg, clamp } from './engine'
 
 export const C = { bg: '#0F1013', panel: '#181A1F', panel2: '#20232A', line: '#2C3038', ink: '#ECEDEF', mute: '#A3A7B0', dim: '#6B7078', lime: '#C8F55A', red: '#FF6B5B', amber: '#FFC857', cobalt: '#6E8BFF', green: '#5BE3A0' }
-export const mono = "'Geist Mono Variable','Geist Mono',ui-monospace,monospace"
+export const mono = "'Plus Jakarta Sans Variable','Plus Jakarta Sans',ui-monospace,monospace"
 
 /** Fade + rise in at `a`, optional fade out at `o`. */
 export function In({ t, a, o, d = 0.7, y = 24, x = 0, s = 0, children, style }: { t: number; a: number; o?: number; d?: number; y?: number; x?: number; s?: number; children: ReactNode; style?: CSSProperties }) {

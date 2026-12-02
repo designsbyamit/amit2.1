@@ -1,6 +1,15 @@
 @import "./styles/tokens.css";
 @import "./components/ds/anim/anim.css";
 
+/* Butler (serif). Light 300, Regular 400, Medium 500, Semibold 600, Bold 700, Extra bold 800, Black 900. */
+@font-face{font-family:'Butler';font-weight:300;font-style:normal;font-display:swap;src:url(/fonts/Butler-Free-Lgt-St.woff2) format('woff2')}
+@font-face{font-family:'Butler';font-weight:400;font-style:normal;font-display:swap;src:url(/fonts/Butler-Free-Rmn-St.woff2) format('woff2')}
+@font-face{font-family:'Butler';font-weight:500;font-style:normal;font-display:swap;src:url(/fonts/Butler-Free-Med-St.woff2) format('woff2')}
+@font-face{font-family:'Butler';font-weight:600;font-style:normal;font-display:swap;src:url(/fonts/Butler-Free-SBd-St.woff2) format('woff2')}
+@font-face{font-family:'Butler';font-weight:700;font-style:normal;font-display:swap;src:url(/fonts/Butler-Free-Bd-St.woff2) format('woff2')}
+@font-face{font-family:'Butler';font-weight:800;font-style:normal;font-display:swap;src:url(/fonts/Butler-Free-XBd-St.woff2) format('woff2')}
+@font-face{font-family:'Butler';font-weight:900;font-style:normal;font-display:swap;src:url(/fonts/Butler-Free-Blk-St.woff2) format('woff2')}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -470,7 +479,7 @@ h1[class], h2[class], h3[class], h4[class], h5[class], h6[class] {
 }
 
 /* Voice: Home and Works use the sans display voice. Scoped, so every other page keeps the serif. */
-.voice-sans :is(h1, h2, h3, h4)[class] { font-family: var(--font-sans); font-weight: var(--w-voice); letter-spacing: var(--track-voice); }
+.voice-sans :is(h1, h2, h3, h4)[class] { font-family: var(--font-serif); font-weight: var(--w-voice); letter-spacing: var(--track-voice); }
 .voice-sans .text-voice-hero { font-size: var(--fs-voice-hero); line-height: 1.05; }
 .voice-sans .text-voice-statement { font-size: var(--fs-voice-statement); line-height: 1.07; text-wrap: balance; }
 .voice-sans .text-voice-h2 { font-size: var(--fs-voice-h2); line-height: 1.05; }

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
    progress rail keeps the whole flow legible. All motion is a pure function of time. */
 
 const C = { ink: '#ECEDEF', mute: '#9AA0B4', dim: '#5E6482', lime: '#C8F55A', cob: '#7B93FF', red: '#FF7A6B', amber: '#FFC857', green: '#5BE3A0' }
-const MONO = "'Geist Mono Variable','Geist Mono',ui-monospace,monospace"
+const MONO = "'Plus Jakarta Sans Variable','Plus Jakarta Sans',ui-monospace,monospace"
 const H = 800, CW = 600, CH = 370, SP = 780, D = 2.8, HOLD = 1.8, LAST = 3.0
 const LOOP = 6 * D + LAST
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))

@@ -142,7 +142,7 @@ export function dnm(s = {}) {
 
 /* ---------- Agentic: the order-confirmation flow, in the look of the film's solution scene (graphite, lime agent, cobalt people) ---------- */
 const FL = { bg: '#0F1013', panel: '#181A1F', line: '#2C3038', ink: '#ECEDEF', mu: '#A3A7B0', dim: '#6B7078', lime: '#C8F55A', cob: '#6E8BFF', cobS: '#1B2140' };
-const MONO = "'Geist Mono Variable','Geist Mono',ui-monospace,monospace";
+const MONO = "'Plus Jakarta Sans Variable','Plus Jakarta Sans',ui-monospace,monospace";
 const NW = 210, NH = 100, CW = 2560;
 const LY = { agent: 235, ops: 385, buyer: 535, goods: 685 };
 const CX = [250, 590, 930, 1300, 1690, 2060, 2380];

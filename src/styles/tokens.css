@@ -172,13 +172,13 @@ html[data-theme='light'] {
 
   /* Type */
   --font-sans: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Bodoni 72', 'Bodoni Moda Variable', 'Bodoni Moda', Didot, 'Bodoni MT', Georgia, serif;
+  --font-serif: 'Butler', Georgia, serif;
   --font-hand: 'Caveat Variable', 'Segoe Script', cursive;   /* sticky notes only */
-  --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SFMono-Regular', monospace;
+  --font-mono: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
 
-  /* Voice: the sans display voice used on the Home and Works pages */
-  --w-voice: 500;
-  --track-voice: -0.04em;
+  /* Voice: the Butler display voice used on the Home and Works pages */
+  --w-voice: 400;
+  --track-voice: -0.02em;
   --fs-voice-hero: clamp(2.25rem, 4.6vw, 4.5rem);
   --fs-voice-statement: clamp(2rem, 5vw, 4.75rem);
   --fs-voice-h2: clamp(2.25rem, 4.4vw, 4rem);

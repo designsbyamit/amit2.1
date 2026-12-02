@@ -10,10 +10,10 @@
 <style>
 @font-face{font-family:'Geist';src:url(fonts/geist-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:'Geist Variable';src:url(fonts/geist-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
-@font-face{font-family:'Geist Mono';src:url(fonts/geist-mono-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
-@font-face{font-family:'Geist Mono Variable';src:url(fonts/geist-mono-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
-@font-face{font-family:'Bodoni Moda';src:url(fonts/bodoni-moda-latin-wght-normal.woff2) format('woff2');font-weight:400 900;font-display:swap}
-@font-face{font-family:'Bodoni Moda Variable';src:url(fonts/bodoni-moda-latin-wght-normal.woff2) format('woff2');font-weight:400 900;font-display:swap}
+@font-face{font-family:'Plus Jakarta Sans';src:url(fonts/geist-mono-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Plus Jakarta Sans Variable';src:url(fonts/geist-mono-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Butler';src:url(fonts/bodoni-moda-latin-wght-normal.woff2) format('woff2');font-weight:400 900;font-display:swap}
+@font-face{font-family:'Butler';src:url(fonts/bodoni-moda-latin-wght-normal.woff2) format('woff2');font-weight:400 900;font-display:swap}
 /* Signal, the portfolio design system: same tokens, same type, same cards. */
 :root{
   --bg:#1A1A1A; --s1:#222222; --s2:#282828; --s3:#303030;
@@ -35,7 +35,7 @@ section.field.frame{background-color:#1B2350;}
 section.field.shape{background-color:#33203F;}
 section.field.build{background-color:#0F3B3A;}
 
-h1,h2{font-family:'Bodoni Moda', 'Bodoni 72', 'Bodoni Moda Variable', serif; font-weight:400; margin:0; color:var(--ink);}
+h1,h2{font-family:'Butler', Georgia, serif; font-weight:400; margin:0; color:var(--ink);}
 h3{font-family:'Geist', 'Geist Variable', 'Helvetica Neue', sans-serif; font-weight:500; margin:0; color:var(--ink); letter-spacing:-0.3px;}
 h1{font-size:120px; line-height:1.02; letter-spacing:-0.02em;}
 h2{font-size:72px; line-height:1.08; letter-spacing:-0.02em;}
@@ -44,10 +44,10 @@ p,li{font-family:'Geist', 'Geist Variable', 'Helvetica Neue', sans-serif; font-s
 ul,ol{margin:0; padding-left:34px;}
 li{margin-bottom:8px;}
 b{color:var(--ink); font-weight:500;}
-.label{font-family:'Geist Mono', 'Geist Mono Variable', 'SFMono-Regular', monospace; font-size:24px; font-weight:400; letter-spacing:2px; color:var(--ink3);}
-.eyebrow{font-family:'Geist Mono', 'Geist Mono Variable', 'SFMono-Regular', monospace; font-size:24px; letter-spacing:2px; color:var(--accent); margin-bottom:24px;}
+.label{font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', monospace; font-size:24px; font-weight:400; letter-spacing:2px; color:var(--ink3);}
+.eyebrow{font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', monospace; font-size:24px; letter-spacing:2px; color:var(--accent); margin-bottom:24px;}
 .lede{font-size:34px; line-height:1.4; color:var(--ink2); max-width:1300px; margin-top:28px;}
-.mono{font-family:'Geist Mono', 'Geist Mono Variable', 'SFMono-Regular', monospace;}
+.mono{font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', monospace;}
 .small{font-size:24px; line-height:1.4; color:var(--ink3);}
 
 .foot{position:absolute; left:128px; bottom:52px; width:1000px; display:flex; align-items:center; gap:14px;}
@@ -63,23 +63,23 @@ b{color:var(--ink); font-weight:500;}
 .card.raised{background:#282828;}
 .card.lime{background:#C8F55A; border-color:#C8F55A;}
 .card.lime h3, .card.lime p{color:#0F1013;}
-.k{font-family:'Geist Mono', 'Geist Mono Variable', 'SFMono-Regular', monospace; font-size:24px; letter-spacing:2px; color:var(--accent);}
+.k{font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', monospace; font-size:24px; letter-spacing:2px; color:var(--accent);}
 .k.f{color:#7D98FF;} .k.s{color:#C79BE8;} .k.b{color:#4FD1BC;} .k.g{color:#C8F55A;} .k.m{color:#A3A3A3;}
 
-.pill{white-space:nowrap; display:inline-block; background:#C8F55A; color:#0F1013; font-family:'Geist Mono', 'Geist Mono Variable', 'SFMono-Regular', monospace; font-size:24px; padding:10px 22px; border-radius:999px;}
+.pill{white-space:nowrap; display:inline-block; background:#C8F55A; color:#0F1013; font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', monospace; font-size:24px; padding:10px 22px; border-radius:999px;}
 .pill.out{background:transparent; color:#EDEDED; border:1px solid rgba(237,237,237,0.42);}
 .chip{display:inline-block; background:#282828; color:#DADADA; font-size:24px; padding:2px 14px; border-radius:999px; border:1px solid #3C3C3C;}
 
 table{font-family:'Geist', 'Geist Variable', 'Helvetica Neue', sans-serif; font-size:25px; color:var(--ink2); width:100%; margin-top:40px;}
 
 .step{display:flex; gap:28px; align-items:flex-start; padding:22px 0; border-top:1px solid #363636;}
-.step .t{font-family:'Geist Mono', 'Geist Mono Variable', 'SFMono-Regular', monospace; font-size:28px; color:#C8F55A; width:130px; flex-shrink:0; line-height:1.3;}
+.step .t{font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', monospace; font-size:28px; color:#C8F55A; width:130px; flex-shrink:0; line-height:1.3;}
 .step h3{font-size:32px;}
 .step p{font-size:26px;}
 
 /* poll */
 .opt{background:#222222; border:1px solid #363636; border-radius:10px; padding:28px 32px; display:flex; gap:24px; align-items:center; box-shadow:inset 0 1px 0 rgba(237,237,237,0.06);}
-.opt .n{font-family:'Geist Mono', 'Geist Mono Variable', 'SFMono-Regular', monospace; font-size:28px; color:#C8F55A; width:40px; flex-shrink:0;}
+.opt .n{font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', monospace; font-size:28px; color:#C8F55A; width:40px; flex-shrink:0;}
 .opt p{font-size:32px; color:#EDEDED;}
 .qr{background:#F5F6F7; border-radius:10px; padding:22px; width:300px; height:300px; box-sizing:border-box;}
 
@@ -89,7 +89,7 @@ table{font-family:'Geist', 'Geist Variable', 'Helvetica Neue', sans-serif; font-
 .res-row p{font-size:24px; width:300px; flex-shrink:0;}
 .res-track{flex:1; min-width:320px; height:14px; border-radius:7px; background:#303030; display:flex;}
 .res-bar{height:14px; border-radius:7px; background:#C8F55A; width:0%;}
-.res-row .res-n{width:80px; font-family:'Geist Mono', 'Geist Mono Variable', 'SFMono-Regular', monospace; font-size:24px; color:#A3A3A3; text-align:right;}
+.res-row .res-n{width:80px; font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', monospace; font-size:24px; color:#A3A3A3; text-align:right;}
 
 /* small UI mocks */
 .mock{background:#141414; border:1px solid #3A3A3A; border-radius:10px; padding:18px; display:flex; flex-direction:column; gap:10px;}
@@ -99,7 +99,7 @@ table{font-family:'Geist', 'Geist Variable', 'Helvetica Neue', sans-serif; font-
 .mbtn.ghost{background:transparent; color:#EDEDED; border:1px solid #5A5A5A;}
 .dot{width:14px; height:14px; border-radius:7px; background:#C8F55A; flex-shrink:0;}
 .dot.live{background:#7D98FF;}
-.ai{display:inline-block; background:#7D98FF; color:#0F1013; font-family:'Geist Mono', 'Geist Mono Variable', 'SFMono-Regular', monospace; font-size:24px; padding:0 10px; border-radius:4px;}
+.ai{display:inline-block; background:#7D98FF; color:#0F1013; font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', monospace; font-size:24px; padding:0 10px; border-radius:4px;}
 .meter{height:12px; border-radius:6px; background:#333333; display:flex;}
 .meter div{height:12px; border-radius:6px; background:#C8F55A;}
 
@@ -109,7 +109,7 @@ table{font-family:'Geist', 'Geist Variable', 'Helvetica Neue', sans-serif; font-
 .lane-h p{font-size:24px; color:#EDEDED; font-weight:500;}
 .box{border-radius:10px; padding:14px; display:flex; flex-direction:column; gap:6px; border:1px solid transparent;}
 .box p{font-size:24px; line-height:1.3; color:#EDEDED;}
-.box .s{font-family:'Geist Mono', 'Geist Mono Variable', 'SFMono-Regular', monospace; font-size:24px; color:#C8F55A;}
+.box .s{font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', monospace; font-size:24px; color:#C8F55A;}
 .box.person{background:#1B2350; border-color:#7D98FF;}
 .box.agent{background:#33203F; border-color:#C79BE8;}
 .box.sys{background:#0F3B3A; border-color:#4FD1BC;}
@@ -122,24 +122,24 @@ table{font-family:'Geist', 'Geist Variable', 'Helvetica Neue', sans-serif; font-
 .pc{background:#222222; border-radius:6px; padding:26px; display:flex; flex-direction:column; gap:6px;}
 .pc h3{font-size:30px; font-weight:600; margin-bottom:4px;}
 .pc p{font-size:24px; color:#C6C6C6; line-height:1.4;}
-.pc .pn{font-family:'Geist Mono', 'Geist Mono Variable', 'SFMono-Regular', monospace; font-size:24px; color:#C79BE8;}
-.pc .pl{font-family:'Geist Mono', 'Geist Mono Variable', 'SFMono-Regular', monospace; font-size:24px; letter-spacing:1.5px; color:#A3A3A3; margin-top:10px;}
+.pc .pn{font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', monospace; font-size:24px; color:#C79BE8;}
+.pc .pl{font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', monospace; font-size:24px; letter-spacing:1.5px; color:#A3A3A3; margin-top:10px;}
 .pc .pex{margin-top:auto; padding:16px; border-radius:4px; background:#282828; display:flex; flex-direction:column; gap:10px;}
 .pc.lime{background:#C8F55A; justify-content:center;}
 
 /* the agent flow: one view, actor focus, failure view */
 .flw-host{position:absolute; width:1664px; height:544px;}
 .flw-ctl{position:absolute; width:1100px; height:48px;}
-.vl{position:absolute; left:0; top:8px; width:80px; font-family:'Geist Mono', 'Geist Mono Variable', 'SFMono-Regular', monospace; font-size:24px; letter-spacing:2px; color:#A3A3A3;}
+.vl{position:absolute; left:0; top:8px; width:80px; font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', monospace; font-size:24px; letter-spacing:2px; color:#A3A3A3;}
 .vc{position:absolute; top:0; font-size:24px; color:#EDEDED; border:1px solid #4A4A4A; border-radius:999px; padding:6px 0; text-align:center; box-sizing:border-box; white-space:nowrap;}
-.lane-l{position:absolute; left:20px; width:140px; font-family:'Geist Mono', 'Geist Mono Variable', 'SFMono-Regular', monospace; font-size:24px; white-space:nowrap;}
+.lane-l{position:absolute; left:20px; width:140px; font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', monospace; font-size:24px; white-space:nowrap;}
 .fn{position:absolute; width:260px; height:124px; box-sizing:border-box; border-radius:10px; padding:12px 16px; display:flex; flex-direction:column; gap:4px; border:1px solid transparent;}
 .fn.c{background:#1B2350; border-color:rgba(125,152,255,0.55);}
 .fn.a{background:#33203F; border-color:rgba(199,155,232,0.55);}
 .fn.s{background:#0F3B3A; border-color:rgba(79,209,188,0.55);}
 .fn .fn-t{font-size:24px; font-weight:500; color:#EDEDED; line-height:1.25; white-space:nowrap;}
 .fn .fn-o{font-size:24px; color:#C6C6C6; line-height:1.25;}
-.fbdg{position:absolute; font-family:'Geist Mono', 'Geist Mono Variable', 'SFMono-Regular', monospace; font-size:24px; line-height:1.3; text-align:center; color:#EDEDED; background:#1A1A1A; border:1px solid rgba(237,237,237,0.3); border-radius:999px;}
+.fbdg{position:absolute; font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', monospace; font-size:24px; line-height:1.3; text-align:center; color:#EDEDED; background:#1A1A1A; border:1px solid rgba(237,237,237,0.3); border-radius:999px;}
 .ff{position:absolute; width:260px; height:124px; box-sizing:border-box; border-radius:10px; padding:12px 16px; display:flex; flex-direction:column; gap:4px; background:#2A1C1A; border:1px solid rgba(255,138,122,0.7);}
 .ff .ff-i{font-size:24px; font-weight:500; color:#FF8A7A; line-height:1.25; white-space:nowrap;}
 .ff .ff-t{font-size:24px; color:#F3C4BC; line-height:1.25;}
@@ -152,13 +152,13 @@ table{font-family:'Geist', 'Geist Variable', 'Helvetica Neue', sans-serif; font-
 
 /* screen flow */
 .sf-n{position:absolute; width:300px; font-size:28px; font-weight:500; color:#EDEDED;}
-.sf-s{font-family:'Geist Mono', 'Geist Mono Variable', 'SFMono-Regular', monospace; font-size:24px; letter-spacing:1.5px; color:#A3A3A3;}
+.sf-s{font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', monospace; font-size:24px; letter-spacing:1.5px; color:#A3A3A3;}
 .flw-host .sf-s{position:absolute; width:270px;}
 .sf-a{position:absolute; font-size:24px; color:#C8F55A; line-height:1.25; text-align:center;}
 .sf-loop{position:absolute; width:220px; font-size:24px; color:#A3A3A3; text-align:center; background:#1A1A1A;}
 .sf-st{position:absolute; width:270px; box-sizing:border-box; border:1px dashed #5A5A5A; border-radius:8px; padding:10px 14px; display:flex; flex-direction:column; gap:2px;}
 .sf-st p{font-size:24px; color:#DADADA; line-height:1.25;}
-.sf-st .sf-k{font-family:'Geist Mono', 'Geist Mono Variable', 'SFMono-Regular', monospace; color:#8C8C8C; letter-spacing:1.5px;}
+.sf-st .sf-k{font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', monospace; color:#8C8C8C; letter-spacing:1.5px;}
 
 /* screen layouts and patterns per screen */
 .wf-col{flex:1; display:flex; flex-direction:column; gap:8px; min-width:0;}
@@ -170,54 +170,54 @@ table{font-family:'Geist', 'Geist Variable', 'Helvetica Neue', sans-serif; font-
 .zone .zt, .sp-r .zt{font-size:24px; color:#EDEDED; font-weight:500; line-height:1.25;}
 .zone .zn{font-size:24px; color:#A3A3A3; line-height:1.25;}
 .sp-r{display:flex; align-items:center; gap:8px; padding:12px 14px; border-radius:8px; background:rgba(199,155,232,0.12); border:1px dashed rgba(199,155,232,0.5);}
-.pnum{font-family:'Geist Mono', 'Geist Mono Variable', 'SFMono-Regular', monospace; font-size:24px; color:#0F1013; background:#C79BE8; border-radius:6px; padding:0 8px;}
+.pnum{font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', monospace; font-size:24px; color:#0F1013; background:#C79BE8; border-radius:6px; padding:0 8px;}
 .sp-list{display:flex; flex-direction:column; gap:4px; margin-top:12px;}
 .sp-list .sp-l{font-size:24px; color:#C6C6C6;}
-.sp-l span{font-family:'Geist Mono', 'Geist Mono Variable', 'SFMono-Regular', monospace; color:#C79BE8; margin-right:6px;}
+.sp-l span{font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', monospace; color:#C79BE8; margin-right:6px;}
 .card .li{font-size:26px; color:#DADADA; padding-left:22px; border-left:2px solid #3A3A3A;}
 
-.fn .sn, .ff .sn{font-family:'Geist Mono', 'Geist Mono Variable', 'SFMono-Regular', monospace; color:#C8F55A; margin-right:12px;}
+.fn .sn, .ff .sn{font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', monospace; color:#C8F55A; margin-right:12px;}
 .ff .sn{color:#FF8A7A;}
 
 /* revision 2 */
 .nh{padding:22px; gap:8px;}
-.nh .nh-n{font-family:'Geist Mono', 'Geist Mono Variable', monospace; font-size:20px; color:#A3A3A3;}
+.nh .nh-n{font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', monospace; font-size:20px; color:#A3A3A3;}
 .nh h3{font-size:24px; font-weight:500; line-height:1.25;}
 .nh p{font-size:20px; color:#A3A3A3; line-height:1.4;}
 .cm-key{font-size:20px; color:#DADADA; border:1px solid; border-radius:999px; padding:4px 14px; white-space:nowrap;}
 .cm{display:flex; gap:20px; margin-top:20px; padding:24px; background:#141414; border:1px solid #2E2E2E; border-radius:14px; align-items:stretch;}
 .cm-col{display:flex; flex-direction:column; gap:14px;}
-.cm-tag{font-family:'Geist Mono', 'Geist Mono Variable', monospace; font-size:18px; letter-spacing:2px; color:#7D98FF;}
+.cm-tag{font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', monospace; font-size:18px; letter-spacing:2px; color:#7D98FF;}
 .cm-title{font-size:30px; font-weight:600; color:#EDEDED; line-height:1.2;}
 .cm-ban{font-size:19px; color:#DADADA; line-height:1.45; background:#151C3A; border-left:3px solid #7D98FF; padding:10px 14px; border-radius:6px;}
 .cm-t{font-size:18px; color:#A3A3A3; line-height:1.6;}
 .cm-files{display:flex; flex-direction:column; gap:6px;}
-.cm-files p{font-family:'Geist Mono', 'Geist Mono Variable', monospace; font-size:17px; color:#C6C6C6; border:1px solid #4FD1BC; border-radius:6px; padding:6px 12px;}
+.cm-files p{font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', monospace; font-size:17px; color:#C6C6C6; border:1px solid #4FD1BC; border-radius:6px; padding:6px 12px;}
 .cm-box{background:#1C1C1C; border:1px solid #2E2E2E; border-radius:10px; padding:16px 18px; display:flex; flex-direction:column; gap:8px;}
-.cm-h{font-family:'Geist Mono', 'Geist Mono Variable', monospace; font-size:17px; letter-spacing:2px; color:#A3A3A3;}
+.cm-h{font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', monospace; font-size:17px; letter-spacing:2px; color:#A3A3A3;}
 .cm-li{font-size:18px; color:#C6C6C6; line-height:1.4;}
 .cm-x{font-size:17px; color:#E8B04B; border:1px dashed #E8B04B; border-radius:6px; padding:4px 10px;}
 .cm-dim{opacity:0.55;}
 .cm-note{font-size:17px; color:#7A7A7A;}
-.rq{font-family:'Bodoni Moda', 'Bodoni 72', 'Bodoni Moda Variable', serif; font-size:58px; line-height:1.25; color:#EDEDED; letter-spacing:-0.02em; max-width:1560px;}
+.rq{font-family:'Butler', Georgia, serif; font-size:58px; line-height:1.25; color:#EDEDED; letter-spacing:-0.02em; max-width:1560px;}
 .card .share{font-size:20px; color:#A3A3A3;}
 .pill.sm{font-size:18px; padding:4px 14px;}
 .pdoc{margin-top:18px; background:#1E1E1E; border:1px solid #333333; border-radius:16px; padding:32px; display:flex; flex-direction:column; gap:24px;}
-.pd-name{font-family:'Bodoni Moda', 'Bodoni 72', 'Bodoni Moda Variable', serif; font-size:56px; line-height:1.05; color:#EDEDED;}
+.pd-name{font-family:'Butler', Georgia, serif; font-size:56px; line-height:1.05; color:#EDEDED;}
 .pd-role{font-size:22px; color:#DADADA; margin-top:6px;}
-.pd-tag{font-family:'Geist Mono', 'Geist Mono Variable', monospace; font-size:16px; letter-spacing:1.5px; color:#C8F55A; margin-left:10px;}
+.pd-tag{font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', monospace; font-size:16px; letter-spacing:1.5px; color:#C8F55A; margin-left:10px;}
 .pd-meta{font-size:19px; color:#A3A3A3; margin-top:6px;}
 .pd-quote{width:520px; border-left:2px solid #7D98FF; padding-left:20px;}
-.pd-quote p{font-family:'Bodoni Moda', 'Bodoni 72', 'Bodoni Moda Variable', serif; font-size:28px; line-height:1.3; color:#C6C6C6;}
+.pd-quote p{font-family:'Butler', Georgia, serif; font-size:28px; line-height:1.3; color:#C6C6C6;}
 .pd-grid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px;}
 .pm{background:#262626; border-radius:10px; padding:18px 20px; display:flex; flex-direction:column; gap:8px;}
-.pm-k{font-family:'Geist Mono', 'Geist Mono Variable', monospace; font-size:16px; letter-spacing:2px; color:#7D98FF;}
+.pm-k{font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', monospace; font-size:16px; letter-spacing:2px; color:#7D98FF;}
 .pm-li{font-size:19px; color:#DADADA; line-height:1.4;}
 .chip.sm{font-size:17px; padding:2px 12px;}
 .jg{display:grid; grid-template-columns:190px 1fr 1fr 1fr 1fr 1fr; gap:0 18px; margin-top:26px;}
 .jg-h{font-size:22px; font-weight:500; color:#EDEDED; padding-bottom:14px;}
-.jg-h span{font-family:'Geist Mono', 'Geist Mono Variable', monospace; color:#7D98FF; font-size:17px; margin-right:6px;}
-.jg-k{font-family:'Geist Mono', 'Geist Mono Variable', monospace; font-size:15px; letter-spacing:1.5px; color:#7A7A7A; padding:12px 0;}
+.jg-h span{font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', monospace; color:#7D98FF; font-size:17px; margin-right:6px;}
+.jg-k{font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', monospace; font-size:15px; letter-spacing:1.5px; color:#7A7A7A; padding:12px 0;}
 .jg-c{font-size:18px; color:#C6C6C6; line-height:1.4; padding:12px 0;}
 .jg-c.emo{color:#EDEDED;}
 .jg-k.gap{color:#C8F55A;}
@@ -226,12 +226,12 @@ table{font-family:'Geist', 'Geist Variable', 'Helvetica Neue', sans-serif; font-
 .sg{display:grid; grid-template-columns:2.6fr 0.8fr 0.8fr 0.7fr 1.4fr; gap:0 24px; margin-top:32px;}
 .sg.gr{grid-template-columns:1.3fr 2fr 1fr 0.6fr;}
 .sg.gr .sg-c{font-size:22px; padding:18px 0;}
-.sg-h{font-family:'Geist Mono', 'Geist Mono Variable', monospace; font-size:15px; letter-spacing:1.5px; color:#7A7A7A; padding-bottom:12px;}
+.sg-h{font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', monospace; font-size:15px; letter-spacing:1.5px; color:#7A7A7A; padding-bottom:12px;}
 .sg-c{font-size:20px; color:#C6C6C6; line-height:1.4; padding:14px 0;}
 .sg-s{color:#EDEDED;}
-.sg-pill{display:inline-block; font-family:'Geist Mono', 'Geist Mono Variable', monospace; font-size:16px; padding:2px 12px; border-radius:999px; border:1px solid #4A4A4A;}
+.sg-pill{display:inline-block; font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', monospace; font-size:16px; padding:2px 12px; border-radius:999px; border:1px solid #4A4A4A;}
 .ia-col{flex:1; min-width:0; display:flex; flex-direction:column; gap:10px;}
-.ia-scr{font-family:'Geist Mono', 'Geist Mono Variable', monospace; font-size:15px; letter-spacing:1.5px; color:#7A7A7A;}
+.ia-scr{font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', monospace; font-size:15px; letter-spacing:1.5px; color:#7A7A7A;}
 .ia-name{font-size:24px; font-weight:500; color:#EDEDED; margin-bottom:4px;}
 .ia-tree{display:flex; flex-direction:column; gap:8px; padding-left:14px; border-left:1px solid #3A3A3A;}
 .ia-s{display:flex; align-items:center; gap:10px; border-radius:8px; padding:10px 12px; border:1px dashed transparent;}
@@ -244,41 +244,41 @@ table{font-family:'Geist', 'Geist Variable', 'Helvetica Neue', sans-serif; font-
 .pnum.sm{font-size:15px; padding:0 6px;}
 .ia-acts{display:flex; flex-direction:column; gap:8px; margin-top:6px; padding-top:12px; border-top:1px solid #333333;}
 .ia-a{display:flex; align-items:center; gap:10px;}
-.ia-ak{font-family:'Geist Mono', 'Geist Mono Variable', monospace; font-size:14px; letter-spacing:1px; color:#7A7A7A; width:96px; flex:none;}
+.ia-ak{font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', monospace; font-size:14px; letter-spacing:1px; color:#7A7A7A; width:96px; flex:none;}
 .ia-av{font-size:17px; flex:1;}
 .ia-av.primary{flex:none; background:#C8F55A; color:#0F1013; border-radius:6px; padding:2px 10px; font-weight:500;}
 .ia-av.secondary{flex:none; border:1px solid #6A6A6A; color:#EDEDED; border-radius:6px; padding:2px 10px;}
 .ia-av.tertiary{color:#7D98FF;}
 .ia-a .ia-p{margin-left:auto;}
 .sp-k{font-size:18px; color:#A3A3A3;}
-.sp-k span{font-family:'Geist Mono', 'Geist Mono Variable', monospace; color:#C79BE8; margin-right:4px;}
+.sp-k span{font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', monospace; color:#C79BE8; margin-right:4px;}
 
 .cmd{padding:26px; gap:10px;}
-.cmd .cmd-n{font-family:'Geist Mono', 'Geist Mono Variable', monospace; font-size:20px; color:#C8F55A;}
-.cmd h3{font-family:'Bodoni Moda', 'Bodoni 72', 'Bodoni Moda Variable', serif; font-size:34px; font-weight:400; line-height:1.15; letter-spacing:-0.02em;}
+.cmd .cmd-n{font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', monospace; font-size:20px; color:#C8F55A;}
+.cmd h3{font-family:'Butler', Georgia, serif; font-size:34px; font-weight:400; line-height:1.15; letter-spacing:-0.02em;}
 .cmd p{font-size:20px; color:#A3A3A3; line-height:1.45;}
 .nn{padding:24px; gap:14px;}
-.nn .nn-n{font-family:'Geist Mono', 'Geist Mono Variable', monospace; font-size:20px; color:#A3A3A3;}
+.nn .nn-n{font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', monospace; font-size:20px; color:#A3A3A3;}
 .nn .nn-t{font-size:24px; color:#EDEDED; line-height:1.35;}
-.nn .nn-src{font-family:'Geist Mono', 'Geist Mono Variable', monospace; font-size:15px; letter-spacing:1.5px; color:#7A7A7A; margin-top:auto;}
+.nn .nn-src{font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', monospace; font-size:15px; letter-spacing:1.5px; color:#7A7A7A; margin-top:auto;}
 
 /* revision 3 */
 .fragment{opacity:0; transition:opacity 450ms cubic-bezier(0.16, 1, 0.3, 1);}
 .fragment.visible{opacity:1;}
-.qmark{font-family:'Bodoni Moda', 'Bodoni 72', 'Bodoni Moda Variable', serif; font-size:220px; line-height:0.6; color:#C8F55A; height:110px;}
-.qt{font-family:'Bodoni Moda', 'Bodoni 72', 'Bodoni Moda Variable', serif; font-size:84px; line-height:1.12; letter-spacing:-0.02em; color:#EDEDED; max-width:1500px;}
-.qa{font-family:'Geist Mono', 'Geist Mono Variable', monospace; font-size:24px; letter-spacing:2px; color:#A3A3A3; margin-top:40px;}
+.qmark{font-family:'Butler', Georgia, serif; font-size:220px; line-height:0.6; color:#C8F55A; height:110px;}
+.qt{font-family:'Butler', Georgia, serif; font-size:84px; line-height:1.12; letter-spacing:-0.02em; color:#EDEDED; max-width:1500px;}
+.qa{font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', monospace; font-size:24px; letter-spacing:2px; color:#A3A3A3; margin-top:40px;}
 .qs{font-size:28px; color:#C6C6C6; margin-top:56px; max-width:1100px; border-top:1px solid #333333; padding-top:28px;}
 .irole{font-size:30px; color:#EDEDED; margin-top:16px;}
 .ibio{font-size:26px; color:#A3A3A3; margin-top:20px; max-width:1050px; line-height:1.5;}
 .ist{flex:1; border-top:1px solid #3A3A3A; padding-top:18px;}
-.ist-n{font-family:'Bodoni Moda', 'Bodoni 72', 'Bodoni Moda Variable', serif; font-size:64px; color:#EDEDED; line-height:1;}
+.ist-n{font-family:'Butler', Georgia, serif; font-size:64px; color:#EDEDED; line-height:1;}
 .ist-l{font-size:22px; color:#A3A3A3; margin-top:10px;}
 .opt.fp{flex-direction:column; align-items:stretch; gap:16px; padding:24px 28px;}
 .opt.fp p{font-size:28px;}
 .opt.fp .res-track{min-width:0; height:8px; border-radius:4px;}
 .opt.fp .res-bar{height:8px; border-radius:4px; transition:width 600ms cubic-bezier(0.16, 1, 0.3, 1);}
-.opt.fp .res-n{width:80px; text-align:right; font-family:'Geist Mono', 'Geist Mono Variable', monospace; font-size:24px; color:#A3A3A3;}
+.opt.fp .res-n{width:80px; text-align:right; font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', monospace; font-size:24px; color:#A3A3A3;}
 .mk-host{position:relative; width:1060px; height:580px; flex:none;}
 .mk{position:absolute; left:0; top:0; width:1060px; height:580px; box-sizing:border-box; background:#1E1E1E; border:1px solid #3A3A3A; border-radius:16px; overflow:hidden; display:flex; flex-direction:column;}
 .mk.ok{border-color:rgba(200,245,90,0.45);}
@@ -290,7 +290,7 @@ table{font-family:'Geist', 'Geist Variable', 'Helvetica Neue', sans-serif; font-
 .mk-h{font-size:36px; font-weight:500; color:#EDEDED; line-height:1.2;}
 .mk-p{font-size:24px; color:#C6C6C6; line-height:1.45;}
 .mk-p b, .mk-li b{color:#EDEDED; font-weight:500;}
-.mk-k{font-family:'Geist Mono', 'Geist Mono Variable', monospace; font-size:18px; letter-spacing:2px; color:#A3A3A3;}
+.mk-k{font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', monospace; font-size:18px; letter-spacing:2px; color:#A3A3A3;}
 .mk-in{width:720px; box-sizing:border-box; font-size:24px; color:#7A7A7A; border:1px solid #4A4A4A; border-radius:12px; padding:18px 22px;}
 .mk-chips{display:flex; flex-wrap:wrap; gap:10px;}
 .mk-chip{font-size:20px; color:#DADADA; border:1px solid #4A4A4A; border-radius:999px; padding:6px 16px;}
@@ -302,7 +302,7 @@ table{font-family:'Geist', 'Geist Variable', 'Helvetica Neue', sans-serif; font-
 .mk-li p{font-size:24px; color:#C6C6C6;}
 .mk-li.warn{border:1px solid rgba(232,176,75,0.6);}
 .mk-dot{width:12px; height:12px; border-radius:6px; flex:none;}
-.mk-lv{font-family:'Geist Mono', 'Geist Mono Variable', monospace; font-size:18px; color:#A3A3A3;}
+.mk-lv{font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', monospace; font-size:18px; color:#A3A3A3;}
 .mk-box{width:26px; height:26px; border-radius:6px; border:1px solid #6A6A6A; flex:none; font-size:18px; color:#0F1013; text-align:center; line-height:26px;}
 .mk-box.on{background:#C8F55A; border-color:#C8F55A;}
 .mk-card{background:#262626; border-radius:12px; padding:24px 28px; display:flex; flex-direction:column; gap:12px;}
@@ -319,17 +319,17 @@ table{font-family:'Geist', 'Geist Variable', 'Helvetica Neue', sans-serif; font-
 .mk-draft{color:#EDEDED; border-left:2px solid #C8F55A; padding-left:16px;}
 .mk-err{display:flex; flex-direction:column; align-items:center; gap:10px; background:#262626; border-radius:14px; padding:36px 56px;}
 .mk-log{display:flex; flex-direction:column; gap:8px;}
-.mk-log p{font-family:'Geist Mono', 'Geist Mono Variable', monospace; font-size:20px; color:#7A7A7A;}
+.mk-log p{font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', monospace; font-size:20px; color:#7A7A7A;}
 .mk-stats{display:flex; gap:20px;}
 .mk-stats div{flex:1; background:#262626; border-radius:12px; padding:20px 24px;}
-.mk-sn{font-family:'Bodoni Moda', 'Bodoni 72', 'Bodoni Moda Variable', serif; font-size:64px; color:#C8F55A; line-height:1;}
-.mk-stamp{font-family:'Geist Mono', 'Geist Mono Variable', monospace; font-size:18px; letter-spacing:2px; border-radius:999px; padding:4px 14px;}
+.mk-sn{font-family:'Butler', Georgia, serif; font-size:64px; color:#C8F55A; line-height:1;}
+.mk-stamp{font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', monospace; font-size:18px; letter-spacing:2px; border-radius:999px; padding:4px 14px;}
 .mk-stamp.no{color:#FF8A7A; border:1px solid rgba(255,138,122,0.7); background:#2A1C1A;}
 .mk-stamp.ok{color:#0F1013; background:#C8F55A;}
 .cm-side{flex:1; display:flex; flex-direction:column; gap:14px; padding-top:8px;}
 .cs-why{font-size:28px; color:#C6C6C6; line-height:1.45;}
 .cs-fix{margin-top:40px; display:flex; flex-direction:column; gap:14px; border-top:1px solid #333333; padding-top:28px;}
-.cs-stmt{font-family:'Bodoni Moda', 'Bodoni 72', 'Bodoni Moda Variable', serif; font-size:40px; line-height:1.2; color:#EDEDED; letter-spacing:-0.02em;}
+.cs-stmt{font-family:'Butler', Georgia, serif; font-size:40px; line-height:1.2; color:#EDEDED; letter-spacing:-0.02em;}
 
 .mk-fix{font-size:22px; font-weight:500; color:#0F1013; background:#C8F55A; border-radius:999px; padding:10px 22px;}
 .mk-fix.back{color:#EDEDED; background:#262626; border:1px solid #4A4A4A; font-weight:400;}
@@ -344,46 +344,46 @@ table{font-family:'Geist', 'Geist Variable', 'Helvetica Neue', sans-serif; font-
 .mk-stats.mk4 div{padding:16px 18px;}
 .mk-chart{display:flex; align-items:flex-end; gap:10px; height:100px; padding:0 4px; border-bottom:1px solid #3A3A3A;}
 .mk-chart div{flex:1; background:#4A4A4A; border-radius:3px 3px 0 0;}
-.mk-act{font-family:'Geist Mono', 'Geist Mono Variable', monospace; font-size:16px; letter-spacing:1px; border:1px solid; border-radius:6px; padding:4px 0; width:120px; box-sizing:border-box; text-align:center; flex:none;}
+.mk-act{font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', monospace; font-size:16px; letter-spacing:1px; border:1px solid; border-radius:6px; padding:4px 0; width:120px; box-sizing:border-box; text-align:center; flex:none;}
 .mk-li .mk-why{font-size:20px; color:#A3A3A3;}
 
 .mk-li .mk-ap{font-size:20px; font-weight:500; color:#0F1013; background:#C8F55A; border-radius:8px; padding:6px 16px; flex:none;}
 .mk-li .mk-act{font-size:16px;}
 
-.ip-y{position:absolute; width:140px; text-align:center; font-family:'Geist Mono', 'Geist Mono Variable', monospace; font-size:18px; color:#7A7A7A;}
+.ip-y{position:absolute; width:140px; text-align:center; font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', monospace; font-size:18px; color:#7A7A7A;}
 .ip-o{position:absolute; width:140px; text-align:center; font-size:20px; color:#C6C6C6;}
 .ip-o.now{color:#C8F55A;}
-.ifun{font-family:'Bodoni Moda', 'Bodoni 72', 'Bodoni Moda Variable', serif; font-style:italic; font-size:32px; color:#EDEDED; margin-top:28px;}
+.ifun{font-family:'Butler', Georgia, serif; font-style:italic; font-size:32px; color:#EDEDED; margin-top:28px;}
 .ist .chip{font-size:19px;}
 
 .ip-t{position:absolute; width:440px; font-size:30px; font-weight:500; color:#EDEDED;}
 .ip-t.now{color:#C8F55A;}
 .ip-d{position:absolute; width:520px; font-size:22px; color:#A3A3A3;}
 
-.rv-ph{position:absolute; font-family:'Geist Mono', 'Geist Mono Variable', monospace; font-size:16px; letter-spacing:1.5px; color:#8C8C8C; white-space:nowrap;}
+.rv-ph{position:absolute; font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', monospace; font-size:16px; letter-spacing:1.5px; color:#8C8C8C; white-space:nowrap;}
 .rv-note{position:absolute; font-size:17px; color:#C6C6C6; white-space:nowrap;}
-.rv-yr{position:absolute; width:60px; text-align:center; font-family:'Geist Mono', 'Geist Mono Variable', monospace; font-size:16px; color:#7A7A7A;}
+.rv-yr{position:absolute; width:60px; text-align:center; font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', monospace; font-size:16px; color:#7A7A7A;}
 .rv-chip{font-size:19px; color:#DADADA; border:1px solid #3A3A3A; border-radius:999px; padding:6px 16px; white-space:nowrap;}
 .rv-st{font-size:19px; color:#A3A3A3; white-space:nowrap;}
-.rv-st b{font-family:'Bodoni Moda', 'Bodoni 72', 'Bodoni Moda Variable', serif; font-weight:400; font-size:30px; color:#EDEDED; margin-right:4px;}
-.rv-read{font-family:'Geist Mono', 'Geist Mono Variable', monospace; font-size:17px; color:#8C8C8C;}
+.rv-st b{font-family:'Butler', Georgia, serif; font-weight:400; font-size:30px; color:#EDEDED; margin-right:4px;}
+.rv-read{font-family:'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', monospace; font-size:17px; color:#8C8C8C;}
 .rvs .ibio{font-size:24px; max-width:900px;}
 
 html,body{margin:0; height:100%; background:#111111; overflow:hidden;}
 *{box-sizing:border-box;}
 table{border-collapse:collapse;}
 th,td{text-align:left; padding:.42em .6em; border-bottom:1px solid #333333; vertical-align:top;}
-th{color:#A3A3A3; font-weight:400; font-family:'Geist Mono Variable','Geist Mono',monospace; font-size:22px; letter-spacing:1px;}
+th{color:#A3A3A3; font-weight:400; font-family:'Plus Jakarta Sans Variable','Plus Jakarta Sans',monospace; font-size:22px; letter-spacing:1px;}
 #stage{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; overflow:hidden;}
 #deck{position:relative; width:1920px; height:1080px; transform-origin:center center; flex:none; box-shadow:0 40px 100px rgba(0,0,0,.55);}
 #deck > section{position:absolute; inset:0; width:1920px; height:1080px; display:none;}
 #deck > section.on{display:flex;}
 #deck > section aside{display:none;}
-h1,h2{font-family:'Bodoni 72','Bodoni Moda Variable','Bodoni Moda',Didot,'Bodoni MT',Georgia,serif; font-weight:400; letter-spacing:-0.02em;}
+h1,h2{font-family:'Butler',Georgia,serif; font-weight:400; letter-spacing:-0.02em;}
 .flw .ov{opacity:0 !important; pointer-events:auto;} section.f-c .ov-c, section.f-a .ov-a, section.f-s .ov-s, section.fail-on .ov-f{opacity:1 !important;} .fragment:not(.visible){pointer-events:none;} .rv-L{transition:opacity 300ms;} .rvs.rk0 .rv-L:not(.rv-L0),.rvs.rk1 .rv-L:not(.rv-L1),.rvs.rk2 .rv-L:not(.rv-L2),.rvs.rk3 .rv-L:not(.rv-L3){opacity:.12 !important;} .rv-chip{cursor:pointer; transition:border-color 200ms, background 200ms;} .rv-chip:hover{border-color:#8A8A8A;} .rvs.rk0 [data-rvrole='0'],.rvs.rk1 [data-rvrole='1'],.rvs.rk2 [data-rvrole='2'],.rvs.rk3 [data-rvrole='3']{background:#2A2A2A; border-color:#C8F55A;} .rv-hit{cursor:crosshair;} .rv-hit:hover{fill:#EDEDED; fill-opacity:.06;} .rv-read b{color:#EDEDED; font-weight:500;} [data-fixit],[data-unfix]{cursor:pointer;} .mk .mk-fix{transition:transform 200ms cubic-bezier(.16,1,.3,1);} .mk .mk-fix:hover{transform:translateY(-2px);} .mk:not(.ok) .mk-fix{box-shadow:0 0 0 0 rgba(200,245,90,.5); animation:fixpulse 2.4s ease-out 1.2s 2;} @keyframes fixpulse{to{box-shadow:0 0 0 14px rgba(200,245,90,0);}} [data-focus],[data-fail]{cursor:pointer;} .hl u{text-decoration:none;} .hl{border-radius:4px; padding:0 3px;} .hl-u{background:rgba(125,152,255,.16);} .hl-g{background:rgba(200,245,90,.13);} .hl-f{background:rgba(79,209,188,.14);} .hl-p{background:rgba(199,155,232,.16);} .rq .hl{background:none; padding:0; border-bottom:1px solid currentColor;} .flw .ov{pointer-events:none !important;} .flw .flw-host + .flw-host{pointer-events:none;} .flw .fn, .flw .ff{justify-content:center;} .flw h2{font-size:52px !important;} .flw .eyebrow{font-size:20px;} .flw .fn{padding:16px 18px; gap:6px;} .flw .fn .fn-t, .flw .ff .ff-i{font-size:19px;} .flw .fn .fn-o, .flw .ff .ff-t{font-size:18px; line-height:1.4;} .flw .ff{padding:16px 18px; gap:6px;} .flw .fbdg{transform:scale(.74); transform-origin:right center;} .flw .lane-l{font-size:19px;} .flw .vc{font-size:19px; padding:9px 0;} .flw .vl{font-size:19px; top:10px;} .flw .sn{margin-right:10px;} .flw .tip{cursor:help;} .flw circle.tip{transition:transform 200ms cubic-bezier(.16,1,.3,1); transform-box:fill-box; transform-origin:center;} .flw circle.tip:hover{transform:scale(1.6);} #tipbox{position:fixed; z-index:50; pointer-events:none; max-width:320px; padding:10px 14px; border-radius:8px; background:#282828; border:1px solid #3C3C3C; box-shadow:0 8px 24px rgba(0,0,0,.4); font-family:'Geist','Geist Variable',sans-serif; opacity:0; transform:translateY(4px); transition:opacity 160ms, transform 160ms;} #tipbox.on{opacity:1; transform:none;} #tipbox b{display:block; font-size:14px; font-weight:500; color:#EDEDED; margin-bottom:2px;} #tipbox span{font-size:13px; color:#A3A3A3; line-height:1.45;} .flw .vc:hover{border-color:#8A8A8A;}
 .foot{bottom:48px;} .foot p{font-size:20px;} .foot .fd{width:6px; height:6px;}
 .res-bar{transition:width 600ms cubic-bezier(.16,1,.3,1);}
-#nav{position:absolute; right:20px; bottom:16px; display:flex; align-items:center; gap:6px; font-family:'Geist Mono Variable','Geist Mono',monospace; font-size:13px; color:#A3A3A3; background:rgba(26,26,26,.72); border:1px solid rgba(237,237,237,.10); border-radius:999px; padding:4px; backdrop-filter:blur(8px);}
+#nav{position:absolute; right:20px; bottom:16px; display:flex; align-items:center; gap:6px; font-family:'Plus Jakarta Sans Variable','Plus Jakarta Sans',monospace; font-size:13px; color:#A3A3A3; background:rgba(26,26,26,.72); border:1px solid rgba(237,237,237,.10); border-radius:999px; padding:4px; backdrop-filter:blur(8px);}
 #nav button{all:unset; cursor:pointer; width:34px; height:34px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; color:#EDEDED;}
 #nav button:hover{background:rgba(237,237,237,.08);}
 #nav button:focus-visible{outline:2px solid #7D98FF; outline-offset:1px;}
@@ -395,16 +395,17 @@ h1,h2{font-family:'Bodoni 72','Bodoni Moda Variable','Bodoni Moda',Didot,'Bodoni
 
 /* Beyond the Build revision: stats, role flow, card-map switch, IA legend */
 .ist{padding:18px 26px; min-width:150px; gap:2px;}
-#intro .ist p.ist-v{font-family:'Bodoni Moda','Bodoni 72',serif; font-size:60px; line-height:1; color:#EDEDED; margin:0;}
+#intro .ist p.ist-v{font-family:'Butler',serif; font-size:60px; line-height:1; color:#EDEDED; margin:0;}
 #intro .ist p.ist-l{font-size:22px; color:#A3A3A3; margin:6px 0 0;}
 .sk text{font-family:'Geist','Geist Variable','Helvetica Neue',sans-serif; font-size:22px; fill:#C6C6C6; paint-order:stroke; stroke:#1C1C1E; stroke-width:7px; stroke-linejoin:round;}
-.sk text.skc{font-family:'Geist Mono','Geist Mono Variable',monospace; font-size:18px; letter-spacing:2px; fill:#7A7A7A;}
+.sk text.skc{font-family:'Plus Jakarta Sans','Plus Jakarta Sans Variable',monospace; font-size:18px; letter-spacing:2px; fill:#7A7A7A;}
 .sk .skb{transition:stroke-opacity .2s;} .sk:hover .skb{stroke-opacity:.16;} .sk .skb:hover{stroke-opacity:.85;}
 #cardmap .cm2:not(.visible){display:none;} #cardmap:has(.cm2.visible) .cm1{display:none;}
 #cardmap .cme2{display:none;} #cardmap:has(.cm2.visible) .cme1{display:none;} #cardmap:has(.cm2.visible) .cme2{display:inline;}
 .lg-sw{display:inline-block; width:22px; height:14px; border-radius:4px; margin-right:12px; vertical-align:-1px;}
 .lg-sw.a{background:rgba(199,155,232,0.22); border:1.5px solid #C79BE8;} .lg-sw.p{background:rgba(125,152,255,0.16); border:1.5px solid #7D98FF;}
 </style>
+<link rel="stylesheet" href="/fonts/butler.css">
 </head>
 <body>
 <div id="stage" aria-roledescription="slide deck"><div id="deck">

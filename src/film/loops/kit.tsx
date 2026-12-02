@@ -6,7 +6,7 @@ import { seg, easeOut, lerp } from '../engine'
  *  a camera that glides inside it, and a quiet step rail below. With `still` the rail and cursor are left out and
  *  the optional `accent` elements are drawn instead: that is how the static covers are cut from the same scenes. */
 export const F = "'Geist Variable','Geist',system-ui,sans-serif"
-export const M = "'Geist Mono Variable','Geist Mono',ui-monospace,monospace"
+export const M = "'Plus Jakarta Sans Variable','Plus Jakarta Sans',ui-monospace,monospace"
 export const STAGE = { w: 1800, h: 1000 }
 export const W = 1500, H = 760
 export const WIN = { x: 150, y: 76 }
