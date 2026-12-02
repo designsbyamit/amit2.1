@@ -85,6 +85,16 @@ npm run preview      # serve dist on :4173 for screenshot checks
 
 ---
 
+---
+
+## 4b. Skills installed in `.claude/skills/` (added 2 Dec 2026)
+
+`hallmark` (Nutlope/hallmark), the official `gsap-*` set (greensock/gsap-skills), `emil-design-eng` (emilkowalski/skills), the `threejs-*` set (CloudAI-X/threejs-skills, community, not official) and `canvas-design` (anthropics/skills). How they sit with this project:
+
+- **The standing rules in section 4 win** over any skill: tokens only, no em or en dashes, no client or SAP names on case pages, Butler / Geist / Plus Jakarta Sans, reduced-motion fallbacks. Hallmark's theme dealing and its "no tracked-caps labels, no CSS stamp" rules are NOT applied to the whole site; use it for `hallmark audit <path>` and for brand-new pages only when Amit names it.
+- Audit run: `HALLMARK_PUPPETEER=<puppeteer-core dir> CHROME_PATH=<chrome wrapper with --no-sandbox> node .claude/skills/hallmark/scripts/sloplint.mjs --url http://localhost:4173/ --render` (needs `npm run preview`). Output goes to `.hallmark/` (git-ignored). Do not run `install-hook.mjs`.
+- GSAP skills: use for any ScrollTrigger or timeline work (home-v2 and the films). `emil-design-eng`: use when reviewing motion and micro-interactions. `threejs-*` and `canvas-design`: only when Amit asks for a 3D piece or a static poster/cover.
+
 ## 5. Site map
 
 | Route | What |

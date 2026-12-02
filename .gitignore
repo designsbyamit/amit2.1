@@ -39,3 +39,4 @@ dist-ssr
 projects_page.html
 IA.md
 tools/prototypes/*/node_modules
+.hallmark/

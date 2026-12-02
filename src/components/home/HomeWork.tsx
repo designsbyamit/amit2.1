@@ -9,8 +9,8 @@ export const openCaseIds = ['sap-agentic', 'sap-compositional', 'engaze']
 /** Selected work: three projects, one frame each, stacked. No sideways scrolling. */
 /** The practice work each case ties back to. */
 const practice: Record<string, { to: string; label: string; external?: boolean }> = {
-  'sap-agentic': { to: '/axf/', label: 'Practice behind it: the Agentic Experience Handbook', external: true },
-  engaze: { to: '/resources/conversation-experience', label: 'Practice behind it: the Conversation Experience playbook' },
+  'sap-agentic': { to: '/axf/', label: 'Agentic Experience Handbook', external: true },
+  engaze: { to: '/resources/conversation-experience', label: 'Conversation Experience playbook' },
 }
 
 export default function HomeWork() {
@@ -29,10 +29,11 @@ export default function HomeWork() {
             <li key={cs.id} className={`list-none ${i > 0 ? 'hairline-top' : ''}`}>
               <ProjectCard cs={cs} pb={pb} variant="row" showNumber={false} />
               {practice[cs.id] && (
-                <p className="pb-8 md:pb-10 -mt-2">
+                <p className="pb-8 md:pb-10 -mt-2 flex flex-wrap items-baseline gap-x-3">
+                  <span className="text-label text-ink-3">Practice behind it</span>
                   {practice[cs.id].external
-                    ? <a href={practice[cs.id].to} className="text-label text-ink-3 hover:text-ink">{practice[cs.id].label} &rarr;</a>
-                    : <Link to={practice[cs.id].to} className="text-label text-ink-3 hover:text-ink">{practice[cs.id].label} &rarr;</Link>}
+                    ? <a href={practice[cs.id].to} className="text-label text-ink hover:underline whitespace-nowrap">{practice[cs.id].label} &rarr;</a>
+                    : <Link to={practice[cs.id].to} className="text-label text-ink hover:underline whitespace-nowrap">{practice[cs.id].label} &rarr;</Link>}
                 </p>
               )}
             </li>
