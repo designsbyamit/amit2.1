@@ -8,7 +8,7 @@ import { shortStories } from '../data/shortStories'
 
 export default function Craft() {
   return (
-    <>
+    <div className="voice-sans">
       <PageHeader
         label="Works"
         title="Work that matters at scale."
@@ -65,7 +65,7 @@ export default function Craft() {
       </section>
 
       <WorksCTA />
-    </>
+    </div>
   )
 }
 

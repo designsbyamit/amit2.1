@@ -6,6 +6,7 @@ import Button from '../ds/Button'
 import Chip from '../ds/Chip'
 import { TagList } from '../ds/Tag'
 import ResourceCover from '../ds/ResourceCover'
+import { featuredResourceIds } from '../../data/featured'
 
 // ── Data ────────────────────────────────────────────────────────────────────
 
@@ -34,7 +35,7 @@ interface Resource {
   topics: string[]
 }
 
-const resources: Resource[] = [
+const allResources: Resource[] = [
   {
     id: 'agentic-experience-handbook',
     motif: 'phases',
@@ -185,6 +186,9 @@ const resources: Resource[] = [
     requestLabel: 'Request editable worksheet',
   },
 ]
+
+/** The resources shown on the site (see data/featured.ts). */
+const resources: Resource[] = featuredResourceIds.map(id => allResources.find(r => r.id === id)).filter((r): r is Resource => !!r)
 
 const readingItems = {
   articles: [

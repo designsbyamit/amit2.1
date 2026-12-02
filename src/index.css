@@ -469,6 +469,15 @@ h1[class], h2[class], h3[class], h4[class], h5[class], h6[class] {
   letter-spacing: var(--track-title);
 }
 
+/* Voice: Home and Works use the sans display voice. Scoped, so every other page keeps the serif. */
+.voice-sans :is(h1, h2, h3, h4)[class] { font-family: var(--font-sans); font-weight: var(--w-voice); letter-spacing: var(--track-voice); }
+.voice-sans .text-voice-hero { font-size: var(--fs-voice-hero); line-height: 1.05; }
+.voice-sans .text-voice-statement { font-size: var(--fs-voice-statement); line-height: 1.07; text-wrap: balance; }
+.voice-sans .text-voice-h2 { font-size: var(--fs-voice-h2); line-height: 1.05; }
+.text-voice-quote { font-size: var(--fs-quote); line-height: 1.4; }
+.home-portrait { width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; filter: grayscale(1) contrast(1.06) brightness(0.9); }
+html[data-theme='light'] .home-portrait { filter: grayscale(1) contrast(1.02) brightness(1.04); }
+
 /* Typewriter caret in the hero headline */
 .typed-caret { display: inline-block; width: 0.06em; height: 0.82em; margin-left: 0.06em; vertical-align: -0.04em; background: currentColor; opacity: .55; animation: typed-blink 1.1s steps(1) infinite; }
 @keyframes typed-blink { 50% { opacity: 0; } }

@@ -18,7 +18,7 @@ export default function Reflections() {
         {/* Category filter: same chips as Practice */}
         <div className="flex flex-wrap gap-2 mb-6" role="group" aria-label="Filter reflections">
           <Chip pressed={activeCategory === null} onClick={() => setActiveCategory(null)}>All <span className="opacity-60">{reflections.length}</span></Chip>
-          {categories.map((cat) => (
+          {categories.filter((cat) => reflections.some(r => r.category === cat)).map((cat) => (
             <Chip key={cat} pressed={activeCategory === cat} onClick={() => setActiveCategory(cat === activeCategory ? null : cat)}>{cat} <span className="opacity-60">{reflections.filter(r => r.category === cat).length}</span></Chip>
           ))}
         </div>

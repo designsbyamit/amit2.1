@@ -14,6 +14,7 @@ import ScrollToTop from './components/ui/ScrollToTop'
 import ScrollProgressLine from './components/ui/ScrollProgressLine'
 import { useLenis } from './hooks/useLenis'
 import Home from './pages/Home'
+const HomeClassic = lazy(() => import('./pages/HomeClassic'))
 import ContactProvider from './components/contact/ContactProvider'
 
 // Route-level code splitting: only the page being visited is downloaded.
@@ -179,13 +180,14 @@ function AnimatedRoutes() {
     <AnimatePresence mode="wait">
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<PageTransition><Home /></PageTransition>} />
+        <Route path="/home-classic" element={<HomeClassic />} />
         <Route path="/home-v2" element={<HomeV2 />} />
         <Route path="/home-v3" element={<HomeV3 />} />
         <Route path="/craft" element={<PageTransition><Craft /></PageTransition>} />
         <Route path="/craft/engaze/film" element={<PageTransition><EngazeFilmPage /></PageTransition>} />
         <Route path="/craft/sap-collections/film" element={<PageTransition><Locked id="sap-collections"><CollectionsFilmPage /></Locked></PageTransition>} />
         <Route path="/craft/sap-signin/film" element={<PageTransition><Locked id="sap-signin"><SignInFilmPage /></Locked></PageTransition>} />
-        <Route path="/craft/sap-compositional/film" element={<PageTransition><CompositionalFilmPage /></PageTransition>} />
+        <Route path="/craft/sap-compositional/film" element={<PageTransition><Locked id="sap-compositional"><CompositionalFilmPage /></Locked></PageTransition>} />
         <Route path="/craft/sap-search/film" element={<PageTransition><Locked id="sap-search"><SearchFilmPage /></Locked></PageTransition>} />
         <Route path="/craft/sap-agentic/story-v2" element={<Navigate to="/craft/sap-agentic/details" replace />} />
         <Route path="/craft/sap-agentic/film" element={<PageTransition><AgenticFilmPage /></PageTransition>} />

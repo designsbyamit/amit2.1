@@ -1,3 +1,4 @@
+import { featuredStoryIds } from './featured'
 import type { PictogramKind } from '../components/ds/StoryPictogram'
 
 /** An animated pictogram shown after paragraph `after` (0-based) of the narrative. */
@@ -321,5 +322,5 @@ export const stories: LeadershipStory[] = [
 ]
 
 /** Stories that have been written, in display order. URL slug drops the "story-" prefix. */
-export const publishedStories = stories.filter(s => s.narrative.length > 0)
+export const publishedStories = stories.filter(s => s.narrative.length > 0 && featuredStoryIds.includes(s.id)).sort((a, b) => featuredStoryIds.indexOf(a.id) - featuredStoryIds.indexOf(b.id))
 export const storySlug = (s: LeadershipStory) => s.id.replace(/^story-/, '')

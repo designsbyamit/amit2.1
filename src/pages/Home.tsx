@@ -1,23 +1,18 @@
-import Hero from '../components/sections/Hero'
-import ImpactSnapshot from '../components/sections/ImpactSnapshot'
-import FeaturedWork from '../components/sections/FeaturedWork'
-import Brands from '../components/sections/Brands'
+import HomeHero from '../components/home/HomeHero'
+import HomeStatement from '../components/home/HomeStatement'
+import HomeWork from '../components/home/HomeWork'
+import HomeLead from '../components/home/HomeLead'
+import HomeTestimonial from '../components/sections/HomeTestimonial'
 
+/** The home page: who, what he stands for, the work, how he leads, what colleagues say. The previous home is at /home-classic. */
 export default function Home() {
   return (
-    <>
-      {/* 1. Hero */}
-      <Hero />
-
-      {/* 2. Latest Works: the projects, one frame each, then a practice, a workshop and a piece of writing under the same title */}
-      <FeaturedWork />
-
-      {/* 3. Scale: grid blocks */}
-      <ImpactSnapshot />
-
-      {/* 4. Brands worked with */}
-      <Brands />
-
-    </>
+    <div className="voice-sans">
+      <HomeHero />
+      <HomeStatement />
+      <HomeWork />
+      <HomeLead />
+      <HomeTestimonial />
+    </div>
   )
 }

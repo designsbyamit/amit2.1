@@ -176,6 +176,14 @@ html[data-theme='light'] {
   --font-hand: 'Caveat Variable', 'Segoe Script', cursive;   /* sticky notes only */
   --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SFMono-Regular', monospace;
 
+  /* Voice: the sans display voice used on the Home and Works pages */
+  --w-voice: 500;
+  --track-voice: -0.04em;
+  --fs-voice-hero: clamp(2.25rem, 4.6vw, 4.5rem);
+  --fs-voice-statement: clamp(2rem, 5vw, 4.75rem);
+  --fs-voice-h2: clamp(2.25rem, 4.4vw, 4rem);
+  --h-statement: 320vh;
+
   /* Space: a 10-point scale. Every gap, padding and margin uses one of these steps.
      2, 4 and 8 are micro steps for icons and hairlines. Nothing else is allowed. */
   --space-0: 0;
