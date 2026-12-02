@@ -1,14 +1,14 @@
 @import "./styles/tokens.css";
 @import "./components/ds/anim/anim.css";
 
-/* Butler (serif). Light 300, Regular 400, Medium 500, Semibold 600, Bold 700, Extra bold 800, Black 900. */
-@font-face{font-family:'Butler';font-weight:300;font-style:normal;font-display:swap;src:url(/fonts/Butler-Free-Lgt-St.woff2) format('woff2')}
-@font-face{font-family:'Butler';font-weight:400;font-style:normal;font-display:swap;src:url(/fonts/Butler-Free-Rmn-St.woff2) format('woff2')}
-@font-face{font-family:'Butler';font-weight:500;font-style:normal;font-display:swap;src:url(/fonts/Butler-Free-Med-St.woff2) format('woff2')}
-@font-face{font-family:'Butler';font-weight:600;font-style:normal;font-display:swap;src:url(/fonts/Butler-Free-SBd-St.woff2) format('woff2')}
-@font-face{font-family:'Butler';font-weight:700;font-style:normal;font-display:swap;src:url(/fonts/Butler-Free-Bd-St.woff2) format('woff2')}
-@font-face{font-family:'Butler';font-weight:800;font-style:normal;font-display:swap;src:url(/fonts/Butler-Free-XBd-St.woff2) format('woff2')}
-@font-face{font-family:'Butler';font-weight:900;font-style:normal;font-display:swap;src:url(/fonts/Butler-Free-Blk-St.woff2) format('woff2')}
+/* Butler (serif, non-stencil). Ultra light 200, Light 300, Regular 400, Medium 500, Bold 700, Extra bold 800, Black 900. */
+@font-face{font-family:'Butler';font-weight:200;font-style:normal;font-display:swap;src:url(/fonts/Butler-200.woff2) format('woff2')}
+@font-face{font-family:'Butler';font-weight:300;font-style:normal;font-display:swap;src:url(/fonts/Butler-300.woff2) format('woff2')}
+@font-face{font-family:'Butler';font-weight:400;font-style:normal;font-display:swap;src:url(/fonts/Butler-400.woff2) format('woff2')}
+@font-face{font-family:'Butler';font-weight:500;font-style:normal;font-display:swap;src:url(/fonts/Butler-500.woff2) format('woff2')}
+@font-face{font-family:'Butler';font-weight:700;font-style:normal;font-display:swap;src:url(/fonts/Butler-700.woff2) format('woff2')}
+@font-face{font-family:'Butler';font-weight:800;font-style:normal;font-display:swap;src:url(/fonts/Butler-800.woff2) format('woff2')}
+@font-face{font-family:'Butler';font-weight:900;font-style:normal;font-display:swap;src:url(/fonts/Butler-900.woff2) format('woff2')}
 
 @tailwind base;
 @tailwind components;

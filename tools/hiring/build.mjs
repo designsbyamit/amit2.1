@@ -19,7 +19,7 @@ const partName = { 1: 'Part 1 · Managing the hiring experience', 2: 'Part 2 · 
 
 const css = `
 @font-face{font-family:Geist;src:url(${font('geist/files/geist-latin-wght-normal.woff2')});font-weight:100 900}
-@font-face{font-family:Butler;src:url(${'file://' + path.resolve('public/fonts/Butler-Free-Rmn-St.woff2')});font-weight:400}@font-face{font-family:Butler;src:url(${'file://' + path.resolve('public/fonts/Butler-Free-Med-St.woff2')});font-weight:500 900}
+@font-face{font-family:Butler;src:url(${'file://' + path.resolve('public/fonts/Butler-400.woff2')});font-weight:400}@font-face{font-family:Butler;src:url(${'file://' + path.resolve('public/fonts/Butler-500.woff2')});font-weight:500 900}
 :root{--ink:#14161B;--ink2:#454A55;--ink3:#6B7180;--line:#C9CDD6;--tint:#F3F4F7;--acc:#2C3FA8;--accbg:#E8EBFA}
 *{box-sizing:border-box}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
