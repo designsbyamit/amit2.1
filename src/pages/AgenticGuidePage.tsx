@@ -34,7 +34,7 @@ function Screen({ id, alt }: { id: string; alt: string }) {
   const dir = useContext(DirCtx)
   return (
   <div className="rounded-3 overflow-hidden border bg-white" style={{ borderColor: 'var(--line-1)', boxShadow: 'var(--shadow-2)' }}>
-    <img src={shot(dir, id)} alt={alt} loading="lazy" decoding="async" className="w-full h-auto block" />
+    <img src={shot(dir, id)} alt={alt} loading="lazy" decoding="async" className="ui-shot w-full h-auto block" />
   </div>
   )
 }

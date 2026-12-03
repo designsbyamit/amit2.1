@@ -1,0 +1,59 @@
+/* Case study template: giant hero on a full-bleed cover, a left-edge anchor rail, annotated screens and the feedback bar.
+   Tokens only. The hero is always dark, whatever the theme, because the cover is a UI screen under a scrim. */
+
+.case-hero2 { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; min-height: min(100svh, 56rem); padding-top: var(--header-h); color: rgb(var(--white-rgb)); overflow: hidden; background: rgb(var(--black-rgb)); }
+.case-hero2__bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; opacity: 0.62; }
+.case-hero2__scrim { position: absolute; inset: 0; z-index: -1; background:
+  linear-gradient(to top, rgb(var(--black-rgb) / 0.92) 0%, rgb(var(--black-rgb) / 0.55) 42%, rgb(var(--black-rgb) / 0.2) 100%),
+  linear-gradient(to right, rgb(var(--black-rgb) / 0.72) 0%, rgb(var(--black-rgb) / 0) 70%); }
+.case-hero2 .text-ink-3, .case-hero2 .text-ink-2 { color: rgb(var(--white-rgb) / 0.74); }
+.case-hero2 .hairline-top { border-top-color: rgb(var(--white-rgb) / 0.28); }
+.case-hero2__cta { display: flex; flex-wrap: wrap; gap: var(--space-10); margin-top: var(--space-40); }
+.case-hero2__cta .btn-secondary { color: rgb(var(--white-rgb)); border-color: rgb(var(--white-rgb) / 0.5); }
+.case-hero2__cta .btn-secondary:hover { border-color: rgb(var(--white-rgb)); background: rgb(var(--white-rgb) / 0.1); }
+.case-hero2__cta .btn-primary { background: rgb(var(--white-rgb)); color: rgb(var(--black-rgb)); }
+
+/* Anchor rail, stuck to the left edge. A short bar per section; the active label stays, the rest open on hover or focus. */
+.case-rail { position: fixed; left: 0; top: 50%; transform: translateY(-50%); z-index: var(--z-nav); display: none; }
+@media (min-width: 1100px) { .case-rail { display: block; } }
+.case-rail ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space-4); }
+.case-rail a { display: flex; align-items: center; gap: var(--space-10); padding: var(--space-8) var(--space-10) var(--space-8) 0; color: var(--color-ink-3, var(--ink-3)); font-size: var(--fs-label, 0.8125rem); line-height: 1.2; text-decoration: none; }
+.case-rail__bar { display: block; width: var(--space-20); height: var(--space-2); background: rgb(var(--ink-rgb) / 0.35); transition: width var(--dur-base) var(--ease-out), background var(--dur-base) var(--ease-out); }
+.case-rail__label { padding: var(--space-4) var(--space-8); border-radius: var(--radius-1); background: var(--surface-1); max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: max-width var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out); }
+.case-rail a[aria-current='true'] { color: var(--color-ink, var(--ink)); }
+.case-rail a[aria-current='true'] .case-rail__bar { width: var(--space-40); background: var(--signal); }
+.case-rail:hover .case-rail__label,
+.case-rail:focus-within .case-rail__label { max-width: var(--space-240); opacity: 1; }
+.case-rail a:hover .case-rail__bar, .case-rail a:focus-visible .case-rail__bar { background: var(--signal); }
+@media (prefers-reduced-motion: reduce) { .case-rail__bar, .case-rail__label { transition: none; } }
+
+/* Annotated screen: numbered pins on the picture, the same numbers in the list beside it. */
+.annot { display: grid; gap: var(--space-30); align-items: start; }
+@media (min-width: 900px) { .annot { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--space-60); } }
+.annot__shot { position: relative; border: var(--space-1) solid var(--line-1); border-radius: var(--radius-3); overflow: hidden; background: rgb(var(--black-rgb) / 0.04); }
+.annot__shot img { display: block; width: 100%; height: auto; }
+.annot__pin { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; width: var(--space-30); height: var(--space-30); border-radius: 50%; background: var(--signal); color: var(--on-signal); font-size: var(--fs-label, 0.8125rem); font-weight: 600; border: var(--space-2) solid rgb(var(--black-rgb) / 0.55); box-shadow: var(--shadow-2); }
+.annot__list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space-20); }
+.annot__list li { display: grid; grid-template-columns: var(--space-30) 1fr; gap: var(--space-10); }
+.annot__n { display: grid; place-items: center; width: var(--space-30); height: var(--space-30); border-radius: 50%; border: var(--space-1) solid var(--line-2, var(--line-1)); font-size: var(--fs-label, 0.8125rem); }
+
+/* Feedback bar */
+.fb { position: fixed; left: 50%; bottom: var(--space-20); z-index: var(--z-nav); transform: translate(-50%, var(--space-80)); opacity: 0; pointer-events: none; transition: transform var(--dur-slow) var(--ease-out), opacity var(--dur-slow) var(--ease-out); max-width: calc(100vw - var(--space-20)); }
+.fb[data-show='true'] { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+.fb__bar { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-8); padding: var(--space-8); border-radius: var(--radius-3); border: var(--space-1) solid var(--line-2, var(--line-1)); background: var(--surface-1); box-shadow: var(--shadow-3); }
+.fb__btn { display: inline-flex; align-items: center; gap: var(--space-8); padding: var(--space-10) var(--space-20); border-radius: var(--radius-2); border: var(--space-1) solid transparent; background: transparent; color: var(--color-ink, var(--ink)); font: inherit; font-size: var(--fs-body-sm, 0.9375rem); cursor: pointer; text-decoration: none; white-space: nowrap; transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
+.fb__btn:hover { background: rgb(var(--ink-rgb) / 0.07); border-color: var(--line-2, var(--line-1)); }
+.fb__btn[data-on='true'] { background: var(--signal); color: var(--on-signal); }
+.fb__n { font-size: var(--fs-label, 0.8125rem); opacity: 0.7; }
+@media (prefers-reduced-motion: reduce) { .fb { transition: none; } }
+
+/* The hero is dark in both themes: its small text and breadcrumb stay light. */
+.case-hero2 nav, .case-hero2 nav *, .case-hero2 .tag { color: rgb(var(--white-rgb) / 0.82); border-color: rgb(var(--white-rgb) / 0.3); }
+
+/* Phones: the feedback bar spans the bottom as one row of three. */
+@media (max-width: 640px) {
+  .fb { left: var(--space-10); right: var(--space-10); max-width: none; transform: translate(0, var(--space-80)); }
+  .fb[data-show='true'] { transform: translate(0, 0); }
+  .fb__bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+  .fb__btn { justify-content: center; text-align: center; white-space: normal; padding: var(--space-10) var(--space-4); font-size: var(--fs-label, 0.8125rem); line-height: 1.2; }
+}

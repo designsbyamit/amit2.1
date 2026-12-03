@@ -31,7 +31,7 @@ export const travel = {
     understand: {
       label: '02 · The starting point',
       title: 'Before designing the solution, the experience had to be understood.',
-      body: 'The work began with what already existed, not with new screens. A shared understanding of the problem, held by every pod, mattered more at the start than any single idea.',
+      body: 'The work began with what already existed. A shared understanding of the problem, held by every pod, mattered more at the start than any single idea.',
       inputs: [
         ['Research and insights', 'Existing customer research, studied and refined together with the research team.'],
         ['The current app', 'The existing mobile experience, reviewed end to end.'],
@@ -56,7 +56,7 @@ export const travel = {
     structure: {
       label: '04 · Breaking down the complexity',
       title: 'Five experience areas. Multiple teams. One shared direction.',
-      body: 'The app was divided into five areas, each owned by a pod in which design, product and engineering worked together. More than 11 designers worked across the pods, each with its own product and engineering partners, in sprints that ran side by side. Ownership made each area fast. The risk was that five fast teams would produce five apps, so the whole journey stayed visible to everyone: the points where one area hands over to the next were treated as shared work, not as any one pod’s edge.',
+      body: 'The app was divided into five areas, each owned by a pod in which design, product and engineering worked together. More than 11 designers worked across the pods, each with its own product and engineering partners, in sprints that ran side by side. Ownership made each area fast. The risk was that five fast teams would produce five apps, so the whole journey stayed visible to everyone: the points where one area hands over to the next were treated as shared work.',
       sprint: { src: img('airline-05'), alt: 'A three-week design sprint across product, design, engineering and client', caption: 'The rhythm of a sprint: discovery and explorations, wireframes and product review, client review, visual design, then iterations to a final drop.' },
     },
     coherence: {

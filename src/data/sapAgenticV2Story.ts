@@ -22,9 +22,9 @@ export const story = {
   chapters: {
     problem: { n: 1, id: 'problem', title: 'Confirming one order meant six manual hand-offs, three roles and no single record.', intro: 'A supplier answers a purchase order with a PDF, in its own layout and often in German. Someone reads it, checks every price, term, quantity and date against the order, then chases the owner of each difference. Every hand-off adds waiting. A missed difference moves on as a wrong order.', together: 'The use case and its goal came from the customer and product teams.', drove: 'Seeing it as a design problem: what an agent should take on, and what people should keep.' },
     people: { n: 2, id: 'people', title: 'Three roles see the same order differently.', intro: 'Operations checks the data. The buyer weighs cost. The goods recipient judges quantity and dates. Several rounds of discovery showed what each one needs in order to decide.', together: 'Discovery rounds with customer operations and buyer stakeholders.', drove: 'Leading those sessions, and turning them into three roles with their struggles and decisions.' },
-    contract: { n: 3, id: 'contract', title: 'Delegate the work, not the accountability.', intro: 'The agent reads, compares and prepares. People keep every decision that needs judgement. One contract sets the line.', together: 'Where the line sits, settled with the customer and product.', drove: 'The agent definition, the contract and the three gates.' },
+    contract: { n: 3, id: 'contract', title: 'Delegate the work, keep the accountability.', intro: 'The agent reads, compares and prepares. People keep every decision that needs judgement. One contract sets the line.', together: 'Where the line sits, settled with the customer and product.', drove: 'The agent definition, the contract and the three gates.' },
     flow: { n: 4, id: 'flow', title: 'One flow from inbox to close, with three gates for people.', intro: 'From the supplier email to the closed confirmation. Follow one order all the way through.', together: 'The end-to-end workflow, shaped with the customer and product.', drove: 'Turning it into one connected flow, checked for feasibility with engineering and AI.' },
-    risk: { n: 5, id: 'risk', title: 'Risk is shown as logic, not a score to trust.', intro: 'The agent does not just say High. It shows each difference, how severe it is, and why. That logic is the part I drove most closely.', together: 'The final approach, reviewed and refined with product.', drove: 'The discrepancy and severity logic.' },
+    risk: { n: 5, id: 'risk', title: 'Risk is shown as logic a person can read.', intro: 'The agent shows each difference, how severe it is, and why. That logic is the part I drove most closely.', together: 'The final approach, reviewed and refined with product.', drove: 'The discrepancy and severity logic.' },
     patterns: { n: 6, id: 'patterns', title: 'Five patterns carry the experience.', intro: 'Each solves one problem, and each was designed to be reused in other agentic workflows. Each loop shows the pattern as it appears in the product.', together: 'Feasibility and build, with engineering and AI specialists.', drove: 'Designing the five patterns for reuse.' },
     next: { n: 7, id: 'next', title: 'Where does it go next?', intro: 'Today a person decides at three gates. Confidence and risk, already measured in the product, decide how far that can change.', together: '', drove: '' },
   } as Record<string, Chapter>,
@@ -38,7 +38,7 @@ export const story = {
   ],
   stickiesTitle: 'What discovery kept pointing to',
   stickies: [
-    { k: 'Time', t: 'Hours, not waiting', d: 'The aim was to bring confirmation down to hours. It is an aim of the design, not a reported result.', scrawl: 'hours!', tone: 'a' as const, tilt: -2 },
+    { k: 'Time', t: 'Weeks to hours', d: 'The aim was to bring confirmation down to hours. It is an aim of the design, and no result has been reported.', scrawl: 'hours!', tone: 'a' as const, tilt: -2 },
     { k: 'Scattered', t: 'Documents live everywhere', d: 'Email, PDFs, the ERP, other apps. No single place for an order’s story.', scrawl: 'where is it?', tone: 'b' as const, tilt: 1.5 },
     { k: 'Unstructured', t: 'Risk mapped by hand', d: 'Supplier and risk profiles matched by eye, with no common structure.', scrawl: 'by eye', tone: 'c' as const, tilt: -1 },
   ],
@@ -64,7 +64,7 @@ export const story = {
     ['Order risk', 'the most severe difference on the order'],
     ['Priority', 'order risk first, then order value'],
   ] as [string, string][],
-  riskNote: 'This is the logic I proposed, not a fixed scoring system with set thresholds.',
+  riskNote: 'This is the logic I proposed, and its thresholds can be tuned.',
   riskRows: [
     { what: 'Total value and price', ask: 'How much more would we pay?', grows: 'The increase is large against the order.', why: 'Direct commercial impact.' },
     { what: 'Payment terms', ask: 'Do the terms still match what we agreed?', grows: 'More days are added.', why: 'Needs finance approval.' },
@@ -77,7 +77,7 @@ export const story = {
   scenariosTitle: 'When it is not straightforward',
   scenarios: [
     { t: 'The agent is unsure it read the document right', d: 'Each extraction carries a confidence score and sits beside the supplier PDF. Where it is low or wrong, operations corrects the field, and the correction is logged.', shot: 'ops-editing' },
-    { t: 'A difference with real consequences', d: 'Payment terms stretched from net 30 to net 45 days arrive rated High, with a plain reason and a note that finance approval is needed. The buyer decides, not the agent.', shot: 'buyer-review' },
+    { t: 'A difference with real consequences', d: 'Payment terms stretched from net 30 to net 45 days arrive rated High, with a plain reason and a note that finance approval is needed. The buyer makes the decision.', shot: 'buyer-review' },
   ],
   patterns: [
     { n: '01', name: 'Persona-based worklists', problem: 'Three roles get the same order, but each needs to see different things first.', decision: 'One anatomy for every role. Shared columns stay put. Only the columns a role needs to decide change.', reuse: 'Any workflow where several roles act on one object.', frames: [{ img: 'ops-worklist', label: 'Operations' }, { img: 'buyer-worklist', label: 'Buyer' }, { img: 'gr-worklist', label: 'Goods recipient' }] as Frame[] },

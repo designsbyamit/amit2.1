@@ -4,10 +4,6 @@ import { playbackById } from '../../data/playbacks'
 import ProjectCard from '../playback/ProjectCard'
 import CaseTags from '../ds/CaseTags'
 
-const Lock = () => (
-  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" /><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" /></svg>
-)
-
 function Group({ title, ids, first }: { title: string; ids: string[]; first?: boolean }) {
   const items = ids.map(id => menuWorks.find(c => c.id === id)).filter((c): c is NonNullable<typeof c> => !!c)
   return (
@@ -36,9 +32,8 @@ function ByAccessCode({ ids }: { ids: string[] }) {
         {items.map(({ cs, pb }) => (
           <li key={cs.id} className="hairline-top list-none">
             <Link to={`/craft/${cs.id}`} className="group grid-site gap-y-2 py-6 md:py-7 items-baseline" data-cursor="project">
-              <h3 className="col-span-4 md:col-span-6 text-title text-ink group-hover:underline decoration-1 underline-offset-[0.18em]">{pb.headline}</h3>
-              <p className="col-span-4 md:col-span-4 text-label text-ink-3"><CaseTags category={cs.category} /></p>
-              <p className="col-span-4 md:col-span-2 text-label text-ink-2 inline-flex items-center gap-2 md:justify-end"><Lock />Access code</p>
+              <h3 className="col-span-4 md:col-span-7 text-title text-ink group-hover:underline decoration-1 underline-offset-[0.18em]">{pb.headline}</h3>
+              <p className="col-span-4 md:col-span-5 text-label text-ink-3"><CaseTags category={cs.category} /></p>
             </Link>
           </li>
         ))}

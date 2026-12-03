@@ -26,7 +26,7 @@ export default function PatternLoop({ frames, name }: { frames: Frame[]; name: s
     <figure ref={ref} className="m-0">
       <div className="loop-frame" role="img" aria-label={`${name}: ${frames[i].label}`}>
         {frames.map((f, k) => (
-          <img key={f.img} src={shot(f.img)} alt="" width={2880} height={1798} className="loop-img" data-on={k === i} loading="lazy" decoding="async" />
+          <img key={f.img} src={shot(f.img)} alt="" width={2880} height={1798} className="ui-shot loop-img" data-on={k === i} loading="lazy" decoding="async" />
         ))}
       </div>
       <figcaption className="loop-cap">

@@ -63,7 +63,7 @@ export const stories: Story[] = [
         visual: { kind: 'diagram', name: 'agentic-ladder' },
       },
       {
-        statement: 'Not a parser. Not a recommender. The design is in how it reasons.',
+        statement: 'The design is in how the agent reasons.',
         body: 'Parsers existed before. The hard part is judgement under uncertainty. The agent weighs three kinds of signal: how sure it is that it read the document, what actually differs, and what this supplier has done before. Uncertainty is itself a risk.',
         visual: { kind: 'diagram', name: 'agentic-signals' },
         nuance: true,
@@ -72,7 +72,7 @@ export const stories: Story[] = [
         statement: 'The same 10% is not the same risk.',
         body: 'Each field gets its own tolerance, set by what the difference does downstream. A 10% shortfall on a part with safety stock is an inconvenience. A 10% price rise on a high-value order is a financial problem. A wording change never raises risk.',
         visual: { kind: 'diagram', name: 'agentic-risk' },
-        note: 'The logic I proposed, refined with product. Tolerances are levers, not fixed thresholds.',
+        note: 'The logic I proposed, refined with product. Tolerances are levers that can be tuned.',
       },
       {
         statement: 'Every recommendation stops at a person.',
@@ -81,7 +81,7 @@ export const stories: Story[] = [
       },
       {
         statement: 'What the design is built to give back.',
-        body: 'Confirmation in hours, not weeks: a design aim, not a result yet. Beyond speed, six things change for the people doing the work.',
+        body: 'Hours instead of weeks is the design aim. No result has been measured yet. Beyond speed, six things change for the people doing the work.',
         visual: { kind: 'diagram', name: 'agentic-value' },
       },
     ],
@@ -154,7 +154,7 @@ export const stories: Story[] = [
     beats: [
       {
         statement: '“I need a sick leave for today.”',
-        body: 'Esha types one sentence. She names no module, no leave type, no form. Everything the product does next starts from what she meant, not what she clicked.',
+        body: 'Esha types one sentence. She names no module, no leave type, no form. Everything the product does next starts from what she meant.',
         visual: { kind: 'diagram', name: 'engaze-bubble' },
       },
       {
@@ -201,7 +201,7 @@ export const stories: Story[] = [
     beats: [
       {
         statement: '30M+ guests a year. 95+ destinations. One experience in their pocket.',
-        body: 'Part of a five-year digital transformation. The business goal was to grow digital bookings from a $2M channel into a $100M revenue stream. The guest and destination figures are public, for scale, not results of this work.',
+        body: 'Part of a five-year digital transformation. The business goal was to grow digital bookings from a $2M channel into a $100M revenue stream. The guest and destination figures are public, given for scale.',
         visual: { kind: 'diagram', name: 'travel-scale' },
       },
       {
@@ -212,7 +212,7 @@ export const stories: Story[] = [
       },
       {
         statement: 'Built by function, it fell apart: 183 issues on one homepage.',
-        body: 'Functional teams each built on their own, and the whole never added up. The homepage alone had 183 issues, 21 of them major, against a benchmark of 54 competitors. A service problem, not a UI problem.',
+        body: 'Functional teams each built on their own, and the whole never added up. The homepage alone had 183 issues, 21 of them major, against a benchmark of 54 competitors. A service problem.',
         visual: { kind: 'diagram', name: 'travel-audit' },
       },
       {

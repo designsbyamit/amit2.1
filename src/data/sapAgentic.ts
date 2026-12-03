@@ -16,7 +16,7 @@ export const sapAgentic = {
   flowImg: `${dir}system-flow.webp`,
 
   framing: {
-    title: 'A design problem, not an automation project.',
+    title: 'A design problem first.',
     intro: 'Processing a supplier order confirmation took weeks. The goal was a few hours. It looked like automation: read the PDF, update the system. I framed it as a design problem: what an agent should take on, what people should keep, and how the two work together. Solved as a pattern, a document in, a comparison, a decision, the answer holds for the next customer and the next document.',
     asisTitle: 'How it worked before',
     asis: [
@@ -28,7 +28,7 @@ export const sapAgentic = {
       { t: 'Supplier told what to fix', d: 'And the cycle repeats.' },
     ],
     nuances: [
-      { k: 'Time', t: 'Weeks, not hours', d: 'One confirmation took weeks to process. The business needed hours.' },
+      { k: 'Time', t: 'Weeks to hours', d: 'One confirmation took weeks to process. The business needed hours.' },
       { k: 'Scattered', t: 'Documents live everywhere', d: 'Emails, PDF attachments, the ERP and other apps, with no single place for an order’s story.' },
       { k: 'Unstructured', t: 'Risk mapped by hand', d: 'Supplier and risk profiles were mapped by hand, with no common structure.' },
     ],

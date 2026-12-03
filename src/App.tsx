@@ -1,3 +1,5 @@
+import CaseRail from './components/case/CaseRail'
+import CaseFeedback from './components/case/CaseFeedback'
 import { BrowserRouter, Routes, Route, useLocation, useNavigate, useParams, Navigate } from 'react-router-dom'
 import { Suspense, lazy, useEffect, type ReactNode } from 'react'
 import LogoLoader from './components/ui/LogoLoader'
@@ -116,8 +118,10 @@ function CaseDetail() {
   const body = (
     <div className="relative">
       <BackToShort id={id ?? ''} />
+      <CaseRail />
       <Suspense fallback={<LogoLoader />}><Page /></Suspense>
       <NextCase id={id ?? ''} />
+      <CaseFeedback id={id ?? ''} />
     </div>
   )
   // Case studies under NDA ask for an access code first.
@@ -154,6 +158,16 @@ function Locked({ id: fixed, children }: { id?: string; children: ReactNode }) {
   return <>{children}</>
 }
 
+/** Colour is kept for case studies, articles and frameworks. Everything else is black and white (tokens.css, index.css). */
+const COLOUR_ROUTES = [/^\/craft\/[^/]+/, /^\/leadership\/(stories|cases)\/[^/]+/, /^\/resources\/[^/]+/, /^\/learn\/library\/[^/]+/, /^\/reflections/]
+function ChromaRoute() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    document.documentElement.dataset.chroma = COLOUR_ROUTES.some(r => r.test(pathname)) ? 'color' : 'mono'
+  }, [pathname])
+  return null
+}
+
 /** The page frame. A film opened in the case-study modal (?embed=1) has no site header, footer or progress line. */
 function Shell() {
   const embed = new URLSearchParams(useLocation().search).get('embed') === '1'
@@ -161,6 +175,7 @@ function Shell() {
     <div className="bg-bg text-ink min-h-screen">
       {!embed && <ScrollProgressLine />}
       <ScrollToTop />
+      <ChromaRoute />
       <LegacyHashRedirect />
       {!embed && <Nav />}
       <main id="main" tabIndex={-1} className="outline-none">

@@ -92,7 +92,7 @@ export default function MentoringPage() {
             <div className="grid md:grid-cols-[1fr_auto] gap-6 items-center">
               <div className="flex flex-col gap-3">
                 <p className="text-overline text-ink-3">Longer engagements · Topmate</p>
-                <h3 className="text-title text-ink">Coaching over weeks, not one hour.</h3>
+                <h3 className="text-title text-ink">Coaching over weeks.</h3>
                 <p className="text-body-sm text-ink-2 max-w-2xl">For designers moving towards leadership, or rebuilding a portfolio and a career story over several sessions, with goals set at the start and a plan we revisit together.</p>
               </div>
               <div><Button variant="secondary" href={TOPMATE} arrow>Book on Topmate</Button></div>

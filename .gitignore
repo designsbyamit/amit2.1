@@ -40,3 +40,7 @@ projects_page.html
 IA.md
 tools/prototypes/*/node_modules
 .hallmark/
+
+# handbook app build output
+tools/axf-app/.next
+tools/axf-app/out

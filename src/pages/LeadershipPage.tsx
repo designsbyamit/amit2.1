@@ -71,7 +71,7 @@ export default function LeadershipPage() {
         mark="lead"
         label={NAMES.leadership}
         title="Design is a leadership practice."
-        subtitle="The career arc, the philosophy, and what I've learned about making design matter inside large organizations, where influence is earned, not assigned."
+        subtitle="The career arc, the philosophy, and what I've learned about making design matter inside large organizations, where influence is earned."
         image={heroImg} imagePosition="100% 62%"
         imageAlt="Amit Kumar Tiwari on stage"
       />

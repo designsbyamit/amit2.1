@@ -22,7 +22,7 @@ export const airline = {
       ['176,000+', 'flights in 2023'],
       ['100+', 'destinations on four continents'],
     ] as [string, string][],
-    note: 'Public figures for scale, not outcomes of this project.',
+    note: 'Public figures, shown for scale.',
     directions: [
       ['Effortlessly simple and delightful', 'Every task in as few steps as it can be.'],
       ['Innovation at its core', 'Use new capability where it earns its place.'],
@@ -39,7 +39,7 @@ export const airline = {
     failures: [
       ['Navigation and discoverability', 'No consistent model for moving between journeys. Every section had to be relearned.'],
       ['Fragmented experience', 'Booking, manage, check-in and add-ons each had their own logic and visual language.'],
-      ['Poor information architecture', 'Content was organised by team, not by what a traveller is trying to do.'],
+      ['Poor information architecture', 'Content was organised by team structure.'],
       ['Hidden add-ons', 'Extras sat so deep in the booking flow that most people never found them.'],
       ['Brand inconsistency', 'The web and the app did not feel like the same airline.'],
       ['Accessibility', 'Little consideration for one of the region’s busiest carriers.'],
@@ -48,9 +48,9 @@ export const airline = {
 
   reframe: {
     label: '03 · The reframe',
-    title: 'A service architecture problem, not a UI problem.',
+    title: 'A service architecture problem.',
     body: [
-      'The friction that mattered most was physical before it was digital. So research started in airport lounges, not in analytics.',
+      'The friction that mattered most was physical before it was digital. So research started in airport lounges.',
       'We designed journeys instead of features. Stakeholders stopped asking for screens and started asking for journeys.',
     ],
     process: { image: I('airline-02'), alt: 'Four stages: users’ needs and business goals, design solution, testing and validation, insights-based optimisation', note: 'Four stages: needs and business goals, design solution, testing and validation (qualitative, quantitative, C-R-I-S-P), then optimisation from the insights.' },
@@ -110,7 +110,7 @@ export const airline = {
     leadership: 'The pod model became the standard framework for large-scale design programmes at Accenture ME.',
     today: {
       title: 'Where the app stands today',
-      note: 'Public figures about the airline and its app, for scale. Not attributed to this project.',
+      note: 'Public figures about the airline and its app, shown for scale only.',
       stats: [
         ['4.7', 'App Store rating from 60K ratings'],
         ['5M+', 'Google Play downloads'],

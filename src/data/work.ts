@@ -53,7 +53,7 @@ const allCaseStudies: CaseStudy[] = [
       body: 'I led experience strategy across 11+ designers, and the whole mobile experience with an 8-9 person team for almost a year. The job covered planning the work, running the sprints and working day to day with product managers and the client, to timelines that left little slack.',
     },
     challenge: 'Leading airline in the Middle East, brand value $500M in 2022, 95+ destinations across four continents. Target: 100M tourists/year by 2030. Digital team was structured around functional owners, each building independently, producing an incoherent whole. The mandate: grow digital bookings from a $2M channel to a $100M revenue stream.',
-    approach: 'Reframed the engagement as a service architecture problem, not a UI problem. Led experience strategy across 11+ designers in a modular pod structure where each pod owned a journey node. Research happened in airport lounges and stakeholder sessions, because the friction that mattered most was physical before it was digital.',
+    approach: 'Reframed the engagement as a service architecture problem. Led experience strategy across 11+ designers in a modular pod structure where each pod owned a journey node. Research happened in airport lounges and stakeholder sessions, because the friction that mattered most was physical before it was digital.',
     outcome: 'Check-in from 9 steps to 2, booking in 4 minutes for returning customers, customer engagement up 13% and bookings up 16%, measured across the releases after launch. Add-ons, once buried deep in the booking flow, were brought into the journey at the moments they matter. The pod delivery model became the standard framework for large-scale design programmes at Accenture ME.',
     image: `${B}images/case-studies/airline-hero.png`,
     stats: [
@@ -75,7 +75,7 @@ const allCaseStudies: CaseStudy[] = [
         items: [
           { title: 'Navigation & Discoverability', description: 'No consistent model for how passengers moved between journeys: every section had to be relearned.' },
           { title: 'Fragmented experience', description: 'Booking, manage, check-in, and ancillaries each had their own logic, visual language, and user assumptions.' },
-          { title: 'Hidden ancillary value', description: 'Add-ons buried too late in the booking flow, not a discovery problem, an architecture problem.' },
+          { title: 'Hidden ancillary value', description: 'Add-ons buried too late in the booking flow: an architecture problem.' },
           { title: 'Accessibility failures', description: 'No accessibility consideration for one of the region\'s busiest carriers.' },
         ],
       },
@@ -93,7 +93,7 @@ const allCaseStudies: CaseStudy[] = [
       {
         label: 'User Research',
         heading: 'Unveiling users\' pain points: a deep dive',
-        body: 'A compact view of user-journey mapping across three key flows. Research conducted at airport lounges surfaced friction that no analytics dashboard could: the most consequential UX insights came from watching passengers navigate check-in desks, not from session recordings.',
+        body: 'A compact view of user-journey mapping across three key flows. Research conducted at airport lounges surfaced friction that no analytics dashboard could: the most consequential UX insights came from watching passengers navigate check-in desks.',
         image: `${B}images/case-studies/airline-04.png`,
       },
       {
@@ -119,7 +119,7 @@ const allCaseStudies: CaseStudy[] = [
       {
         label: 'Impact',
         heading: 'Check-in, from nine steps to two',
-        body: 'Measured across the releases after launch: check-in from 9 steps to 2, booking in 4 minutes for returning customers, 30% less effort to choose a seat, customer engagement up 13% and bookings up 16%. Moving add-ons to the right moment in the journey, with the right framing, was a design decision, not a feature. The same content, in the right place, at the right time.',
+        body: 'Measured across the releases after launch: check-in from 9 steps to 2, booking in 4 minutes for returning customers, 30% less effort to choose a seat, customer engagement up 13% and bookings up 16%. Moving add-ons to the right moment in the journey, with the right framing, was a design decision. The same content, in the right place, at the right time.',
         images: [
           `${B}images/case-studies/airline-12.png`,
           `${B}images/case-studies/airline-13.png`,
@@ -129,7 +129,7 @@ const allCaseStudies: CaseStudy[] = [
       },
     ],
     highlights: [
-      'Framing the engagement as service ecosystem design, not UI redesign, changed what stakeholders requested. They stopped asking for features and started asking for journeys.',
+      'Framing the engagement as service ecosystem design changed what stakeholders requested. They stopped asking for features and started asking for journeys.',
       'Research at airport lounges surfaced friction no analytics could. The most consequential insights came from watching passengers navigate check-in desks.',
       'Leading at this pace meant keeping a pod structure steady while the people in it changed: joiners, leavers and constant skilling up.',
       'Much of the gain came from no new functionality, only from repositioning existing content at the right moment in the journey.',
@@ -151,7 +151,7 @@ const allCaseStudies: CaseStudy[] = [
     timeline: 'May 2024',
     domain: 'Data Governance · Enterprise AI',
     tags: ['Data Visualisation', 'AI', 'Enterprise UX', 'Governance'],
-    challenge: 'Anchoring the data-governance pillar for Accenture\'s global data and AI capability. Led redesign of Collibra (data governance tool) experience and defined an NCPI heuristic evaluation framework. The platform had grown through acquisition and engineering decisions, not design intent.',
+    challenge: 'Anchoring the data-governance pillar for Accenture\'s global data and AI capability. Led redesign of Collibra (data governance tool) experience and defined an NCPI heuristic evaluation framework. The platform had grown through acquisition and engineering decisions.',
     approach: 'Structured UX audit of the Collibra ecosystem using the custom NCPI heuristic evaluation framework. Goals alignment with product and stakeholders, as-is state evaluation, FY24 Design Strategy Roadmap for Data Governance. Cross-functional co-design sessions with product, data, and business stakeholders.',
     outcome: '76% adoption of the governance marketplace: driven by a redesign that made data assets discoverable and trustworthy to non-technical users. The DG Scorecard became a reference product for how Accenture presents data governance health to enterprise clients.',
     image: `${B}images/case-studies/dataai-hero.png`,
@@ -173,7 +173,7 @@ const allCaseStudies: CaseStudy[] = [
         image: `${B}images/case-studies/dataai-02.jpg`,
         items: [
           { title: 'Collibra Redesign', description: 'NCPI heuristic evaluation of the data governance platform: surfaced friction points, prioritised by business impact and implementation cost.' },
-          { title: 'DG Scorecard', description: 'Executive-readable governance health score. One signal, drill-down available. Designed for the CDO\'s review, not the data steward\'s daily workflow.' },
+          { title: 'DG Scorecard', description: 'Executive-readable governance health score. One signal, drill-down available. Designed for the CDO\'s review.' },
           { title: 'PowerBI Design System', description: 'Consistent visual language for data visualisation: charts, tables, and KPI tiles that read as one system regardless of author.' },
         ],
       },
@@ -185,7 +185,7 @@ const allCaseStudies: CaseStudy[] = [
       },
     ],
     highlights: [
-      'Data governance UX is fundamentally a trust problem, not an information problem. Executives don\'t need more data: they need confidence signals that let them act.',
+      'Data governance UX is fundamentally a trust problem. Executives need confidence signals that let them act.',
       'The NCPI heuristic framework gave stakeholders a shared vocabulary for evaluating UX quality: transforming design critique from subjective preference to structured assessment.',
       'Co-design sessions with business stakeholders revealed decision-making workflows that no requirements document had captured.',
     ],
@@ -234,10 +234,10 @@ const allCaseStudies: CaseStudy[] = [
       {
         label: 'Employee Struggles',
         heading: 'Uncovered the most common daily struggles of employees',
-        body: 'Three categories of employee struggle emerged from research: information-based interactions, communication, and complex transactional tasks. These became the design brief, not the engineering backlog.',
+        body: 'Three categories of employee struggle emerged from research: information-based interactions, communication, and complex transactional tasks. These became the design brief.',
         image: `${B}images/case-studies/engaze-03.png`,
         items: [
-          { title: 'Information interactions', description: 'Leave balances, policy lookups, benefit details: questions employees ask dozens of times a year that should take seconds, not tickets.' },
+          { title: 'Information interactions', description: 'Leave balances, policy lookups, benefit details: questions employees ask dozens of times a year that should take seconds.' },
           { title: 'Communication tasks', description: 'Approvals, status updates, escalations: interactions that cross team boundaries and lose context at every handoff.' },
           { title: 'Complex transactions', description: 'Multi-step processes like onboarding tasks, expense submissions, and requests that span multiple systems.' },
         ],
@@ -251,19 +251,19 @@ const allCaseStudies: CaseStudy[] = [
       {
         label: 'Holistic Approach',
         heading: 'Holistic approach for more human-like interactions',
-        body: 'Post evaluating 45+ conversational and Gen AI applications, the design direction emerged: interfaces embracing bold visual language, dark modes, and conversational tone: designed for the same quality bar as consumer AI products, not enterprise compliance tools.',
+        body: 'Post evaluating 45+ conversational and Gen AI applications, the design direction emerged: interfaces embracing bold visual language, dark modes, and conversational tone: designed for the same quality bar as consumer AI products.',
         image: `${B}images/case-studies/engaze-05.png`,
       },
       {
         label: 'Dialog Flows',
         heading: 'Crafting dialog flows',
-        body: 'Dialog flows were built around the five principles: Trust, Guidance, Discoverability, Cognitive Simplicity, and Continuity. Each principle answered a specific failure mode from the previous generation of HR bots. Flows were tested against real employee scenarios, not hypothetical ones.',
+        body: 'Dialog flows were built around the five principles: Trust, Guidance, Discoverability, Cognitive Simplicity, and Continuity. Each principle answered a specific failure mode from the previous generation of HR bots. Flows were tested against real employee scenarios.',
         image: `${B}images/case-studies/engaze-06.png`,
       },
       {
         label: 'Interface Design',
         heading: 'Conversational interface design',
-        body: 'The conversational UI was designed to feel like a trusted colleague, not a help desk ticket system. Response architecture, tone calibration, and failure grammar were treated as first-class design decisions, not content afterthoughts.',
+        body: 'The conversational UI was designed to feel like a trusted colleague. Response architecture, tone calibration, and failure grammar were treated as first-class design decisions.',
         images: [
           `${B}images/case-studies/engaze-07.png`,
           `${B}images/case-studies/engaze-08.png`,
@@ -274,7 +274,7 @@ const allCaseStudies: CaseStudy[] = [
       },
     ],
     highlights: [
-      'Rapid prototyping approach enabled faster iteration: prototypes were the primary argument, not supporting material.',
+      'Rapid prototyping approach enabled faster iteration: prototypes were the primary argument.',
       'Led design direction enabling team growth in conversational design across the engagement.',
       'Close collaboration with development and data science teams is imperative for Gen-AI work.',
       'Designs received strong validation during usability testing: 90% CSAT confirmed principles over flows.',
@@ -312,18 +312,18 @@ const allCaseStudies: CaseStudy[] = [
       {
         label: 'Background',
         heading: 'Tim\'s story and his challenges',
-        body: 'Persona: Tim, 45, network engineer at a large bank: responsible for 24/7 uptime of network devices. Tim\'s team handles dozens of network modifications per week. Each one requires navigating a system designed for maximum configurability, not operational speed. Tim has adapted to the dysfunction. He doesn\'t know it\'s broken.',
+        body: 'Persona: Tim, 45, network engineer at a large bank: responsible for 24/7 uptime of network devices. Tim\'s team handles dozens of network modifications per week. Each one requires navigating a system designed for maximum configurability. Tim has adapted to the dysfunction. He doesn\'t know it\'s broken.',
         image: `${B}images/case-studies/dnetworx-01.png`,
       },
       {
         label: 'What was at stake',
         heading: 'Complex technology, with the customer\'s infrastructure on the line',
-        body: 'Customers use dNetWorX to modify and upgrade network services with zero downtime. What it changes lands on their own infrastructure: network devices such as routers and switches that must stay up around the clock. A massive project on complex technology, so the design carried operational weight, not only usability weight. Changes are made in separate tenants, so there is always a backup to return to.',
+        body: 'Customers use dNetWorX to modify and upgrade network services with zero downtime. What it changes lands on their own infrastructure: network devices such as routers and switches that must stay up around the clock. A massive project on complex technology, so the design carried operational weight as well as usability weight. Changes are made in separate tenants, so there is always a backup to return to.',
       },
       {
         label: 'Design Process',
         heading: 'Agile, adaptable and organic approach',
-        body: 'Weekly sprint structure with each sprint dedicated to a specific module. 2 checkpoint reviews + 2 co-working sessions per week kept stakeholders aligned without slowing design. The approach built trust with change-resistant technical stakeholders: weekly reviews where they could see decisions being made, not just outcomes being presented.',
+        body: 'Weekly sprint structure with each sprint dedicated to a specific module. 2 checkpoint reviews + 2 co-working sessions per week kept stakeholders aligned without slowing design. The approach built trust with change-resistant technical stakeholders: weekly reviews where they could see decisions being made as well as outcomes being presented.',
         image: `${B}images/case-studies/dnetworx-02.png`,
       },
       {
@@ -372,7 +372,7 @@ const allCaseStudies: CaseStudy[] = [
       'Progressive disclosure worked because it respected what expert users already knew. The framing was never "simpler": it was "faster to the thing you need."',
       'When a change touches live infrastructure, safety is part of the design: changes are made in separate tenants, so a backup is always there.',
       'Trust in a change-resistant environment is earned through transparency. Weekly sprint reviews built confidence before any final decisions were required.',
-      'The $5M saving framed design work in operational impact terms, not UX quality. Design that cannot be measured in business outcomes is decoration.',
+      'The $5M saving framed design work in operational impact terms. Design that cannot be measured in business outcomes is decoration.',
     ],
     testimonial: {
       quote: 'Right from day one, Amit established himself as an expert who understood the Customer Experience journey. This application is external client-facing, 70k+ customers, and customer experience is critical to the company brand, customer retention, and pivot to digital experience.',
@@ -424,7 +424,7 @@ const allCaseStudies: CaseStudy[] = [
       { label: 'Personas', value: '3' },
     ],
     highlights: [
-      'Framed as a design pattern, not an automation task.',
+      'Framed as a design pattern.',
       'I led the agent definition, the human-in-the-loop model and the architecture shared by every role.',
       'The agent reads and compares; a person always makes the call.',
       'Every discrepancy arrives with its reasoning, so a decision never starts from zero.',
@@ -475,7 +475,7 @@ const allCaseStudies: CaseStudy[] = [
     ],
     highlights: [
       'Five things kept apart: LLM, CDS, composition, EOM and guardrails.',
-      'EOM is marked as a working hypothesis, not a finished method.',
+      'EOM is marked as a working hypothesis.',
     ],
   },
   {
@@ -497,7 +497,7 @@ const allCaseStudies: CaseStudy[] = [
       { label: 'Prototypes', value: '5' },
     ],
     highlights: [
-      'Every product picks a flow, not a design.',
+      'Every product picks a flow.',
       'Recovery stays inside the same card.',
     ],
   },

@@ -621,3 +621,6 @@ html[data-theme='dark'] .case-hero { background-image: var(--mesh); background-s
   .lumen, .lumen[data-lit] { transform: none; transition: box-shadow var(--dur-base) var(--ease-out); }
   .lumen .lumen-depth { transform: none; }
 }
+
+/* Photos are always black and white. Case study UI screens, covers and thumbnails (.thumb, .ui-shot) keep their colour. */
+html :is(img, video, picture):not(.thumb *, .ui-shot, .ui-shot *) { filter: grayscale(1); }

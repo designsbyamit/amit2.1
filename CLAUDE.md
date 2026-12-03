@@ -69,7 +69,7 @@ npm run preview      # serve dist on :4173 for screenshot checks
 
 **Design**
 - Calm, clear, restrained. Dark "Signal" theme by default, light on request. Lime `signal` is the accent.
-- Bodoni 72 / Bodoni Moda for headings (weight 200 to 300), Geist for body, Geist Mono for labels.
+- Butler for headlines only (light weights), Geist for everything else, Plus Jakarta Sans where the old mono was. No other serif.
 - Everything tokenised: colours, spacing, shadows, type, motion live in `src/styles/tokens.css`. Use `rgb(var(--ink-rgb) / a)`-style values, type tokens (`--fs-d-2xl`, `--fs-d-l`, `--fs-heading`, `--fs-title`, `--fs-mega`) and classes (`text-display-xl`, `text-heading`, `text-title`, `text-body-lg`, `text-body`, `text-body-sm`, `text-label`, `text-overline`). Raw values are allowed only in `src/components/illustrations/`, `src/film/` and `src/components/case/search/`.
 - Respect `prefers-reduced-motion` everywhere: every animated scene has a finished, static fallback.
 
@@ -95,6 +95,13 @@ npm run preview      # serve dist on :4173 for screenshot checks
 - Audit run: `HALLMARK_PUPPETEER=<puppeteer-core dir> CHROME_PATH=<chrome wrapper with --no-sandbox> node .claude/skills/hallmark/scripts/sloplint.mjs --url http://localhost:4173/ --render` (needs `npm run preview`). Output goes to `.hallmark/` (git-ignored). Do not run `install-hook.mjs`.
 - `unslop` (heydamir/unslop, CC BY 4.0, keep the credit) and `hairline-adopt` / `hairline-create` (lucasmarkes/hairline) were added 3 Dec 2026. Unslop must show its audit and direction and wait for Amit before editing; on this site it is polish mode only. 21st.dev MCP is NOT installed (needs Amit's own API key from 21st.dev/mcp).
 - GSAP skills: use for any ScrollTrigger or timeline work (home-v2 and the films). `emil-design-eng`: use when reviewing motion and micro-interactions. `threejs-*` and `canvas-design`: only when Amit asks for a 3D piece or a static poster/cover.
+
+## 4c. Changes of 3 Dec 2026
+
+- **Colour rule:** the site is black and white. Photos are always greyscale (`index.css`); only case study UI screens, covers and thumbnails (`.ui-shot`, `.thumb`) keep colour. `ChromaRoute` in `App.tsx` sets `html[data-chroma]`: accent stays lime only on case studies, articles (`/reflections`, stories) and frameworks (`/resources/*`, `/axf/`); elsewhere the accent is ink.
+- **Case template:** every case page (detail and short) opens with `components/case/CaseHero.tsx` (giant `text-display-xl`, full-bleed cover, Watch the film where a film exists). `CaseRail` (left-edge anchor tabs) reads `main section[id]`; use `data-rail="Label"` to rename a tab. `CaseFeedback` (three buttons near the end) counts taps per reader in localStorage and posts to `api/feedback.ts` (table `case_feedback`, created on first use). `AnnotatedShot` is ready for numbered callouts on screens.
+- **Copy rule:** no "statement, then not" sentences. About 90 were rewritten in case studies, home, About, Works and Leadership; Leadership stories, Library and Practice pages still have about 140 to sweep.
+- **/axf/ is now the Next.js handbook** from Amit's project.zip. Source in `tools/axf-app` (static export, basePath `/axf`). Rebuild: `cd tools/axf-app && npm install --legacy-peer-deps && node scripts/build-skills-pack.mjs && npx next build && rm -rf ../../public/axf && cp -r out ../../public/axf`. SAP names, SAP Figma kits and the 72 typeface were removed.
 
 ## 5. Site map
 

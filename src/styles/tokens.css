@@ -133,6 +133,7 @@ html[data-theme='light'] {
   --field-ink: #0F1013;                   /* text and marks on lime or light surfaces */
   --field-deep: #0E1A33;                  /* deepest cobalt, for drawn marks */
   --on-field-strong-rgb: 255 255 255;
+  --white-rgb: 255 255 255;               /* text on imagery, always white */
   --black-rgb: 0 0 0;                     /* shadows and scrims on imagery */
   --veil-rgb: 10 14 22;                   /* dim layer over a screen mock */
   --note-a: #F4E58A;                      /* sticky notes, same in both modes */
@@ -364,4 +365,25 @@ html[data-theme='light'] .sg-stage {
   --field-line: rgb(var(--ink-rgb) / 0.18);
   --field-graphite: rgb(var(--surface-1-rgb));
   --veil-rgb: var(--surface-2-rgb);
+}
+
+/* ===== Chroma: black and white everywhere except case studies, articles and frameworks =====
+ * App.tsx sets html[data-chroma] from the route. In "mono" the accent becomes ink, links become ink and photos are greyscale
+ * (see index.css). Case study UIs, covers and thumbnails keep their colour. */
+html[data-chroma='mono'] {
+  --signal-rgb: 237 237 237;
+  --on-signal-rgb: 15 16 19;
+  --signal-ink-rgb: 237 237 237;
+  --link-rgb: 237 237 237;
+  --link-hover-rgb: 255 255 255;
+  --tinge-a: 0;
+  --success-rgb: 237 237 237;
+}
+html[data-chroma='mono'][data-theme='light'] {
+  --signal-rgb: 24 24 27;
+  --on-signal-rgb: 255 255 255;
+  --signal-ink-rgb: 24 24 27;
+  --link-rgb: 24 24 27;
+  --link-hover-rgb: 0 0 0;
+  --success-rgb: 24 24 27;
 }

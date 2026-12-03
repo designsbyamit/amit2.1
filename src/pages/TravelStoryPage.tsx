@@ -1,7 +1,7 @@
+import CaseHero from '../components/case/CaseHero'
 import { Suspense, lazy, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
-import Breadcrumb from '../components/ds/Breadcrumb'
 import { travel as T } from '../data/travelStory'
 
 const Collage = lazy(() => import('../components/illustrations/travel/Collage'))
@@ -39,7 +39,7 @@ function Artefact({ src, alt, caption }: { src: string; alt: string; caption: st
   return (
     <Rise>
       <figure>
-        <div className="rounded-3 overflow-hidden border bg-white" style={{ borderColor: 'var(--line-1)' }}><img src={src} alt={alt} loading="lazy" decoding="async" className="w-full h-auto block" /></div>
+        <div className="ui-shot rounded-3 overflow-hidden border bg-white" style={{ borderColor: 'var(--line-1)' }}><img src={src} alt={alt} loading="lazy" decoding="async" className="w-full h-auto block" /></div>
         <figcaption className="text-body-sm text-ink-3 mt-3 max-w-2xl">{caption}</figcaption>
       </figure>
     </Rise>
@@ -50,23 +50,10 @@ function Artefact({ src, alt, caption }: { src: string; alt: string; caption: st
 export default function TravelStoryPage() {
   return (
     <article>
-      <header className="story-hero" style={{ paddingTop: 'var(--header-h)' }}>
-        <div className="container-site pt-10 md:pt-14 pb-14 md:pb-20">
-          <div className="mb-8"><Breadcrumb items={[{ label: 'Works', to: '/craft' }, { label: 'Travel Booking' }]} /></div>
-          <p className="text-label text-ink-3">{T.kicker}</p>
-          <h1 className="font-serif text-ink mt-5 max-w-5xl" style={{ fontSize: 'var(--fs-d-2xl)', lineHeight: 1.02, letterSpacing: 'var(--track-title)', textWrap: 'balance' }}>{T.headline}</h1>
-          <p className="text-body-lg text-ink-2 mt-6 max-w-2xl">{T.intro}</p>
-          <dl className="grid grid-cols-2 md:grid-cols-5 gap-x-8 gap-y-6 mt-12 md:mt-14">
-            {T.glance.map(([k, v]) => (
-              <div key={k} className="hairline-top pt-4">
-                <dt className="text-label text-ink-3">{k}</dt>
-                <dd className="text-body text-ink mt-2">{v}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className="mt-12 md:mt-16" role="img" aria-label="The redesigned app’s screens, light and dark: sign in, home, search, results, fares, seats, passenger details, add-ons, review and pay, confirmation and boarding pass."><Suspense fallback={<Fallback />}><Collage /></Suspense></div>
-        </div>
-      </header>
+      <CaseHero id="airline-app" crumb="Travel Booking" kicker={T.kicker} title={T.headline} strap={T.intro} facts={T.glance.slice(0, 4) as [string, string][]} />
+      <div className="container-site pt-12 md:pt-16">
+          <div className="" role="img" aria-label="The redesigned app’s screens, light and dark: sign in, home, search, results, fares, seats, passenger details, add-ons, review and pay, confirmation and boarding pass."><Suspense fallback={<Fallback />}><Collage /></Suspense></div>
+      </div>
 
       {/* 01 */}
       <Chapter id="ambition" {...C.ambition}>

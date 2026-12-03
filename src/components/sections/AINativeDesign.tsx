@@ -7,7 +7,7 @@ const principles = [
   {
     number: '01',
     title: 'Intent over instruction',
-    body: 'AI systems respond to what users mean, not just what they type. Designing for intent requires understanding the full context of a task: the goals, constraints, and decision states behind each request.',
+    body: 'AI systems respond to what users mean as well as what they type. Designing for intent requires understanding the full context of a task: the goals, constraints, and decision states behind each request.',
   },
   {
     number: '02',

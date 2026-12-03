@@ -13,25 +13,25 @@ export const engaze = {
   problem: [
     ['Fragmented by module', 'Recruiting, onboarding, performance, learning, pay and planning each ship as a separate product with its own navigation, vocabulary and login.'],
     ['Built for administrators', 'The primary user of most HCM software is the person configuring it. Everyone else visits for a task, fails to find it, and files a ticket.'],
-    ['AI as a bolt-on', 'A chatbot or a summarise button is added to each module. Nothing is shared: not context, not trust, not the person.'],
+    ['AI as a bolt-on', 'A chatbot or a summarise button is added to each module. Nothing is shared, whether context, trust or the person.'],
   ] as [string, string][],
   principle: 'One companion, many surfaces. The same five principles (Trust, Guidance, Discoverability, Cognitive simplicity, Continuity) that made the employee bot work are applied to every role, so the product feels like one mind rather than twelve modules.',
   roles: [
-    { id: 'employee', label: 'Employee', who: 'Esha · Sr Dev Lead', need: 'Get on with the work. Leave, pay and benefits should take seconds, not tickets.', moments: ['Apply sick leave in a sentence', 'Compare tax regimes with her own numbers', 'Ask where a policy says what it says'], ai: ['Acts on her behalf with confirmation', 'Every answer cites its source', 'Never a dead end: always a next step'], image: I('hcm-employee'), alt: 'Employee home: conversation, time off, tax comparison, payslip' },
-    { id: 'joiner', label: 'New joiner', who: 'Navin · day one', need: 'Feel expected, not processed. Paperwork finished before he arrives.', moments: ['Checklist already 5 of 8 done', 'Buddy and team welcome surfaced', 'Benefit deadlines explained, not listed'], ai: ['Handles forms in the background', 'Prioritises by deadline, not by module', 'Answers in the same thread, on any device'], image: I('hcm-onboarding'), alt: 'New joiner day-one checklist with companion chat' },
-    { id: 'manager', label: 'People manager', who: 'Manoj · Delivery Manager', need: 'Spend time on people, not on forms. Know who needs him and why.', moments: ['Approvals pre-checked against policy', '1:1 prep with wins, goals and topics', 'Review drafts grounded in real feedback'], ai: ['Drafts, never decides: edit before sharing', 'Shows the evidence behind each draft', 'Flags workload signals early'], image: I('hcm-manager'), alt: 'Manager home: team pulse, approvals, 1:1 prep, review draft' },
+    { id: 'employee', label: 'Employee', who: 'Esha · Sr Dev Lead', need: 'Get on with the work. Leave, pay and benefits should take seconds.', moments: ['Apply sick leave in a sentence', 'Compare tax regimes with her own numbers', 'Ask where a policy says what it says'], ai: ['Acts on her behalf with confirmation', 'Every answer cites its source', 'Never a dead end: always a next step'], image: I('hcm-employee'), alt: 'Employee home: conversation, time off, tax comparison, payslip' },
+    { id: 'joiner', label: 'New joiner', who: 'Navin · day one', need: 'Feel expected. Paperwork finished before he arrives.', moments: ['Checklist already 5 of 8 done', 'Buddy and team welcome surfaced', 'Benefit deadlines explained, not listed'], ai: ['Handles forms in the background', 'Prioritises by deadline, not by module', 'Answers in the same thread, on any device'], image: I('hcm-onboarding'), alt: 'New joiner day-one checklist with companion chat' },
+    { id: 'manager', label: 'People manager', who: 'Manoj · Delivery Manager', need: 'Spend time on people. Know who needs him and why.', moments: ['Approvals pre-checked against policy', '1:1 prep with wins, goals and topics', 'Review drafts grounded in real feedback'], ai: ['Drafts, never decides: edit before sharing', 'Shows the evidence behind each draft', 'Flags workload signals early'], image: I('hcm-manager'), alt: 'Manager home: team pulse, approvals, 1:1 prep, review draft' },
     { id: 'recruiter', label: 'Recruiter', who: 'Priya · Talent Acquisition', need: 'Shortlist fairly and fast, and explain every call to the hiring manager.', moments: ['214 applicants to 12 with reasons', 'Ask for skills and notice in plain language', 'Interview kit generated from the role'], ai: ['Why-this-match with evidence', 'Names and photos hidden at screening', 'Fairness check visible, not hidden in a report'], image: I('hcm-recruiter'), alt: 'Recruiter requisition view with ranked candidates and Ask Engaze' },
     { id: 'hr', label: 'HR partner', who: 'Ananya · HR Operations', need: 'Resolve routine cases in bulk, keep judgement for the hard ones.', moments: ['Queue shows what Engaze already resolved', 'Policy change impact before publishing', 'Low-confidence answers routed to review'], ai: ['Answers grounded in policy, with citations', 'Drafts policy wording and regional comms', 'Escalates by confidence, not by keyword'], image: I('hcm-hr'), alt: 'HR case queue with policy impact panel' },
-    { id: 'leader', label: 'Senior leader', who: 'Rohan · Chief People Officer', need: 'See the workforce as a system, and test decisions before making them.', moments: ['A morning briefing, not a dashboard hunt', 'Attrition by function with reasons', 'Scenario: reskill or hire, side by side'], ai: ['Explains drivers, not just numbers', 'Models trade-offs with stated assumptions', 'Shares a plan with Finance in one step'], image: I('hcm-leader'), alt: 'Leader briefing with attrition and reskill-versus-hire scenario' },
+    { id: 'leader', label: 'Senior leader', who: 'Rohan · Chief People Officer', need: 'See the workforce as a system, and test decisions before making them.', moments: ['A morning briefing', 'Attrition by function with reasons', 'Scenario: reskill or hire, side by side'], ai: ['Explains drivers, not just numbers', 'Models trade-offs with stated assumptions', 'Shares a plan with Finance in one step'], image: I('hcm-leader'), alt: 'Leader briefing with attrition and reskill-versus-hire scenario' },
   ] as Role[],
   scope: { image: I('hcm-map'), alt: 'Suite scope across Attract, Join, Work, Grow, Reward and Understand' },
   architecture: { image: I('hcm-architecture'), alt: 'Five-layer platform architecture', points: [
-    ['Connected, not replaced', 'Systems of record stay where they are. The companion sits on top, so adoption does not wait for a migration.'],
-    ['Trust is a layer, not a feature', 'Explainability, human approvals, fairness monitoring and an audit trail apply to every answer and every action.'],
+    ['Connected to the systems of record', 'Systems of record stay where they are. The companion sits on top, so adoption does not wait for a migration.'],
+    ['Trust is a layer', 'Explainability, human approvals, fairness monitoring and an audit trail apply to every answer and every action.'],
     ['One intelligence, many agents', 'A role-aware orchestrator routes to recruit, onboard, perform, learn, reward and insight agents that share one people graph.'],
   ] as [string, string][] },
   positioning: {
-    intro: 'A design hypothesis, not a benchmark. Typical suite patterns on the left; the Engaze stance on the right.',
+    intro: 'A design hypothesis. Typical suite patterns on the left; the Engaze stance on the right.',
     rows: [
       ['Entry point', 'Menus organised by module', 'One conversation, with modules behind it'],
       ['Role model', 'Admin first, others via self-service', 'Every role has a home that starts from its day'],
@@ -65,7 +65,7 @@ export const engaze = {
     intro: 'A persona is what keeps an assistant consistent from the first turn to the thousandth. Fill in each part before writing any dialog, and test the sample turns against it.',
     parts: [
       ['Identity', 'Name, role and one-line purpose. Who it serves, and in which situations they reach for it.'],
-      ['Personality', 'Three traits, each with what it is and what it is not. Example format: warm, not chatty.'],
+      ['Personality', 'Three traits, each with what it is and what it avoids. Example format: warm and brief.'],
       ['Voice', 'Tone for each moment: greeting, answering, bad news, error. Sentence length, how it addresses the person, rules for punctuation and emoji.'],
       ['Vocabulary', 'Words it uses and words it never uses. The terms the organisation uses for its own things.'],
       ['Conversation pattern', 'How it opens, how it asks a clarifying question, how it confirms before acting, how it closes.'],

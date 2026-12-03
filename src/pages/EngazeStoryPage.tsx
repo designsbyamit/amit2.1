@@ -1,6 +1,6 @@
+import CaseHero from '../components/case/CaseHero'
 import Distinct from '../components/case/Distinct'
 import { useState } from 'react'
-import Breadcrumb from '../components/ds/Breadcrumb'
 import SectionHeader from '../components/ds/SectionHeader'
 import { caseStudies } from '../data/work'
 import { engaze as E } from '../data/engaze'
@@ -18,7 +18,7 @@ function Section({ id, children, tone = 'base' }: { id?: string; children: React
 function Fig({ src, alt, note }: { src: string; alt: string; note?: string }) {
   return (
     <figure>
-      <img src={src} alt={alt} loading="lazy" className="w-full rounded-xl border" style={{ borderColor: 'var(--line-2)' }} />
+      <img src={src} alt={alt} loading="lazy" className="ui-shot w-full rounded-xl border" style={{ borderColor: 'var(--line-2)' }} />
       {note && <figcaption className="text-caption text-ink-3 mt-3">{note}</figcaption>}
     </figure>
   )
@@ -30,22 +30,14 @@ export default function EngazeStoryPage() {
 
   return (
     <div className="bg-surface-0 min-h-screen">
-      <header style={{ paddingTop: 'var(--header-h)' }}>
-        <div className="container-site relative pt-10 md:pt-14 pb-16 md:pb-24">
-          <Breadcrumb items={[{ label: 'Works', to: '/craft' }, { label: 'Engaze' }]} />
-          <p className="text-overline text-ink-3 mt-10">{cs.category}</p>
-          <h1 className="text-display-xl text-white mt-5 max-w-5xl lg:max-w-[62%]">{cs.title}</h1>
-          <p className="text-body-lg text-ink-2 mt-6 max-w-measure-xl">{cs.tagline}</p>
-          <div className="flex flex-wrap gap-2 mt-8"><span className="tag">{E.kicker}</span>{(cs.tags ?? []).map(t => <span key={t} className="tag">{t}</span>)}</div>
-          <dl className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-14 pt-8 hairline-top max-w-4xl">
-            {[['Role', cs.role], ['Timeline', cs.timeline], ['Domain', cs.domain], ['EX module CSAT', '90%']].map(([k, v]) => (
-              <div key={k}><dt className="text-overline text-ink-3">{k}</dt><dd className="text-title text-white mt-2">{v}</dd></div>
-            ))}
-          </dl>
-          {cs.distinct && <div className="mt-12"><Distinct title={cs.distinct.title} body={cs.distinct.body} /></div>}
-          <div className="mt-14"><Fig src={E.hero} alt="Engaze: one companion for every role" /></div>
-        </div>
-      </header>
+      <CaseHero id={cs.id} crumb="Engaze" kicker={cs.category} title={cs.title} strap={cs.tagline} facts={[['Role', cs.role], ['Timeline', cs.timeline], ['Domain', cs.domain], ['EX module CSAT', '90%']]}>
+        <div className="flex flex-wrap gap-2 mt-8"><span className="tag">{E.kicker}</span>{(cs.tags ?? []).map(t => <span key={t} className="tag">{t}</span>)}</div>
+      </CaseHero>
+      <div className="container-site pt-14 md:pt-20">
+        {cs.distinct && <div className="mb-14"><Distinct title={cs.distinct.title} body={cs.distinct.body} /></div>}
+        <Fig src={E.hero} alt="Engaze: one companion for every role" />
+      </div>
+
 
       <Section id="brief">
         <SectionHeader label="01 · The brief" title="Build an HCM suite that works for everyone who uses it." intro={E.brief} />
@@ -108,7 +100,7 @@ export default function EngazeStoryPage() {
           {E.ex.steps.map((s, i) => (
             <div key={s.label} className={`grid gap-10 items-center ${s.tall ? 'lg:grid-cols-[1fr_minmax(0,0.9fr)]' : 'lg:grid-cols-[1fr_1.6fr]'}`}>
               <div className={i % 2 ? 'lg:order-2' : ''}><p className="text-overline text-ink-3">{String(i + 1).padStart(2, '0')} · {s.label}</p><h3 className="text-title text-white mt-3">{s.heading}</h3><p className="text-body text-ink-2 mt-4 max-w-measure-l">{s.body}</p></div>
-              <div className="rounded-xl border p-3 md:p-5 bg-surface-1" style={{ borderColor: 'var(--line-2)' }}><img src={s.image} alt={s.alt} loading="lazy" className={`w-full rounded-lg ${s.tall ? 'max-h-stage object-contain' : ''}`} /></div>
+              <div className="ui-shot rounded-xl border p-3 md:p-5 bg-surface-1" style={{ borderColor: 'var(--line-2)' }}><img src={s.image} alt={s.alt} loading="lazy" className={`w-full rounded-lg ${s.tall ? 'max-h-stage object-contain' : ''}`} /></div>
             </div>
           ))}
         </div>

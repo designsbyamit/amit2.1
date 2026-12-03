@@ -47,7 +47,7 @@ export default function Craft() {
         <div className="container-site">
           <div className="grid-site gap-y-4 mb-10 md:mb-12">
             <h2 id="labs-h" className="col-span-4 md:col-span-3 text-overline text-ink-3">In my labs</h2>
-            <p className="col-span-4 md:col-span-8 text-body-lg text-ink-2 max-w-2xl">Ideas I am exploring, not finished work. Each one is still taking shape.</p>
+            <p className="col-span-4 md:col-span-8 text-body-lg text-ink-2 max-w-2xl">Ideas I am exploring. Each one is still taking shape.</p>
           </div>
           <ul className="grid md:grid-cols-3 gap-6">
             {labs.map(l => (

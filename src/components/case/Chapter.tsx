@@ -33,7 +33,7 @@ export function Fig({ src, alt, caption, ratio, className = '' }: { src: string;
   return (
     <figure className={className}>
       <div className="rounded-3 overflow-hidden border bg-white" style={{ borderColor: 'var(--line-2)', aspectRatio: ratio }}>
-        <img src={src} alt={alt} loading="lazy" decoding="async" className="w-full h-full object-contain object-top block" />
+        <img src={src} alt={alt} loading="lazy" decoding="async" className="ui-shot w-full h-full object-contain object-top block" />
       </div>
       {caption && <figcaption className="text-body text-ink-3 mt-3 max-w-measure-xl">{caption}</figcaption>}
     </figure>

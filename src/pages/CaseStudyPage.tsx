@@ -1,13 +1,11 @@
-import Breadcrumb from '../components/ds/Breadcrumb'
+import CaseHero from '../components/case/CaseHero'
 import Distinct from '../components/case/Distinct'
-import CaseThumb from '../components/ds/CaseThumb'
 import { TagList } from '../components/ds/Tag'
 import ZoomImage from '../components/ui/ZoomImage'
 import { useParams, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { caseStudies } from '../data/work'
 import GrainOverlay from '../components/ui/GrainOverlay'
-import RevealText from '../components/ui/RevealText'
 
 export default function CaseStudyPage() {
   const { id } = useParams<{ id: string }>()
@@ -28,44 +26,15 @@ export default function CaseStudyPage() {
 
   return (
     <article>
-      {/* Hero */}
-      <section className="relative overflow-hidden" style={{ paddingTop: 'var(--header-h)' }}>
-        <div className="container-site pt-10 md:pt-14 pb-16 md:pb-20">
-          <div className="mb-10"><Breadcrumb items={[{ label: 'Works', to: '/craft' }, { label: cs.shortTitle }]} /></div>
-          <div className="grid-site gap-y-10 items-end">
-            <div className={cs.image ? 'col-span-4 md:col-span-6' : 'col-span-4 md:col-span-9'}>
-              <motion.p className="text-label text-ink-3 mb-5" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5, delay: 0.1 }}>
-                <span className="text-signal-ink">{cs.number}</span> / {cs.category}
-              </motion.p>
-              <h1 className="text-display-l text-ink"><RevealText text={cs.title} delay={0.15} /></h1>
-              <motion.p className="text-body-lg text-ink-2 mt-6 max-w-2xl" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.42, ease: [0.16, 1, 0.3, 1] }}>
-                {cs.tagline}
-              </motion.p>
-              {cs.tags && <div className="mt-6"><TagList items={cs.tags.slice(0, 3)} label="Topics" /></div>}
-              {cs.stats && (
-                <motion.dl className="flex flex-wrap gap-x-10 gap-y-6 mt-10" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, delay: 0.65 }}>
-                  {cs.stats.map(stat => (
-                    <div key={stat.label} className="flex flex-col-reverse">
-                      <dt className="text-label text-ink-3 mt-2">{stat.label}</dt>
-                      <dd className="text-ink text-f-case-title font-extralight tracking-tight leading-none">{stat.value}</dd>
-                    </div>
-                  ))}
-                </motion.dl>
-              )}
-            </div>
-            {cs.image && (
-              <motion.div className="col-span-4 md:col-span-6" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}>
-                <CaseThumb id={cs.id} />
-              </motion.div>
-            )}
-          </div>
-        </div>
-      </section>
+      <CaseHero id={cs.id} crumb={cs.shortTitle} kicker={cs.category} title={cs.title} strap={cs.tagline}
+        facts={cs.stats ? cs.stats.slice(0, 4).map(st => [st.label, st.value] as [string, string]) : undefined}>
+        {cs.tags && <div className="mt-6"><TagList items={cs.tags.slice(0, 3)} label="Topics" /></div>}
+      </CaseHero>
 
       {cs.distinct && <section className="container-site pb-16 md:pb-20"><Distinct title={cs.distinct.title} body={cs.distinct.body} /></section>}
 
       {/* Challenge / Approach / Outcome */}
-      <section className="relative bg-black py-24 px-6 md:px-12">
+      <section id="challenge" data-rail="Challenge and outcome" className="relative bg-black py-24 px-6 md:px-12">
         <GrainOverlay opacity={0.03} />
         <div className="relative z-10 mx-auto max-w-7xl">
           <div className="grid md:grid-cols-3 gap-px grid-hairline">
@@ -95,6 +64,8 @@ export default function CaseStudyPage() {
       {cs.sections && cs.sections.map((section, i) => (
         <motion.section
           key={i}
+          id={`part-${i + 1}`}
+          data-rail={section.label || undefined}
           className="relative bg-black py-20 md:py-24 px-6 md:px-12 border-t border-white border-opacity-[0.06]"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}

@@ -1,7 +1,5 @@
-import Breadcrumb from '../components/ds/Breadcrumb'
-import CaseThumb from '../components/ds/CaseThumb'
+import CaseHero from '../components/case/CaseHero'
 import Pipeline from '../components/case/cds/Pipeline'
-import { heroClass, heroStyle } from '../data/caseTheme'
 import { caseStudies } from '../data/work'
 import { Section, Head, Fig, ScreenTabs, Numbered, Defs, Grid } from '../components/case/Chapter'
 
@@ -34,10 +32,10 @@ const pipeline = [
   { t: 'Human intent', d: 'Not "give me a card and a table", but "help me understand why attrition is rising".' },
   { t: 'Context and understanding', d: 'Role, permissions, history, device and business state, read by the LLM into intent and a plan.' },
   { t: 'CDS and composition', d: 'The design language is queried, and a composition is chosen from what is valid.' },
-  { t: 'Specification', d: 'The composition is written down as a specification, not as pixels.' },
+  { t: 'Specification', d: 'The composition is written down as a specification.' },
   { t: 'Guardrails and validation', d: 'The specification is checked against the boundaries before anything renders.' },
   { t: 'Rendering and runtime', d: 'A renderer maps the validated specification to real components, connected to live state.' },
-  { t: 'Outcome, evaluation, learning', d: 'The result is judged on the outcome, not only on how it looks, and the learning goes back in.' },
+  { t: 'Outcome, evaluation, learning', d: 'The result is judged on the outcome as well as on how it looks, and the learning goes back in.' },
 ]
 
 const shifts: [string, string][] = [
@@ -72,25 +70,8 @@ const screens = [
 export default function SAPCompositionalStoryPage() {
   return (
     <div className="bg-surface-0 min-h-screen">
-      <header className={heroClass(cs.id)} style={{ paddingTop: 'var(--header-h)', ...heroStyle(cs.id) }}>
-        <div className="container-site relative pt-10 md:pt-14 pb-16 md:pb-24">
-          <Breadcrumb items={[{ label: 'Works', to: '/craft' }, { label: 'Compositional design system' }]} />
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center mt-10">
-            <div className="lg:col-span-5">
-              <p className="text-label text-ink-3 ">{cs.category}</p>
-              <h1 className="text-display-l text-white mt-5">{cs.title}</h1>
-              <p className="text-body-lg text-ink-2 mt-6 max-w-measure-xl">A compositional design system gives AI a governed design language for creating experiences. This is the thinking, the model and the working explorations behind it.</p>
-            </div>
-            <figure className="lg:col-span-7 m-0">
-              <div className="rounded-2xl overflow-hidden" style={{ boxShadow: 'var(--shadow-3)' }}><CaseThumb id={cs.id} live flush /></div>
-              <figcaption className="text-caption text-ink-3 mt-3">From a plain-language intent to a governed composition. The model in motion.</figcaption>
-            </figure>
-          </div>
-          <dl className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-14 pt-8 hairline-top max-w-5xl">
-            {facts.map(([k, v]) => <div key={k}><dt className="text-label text-ink-3">{k}</dt><dd className="v2-item text-white mt-2">{v}</dd></div>)}
-          </dl>
-        </div>
-      </header>
+      <CaseHero id={cs.id} crumb="Compositional design system" kicker={cs.category} title={cs.title} strap="A compositional design system gives AI a governed design language for creating experiences. This is the thinking, the model and the working explorations behind it." facts={facts as [string, string][]} />
+
 
       <Section id="thesis" raised>
         <Head n={1} title="Three beliefs that shape everything else." intro="The work starts from a position, and the position is meant to be tested." />
@@ -115,7 +96,7 @@ export default function SAPCompositionalStoryPage() {
       </Section>
 
       <Section id="eom" raised>
-        <Head n={5} title="EOM: diagnose first, then orchestrate." intro="Experience optimisation mapping helps a designer turn a business situation into a composition direction. It is a working hypothesis, not a finished method." />
+        <Head n={5} title="EOM: diagnose first, then orchestrate." intro="Experience optimisation mapping helps a designer turn a business situation into a composition direction. It is a working hypothesis." />
         <Defs rows={[
           ['The problem', 'Designers receive business requirements, agent output, data, evidence, permissions and design system options as separate inputs. The hard part is deciding what they should change in the experience.'],
           ['The questions', 'What outcome matters? What does the system understand? What evidence supports it? What may the agent do, and what stays human? What should lead, and what should be revealed?'],

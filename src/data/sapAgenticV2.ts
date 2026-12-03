@@ -21,7 +21,7 @@ export const sapAgenticV2 = {
 
   framing: {
     title: 'Why does order confirmation need to change?',
-    intro: 'Order confirmation is a document-heavy procurement step. A supplier answers a purchase order with a PDF in its own layout, often in German, and someone has to check every price, term, quantity and date against what was ordered. When that check is slow, planning waits. When it misses a difference, the order moves on with the wrong terms. Several roles are involved, so every hand-off adds waiting. The business needed hours, not weeks.',
+    intro: 'Order confirmation is a document-heavy procurement step. A supplier answers a purchase order with a PDF in its own layout, often in German, and someone has to check every price, term, quantity and date against what was ordered. When that check is slow, planning waits. When it misses a difference, the order moves on with the wrong terms. Several roles are involved, so every hand-off adds waiting. The business needed hours.',
     asisTitle: 'How it worked before',
     asis: [
       { t: 'Supplier replies', d: 'An email with a PDF, in the supplier’s own layout.' },
@@ -32,7 +32,7 @@ export const sapAgenticV2 = {
       { t: 'Supplier told what to fix', d: 'And the cycle repeats.' },
     ],
     nuances: [
-      { k: 'Time', t: 'Weeks, not hours', d: 'One confirmation took weeks to process. The business needed hours.' },
+      { k: 'Time', t: 'Weeks to hours', d: 'One confirmation took weeks to process. The business needed hours.' },
       { k: 'Scattered', t: 'Documents live everywhere', d: 'Emails, PDF attachments, the ERP and other apps, with no single place for an order’s story.' },
       { k: 'Unstructured', t: 'Risk mapped by hand', d: 'Supplier and risk profiles were mapped by hand, with no common structure.' },
     ],
@@ -70,8 +70,8 @@ export const sapAgenticV2 = {
       title: 'How should people and agents work together?',
       intro: 'This is the central idea of the project. It was not a decision to automate a procurement workflow. It was a decision about how work and decisions move between people and an agent.',
       principles: [
-        { t: 'Delegate the work, not the accountability', d: 'The agent reads, compares and prepares. People keep the decisions that need business judgement.' },
-        { t: 'Make risk understandable before asking for trust', d: 'The agent does not just flag something as risky. It shows the differences and their severity, so a person can see why attention is needed.' },
+        { t: 'Delegate the work, keep the accountability', d: 'The agent reads, compares and prepares. People keep the decisions that need business judgement.' },
+        { t: 'Make risk understandable before asking for trust', d: 'The agent shows the differences and their severity, so a person can see why attention is needed.' },
         { t: 'Make every action traceable', d: 'People can see what the agent did, which documents it used and how the work progressed. Logs and audit trails are part of the experience.' },
       ],
     },
@@ -83,11 +83,11 @@ export const sapAgenticV2 = {
       title: 'How do we make risk and decisions understandable?',
       intro: 'This is the part I drove most closely. I proposed judging a supplier response by the differences found in it: what each difference is, how severe it is, and what that adds up to for the order. Product stakeholders reviewed the approach and we refined it together.',
       steps: ['Find the differences between the supplier response and the purchase order.', 'Understand the nature of each difference.', 'Assess how severe it is.', 'Use both to judge the potential risk of the response.', 'Decide whether a person needs to review or step in.'],
-      note: 'This is the design logic I proposed, not a fixed scoring system with set thresholds. The examples are real differences from one order in the prototype.',
+      note: 'This is the design logic I proposed, and its thresholds can be tuned. The examples are real differences from one order in the prototype.',
       scenariosTitle: 'When it is not straightforward',
       scenarios: [
         { t: 'The agent is unsure it read the document right', d: 'Each extraction carries a confidence score and sits beside the supplier PDF. Where it is low or wrong, the operations manager corrects the field, and the correction is logged.', shots: ['ops-editing'] },
-        { t: 'A difference with real consequences', d: 'A payment term extended from net 30 to net 45 days arrives rated High, with a plain-language reason and a note that finance approval is needed. The buyer decides, not the agent.', shots: ['buyer-review'] },
+        { t: 'A difference with real consequences', d: 'A payment term extended from net 30 to net 45 days arrives rated High, with a plain-language reason and a note that finance approval is needed. The buyer makes the decision.', shots: ['buyer-review'] },
       ],
     },
     patterns: {
@@ -98,9 +98,9 @@ export const sapAgenticV2 = {
       title: 'What does this work enable?',
       intro: 'A complete, role-based path from the supplier email to approve and close, designed across three personas and 33 screens. The patterns are meant to carry over to other use cases.',
       rests: ['A working prototype of 33 screens across three roles.', 'Discovery and co-creation with customer stakeholders.', 'Workflows tested against feasibility with product, engineering and AI specialists.'],
-      notClaimed: ['A measured turnaround time. Weeks to hours is the aim of the design, not a reported result.', 'A deployment figure or number of teams using it.', 'Reuse in other use cases. The patterns were designed for reuse.'],
+      notClaimed: ['A measured turnaround time. Weeks to hours is the aim of the design; no result has been reported.', 'A deployment figure or number of teams using it.', 'Reuse in other use cases. The patterns were designed for reuse.'],
       outcomeTitle: 'Designed to take weeks down to hours.',
-      outcome: 'A complete, role-based path from the supplier email to approve and close: an agent definition, a human-agent contract, a risk logic and a shared architecture, designed across three personas and 33 screens. The aim of the design is to bring order confirmation from weeks down to hours. That is the intended improvement, not a measured result.',
+      outcome: 'A complete, role-based path from the supplier email to approve and close: an agent definition, a human-agent contract, a risk logic and a shared architecture, designed across three personas and 33 screens. The aim of the design is to bring order confirmation from weeks down to hours. That is the intended improvement, and it has not been measured.',
     },
     transitions: [
       'Understanding the process meant looking beyond the documents, to the people, decisions and risks involved.',

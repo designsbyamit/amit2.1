@@ -63,7 +63,7 @@ function Field({ state, text = '', clearHover = false }: { state: FieldState; te
 function Shell({ w, y, field, left = 0 }: { w: number; y: number; field: ReactNode; left?: number }) {
   const x = shellX(w)
   return (
-    <div className="sa-shell" style={{ top: y, width: w, left }}>
+    <div className="sa-shell ui-shot" style={{ top: y, width: w, left }}>
       <span className="sa-abs" aria-hidden style={{ left: 56, top: 12, width: 28, height: 28, borderRadius: 14, background: '#C7CDD4' }} />
       <span className="sa-pname" style={{ left: 94 }}>Product Name</span>
       <div className="sa-abs" style={{ left: x.field, top: 0 }}>{field}</div>

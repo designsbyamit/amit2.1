@@ -1,8 +1,6 @@
+import CaseHero from '../components/case/CaseHero'
 import { Link } from 'react-router-dom'
-import { heroClass, heroStyle } from '../data/caseTheme'
 import { motion } from 'framer-motion'
-import Breadcrumb from '../components/ds/Breadcrumb'
-import CaseThumb from '../components/ds/CaseThumb'
 import { caseStudies } from '../data/work'
 import { sapAgenticV2 as S } from '../data/sapAgenticV2'
 import { story as T, type Chapter } from '../data/sapAgenticV2Story'
@@ -52,27 +50,8 @@ export default function SAPAgenticStoryV2Page() {
   const C = T.chapters
   return (
     <div className="bg-surface-0 min-h-screen">
-      <header className={heroClass(cs.id)} style={{ paddingTop: 'var(--header-h)', ...heroStyle(cs.id) }}>
-        <div className="container-site relative pt-10 md:pt-14 pb-16 md:pb-24">
-          <Breadcrumb items={[{ label: 'Works', to: '/craft' }, { label: 'Agentic Order Confirmations' }]} />
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center mt-10">
-            <div className="lg:col-span-5">
-              <p className="text-label text-ink-3 ">{cs.category}</p>
-              <h1 className="text-display-l text-white mt-5">{cs.title}</h1>
-              <p className="text-body-lg text-ink-2 mt-6 max-w-measure-xl">{T.hero.strap}</p>
-            </div>
-            <figure className="lg:col-span-7 m-0">
-              <div className="rounded-2xl overflow-hidden" style={{ boxShadow: 'var(--shadow-3)' }}><CaseThumb id={cs.id} live flush /></div>
-              <figcaption className="text-caption text-ink-3 mt-3">The order confirmation flow: the agent reads and routes, people decide at three gates.</figcaption>
-            </figure>
-          </div>
-          <dl className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-14 pt-8 hairline-top max-w-5xl">
-            {T.hero.facts.map(([k, v]) => (
-              <div key={k}><dt className="text-label text-ink-3">{k}</dt><dd className="v2-item text-white mt-2">{v}</dd></div>
-            ))}
-          </dl>
-        </div>
-      </header>
+      <CaseHero id={cs.id} crumb="Agentic Order Confirmations" kicker={cs.category} title={cs.title} strap={T.hero.strap} facts={T.hero.facts as [string, string][]} />
+
 
       <Section id="context" tone="raised">
         <p className="text-label text-ink-3">{T.context.label}</p>
@@ -153,7 +132,7 @@ export default function SAPAgenticStoryV2Page() {
           {T.scenarios.map(sc => (
             <div key={sc.t}>
               <figure className="m-0 rounded-3 overflow-hidden border border-[color:var(--line-1)] bg-surface-1">
-                <img src={shot(sc.shot)} alt={sc.t} width={2880} height={1798} className="w-full h-auto block" loading="lazy" decoding="async" />
+                <img src={shot(sc.shot)} alt={sc.t} width={2880} height={1798} className="ui-shot w-full h-auto block" loading="lazy" decoding="async" />
               </figure>
               <p className="v2-item text-white mt-5">{sc.t}</p>
               <p className="text-body text-ink-2 mt-2">{sc.d}</p>
