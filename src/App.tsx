@@ -11,7 +11,7 @@ import { gatedCases, lockedCases, hiddenCases } from './data/nda'
 import { caseStudies } from './data/work'
 import Footer from './components/layout/Footer'
 import LicenseNote from './components/ui/LicenseNote'
-import { BackToShort, NextCase } from './components/case/StoryLinks'
+import { NextCase } from './components/case/StoryLinks'
 import ScrollToTop from './components/ui/ScrollToTop'
 import ScrollProgressLine from './components/ui/ScrollProgressLine'
 import { useLenis } from './hooks/useLenis'
@@ -22,9 +22,6 @@ import ContactProvider from './components/contact/ContactProvider'
 // Route-level code splitting: only the page being visited is downloaded.
 const Craft = lazy(() => import('./pages/Craft'))
 const HomeV2 = lazy(() => import('./pages/HomeV2'))
-const StoryPage = lazy(() => import('./pages/StoryPage'))
-const AgenticGuidePage = lazy(() => import('./pages/AgenticGuidePage'))
-const TravelStoryPage = lazy(() => import('./pages/TravelStoryPage'))
 const HomeV3 = lazy(() => import('./pages/HomeV3'))
 const LeadershipPage = lazy(() => import('./pages/LeadershipPage'))
 const LeadershipStoriesPage = lazy(() => import('./pages/LeadershipStoriesPage'))
@@ -44,7 +41,6 @@ const DesignHubPage = lazy(() => import('./pages/DesignHubPage'))
 const CommunityPage = lazy(() => import('./pages/CommunityPage'))
 const AboutPage = lazy(() => import('./pages/AboutPage'))
 const CaseStudyPage = lazy(() => import('./pages/CaseStudyPage'))
-const PlaybackPage = lazy(() => import('./pages/PlaybackPage'))
 const ResourcesPage = lazy(() => import('./pages/ResourcesPage'))
 const ContactPage = lazy(() => import('./pages/ContactPage'))
 const AdminPage = lazy(() => import('./pages/AdminPage'))
@@ -81,7 +77,7 @@ const ConversationExperiencePage = lazy(() => import('./pages/ConversationExperi
 /** Warm every page chunk once the browser is idle, so the first click on any nav item is instant. */
 function usePrefetchRoutes() {
   useEffect(() => {
-    const load = () => { import('./pages/Craft'); import('./pages/LeadershipPage'); import('./pages/LeadershipStoriesPage'); import('./pages/LeadershipStoryPage'); import('./pages/ReflectionsPage'); import('./pages/CommunityPage'); import('./pages/AboutPage'); import('./pages/CaseStudyPage'); import('./pages/PlaybackPage'); import('./pages/ResourcesPage'); import('./pages/ContactPage'); import('./pages/DualFluencyPage'); import('./pages/AINativeFrameworksPage'); import('./pages/SAPSearchStoryPage'); import('./pages/SAPAgenticStoryPage'); import('./pages/MentoringPage'); import('./pages/DesignSystemPage'); import('./pages/ConversationExperiencePage') }
+    const load = () => { import('./pages/Craft'); import('./pages/LeadershipPage'); import('./pages/LeadershipStoriesPage'); import('./pages/LeadershipStoryPage'); import('./pages/ReflectionsPage'); import('./pages/CommunityPage'); import('./pages/AboutPage'); import('./pages/CaseStudyPage'); import('./pages/ResourcesPage'); import('./pages/ContactPage'); import('./pages/DualFluencyPage'); import('./pages/AINativeFrameworksPage'); import('./pages/SAPSearchStoryPage'); import('./pages/SAPAgenticStoryPage'); import('./pages/MentoringPage'); import('./pages/DesignSystemPage'); import('./pages/ConversationExperiencePage') }
     const w = window as Window & { requestIdleCallback?: (cb: () => void) => number }
     const id = w.requestIdleCallback ? w.requestIdleCallback(load) : window.setTimeout(load, 1200)
     return () => { if (!w.requestIdleCallback) clearTimeout(id) }
@@ -117,7 +113,6 @@ function CaseDetail() {
   const Page = ({ 'airline-app': AirlineStoryPage, engaze: EngazeStoryPage, 'sap-search': SAPSearchStoryPage, 'sap-agentic': SAPAgenticStoryPage, 'sap-collections': SAPCollectionsStoryPage, 'sap-signin': SAPSignInStoryPage, 'sap-compositional': SAPCompositionalStoryPage } as Record<string, React.ComponentType>)[id ?? ''] ?? CaseStudyPage
   const body = (
     <div className="relative">
-      <BackToShort id={id ?? ''} />
       <CaseRail />
       <Suspense fallback={<LogoLoader />}><Page /></Suspense>
       <NextCase id={id ?? ''} />
@@ -135,10 +130,8 @@ function CaseDetail() {
 /** One short version per case, always at /craft/<id>: the one-highlight story where the case has one, otherwise the playback. */
 function ShortVersion() {
   const { id } = useParams<{ id: string }>()
-  if (id === 'sap-agentic') return <AgenticGuidePage variant="lucid" />
-  if (id === 'airline-app') return <TravelStoryPage />
-  if (id === 'engaze') return <StoryPage />
-  return <PlaybackPage />
+  // No short versions any more: a case study opens straight into its full story.
+  return <Navigate to={caseStudies.some(c => c.id === id) ? `/craft/${id}/details` : '/craft'} replace />
 }
 function ToStatic({ to }: { to: string }) {
   useEffect(() => { window.location.replace(`${import.meta.env.BASE_URL}${to}`) }, [to])
@@ -146,7 +139,7 @@ function ToStatic({ to }: { to: string }) {
 }
 function StoryRedirect() {
   const { id } = useParams<{ id: string }>()
-  return <Navigate to={`/craft/${id}`} replace />
+  return <Navigate to={`/craft/${id}/details`} replace />
 }
 
 function Locked({ id: fixed, children }: { id?: string; children: ReactNode }) {
@@ -216,7 +209,7 @@ function AnimatedRoutes() {
         <Route path="/craft/:id/details" element={<PageTransition><CaseDetail /></PageTransition>} />
         <Route path="/craft/:id/story" element={<StoryRedirect />} />
         <Route path="/craft/:id/story-lucid" element={<StoryRedirect />} />
-        <Route path="/craft/:id" element={<PageTransition><Locked><ShortVersion /></Locked></PageTransition>} />
+        <Route path="/craft/:id" element={<ShortVersion />} />
         <Route path="/leadership" element={<PageTransition><LeadershipPage /></PageTransition>} />
         <Route path="/leadership/cases/:slug" element={<PageTransition><LeadershipCasePage /></PageTransition>} />
         <Route path="/learn" element={<PageTransition><LearnPage /></PageTransition>} />

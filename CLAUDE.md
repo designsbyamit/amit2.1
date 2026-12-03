@@ -103,6 +103,15 @@ npm run preview      # serve dist on :4173 for screenshot checks
 - **Copy rule:** no "statement, then not" sentences. About 90 were rewritten in case studies, home, About, Works and Leadership; Leadership stories, Library and Practice pages still have about 140 to sweep.
 - **/axf/ is now the Next.js handbook** from Amit's project.zip. Source in `tools/axf-app` (static export, basePath `/axf`). Rebuild: `cd tools/axf-app && npm install --legacy-peer-deps && node scripts/build-skills-pack.mjs && npx next build && rm -rf ../../public/axf && cp -r out ../../public/axf`. SAP names, SAP Figma kits and the 72 typeface were removed.
 
+## 4d. Changes of 3 Dec 2026 (second batch)
+
+- **No short versions.** `/craft/:id` redirects to `/craft/:id/details`; film back links, NDA gate, next-case and nav tiles all go to the deep dive. `PlaybackPage` is no longer routed.
+- **Case hero (`CaseHero.tsx`, class `case-hero3`)**: solid ground, theme-ink title, no text over images. Watch the film and Try the prototype sit in the hero. Figure is either a clean framed cover or, where `src/data/heroShots.ts` has an entry (`sap-agentic`, `sap-search`, `airline-app`), a screen from `public/images/hero/` with numbered pins and a legend. Pin copy describes only what is visible; Amit to review.
+- **Feedback** is hidden: `FEEDBACK_ENABLED = false` in `src/lib/feedback.ts`. Counts once per session per kind; Steal the framework counts, then shows "Proceed to Framework".
+- **/axf/ now uses the site design system**: `tools/axf-app/app/site-tokens.css` is a copy of `src/styles/tokens.css` (refresh with `cp ../../src/styles/tokens.css app/site-tokens.css`), axf variables map onto it, site header, buttons, Butler headings, light/dark via `theme` in localStorage. Pictograms in `components/axf/pictogram.tsx`. The session deck inherits the same styling; only content was meant to change.
+- **Agentic film is a documentary**: chapters The request, The people (one person at a time), The problem, Not only Tervana (new, sourced stats: Globality 8 in 10 RFPs on email and spreadsheets; Ivalua 53% of procurement processes not digitised), The idea, The solution, The impact, What comes next. Length unchanged (116 s). Stats are adjacent to, not exactly about, RFQ and order confirmations: Amit to verify.
+- Open: Collections rail tab still says "Fiori" (rename via `data-rail`); other films still on older storylines; Travel hero image still shows SAR amounts.
+
 ## 5. Site map
 
 | Route | What |

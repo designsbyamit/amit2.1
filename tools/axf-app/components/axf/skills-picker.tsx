@@ -15,7 +15,7 @@ export function SkillsPicker() {
 
   return (
     <div className="flex flex-col gap-10">
-      <div className="flex flex-col gap-4 rounded-2xl border bg-card p-5 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-4 rounded-[var(--radius-3)] border bg-card p-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="flex flex-col gap-2">
           <label htmlFor="skills-platform" className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
             Skills for
@@ -25,7 +25,7 @@ export function SkillsPicker() {
               id="skills-platform"
               value={platformId}
               onChange={(e) => setPlatformId(e.target.value as PlatformId)}
-              className="h-11 w-full appearance-none rounded-lg border bg-background pl-3 pr-10 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="h-11 w-full appearance-none rounded-[var(--radius-2)] border bg-background pl-3 pr-10 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {data.platforms.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -39,7 +39,7 @@ export function SkillsPicker() {
         <a
           href="/downloads/axf-skills-pack.zip"
           download
-          className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
+          className="btn btn-primary"
         >
           <Download className="size-4" aria-hidden="true" />
           Download the skills pack

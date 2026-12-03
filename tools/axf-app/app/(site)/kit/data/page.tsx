@@ -25,10 +25,10 @@ export default function DataPage() {
       {datasets.map((g) => (
         <section key={g.group}>
           <SectionTitle title={g.group} />
-          <ul className="flex flex-col overflow-hidden rounded-2xl border bg-card">
+          <ul className="flex flex-col overflow-hidden rounded-[var(--radius-3)] border bg-card">
             {g.items.map((d) => (
               <li key={d.name} className="flex items-start gap-4 border-b p-5 last:border-b-0">
-                <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-muted">
+                <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-[var(--radius-2)] bg-muted">
                   <Database className="size-4 text-muted-foreground" aria-hidden="true" />
                 </span>
                 <div className="flex min-w-0 flex-1 flex-col gap-1">

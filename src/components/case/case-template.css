@@ -1,17 +1,16 @@
 /* Case study template: giant hero on a full-bleed cover, a left-edge anchor rail, annotated screens and the feedback bar.
    Tokens only. The hero is always dark, whatever the theme, because the cover is a UI screen under a scrim. */
 
-.case-hero2 { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; min-height: min(100svh, 56rem); padding-top: var(--header-h); color: rgb(var(--white-rgb)); overflow: hidden; background: rgb(var(--black-rgb)); }
-.case-hero2__bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; opacity: 0.62; }
-.case-hero2__scrim { position: absolute; inset: 0; z-index: -1; background:
-  linear-gradient(to top, rgb(var(--black-rgb) / 0.92) 0%, rgb(var(--black-rgb) / 0.55) 42%, rgb(var(--black-rgb) / 0.2) 100%),
-  linear-gradient(to right, rgb(var(--black-rgb) / 0.72) 0%, rgb(var(--black-rgb) / 0) 70%); }
-.case-hero2 .text-ink-3, .case-hero2 .text-ink-2 { color: rgb(var(--white-rgb) / 0.74); }
-.case-hero2 .hairline-top { border-top-color: rgb(var(--white-rgb) / 0.28); }
-.case-hero2__cta { display: flex; flex-wrap: wrap; gap: var(--space-10); margin-top: var(--space-40); }
-.case-hero2__cta .btn-secondary { color: rgb(var(--white-rgb)); border-color: rgb(var(--white-rgb) / 0.5); }
-.case-hero2__cta .btn-secondary:hover { border-color: rgb(var(--white-rgb)); background: rgb(var(--white-rgb) / 0.1); }
-.case-hero2__cta .btn-primary { background: rgb(var(--white-rgb)); color: rgb(var(--black-rgb)); }
+.case-hero3 { padding-top: calc(var(--header-h) + var(--space-20)); padding-bottom: var(--space-60); background: rgb(var(--bg-rgb)); }
+.case-hero3__kicker { margin-top: var(--space-60); }
+.case-hero3__title { margin-top: var(--space-20); }
+.case-hero3__row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-30); margin-top: var(--space-30); }
+.case-hero3__strap { max-width: var(--measure-xl, 40rem); margin: 0; }
+.case-hero3__cta { display: flex; flex-wrap: wrap; gap: var(--space-10); }
+.case-hero3__fig { margin: var(--space-60) 0 0; }
+.case-hero3__cover { border: var(--space-1) solid var(--line-1); border-radius: var(--radius-3); overflow: hidden; background: var(--surface-1); }
+.case-hero3__cover img { display: block; width: 100%; height: auto; max-height: 70svh; object-fit: cover; }
+@media (max-width: 640px) { .case-hero3__kicker { margin-top: var(--space-40); } .case-hero3__fig { margin-top: var(--space-40); } }
 
 /* Anchor rail, stuck to the left edge. A short bar per section; the active label stays, the rest open on hover or focus. */
 .case-rail { position: fixed; left: 0; top: 50%; transform: translateY(-50%); z-index: var(--z-nav); display: none; }
@@ -32,10 +31,11 @@
 @media (min-width: 900px) { .annot { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--space-60); } }
 .annot__shot { position: relative; border: var(--space-1) solid var(--line-1); border-radius: var(--radius-3); overflow: hidden; background: rgb(var(--black-rgb) / 0.04); }
 .annot__shot img { display: block; width: 100%; height: auto; }
-.annot__pin { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; width: var(--space-30); height: var(--space-30); border-radius: 50%; background: var(--signal); color: var(--on-signal); font-size: var(--fs-label, 0.8125rem); font-weight: 600; border: var(--space-2) solid rgb(var(--black-rgb) / 0.55); box-shadow: var(--shadow-2); }
+.annot__pin { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; width: var(--space-20); height: var(--space-20); border-radius: 50%; background: var(--signal); color: var(--on-signal); font-size: var(--fs-label, 0.8125rem); line-height: 1; font-weight: 600; border: var(--space-1) solid rgb(var(--white-rgb)); box-shadow: var(--shadow-2); }
 .annot__list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space-20); }
-.annot__list li { display: grid; grid-template-columns: var(--space-30) 1fr; gap: var(--space-10); }
-.annot__n { display: grid; place-items: center; width: var(--space-30); height: var(--space-30); border-radius: 50%; border: var(--space-1) solid var(--line-2, var(--line-1)); font-size: var(--fs-label, 0.8125rem); }
+.annot__list li { display: grid; grid-template-columns: var(--space-20) 1fr; gap: var(--space-10); }
+.annot__list .annot-t { font-family: var(--font-sans); font-size: var(--fs-body-sm, 0.9375rem); font-weight: 500; line-height: 1.3; }
+.annot__n { display: grid; place-items: center; width: var(--space-20); height: var(--space-20); line-height: 1; border-radius: 50%; border: var(--space-1) solid var(--line-2, var(--line-1)); font-size: var(--fs-label, 0.8125rem); }
 
 /* Feedback bar */
 .fb { position: fixed; left: 50%; bottom: var(--space-20); z-index: var(--z-nav); transform: translate(-50%, var(--space-80)); opacity: 0; pointer-events: none; transition: transform var(--dur-slow) var(--ease-out), opacity var(--dur-slow) var(--ease-out); max-width: calc(100vw - var(--space-20)); }
@@ -44,11 +44,9 @@
 .fb__btn { display: inline-flex; align-items: center; gap: var(--space-8); padding: var(--space-10) var(--space-20); border-radius: var(--radius-2); border: var(--space-1) solid transparent; background: transparent; color: var(--color-ink, var(--ink)); font: inherit; font-size: var(--fs-body-sm, 0.9375rem); cursor: pointer; text-decoration: none; white-space: nowrap; transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
 .fb__btn:hover { background: rgb(var(--ink-rgb) / 0.07); border-color: var(--line-2, var(--line-1)); }
 .fb__btn[data-on='true'] { background: var(--signal); color: var(--on-signal); }
+.fb__go { background: var(--signal); color: var(--on-signal); }
 .fb__n { font-size: var(--fs-label, 0.8125rem); opacity: 0.7; }
 @media (prefers-reduced-motion: reduce) { .fb { transition: none; } }
-
-/* The hero is dark in both themes: its small text and breadcrumb stay light. */
-.case-hero2 nav, .case-hero2 nav *, .case-hero2 .tag { color: rgb(var(--white-rgb) / 0.82); border-color: rgb(var(--white-rgb) / 0.3); }
 
 /* Phones: the feedback bar spans the bottom as one row of three. */
 @media (max-width: 640px) {

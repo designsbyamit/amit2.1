@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { chapterHref, chaptersIn, getSection, phaseTone, sections, stepsIn } from '@/lib/axf'
 import { LinkCard, PageIntro } from '@/components/axf/ui'
 import { cn } from '@/lib/utils'
+import type { PictogramKind } from '@/components/axf/pictogram'
 
 export function generateStaticParams() {
   return sections.map((s) => ({ section: s.id }))
@@ -29,6 +30,7 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
             key={c.id}
             href={chapterHref(c)}
             title={c.name}
+            icon={section.id as PictogramKind}
             text={c.summary}
             meta={
               <span className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">

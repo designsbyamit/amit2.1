@@ -59,7 +59,7 @@ function Body({ slide }: { slide: Slide }) {
     case 'section':
       return (
         <div className="flex h-full flex-col justify-end gap-[1em]">
-          <p className="text-[8em] font-black leading-none tabular-nums text-primary">{slide.number}</p>
+          <p className="font-serif text-[8em] font-extralight leading-none tabular-nums text-primary">{slide.number}</p>
           <Title text={slide.title} size="xl" />
           <p className="text-[1.6em] text-ink-muted">{slide.question}</p>
         </div>

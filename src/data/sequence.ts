@@ -19,7 +19,7 @@ export function nextCase(id: string): NextLink | null {
   const i = list.findIndex(c => c.id === id)
   if (i < 0) return null
   const n = after(list, i)
-  return { label: 'Next case study', to: `/craft/${n.id}`, title: n.title, eyebrow: n.category.split(' · ').slice(0, 3).join(' · '), cta: 'Read the short story', alt: { to: `/craft/${n.id}/details`, cta: 'Take a deep dive' } }
+  return { label: 'Next case study', to: `/craft/${n.id}/details`, title: n.title, eyebrow: n.category.split(' · ').slice(0, 3).join(' · '), cta: 'Read the case study' }
 }
 
 export function nextShortStory(slug: string): NextLink | null {

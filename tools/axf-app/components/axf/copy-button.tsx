@@ -20,7 +20,7 @@ export function CopyButton({ text, label = 'Copy', className }: { text: string; 
       type="button"
       onClick={copy}
       className={cn(
-        'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border bg-card px-3 text-xs font-semibold transition-colors hover:bg-muted',
+        'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[var(--radius-2)] border bg-card px-3 text-xs font-semibold transition-colors hover:bg-muted',
         className,
       )}
     >
@@ -32,7 +32,7 @@ export function CopyButton({ text, label = 'Copy', className }: { text: string; 
 
 export function PromptBlock({ prompt, title = 'Prompt' }: { prompt: string; title?: string }) {
   return (
-    <div className="overflow-hidden rounded-xl border bg-muted/50">
+    <div className="overflow-hidden rounded-[var(--radius-3)] border bg-muted/50">
       <div className="flex items-center justify-between gap-3 border-b px-4 py-2">
         <span className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">{title}</span>
         <CopyButton text={prompt} />

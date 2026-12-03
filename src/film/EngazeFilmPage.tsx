@@ -14,8 +14,8 @@ export default function EngazeFilmPage() {
       title="Engaze · Employee experience"
       subtitle="A teaser for the employee-experience module of an AI-native HCM suite: the problem, the principles, the three design layers, one sick leave applied in a sentence, and the result."
       chapters={chapters}
-      backTo="/craft/engaze"
-      backLabel="← Read the case study"
+      backTo="/craft/engaze/details"
+      backLabel="← Back to the case study"
       render={t => <><EHook t={t} /><EProblem t={t} /><EPrinciples t={t} /><ELayers t={t} /><EPrototype t={t - 8} /><EOutcome t={t - 8} /></>}
     />
   )

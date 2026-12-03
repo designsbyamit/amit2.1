@@ -9,7 +9,7 @@ export function StepCard({ step, section }: { step: Step; section: SectionId }) 
   const tone = phaseTone[section]
 
   return (
-    <article id={stepAnchor(step.id)} className="scroll-mt-20 rounded-2xl border bg-card">
+    <article id={stepAnchor(step.id)} className="scroll-mt-20 rounded-[var(--radius-3)] border bg-card">
       <div className="flex gap-5 p-6 md:gap-8">
         <span className={cn('w-8 shrink-0 font-mono text-sm font-semibold leading-7', tone.text)}>{step.id}</span>
         <div className="flex min-w-0 flex-1 flex-col gap-3">

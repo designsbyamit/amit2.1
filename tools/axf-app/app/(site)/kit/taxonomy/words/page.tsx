@@ -13,7 +13,7 @@ export default function WordsPage() {
         title="Shared words."
         lead="One word for one concept, used the same way in the brief, the design, the code and the session."
       />
-      <dl className="flex flex-col overflow-hidden rounded-2xl border bg-card">
+      <dl className="flex flex-col overflow-hidden rounded-[var(--radius-3)] border bg-card">
         {sorted.map((w) => (
           <div key={w.term} className="grid gap-1 border-b p-5 last:border-b-0 md:grid-cols-[14rem_1fr] md:gap-8">
             <dt className="font-semibold">{w.term}</dt>

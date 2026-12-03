@@ -16,8 +16,8 @@ export default function SearchFilmPage() {
       title="AI-Powered Search"
       subtitle="One global search, in the shell bar of every application. It returns results from all of them, and an action opens the application where the work continues."
       chapters={chapters}
-      backTo="/craft/sap-search"
-      backLabel="← Read the short story"
+      backTo="/craft/sap-search/details"
+      backLabel="← Back to the case study"
       render={t => <><SHook t={t} /><SComplex t={t} /><SPeople t={t} /><SOrg t={t} /><SDecision t={t} /><SProduct t={t} /><SAnywhere t={t} /><SResult t={t} /></>}
     />
   )

@@ -9,7 +9,7 @@ export function SessionDeckButton({ className }: { className?: string }) {
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        'inline-flex h-10 w-fit items-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-primary/90',
+        'btn btn-primary w-fit',
         className,
       )}
     >

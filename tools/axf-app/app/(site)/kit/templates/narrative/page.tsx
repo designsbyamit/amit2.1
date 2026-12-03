@@ -46,7 +46,7 @@ export default function NarrativePage() {
         <SectionTitle title="The framework" lead="Five moves, each with one output." />
         <ol className="grid gap-4 md:grid-cols-5">
           {narrativeFramework.map((f, i) => (
-            <li key={f.title} className="flex flex-col gap-2 rounded-2xl border bg-card p-5">
+            <li key={f.title} className="flex flex-col gap-2 rounded-[var(--radius-3)] border bg-card p-5">
               <span className="font-mono text-xs font-semibold text-shape">0{i + 1}</span>
               <p className="font-semibold leading-snug">{f.title}</p>
               <p className="text-sm leading-relaxed text-muted-foreground">{f.text}</p>

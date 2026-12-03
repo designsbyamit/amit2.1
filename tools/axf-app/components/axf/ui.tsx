@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { Pictogram, kitPictogram, type PictogramKind } from './pictogram'
 
 export function Eyebrow({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
@@ -39,7 +40,7 @@ export function SectionTitle({ title, lead, id }: { title: string; lead?: string
 }
 
 export function Panel({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <div className={cn('rounded-2xl border bg-card p-6 shadow-[0_1px_2px_rgba(29,45,62,0.04)]', className)}>{children}</div>
+  return <div className={cn('rounded-[var(--radius-3)] border bg-card p-6 shadow-[var(--shadow-1)]', className)}>{children}</div>
 }
 
 export function DataTable({
@@ -54,7 +55,7 @@ export function DataTable({
   className?: string
 }) {
   return (
-    <div className={cn('overflow-x-auto rounded-2xl border bg-card', className)}>
+    <div className={cn('overflow-x-auto rounded-[var(--radius-3)] border bg-card', className)}>
       <table className="w-full min-w-[640px] border-collapse text-left text-sm">
         {caption && <caption className="sr-only">{caption}</caption>}
         <thead>
@@ -88,21 +89,25 @@ export function LinkCard({
   text,
   meta,
   className,
+  icon,
 }: {
   href: string
   title: string
   text?: string
   meta?: React.ReactNode
   className?: string
+  icon?: PictogramKind
 }) {
+  const mark = icon ?? kitPictogram(title)
   return (
     <Link
       href={href}
       className={cn(
-        'group flex flex-col gap-2 rounded-2xl border bg-card p-6 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_12px_32px_-12px_rgba(0,112,242,0.25)]',
+        'group flex flex-col gap-2 rounded-[var(--radius-3)] border bg-card p-6 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[var(--shadow-2)]',
         className,
       )}
     >
+      {mark && <Pictogram kind={mark} className="mb-2" />}
       {meta}
       <span className="flex items-start justify-between gap-3">
         <span className="text-lg font-semibold leading-snug tracking-tight">{title}</span>

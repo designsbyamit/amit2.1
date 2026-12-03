@@ -13,8 +13,8 @@ export default function CompositionalFilmPage() {
       title="Beyond compositions"
       subtitle="Intelligent experience optimisation for a compositional design system: the problem, five parts, the path from intent to interface, and the toolkit."
       chapters={chapters}
-      backTo="/craft/sap-compositional"
-      backLabel="← Read the short story"
+      backTo="/craft/sap-compositional/details"
+      backLabel="← Back to the case study"
       render={t => <><KHook t={t} /><KProblem t={t} /><KApproach t={t} /><KWork t={t} /><KOutcome t={t} /></>}
     />
   )

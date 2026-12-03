@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: 'Agent taxonomy and ontology' }
 
 function TermGrid({ items }: { items: { name: string; text: string }[] }) {
   return (
-    <dl className="grid gap-px overflow-hidden rounded-2xl border bg-border sm:grid-cols-2 lg:grid-cols-3">
+    <dl className="grid gap-px overflow-hidden rounded-[var(--radius-3)] border bg-border sm:grid-cols-2 lg:grid-cols-3">
       {items.map((i) => (
         <div key={i.name} className="flex flex-col gap-1 bg-card p-5">
           <dt className="font-semibold">{i.name}</dt>

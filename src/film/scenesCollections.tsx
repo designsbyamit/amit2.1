@@ -85,6 +85,6 @@ export function COutcome({ t }: { t: number }) {
     <Words t={t} a={46.4} text="Phases 1 and 2 are live with the customer." size={96} weight={600} style={{ left: 140, top: 190, width: 1500 }} />
     {[['140', 'countries'], ['4', 'agents'], ['1', 'approval before anything is sent']].map(([n, l], i) => <In key={l} t={t} a={48.4 + i * 0.7} y={24} style={{ left: 140 + i * 560, top: 560, width: 520 }}>
       <div style={{ fontSize: 190, fontWeight: 600, letterSpacing: '-0.05em', color: i === 2 ? C.lime : C.ink, lineHeight: 1 }}>{n}</div><div style={{ fontSize: 36, color: C.mute, marginTop: 12 }}>{l}</div></In>)}
-    <In t={t} a={52.4} style={{ left: 140, top: 940 }}><div style={{ fontSize: 30, color: C.dim }}>Read the short story, or ask for the access code for the full case study.</div></In>
+    <In t={t} a={52.4} style={{ left: 140, top: 940 }}><div style={{ fontSize: 30, color: C.dim }}>Read the case study, or ask for the access code.</div></In>
   </Scene>
 }

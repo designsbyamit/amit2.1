@@ -21,7 +21,7 @@ function NavShell({ label, children }: { label: string; children: React.ReactNod
         </nav>
       </details>
       <aside className="hidden w-72 shrink-0 border-r bg-surface lg:block">
-        <nav aria-label={label} className="sticky top-14 max-h-[calc(100dvh-3.5rem)] overflow-y-auto px-4 py-8">
+        <nav aria-label={label} className="sticky top-[var(--header-h)] max-h-[calc(100dvh-var(--header-h))] overflow-y-auto px-4 py-8">
           {children}
         </nav>
       </aside>
@@ -45,7 +45,7 @@ function Item({
       href={href}
       aria-current={active ? 'page' : undefined}
       className={cn(
-        'flex gap-3 rounded-lg px-3 leading-snug transition-colors',
+        'flex gap-3 rounded-[var(--radius-2)] px-3 leading-snug transition-colors',
         depth === 0 ? 'py-2 text-sm' : 'py-1.5 text-[13px]',
         active ? 'bg-primary-soft font-semibold text-accent-foreground' : 'text-foreground/80 hover:bg-muted hover:text-foreground',
       )}

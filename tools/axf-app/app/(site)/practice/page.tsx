@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { chapterHref, chaptersIn, phaseTone, sections, steps } from '@/lib/axf'
 import { PageIntro, Panel } from '@/components/axf/ui'
 import { cn } from '@/lib/utils'
+import { Pictogram, type PictogramKind } from '@/components/axf/pictogram'
 
 export const metadata: Metadata = { title: 'Practice' }
 
@@ -23,6 +24,7 @@ export default function PracticePage() {
             <Panel key={s.id} className="flex flex-col gap-4 p-0">
               <div className={cn('h-1 rounded-t-2xl', tone.bg)} />
               <div className="flex flex-1 flex-col gap-4 px-6 pb-6">
+                <Pictogram kind={s.id as PictogramKind} className="mt-5" />
                 <Link href={`/practice/${s.id}`} className="flex flex-col gap-2 hover:underline">
                   <span className={cn('font-mono text-xs font-semibold uppercase tracking-[0.16em]', tone.text)}>{s.name}</span>
                   <span className="text-pretty text-lg font-semibold leading-snug tracking-tight">{s.summary}</span>

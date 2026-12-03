@@ -32,7 +32,7 @@ export default function DesignSystemPage() {
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
           {systemColors.map((c) => (
             <li key={c.token} className="flex flex-col gap-2">
-              <span className={cn('h-16 rounded-xl border', c.cls)} />
+              <span className={cn('h-16 rounded-[var(--radius-3)] border', c.cls)} />
               <span className="text-sm font-semibold">{c.name}</span>
               <code className="font-mono text-xs text-muted-foreground">{c.token}</code>
             </li>
@@ -74,11 +74,11 @@ export default function DesignSystemPage() {
                 <span className="rounded-md bg-build-soft px-2 py-0.5 text-xs font-semibold text-build">High confidence</span>
               </div>
               <div className="flex gap-2 pt-1">
-                <span className="inline-flex h-9 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground">Approve plan</span>
-                <span className="inline-flex h-9 items-center rounded-lg border px-4 text-sm font-semibold">Edit</span>
+                <span className="inline-flex h-9 items-center rounded-[var(--radius-2)] bg-primary px-4 text-sm font-semibold text-primary-foreground">Approve plan</span>
+                <span className="inline-flex h-9 items-center rounded-[var(--radius-2)] border px-4 text-sm font-semibold">Edit</span>
               </div>
             </Panel>
-            <div className="flex items-center justify-between gap-3 rounded-xl bg-ink px-4 py-3 text-sm text-ink-foreground">
+            <div className="flex items-center justify-between gap-3 rounded-[var(--radius-3)] bg-ink px-4 py-3 text-sm text-ink-foreground">
               14 inspections rescheduled
               <span className="inline-flex items-center gap-1.5 font-semibold">
                 <Undo2 className="size-4" aria-hidden="true" /> Undo

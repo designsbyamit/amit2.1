@@ -64,9 +64,9 @@ export function ReframeStudio() {
 
   return (
     <div className="grid gap-6 xl:grid-cols-[1.3fr_1fr]">
-      <div className="flex flex-col gap-4 rounded-2xl border bg-card p-5">
+      <div className="flex flex-col gap-4 rounded-[var(--radius-3)] border bg-card p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div role="radiogroup" aria-label="Brief" className="flex flex-wrap gap-1 rounded-lg bg-muted p-1">
+          <div role="radiogroup" aria-label="Brief" className="flex flex-wrap gap-1 rounded-[var(--radius-2)] bg-muted p-1">
             {[...briefs.map((b) => ({ id: b.id, name: b.name })), { id: 'own', name: 'Your own' }].map((b) => (
               <button
                 key={b.id}
@@ -88,7 +88,7 @@ export function ReframeStudio() {
               <button
                 type="button"
                 onClick={applySuggested}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold hover:bg-muted"
+                className="inline-flex h-8 items-center gap-1.5 rounded-[var(--radius-2)] border px-3 text-xs font-semibold hover:bg-muted"
               >
                 <Sparkles className="size-3.5" aria-hidden="true" /> Suggested sort
               </button>
@@ -96,7 +96,7 @@ export function ReframeStudio() {
             <button
               type="button"
               onClick={() => setSorted({})}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold hover:bg-muted"
+              className="inline-flex h-8 items-center gap-1.5 rounded-[var(--radius-2)] border px-3 text-xs font-semibold hover:bg-muted"
             >
               <RotateCcw className="size-3.5" aria-hidden="true" /> Reset
             </button>
@@ -110,7 +110,7 @@ export function ReframeStudio() {
               value={own}
               onChange={(e) => setOwn(e.target.value)}
               rows={5}
-              className="rounded-lg border bg-background p-3 text-sm font-normal leading-relaxed"
+              className="rounded-[var(--radius-2)] border bg-background p-3 text-sm font-normal leading-relaxed"
               placeholder="Invoices are approved only after a site visit"
             />
           </label>
@@ -151,13 +151,13 @@ export function ReframeStudio() {
       </div>
 
       <div className="flex flex-col gap-4 xl:sticky xl:top-20 xl:self-start">
-        <div className="rounded-2xl bg-ink p-6 text-ink-foreground">
+        <div className="rounded-[var(--radius-3)] bg-ink p-6 text-ink-foreground">
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">The problem worth solving</p>
           <p className="mt-3 text-pretty text-lg leading-relaxed">{statement}</p>
           <CopyButton text={markdown} label="Copy as Markdown" className="mt-5 border-ink-muted/30 bg-transparent text-ink-foreground hover:bg-ink-foreground/10" />
         </div>
         {grouped.map((g) => (
-          <div key={g.id} className="rounded-2xl border bg-card p-5">
+          <div key={g.id} className="rounded-[var(--radius-3)] border bg-card p-5">
             <p className="flex items-center justify-between text-sm font-semibold">
               {g.bucket}
               <span className="font-mono text-xs text-muted-foreground">{g.lines.length}</span>

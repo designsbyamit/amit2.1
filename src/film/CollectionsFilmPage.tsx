@@ -13,8 +13,8 @@ export default function CollectionsFilmPage() {
       title="Agentic collections"
       subtitle="Overdue invoices, managed by agents and led by humans: the problem, the approach, the product and the result."
       chapters={chapters}
-      backTo="/craft/sap-collections"
-      backLabel="← Read the short story"
+      backTo="/craft/sap-collections/details"
+      backLabel="← Back to the case study"
       render={t => <><CHook t={t} /><CProblem t={t} /><CApproach t={t} /><CWork t={t} /><COutcome t={t} /></>}
     />
   )

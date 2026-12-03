@@ -37,7 +37,7 @@ export default async function ChapterPage({ params }: { params: Promise<{ sectio
         <p className="max-w-3xl text-pretty text-lg leading-relaxed text-muted-foreground">{chapter.summary}</p>
       </header>
 
-      <section aria-label="You leave with" className={cn('relative overflow-hidden rounded-2xl p-6 md:p-8', tone.soft)}>
+      <section aria-label="You leave with" className={cn('relative overflow-hidden rounded-[var(--radius-3)] p-6 md:p-8', tone.soft)}>
         <span className={cn('absolute inset-y-0 left-0 w-1', tone.bg)} aria-hidden="true" />
         <Eyebrow>You leave with</Eyebrow>
         <p className="mt-2 text-2xl font-semibold tracking-tight">{chapter.outcome}</p>
@@ -58,7 +58,7 @@ export default async function ChapterPage({ params }: { params: Promise<{ sectio
 
       <nav aria-label="Chapter navigation" className="grid gap-4 border-t pt-8 sm:grid-cols-2">
         {prev ? (
-          <Link href={chapterHref(prev)} className="group flex flex-col gap-1 rounded-xl p-3 hover:bg-muted">
+          <Link href={chapterHref(prev)} className="group flex flex-col gap-1 rounded-[var(--radius-3)] p-3 hover:bg-muted">
             <span className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
               <ArrowLeft className="size-3.5" aria-hidden="true" /> Previous chapter
             </span>
@@ -68,7 +68,7 @@ export default async function ChapterPage({ params }: { params: Promise<{ sectio
           <span />
         )}
         {next && (
-          <Link href={chapterHref(next)} className="group flex flex-col items-end gap-1 rounded-xl p-3 text-right hover:bg-muted">
+          <Link href={chapterHref(next)} className="group flex flex-col items-end gap-1 rounded-[var(--radius-3)] p-3 text-right hover:bg-muted">
             <span className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
               Next chapter <ArrowRight className="size-3.5" aria-hidden="true" />
             </span>

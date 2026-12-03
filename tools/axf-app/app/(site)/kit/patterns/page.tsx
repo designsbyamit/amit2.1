@@ -29,7 +29,7 @@ export default function PatternsPage() {
             </div>
             <p className="leading-relaxed">{p.what}</p>
             <p className="text-sm leading-relaxed text-muted-foreground">{p.why}</p>
-            <p className="mt-auto flex gap-2 rounded-xl bg-agent-soft p-3 text-sm leading-relaxed">
+            <p className="mt-auto flex gap-2 rounded-[var(--radius-3)] bg-agent-soft p-3 text-sm leading-relaxed">
               <AiMark className="mt-1 shrink-0" />
               <span>{p.example}</span>
             </p>

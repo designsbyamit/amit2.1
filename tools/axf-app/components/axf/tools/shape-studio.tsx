@@ -40,7 +40,7 @@ const boards = [
 
 export function ShapeStudio() {
   return (
-    <ol className="flex flex-col overflow-hidden rounded-2xl border bg-card">
+    <ol className="flex flex-col overflow-hidden rounded-[var(--radius-3)] border bg-card">
       {boards.map((b) => (
         <li key={b.name} className="flex flex-col gap-3 border-b p-5 last:border-b-0 md:flex-row md:items-start md:gap-6">
           <div className="flex min-w-0 flex-1 flex-col gap-1">

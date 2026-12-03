@@ -21,7 +21,7 @@ export function GuardrailChecklist() {
 
   return (
     <div className="flex flex-col gap-8">
-      <div className="sticky top-14 z-10 -mx-1 flex items-center gap-4 rounded-xl border bg-card/95 px-4 py-3 backdrop-blur">
+      <div className="sticky top-[var(--header-h)] z-10 -mx-1 flex items-center gap-4 rounded-[var(--radius-3)] border bg-card/95 px-4 py-3 backdrop-blur">
         <span className="text-sm font-semibold" aria-live="polite">
           {done.size} of {total} checked
         </span>
@@ -45,7 +45,7 @@ export function GuardrailChecklist() {
             {g.items.map((item) => {
               const on = done.has(item.n)
               return (
-                <li key={item.n} className={cn('flex flex-col gap-3 rounded-2xl border bg-card p-5 transition-colors', on && 'border-primary bg-primary-soft')}>
+                <li key={item.n} className={cn('flex flex-col gap-3 rounded-[var(--radius-3)] border bg-card p-5 transition-colors', on && 'border-primary bg-primary-soft')}>
                   <div className="flex items-start justify-between gap-3">
                     <span className="font-mono text-xs font-semibold text-muted-foreground">{String(item.n).padStart(2, '0')}</span>
                     <Link href={stepHref(item.step)} className="font-mono text-xs text-primary hover:underline">

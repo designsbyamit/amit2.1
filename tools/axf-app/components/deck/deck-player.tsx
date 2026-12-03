@@ -126,7 +126,7 @@ export function DeckPlayer() {
           <div
             className={cn(
               '@container aspect-video w-full overflow-hidden bg-card',
-              fullscreen ? 'max-h-dvh max-w-[calc(100dvh*16/9)]' : 'rounded-xl border shadow-sm',
+              fullscreen ? 'max-h-dvh max-w-[calc(100dvh*16/9)]' : 'rounded-[var(--radius-3)] border shadow-sm',
             )}
             role="region"
             aria-roledescription="slide"
@@ -143,7 +143,7 @@ export function DeckPlayer() {
             type="button"
             onClick={() => go(index - 1)}
             disabled={index === 0}
-            className="flex h-10 items-center gap-1 rounded-lg border bg-background px-3 text-sm font-semibold hover:bg-muted disabled:opacity-40"
+            className="btn btn-secondary btn-sm"
           >
             <ChevronLeft className="size-4" aria-hidden="true" /> Previous
           </button>
@@ -154,14 +154,14 @@ export function DeckPlayer() {
             type="button"
             onClick={() => go(index + 1)}
             disabled={index === slides.length - 1}
-            className="flex h-10 items-center gap-1 rounded-lg bg-primary px-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90 disabled:opacity-40"
+            className="btn btn-primary btn-sm"
           >
             Next <ChevronRight className="size-4" aria-hidden="true" />
           </button>
         </div>
 
         {showNotes && (
-          <aside aria-label="Speaker notes" className="w-full max-w-6xl rounded-xl border bg-background p-5">
+          <aside aria-label="Speaker notes" className="w-full max-w-6xl rounded-[var(--radius-3)] border bg-background p-5">
             <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Speaker notes</p>
             <p className="mt-2 leading-relaxed">{slide.notes}</p>
           </aside>

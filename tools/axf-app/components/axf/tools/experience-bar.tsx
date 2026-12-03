@@ -32,7 +32,7 @@ export function ExperienceBar() {
         {lenses.map((l) => {
           const s = scores.find((x) => x.id === l.id)!
           return (
-            <fieldset key={l.id} className="flex flex-col gap-3 rounded-2xl border bg-card p-5">
+            <fieldset key={l.id} className="flex flex-col gap-3 rounded-[var(--radius-3)] border bg-card p-5">
               <legend className="sr-only">{l.name}</legend>
               <div className="flex items-start justify-between gap-3">
                 <div>
@@ -54,7 +54,7 @@ export function ExperienceBar() {
                   const on = checked.has(key)
                   return (
                     <li key={key}>
-                      <label className="flex cursor-pointer gap-3 rounded-lg p-2 text-sm leading-relaxed hover:bg-muted">
+                      <label className="flex cursor-pointer gap-3 rounded-[var(--radius-2)] p-2 text-sm leading-relaxed hover:bg-muted">
                         <input type="checkbox" className="peer sr-only" checked={on} onChange={() => toggle(key)} />
                         <span
                           className={cn(
@@ -74,7 +74,7 @@ export function ExperienceBar() {
           )
         })}
       </div>
-      <p className="rounded-2xl bg-ink p-5 text-ink-foreground" aria-live="polite">
+      <p className="rounded-[var(--radius-3)] bg-ink p-5 text-ink-foreground" aria-live="polite">
         <span className="mr-2 font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">
           {checked.size} of {total}
         </span>

@@ -18,8 +18,19 @@ export function readCounts(caseId: string): FeedbackCounts {
   try { return { ...empty(), ...(JSON.parse(localStorage.getItem(key(caseId)) || '{}') as Partial<FeedbackCounts>) } } catch { return empty() }
 }
 
-/** Adds one to this visitor's counter and reports it. Returns the new counts. */
+/** Switch for the whole feedback bar. Hidden for now; set to true to bring it back. */
+export const FEEDBACK_ENABLED = false
+
+const sKey = (caseId: string, kind: FeedbackKind) => `fb:s:${caseId}:${kind}`
+/** True when this button has already been counted in this browser session. */
+export function countedThisSession(caseId: string, kind: FeedbackKind): boolean {
+  try { return sessionStorage.getItem(sKey(caseId, kind)) === '1' } catch { return false }
+}
+
+/** Adds one to this visitor's counter and reports it, once per button per case per session. Returns the counts. */
 export function addFeedback(caseId: string, kind: FeedbackKind): FeedbackCounts {
+  if (countedThisSession(caseId, kind)) return readCounts(caseId)
+  try { sessionStorage.setItem(sKey(caseId, kind), '1') } catch { /* no session storage: count once per page view */ }
   const next = { ...readCounts(caseId) }
   next[kind] += 1
   try { localStorage.setItem(key(caseId), JSON.stringify(next)) } catch { /* private mode: the tap still counts on the server */ }

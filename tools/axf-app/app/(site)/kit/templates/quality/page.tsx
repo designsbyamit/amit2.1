@@ -70,7 +70,7 @@ export default function QualityPage() {
         <SectionTitle title="Audit checklist" />
         <ul className="grid gap-2 sm:grid-cols-2">
           {qualityAudit.map((q) => (
-            <li key={q} className="flex gap-3 rounded-xl border bg-card p-4 text-sm leading-relaxed">
+            <li key={q} className="flex gap-3 rounded-[var(--radius-3)] border bg-card p-4 text-sm leading-relaxed">
               <Check className="mt-0.5 size-4 shrink-0 text-positive" aria-hidden="true" />
               {q}
             </li>

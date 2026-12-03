@@ -23,7 +23,7 @@ export function ResearchStudio() {
             aria-controls="research-panel"
             onClick={() => setActive(m.id)}
             className={cn(
-              'flex flex-col gap-1 rounded-xl border p-4 text-left transition-colors',
+              'flex flex-col gap-1 rounded-[var(--radius-3)] border p-4 text-left transition-colors',
               active === m.id ? 'border-primary bg-primary-soft' : 'bg-card hover:bg-muted',
             )}
           >
@@ -34,7 +34,7 @@ export function ResearchStudio() {
         ))}
       </div>
 
-      <div id="research-panel" role="tabpanel" aria-labelledby={`tab-${mode.id}`} className="flex flex-col gap-5 rounded-2xl border bg-card p-6">
+      <div id="research-panel" role="tabpanel" aria-labelledby={`tab-${mode.id}`} className="flex flex-col gap-5 rounded-[var(--radius-3)] border bg-card p-6">
         <div className="flex flex-col gap-2">
           <span className="w-fit rounded-full bg-agent-soft px-2.5 py-0.5 text-xs font-semibold text-agent">{mode.conf}</span>
           <h3 className="text-xl font-semibold tracking-tight">{mode.name}</h3>
@@ -50,7 +50,7 @@ export function ResearchStudio() {
             </li>
           ))}
         </ol>
-        <p className="flex gap-3 rounded-xl border border-critical/30 bg-critical/5 p-4 text-sm leading-relaxed">
+        <p className="flex gap-3 rounded-[var(--radius-3)] border border-critical/30 bg-critical/5 p-4 text-sm leading-relaxed">
           <ShieldAlert className="mt-0.5 size-4 shrink-0 text-critical" aria-hidden="true" />
           {mode.guard}
         </p>
