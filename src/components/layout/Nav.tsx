@@ -152,7 +152,7 @@ export default function Nav() {
     : k === 'Practice' ? path.startsWith('/resources') && !inLeadershipResources(path)
     : ['/learn', '/mentoring'].some(x => path.startsWith(x))
 
-  const titleCls = 'text-t-md leading-snug font-light tracking-tight text-ink group-hover:underline underline-offset-4 decoration-1'
+  const titleCls = 'text-t-lg leading-snug font-light tracking-tight text-ink group-hover:underline underline-offset-4 decoration-1'
   // Every menu follows one rule: three pages with a cover, then a fourth tile that opens the section's own page.
   type Tile = { key: string; to: string; cover: React.ReactNode; kicker: string; title: string; all?: boolean }
   const panel = (heading: string, tiles: Tile[]) => (

@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion'
 import PageHeader from '../components/ui/PageHeader'
-// Temporary: swap for the new About portrait when supplied
-const aboutImg = '/images/about/amit-hero-bw.webp'
+const aboutImg = '/images/about/about-hero.webp'
 import SectionHeader from '../components/ds/SectionHeader'
 import Button from '../components/ds/Button'
 import { useContact } from '../components/contact/ContactProvider'
@@ -86,7 +85,7 @@ export default function AboutPage() {
         label="A little about me"
         title="I lead designers, and I stay close to the craft."
         subtitle="I’m Amit, a design leader in enterprise products, now focused on AI-native and agentic experiences. I lead teams, and I still sketch the flow, write the spec and build the prototype, because the best decisions get made close to the work."
-        image={aboutImg} imagePosition="50% 28%" mono
+        image={aboutImg} imagePosition="50% 22%" plain
         imageAlt="Amit Kumar Tiwari speaking at a design event"
       >
         <p className="text-body text-ink-2 max-w-2xl">Today I lead Core Design work at SAP and SAP Design Hub India, a community of 250+ designers.</p>

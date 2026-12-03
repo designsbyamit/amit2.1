@@ -301,8 +301,8 @@ html[data-theme='light'] {
   --track-tighter: -0.04em;
   --track-tightest: -0.05em;
   --track-caption: 0.02em;
-  --track-label: 0.06em;
-  --track-overline: 0.08em;
+  --track-label: 0.01em;
+  --track-overline: 0.01em;
   --track-wide: 0.1em;
 
   /* Fixed sizes used by more than one component */
