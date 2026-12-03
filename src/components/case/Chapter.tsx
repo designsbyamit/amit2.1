@@ -106,3 +106,70 @@ export function Strip({ steps }: { steps: { step: string; kind: string; human?: 
     </ol>
   )
 }
+
+/** The line a chapter turns on, set large. One per chapter at most. */
+export function PullQuote({ children }: { children: ReactNode }) {
+  return <blockquote className="quote m-0 mt-s80 max-w-4xl hairline-top pt-s40">{children}</blockquote>
+}
+
+/** Short running paragraphs under a chapter head, read as narration. */
+export function Narrative({ paras }: { paras: string[] }) {
+  return (
+    <div className="flex flex-col gap-5 max-w-measure-xl mb-14">
+      {paras.map(p => <p key={p} className="text-body-lg text-ink-2">{p}</p>)}
+    </div>
+  )
+}
+
+/** A start and an end joined by a line: how long something took. */
+export function TimeGap({ from, to }: { from: string; to: string }) {
+  return (
+    <div className="flex items-center gap-s30 mt-s80 max-w-4xl" role="img" aria-label={`${from}, then ${to}`}>
+      <span className="text-label text-ink-3">{from}</span>
+      <i aria-hidden className="hairline-top flex-1" />
+      <span className="text-label text-white">{to}</span>
+    </div>
+  )
+}
+
+/** Moments where a person takes responsibility: who, what they do, one line each. */
+export function Gates({ items }: { items: { who: string; t: string; d: string }[] }) {
+  return (
+    <ol className="grid md:grid-cols-3 gap-4 mb-14">
+      {items.map((g, i) => (
+        <li key={g.t} className="card">
+          <p className="text-label text-signal-ink">Gate {String(i + 1).padStart(2, '0')} · {g.who}</p>
+          <p className="text-heading text-white mt-s20">{g.t}</p>
+          <p className="text-body text-ink-2 mt-s20">{g.d}</p>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+/** A short row of figures with a line each. */
+export function Metrics({ items, cols = 3 }: { items: { v: string; l: string }[]; cols?: 3 | 4 }) {
+  return (
+    <dl className={`grid gap-4 ${cols === 4 ? 'md:grid-cols-4' : 'md:grid-cols-3'}`}>
+      {items.map(m => (
+        <div key={m.l} className="card">
+          <dd className="text-white m-0" style={{ fontSize: 'var(--fs-stat)', fontWeight: 200, letterSpacing: 'var(--track-tighter)', lineHeight: 1 }}>{m.v}</dd>
+          <dt className="text-body text-ink-2 mt-s30">{m.l}</dt>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+/** The ending of a story: the question it leaves, one paragraph, and where to go next. */
+export function Closing({ id, label, title, body, quote, children }: { id?: string; label: string; title: string; body: string; quote?: string; children?: ReactNode }) {
+  return (
+    <Section id={id} raised>
+      <p className="text-label text-ink-3">{label}</p>
+      <h2 className="text-display-l text-white mt-4 max-w-4xl">{title}</h2>
+      <p className="text-body-lg text-ink-2 mt-6 max-w-measure-xl">{body}</p>
+      {quote && <blockquote className="quote m-0 mt-s80 max-w-4xl hairline-top pt-s40">{quote}</blockquote>}
+      {children && <div className="mt-s80 flex flex-wrap gap-s20">{children}</div>}
+    </Section>
+  )
+}

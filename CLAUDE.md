@@ -112,6 +112,12 @@ npm run preview      # serve dist on :4173 for screenshot checks
 - **Agentic film is a documentary**: chapters The request, The people (one person at a time), The problem, Not only Tervana (new, sourced stats: Globality 8 in 10 RFPs on email and spreadsheets; Ivalua 53% of procurement processes not digitised), The idea, The solution, The impact, What comes next. Length unchanged (116 s). Stats are adjacent to, not exactly about, RFQ and order confirmations: Amit to verify.
 - Open: Collections rail tab still says "Fiori" (rename via `data-rail`); other films still on older storylines; Travel hero image still shows SAR amounts.
 
+## 4e. Story restructure (3 Dec 2026, third batch)
+
+- **Agentic and CDS deep dives share one documentary shape**: a cold-open "The story" section, numbered chapters (`Head`, with Together / I drove on Agentic), pull quotes, and a `Closing` section with the question the story leaves. Shared blocks live in `components/case/Chapter.tsx` (`PullQuote`, `Narrative`, `TimeGap`, `Gates`, `Metrics`, `Closing`). Agentic copy is in `src/data/sapAgenticV2Story.ts`.
+- **CDS story (`SAPCompositionalStoryPage.tsx`)** now has nine chapters built from Amit's "Beyond compositions v3" file: beliefs, side-by-side experiment, architecture and contracts, boundaries, diagnostic loop, eight worked artefacts, measures, designer role, research site and status. New components in `components/case/cds/` (`Experiment`, `Architecture`, `Boundary`, `Loop`, `Artefacts`). `Pipeline.tsx` is no longer used. All sample data is fictional and says so; SAP wording from the reference was removed.
+- New token `--viz-bars-h` for the small illustrative bar chart.
+
 ## 5. Site map
 
 | Route | What |

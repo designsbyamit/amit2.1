@@ -1,5 +1,7 @@
 import CaseHero from '../components/case/CaseHero'
 import { Link } from 'react-router-dom'
+import { PullQuote, Narrative, TimeGap, Gates, Metrics, Closing } from '../components/case/Chapter'
+import Callout from '../components/ds/Callout'
 import { motion } from 'framer-motion'
 import { caseStudies } from '../data/work'
 import { sapAgenticV2 as S } from '../data/sapAgenticV2'
@@ -63,7 +65,10 @@ export default function SAPAgenticStoryV2Page() {
 
       <Section id={C.problem.id}>
         <Head c={C.problem} />
-        <AsIsFlowV2 steps={T.asis} />
+        <Narrative paras={C.problem.paras ?? []} />
+        <PullQuote>{T.delayQuote}</PullQuote>
+        <div className="mt-s80"><AsIsFlowV2 steps={T.asis} /></div>
+        <TimeGap from={T.delayGap[0]} to={T.delayGap[1]} />
         <h3 className="text-heading text-white mt-20">{T.stickiesTitle}</h3>
         <StickyInsights notes={T.stickies} />
       </Section>
@@ -86,10 +91,12 @@ export default function SAPAgenticStoryV2Page() {
             </motion.article>
           ))}
         </div>
+        <PullQuote>{T.peopleQuote}</PullQuote>
       </Section>
 
       <Section id={C.contract.id}>
         <Head c={C.contract} />
+        <Narrative paras={T.contractNarrative} />
         <ol className="grid md:grid-cols-3 gap-x-8">
           {T.principles.map((p, i) => (
             <li key={p.t} className="hairline-top py-6">
@@ -110,6 +117,7 @@ export default function SAPAgenticStoryV2Page() {
         <ContractV2 />
         <h3 className="text-heading text-white mt-16">{T.hitlTitle}</h3>
         <p className="text-body text-ink-2 mt-3 mb-8 max-w-measure-xl">{T.hitlIntro}</p>
+        <Gates items={T.gates} />
         <SwimlaneV2 cols={S.hitl.cols} lanes={S.hitl.lanes as never} legendA={S.hitl.legendA} legendG={S.hitl.legendG} legendH={S.hitl.legendH} />
       </Section>
 
@@ -119,13 +127,15 @@ export default function SAPAgenticStoryV2Page() {
         <div className="mt-20">
           <FlowPlayerV2 imgs={imgs} title="Order 1505899" intro="Real screens from the prototype, played in order." rings={lucidRings} />
         </div>
+        <div className="mt-s80 max-w-measure-xl"><Callout title="Interface detail">{T.flowNote}</Callout></div>
       </Section>
 
       <Section id={C.risk.id}>
         <Head c={C.risk} />
         <RiskLogic formula={T.riskFormula} rows={T.riskRows} />
         <p className="text-body text-ink-3 mt-6 max-w-measure-xl">{T.riskNote}</p>
-        <h3 className="text-heading text-white mt-16 mb-8">{T.riskAppliedTitle}</h3>
+        <h3 className="text-heading text-white mt-16">{T.riskAppliedTitle}</h3>
+        <p className="text-body text-ink-2 mt-3 mb-8 max-w-measure-xl">{T.riskAppliedIntro}</p>
         <RiskVisual chain={S.risk.chain} examples={S.risk.examples} orderRisk={S.risk.orderRisk} confidence={S.risk.confidence} note="Real differences from one order in the prototype." />
         <h3 className="text-heading text-white mt-20">{T.scenariosTitle}</h3>
         <div className="grid lg:grid-cols-2 gap-8 mt-6">
@@ -164,15 +174,18 @@ export default function SAPAgenticStoryV2Page() {
       <Section id={C.next.id}>
         <Head c={C.next} />
         <AutonomyLadder levels={S.autonomy.levels as never} next={T.next.list} />
-        <div className="mt-s120 max-w-measure-xl">
-          <p className="text-label text-ink-3">{T.next.restsTitle}</p>
-          <ul className="mt-s20">{T.next.rests.map(t => <li key={t} className="hairline-top py-s20 text-body text-ink-2">{t}</li>)}</ul>
-        </div>
-        <div className="mt-s80 flex flex-wrap gap-s20">
-          <Link to="/craft" className="btn btn-secondary">All case studies</Link>
-          <Link to="/contact" className="btn btn-primary">Talk about agentic AI</Link>
+        <div className="mt-s120">
+          <p className="text-label text-ink-3 mb-s30">{T.next.madeTitle}</p>
+          <Metrics items={[{ v: String(Object.keys(imgs).length), l: 'Prototype screens across three roles.' }, { v: String(S.personas.length), l: 'Distinct role perspectives on one shared order.' }, { v: String(T.patterns.length), l: 'Reusable experience patterns.' }]} />
+          <p className="text-body text-ink-2 mt-s40 max-w-measure-xl">{T.next.madeBody}</p>
         </div>
       </Section>
+
+      <Closing id="closing" label={T.closing.label} title={T.closing.title} body={T.closing.body}>
+        <Link to="/craft" className="btn btn-secondary">All case studies</Link>
+        <a href="/axf/" className="btn btn-secondary">Explore the AXF practice</a>
+        <Link to="/contact" className="btn btn-primary">Talk about agentic AI</Link>
+      </Closing>
     </div>
   )
 }

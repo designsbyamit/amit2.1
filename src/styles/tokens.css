@@ -214,6 +214,7 @@ html[data-theme='light'] {
   --measure-l: 54ch;
   --measure-xl: 62ch;          /* longest line for reading */
   --measure: var(--measure-xl);
+  --viz-bars-h: 6.5rem;        /* height of the small illustrative bar charts inside case studies */
   --viz-min: 46rem;            /* narrowest a chart is drawn before it scrolls sideways */
 
   /* Controls */
