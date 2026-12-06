@@ -124,6 +124,12 @@ npm run preview      # serve dist on :4173 for screenshot checks
 - Engaze film is switched on (`films.ts`); its prototype already existed. Network Management has a new prototype at `public/prototypes/network-manager/` (fictional data: activate a circuit, modify bandwidth). **It has no film yet**, so its hero shows only Try the prototype.
 - **About is eight sections**: opening thought, About me (Amit's text, verbatim), My journey (links slots per stop in `stops[].links`: work, articles, reflections; an empty slot shows nothing), Scale & Reach (`ImpactSnapshot atlas={false}`), Career canvas (`CareerAtlasPreview`, the river preview that neo's home shows), The human side (`components/about/HumanSide.tsx`, four drawn pictograms), quotes, contact (unchanged). The old habits, interests and "path here" blocks were removed.
 
+## 4g. Engaze rebuild (6 Dec 2026)
+
+- `EngazeStoryPage.tsx` is now six chapters and 18 sections from Amit's restructured spec (proposition, tension, intelligence, behaviour, experience, impact). Blocks live in `components/case/engaze/Parts.tsx` (Ecosystem, Disconnect, Principles, Interaction, Taxonomy, Archetypes, PersonaFramework, PersonaInPractice, Dialogue, Layers). `Section` in `Chapter.tsx` takes an optional `rail`; `Closing` takes `cite`.
+- Real product screens are cropped in `public/images/case-studies/engaze-screens/`. The wider HCM suite is labelled design vision. 90% CSAT is only for the shipped employee-experience module. No research numbers were added.
+- For Amit to review (voice or derived): chapter intros and section lead lines, the illustrative "cannot help" sample turn, the response-format and demand lines in the query taxonomy, the closing paragraph, and the "I drove" line (not added).
+
 ## 5. Site map
 
 | Route | What |

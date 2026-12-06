@@ -3,9 +3,9 @@ import Tabs from '../ds/Tabs'
 
 /** Shared building blocks for the detailed case studies. Each case still composes its own page and its own chapters. */
 
-export function Section({ id, children, raised = false }: { id?: string; children: ReactNode; raised?: boolean }) {
+export function Section({ id, children, raised = false, rail }: { id?: string; children: ReactNode; raised?: boolean; rail?: string }) {
   return (
-    <section id={id} className={`section-y hairline-top ${raised ? 'bg-surface-1' : 'bg-surface-0'}`}>
+    <section id={id} data-rail={rail} className={`section-y hairline-top ${raised ? 'bg-surface-1' : 'bg-surface-0'}`}>
       <div className="container-site">{children}</div>
     </section>
   )
@@ -162,13 +162,13 @@ export function Metrics({ items, cols = 3 }: { items: { v: string; l: string }[]
 }
 
 /** The ending of a story: the question it leaves, one paragraph, and where to go next. */
-export function Closing({ id, label, title, body, quote, children }: { id?: string; label: string; title: string; body: string; quote?: string; children?: ReactNode }) {
+export function Closing({ id, label, title, body, quote, cite, children }: { id?: string; label: string; title: string; body: string; quote?: string; cite?: string; children?: ReactNode }) {
   return (
     <Section id={id} raised>
       <p className="text-label text-ink-3">{label}</p>
       <h2 className="text-display-l text-white mt-4 max-w-4xl">{title}</h2>
       <p className="text-body-lg text-ink-2 mt-6 max-w-measure-xl">{body}</p>
-      {quote && <blockquote className="quote m-0 mt-s80 max-w-4xl hairline-top pt-s40">{quote}</blockquote>}
+      {quote && <blockquote className="quote m-0 mt-s80 max-w-4xl hairline-top pt-s40">{quote}{cite && <footer className="text-body-sm text-ink-3 mt-s30">{cite}</footer>}</blockquote>}
       {children && <div className="mt-s80 flex flex-wrap gap-s20">{children}</div>}
     </Section>
   )
