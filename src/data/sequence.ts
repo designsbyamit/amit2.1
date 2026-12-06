@@ -49,6 +49,7 @@ const resources: { to: string; title: string; kind: string; cta: string }[] = [
   { to: '/resources/ai-native-patterns', title: 'AI-Native Frameworks', kind: 'Playbook', cta: 'Open the playbook' },
   { to: '/resources/ai-native-patterns/glossary', title: 'AI-native glossary', kind: 'Glossary', cta: 'Open the glossary' },
   { to: '/resources/conversation-experience', title: 'Conversation Experience: The New Frontier of UX', kind: 'Playbook', cta: 'Open the playbook' },
+  { to: '/resources/usability-testing', title: 'Formal usability testing, with SUS and NASA-TLX', kind: 'Toolkit', cta: 'Open the toolkit' },
   { to: '/resources/leading-design', title: 'Leading Design', kind: 'Guide', cta: 'Open the guide' },
   { to: '/resources/hiring', title: 'How I hire: a hiring playbook for design teams', kind: 'Playbook', cta: 'Open the playbook' },
   { to: '/resources/hiring-experience', title: 'Hiring is an experience problem', kind: 'Article', cta: 'Read the article' },

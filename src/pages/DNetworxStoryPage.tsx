@@ -1,7 +1,7 @@
 import CaseHero from '../components/case/CaseHero'
 import { Section, Head, Fig, Metrics, Closing } from '../components/case/Chapter'
 import { Sec, Tag } from '../components/case/engaze/Parts'
-import { More, TwoSides, Streams, Persona, Voices, Journey, Matrix, Themes, Timeline, SprintDays, Team, Options, SpaceMap, Moves, Proto, type Stage, type Option } from '../components/case/dnm/Parts'
+import { More, TwoSides, Streams, Persona, Voices, Journey, Matrix, Themes, Timeline, SprintDays, Team, Options, SpaceMap, Moves, UseCases, TLX, Expandable, Approach, type Stage, type Option, type UseCase } from '../components/case/dnm/Parts'
 import { caseStudies } from '../data/work'
 
 const cs = caseStudies.find(c => c.id === 'dnetworx')!
@@ -9,17 +9,19 @@ const B = import.meta.env.BASE_URL
 const O = (n: string) => `${B}images/case-studies/${n}`
 const S = (n: string) => `${B}images/short/${n}.webp`
 
+/* Everything below comes from Amit's curated case file and the usability test report in Figma. The client and people are not named. */
+
 const STAGES: Stage[] = [
   { id: 'onboard', t: 'Onboarding', does: 'Gets a welcome email with a link to the portal, works through the training material, completes the initial setup and raises access requests.', feel: 'Is this setup complex? I hope it fits our systems.',
     pains: ['Cannot find the network tool inside the portal', 'No direct way to start activating circuits', 'Getting access is slow, and the help documents are hard to find'],
     opps: ['Better discoverability and navigation', 'Shortcuts to the most used tasks', 'Simpler sign-in and access'] },
-  { id: 'activate', t: 'Activation', does: 'Connects the portal to the network devices, opens the tool, looks for pending circuits, configures router and devices, and confirms the activation.', feel: 'Why does it fail so often, and why do I have to start over?',
+  { id: 'activate', t: 'Activation', does: 'Connects the portal to the network devices, opens the tool, looks for pending circuits, configures router and devices, and confirms the activation.', feel: 'Why does it fail so often, and why do I have to start over? Can I carry on with my work while it runs?',
     pains: ['Deep navigation and complex steps', 'No visible status while activation runs', 'No recovery from an error', 'Stuck on one activation, unable to move to anything else'],
     opps: ['Redesign activation around how users think', 'Automate activation with little or no human help', 'Study failures and resolve them before users hit them'] },
   { id: 'monitor', t: 'Monitoring', does: 'Lands on the dashboard, opens bandwidth utilisation, and checks alerts or every circuit’s usage.', feel: 'Can I see everything clearly? I hope I don’t miss a critical issue.',
     pains: ['Alerts are watched by hand', 'Utilisation has to be tracked continuously'],
     opps: ['Automated alerts', 'Direct links to the change a circuit needs', 'Trend views to plan ahead'] },
-  { id: 'modify', t: 'Modify and upgrade', does: 'Reviews utilisation, picks a circuit, sets the new port speed and submits the order.', feel: 'Will this work without disrupting anything?',
+  { id: 'modify', t: 'Modify and upgrade', does: 'Reviews utilisation, picks a circuit, sets the new port speed and EF real-time CAR, and submits the order.', feel: 'Will this work without disrupting anything?',
     pains: ['Redundant information', 'Technical steps that are hard to follow', 'No confirmation that the change went through'],
     opps: ['A shorter flow with less to read and fewer clicks', 'Order details shown up front', 'Changes applied straight away'] },
   { id: 'report', t: 'Order reporting', does: 'Opens reporting, looks for orders, exports them and analyses cost.', feel: 'Exporting, reviewing and analysing is too tedious.',
@@ -40,7 +42,31 @@ const OPTIONS: Option[] = [
   { t: 'The redesigned global navigation, with a guided “What’s New”', works: 'Matches what users already expect. Existing users have nothing new to learn, and the guide helps new users find the features.', not: 'The navigation was approved straight away; the “What’s New” guide went through one more review.', kept: true },
 ]
 
-/** Network Management, told as one story in six chapters, from Amit’s curated case file. Client and people are not named. */
+const USE_CASES: UseCase[] = [
+  { id: 'find', t: 'Find it in the portal', path: 'prototypes/network-manager/', open: 'Open the portal with What’s New and the guided tour',
+    why: 'Customers meet the tool where they already work: a redesigned global navigation, entry points, alerts and a push notification for pending work.',
+    steps: ['Portal landing with the redesigned global navigation', 'Entry points into the network tool', 'Alerts and notifications', 'Push notification for pending activations'] },
+  { id: 'activate', t: 'Service activation', path: 'prototypes/network-manager/?flow=activate', open: 'Activate circuit C0008580 yourself',
+    why: 'Activation became one guided window: the network path at the top, every check in plain words, a failure you can recover from, and a run you can minimise while you keep working.',
+    steps: ['Network dashboard', 'All network products and circuits', 'Circuit details overview', 'Configure the router, then run the tests', 'Device and provider edge checks, with retest and live chat when one fails', 'Confirm activation'] },
+  { id: 'bandwidth', t: 'Bandwidth upgrade', path: 'prototypes/network-manager/?flow=modify', open: 'Upgrade the bandwidth on circuit C0001320',
+    why: 'Utilisation and the change sit side by side: see the circuit running hot, set the new port speed and EF real-time CAR on gauges, schedule it or apply it now, and get an order number at once.',
+    steps: ['Circuit details: bandwidth utilisation', 'Modify bandwidth, with gauges for the new settings', 'Schedule the change for later, or apply it now', 'Confirm the order and its effect on charges', 'Circuit orders, with the new order on top', 'All network orders'] },
+  { id: 'help', t: 'Help, support and chat', path: 'prototypes/network-manager/?view=help', open: 'Search the help centre and start a live chat',
+    why: 'Help moved inside the tool: suggested questions as you type, quick guides for the common jobs, and live chat that already knows the circuit.',
+    steps: ['Help and support home', 'Suggested questions while typing', 'Quick guides', 'Contextual results', 'Live chat'] },
+]
+
+const TASKS = [
+  { t: 'Find a specific circuit’s details', d: 'From the portal home, find the status, PVC and VPN name of circuit C0008580.' },
+  { t: 'Check notifications and alerts', d: 'Find notifications about your circuits, pending tasks, and any circuits over utilised recently.' },
+  { t: 'Use the dashboard data and shortcuts', d: 'How many circuits are due for activation, how many are over utilised, and how many orders failed in February?' },
+  { t: 'Activate a circuit', d: 'Start the activation for circuit C0008580.' },
+  { t: 'Bandwidth utilisation and upgrade', d: 'View utilisation for a custom date range, then upgrade the bandwidth for a circuit.' },
+  { t: 'View order details', d: 'See all recent orders in one view, then recheck an order that may have failed and resolve it.' },
+]
+
+/** Network Management, told as an agency case study in eight chapters, in the order of Amit’s curated Figma case. */
 export default function DNetworxStoryPage() {
   return (
     <div className="bg-surface-0 min-h-screen">
@@ -48,39 +74,77 @@ export default function DNetworxStoryPage() {
         <div className="flex flex-wrap gap-2 mt-8">{(cs.tags ?? []).map(t => <Tag key={t}>{t}</Tag>)}</div>
       </CaseHero>
 
-      {/* Chapter 1 */}
-      <Section id="product" rail="The product">
-        <Head n={1} title="What is dNetWorX?" intro="A self-serve tool inside a telecom provider’s enterprise portal, where business customers activate network sites and change their bandwidth in minutes, with zero downtime." />
-        <Sec n="01" name="The product" title="Network changes that once needed a technician, done by the customer."
-          paras={['Customers use it to activate sites, then monitor, modify or upgrade bandwidth as their needs change. Every change lands on live infrastructure that has to stay up around the clock, so the design carried operational weight as well as usability weight.']}>
+      {/* Chapter 1: the brief */}
+      <Section id="brief" rail="The brief">
+        <Head n={1} title="A self-serve tool that customers could not find." intro="One of the world’s largest telecom providers asked us to fix how its enterprise customers manage their own networks. The tool existed. Customers were calling support instead." />
+        <Sec n="01" name="The product" title="dNetWorX lets a business activate sites and change its bandwidth in minutes, with zero downtime."
+          paras={['It lives inside the provider’s enterprise portal, where business and government customers also handle billing, orders and repairs. Every change lands on live infrastructure that has to stay up around the clock.']}>
           <Metrics cols={4} items={[{ v: '12K', l: 'Log-ons a month, on average' }, { v: '900', l: 'Transactions a month, on average' }, { v: '33%', l: 'Of transactions are port bandwidth changes' }, { v: '39.9%', l: 'Of site activations done in the tool. The rest went through people.' }]} />
         </Sec>
-        <Sec n="02" name="The challenge" title="Customers could not find it, so they called support."
-          paras={['The tool sat deep inside the portal, and on its own it could do little. Customers who could not find it, or got stuck in it, phoned support, and every routine change handled by a person cost the business money and the customer time.']}>
+        <Sec n="02" name="Why version one failed" title="Buried in the portal, limited on its own, and expensive to support."
+          paras={['Its place deep in the portal made it hard to find, and on its own it could do little. Customers who could not find it, or got stuck, called support, so every routine change cost the business money and the customer time.']}>
           <TwoSides
             left={{ t: 'What the business faced', items: ['A high volume of support calls, at a heavy cost', 'A steep learning curve and no self-serve path', 'A dated look that hurt quality and trust', 'Poor experience in the two key features: looking glass and bandwidth changes'] }}
             right={{ t: 'What customers faced', items: ['Hard to find the tool at all', 'Slow, time-consuming processes', 'New products added without the support to match', 'Help from operations that did not join up'] }} />
         </Sec>
       </Section>
 
-      {/* Chapter 2 */}
-      <Section id="discovery" raised rail="Discovery">
-        <Head n={2} title="Who is on the other side of the screen?" intro="Two months of discovery came before any screen: the business context, research with the people who use the tool, an audit of what existed, and a scope everyone signed up to." />
-        <Sec n="03" name="Research" title="Three ways in, each covering what the others could not."
-          paras={['Secondary research built the context, primary research met the users, and an evaluation of the existing tool found where it failed them.']}>
-          <Streams items={[
-            { t: 'Secondary research', d: ['Data from the portal and current experience insights', 'Participatory design sessions with stakeholders', 'How dynamic bandwidth technology was advancing'] },
-            { t: 'Primary research', d: ['One-on-one interviews with end users', 'A daily cadence with stakeholders', 'Observations and challenges captured as they came up'] },
-            { t: 'Application evaluation', d: ['A UX audit of the existing tool', 'Navigation, content, presentation and interaction, layer by layer'] },
+      {/* Chapter 2: approach */}
+      <Section id="approach" raised rail="Our approach">
+        <Head n={2} title="Five months, two teams, one plan." intro="A technical domain, a large existing platform and a client design system to respect. We planned the work so stakeholders saw decisions being made, every two weeks." />
+        <Sec n="03" name="How we worked" title="Make sense of the problem, agree the scope, widen the ideas, then converge."
+          paras={['Each idea then went through a loop of ideating, validating and refining before a formal usability test and release.']}>
+          <Approach steps={[
+            { t: 'Explore', d: 'A convoluted problem space, a technical domain and users’ challenges.' },
+            { t: 'Define', d: 'A scope that serves both users’ and business goals.' },
+            { t: 'Widen', d: 'Many directions of ideas and strategies.' },
+            { t: 'Converge', d: 'What is feasible for engineering and viable for the business.' },
+            { t: 'Ideate, validate, refine', d: 'Then a summative usability test, and release.', loop: true },
           ]} />
-          <div className="mt-s60"><Metrics cols={4} items={[{ v: '8', l: 'Expert users interviewed' }, { v: '3', l: 'Executive working sessions' }, { v: '14', l: 'Usability showstoppers found' }, { v: '32', l: 'Papers referenced' }]} /></div>
+          <More id="plan-more" open="See the five-month plan and how each design sprint ran" close="Hide the plan">
+            <Timeline cols={['Jan', '', 'Feb', '', 'Mar', '', 'Apr', '', 'May', '']} rows={[
+              { phase: 'd', t: 'Business context', a: 0, b: 1.1 },
+              { phase: 'd', t: 'User research', a: 1.45, b: 2.5 },
+              { phase: 'd', t: 'Synthesis and validation', a: 2, b: 3 },
+              { phase: 'd', t: 'Scoping', a: 3, b: 3.5 },
+              { phase: 's', t: 'Idea generation', a: 3, b: 4 },
+              { phase: 's', t: 'Prioritisation', a: 3.9, b: 5 },
+              { phase: 'x', t: 'Sprint: use case 1', a: 5, b: 6, sprint: true },
+              { phase: 'x', t: 'Sprint: use case 2', a: 6, b: 7, sprint: true },
+              { phase: 'x', t: 'Sprint: use case 3', a: 7, b: 8, sprint: true },
+              { phase: 'x', t: 'Sprint: use case 4', a: 8, b: 9, sprint: true },
+              { phase: 'h', t: 'Usability testing', a: 8, b: 9.5 },
+              { phase: 'h', t: 'Iterations and hand-off', a: 9, b: 10 },
+            ]} />
+            <p className="text-label text-ink-3 mt-s60 mb-s20">Every design sprint, two weeks</p>
+            <SprintDays parts={[{ t: 'Explorations', days: 'Days 1 to 3' }, { t: 'Wireframes', days: 'Days 4 to 6' }, { t: 'Review and testing', days: 'Days 7 and 8' }, { t: 'Iterate and drop', days: 'Days 9 and 10' }]} />
+          </More>
         </Sec>
-        <Sec n="04" name="The person we designed for" title="Meet Tim. He keeps the network up, and he has no time to spare."
+        <Sec n="04" name="The team" title="Nineteen people across our team and the client’s, working as one."
+          paras={['We led design and ran the research, workshops and testing, alongside the client’s own designers, product owners, engineers and leads.']}>
+          <Team groups={[{ t: 'Design', n: 9 }, { t: 'Product', n: 5 }, { t: 'Engineering', n: 2 }, { t: 'Governance and leads', n: 3 }]} note="Our delivery design team of five worked alongside the client’s four designers." />
+        </Sec>
+      </Section>
+
+      {/* Chapter 3: research */}
+      <Section id="research" rail="Research">
+        <Head n={3} title="Meet Tim, and the day he has." intro="Before any screen, we needed to know who calls support, what they were trying to do when they called, and where the tool let them down." />
+        <Sec n="05" name="Research" title="Three ways in, each covering what the others could not.">
+          <Metrics cols={4} items={[{ v: '8', l: 'Expert users interviewed' }, { v: '3', l: 'Executive working sessions' }, { v: '14', l: 'Usability showstoppers found' }, { v: '32', l: 'Papers referenced' }]} />
+          <More id="research-more" open="See what each research stream covered">
+            <Streams items={[
+              { t: 'Secondary research', d: ['Data from the portal and current experience insights', 'Participatory design sessions with stakeholders', 'How dynamic bandwidth technology was advancing'] },
+              { t: 'Primary research', d: ['One-on-one interviews with end users', 'A daily cadence with stakeholders', 'Observations and challenges captured as they came up'] },
+              { t: 'Application evaluation', d: ['A UX audit of the existing tool', 'Navigation, content, presentation and interaction, layer by layer'] },
+            ]} />
+          </More>
+        </Sec>
+        <Sec n="06" name="The person we designed for" title="Tim keeps the network up, and he has no time to spare."
           paras={['A persona drawn from the interviews: the person who answers to the CIO when the network goes down.']}>
           <Persona name="Tim, technology director" line="Ten years as a network administrator. Reports to the CIO and is in charge of IT strategy and the systems the business runs on."
             needs={['Simpler network tools that make the job easier', 'Reporting and alarms he can act on', 'Assurance the network works end to end', 'A secure environment that meets standards']}
             pains={['Extremely overworked', 'Little say in technology decisions', 'Knows the technology better than the business side', 'Worried about job security']} />
-          <More id="tim-more" open="See what drives Tim, and his story">
+          <More id="tim-more" open="See what drives Tim, and his story in four frames" close="Hide Tim’s story">
             <div className="grid md:grid-cols-2 gap-6">
               <div><p className="text-label text-ink-3">Motivators</p><p className="text-body text-ink-2 mt-2">Keep technical costs low, with diverse and redundant networks, delivery on time against SLAs, immediate response to problems, and frequent, accurate status updates.</p></div>
               <div><p className="text-label text-ink-3">Technology priorities</p><p className="text-body text-ink-2 mt-2">A cost-effective solution that justifies the IT budget, scales with the company, flexes with demand, integrates across platforms and runs in the cloud.</p></div>
@@ -88,25 +152,28 @@ export default function DNetworxStoryPage() {
             <div className="mt-s40"><Fig src={S('dnm-story')} alt="Storyboard: Tim cannot find where to activate his circuits, depends on technical support, and a site visit is expensive" caption="Tim’s story, as the team storyboarded it." /></div>
           </More>
         </Sec>
-        <Sec n="05" name="What users told us" title="The same frustration, at every step."
-          paras={['Lines from the research, grouped by the task users were trying to finish.']}>
+        <Sec n="07" name="What users told us" title="The same frustration, at every step.">
           <Voices items={[
             { stage: 'Finding the tool', q: 'I log in to activate the circuits, but I’m not sure where to go. Feels lost, overwhelmed. Can someone tell me where to go?' },
             { stage: 'When activation fails', q: 'Some circuits failed to activate. Where can I find support for this? Is anyone available to help?' },
-            { stage: 'Monitoring and upgrading', q: 'Done with activation somehow, now I want to watch utilisation and upgrade speed if needed. Confused again. It’s a long way to go.' },
-            { stage: 'Reports', q: 'I need past orders and some reports to analyse cost. They’re hidden so deep in the tool, and I can’t remember the long IDs.' },
           ]} />
+          <More id="voices-more" open="Read what users said about monitoring and reports">
+            <Voices items={[
+              { stage: 'Monitoring and upgrading', q: 'Done with activation somehow, now I want to watch utilisation and upgrade speed if needed. Confused again. It’s a long way to go.' },
+              { stage: 'Reports', q: 'I need past orders and some reports to analyse cost. They’re hidden so deep in the tool, and I can’t remember the long IDs.' },
+            ]} />
+          </More>
         </Sec>
-        <Sec n="06" name="The journey" title="Six stages, and where each one breaks."
-          paras={['Pick a stage to see what Tim does, what goes wrong and what it opens up.']}>
+        <Sec n="08" name="The journey" title="Six stages, and where each one breaks."
+          paras={['Activation was the hardest stage. Pick any stage to see what Tim does, where it breaks and what it opens up.']}>
           <Journey stages={STAGES} />
         </Sec>
       </Section>
 
-      {/* Chapter 3 */}
-      <Section id="focus" rail="Focus">
-        <Head n={3} title="What do we fix first?" intro="Research surfaced more than one release could hold. We sorted every opportunity by impact and effort, wrote one problem statement to test ideas against, and planned the work around four use cases." />
-        <Sec n="07" name="Synthesis" title="Quick wins first, big bets named, two ideas dropped."
+      {/* Chapter 4: definition */}
+      <Section id="definition" raised rail="Definition">
+        <Head n={4} title="From everything we heard to one question." intro="Research surfaced more than one release could hold. We sorted every opportunity by impact and effort, then wrote the question every idea would be tested against." />
+        <Sec n="09" name="Synthesis" title="Quick wins first, big bets named, two ideas dropped."
           paras={['Holistic automation was dropped because it would steepen the learning curve, and a larger manual support centre because it scaled the cost instead of removing it. The big bets, such as an AI chat assistant and automated reporting, were kept for later releases.']}>
           <Matrix cells={[
             { t: 'Quick wins', note: 'High impact, low effort', tone: 'now', items: ['Better discoverability and navigation in the portal', 'Interactions and layout for activation', 'Open the tool from inside the portal', 'Training, support, recovery and resolution', 'A simpler bandwidth change flow', 'Order summary shown up front'] },
@@ -115,99 +182,103 @@ export default function DNetworxStoryPage() {
             { t: 'Eliminate', note: 'Lower impact, high effort', tone: 'drop', items: ['Holistic automation', 'A scaled manual support centre', 'Rewriting all support documentation'] },
           ]} />
         </Sec>
-        <Sec n="08" name="The problem to solve" title="How might we help customers activate sites, upgrade bandwidth and optimise cost, with ease?"
-          paras={['The statement became four themes, and each theme a use case with its own design sprint.']}>
+        <Sec n="10" name="The problem to solve" title="How might we help customers activate sites, upgrade bandwidth and optimise cost, with ease?">
           <Themes items={[
             { t: 'Find it in the portal', d: 'Entry points where customers already look, a shallow structure, and direct calls to action.', parts: ['Entry points', 'Shallow IA', 'New navigation'] },
             { t: 'A space of its own', d: 'A dedicated network space with navigation, shortcuts, data views and functions, plus search that understands what users look for.', parts: ['Activation status', 'Shortcuts', 'Search'] },
             { t: 'Bandwidth and orders', d: 'Over and under used circuits made visible, orders and their status in one place, and reports to download.', parts: ['Utilisation', 'Orders', 'Reports'] },
             { t: 'Help that knows the context', d: 'Help topics restructured into tutorials, guides and contacts, with live chat a click away.', parts: ['Tutorials', 'Guides', 'Live chat'] },
           ]} />
-        </Sec>
-        <Sec n="09" name="The plan" title="Five months, four use cases, four design sprints."
-          paras={['Discovery and scoping took the first two months. Then each use case got a two-week design sprint, overlapping the next, before a summative usability test and hand-off.']}>
-          <ol className="list-none p-0 m-0 flex flex-wrap items-center gap-x-3 gap-y-2 mb-s60" aria-label="Design approach">
-            {['Explore the problem', 'Define the scope', 'Widen the ideas', 'Converge on what is feasible and viable', 'Ideate, validate, refine', 'Usability test', 'Release'].map((t, i, a) => (
-              <li key={t} className="flex items-center gap-3"><span className={`text-body-sm rounded-full border px-s20 py-s10 ${i === 4 ? 'bg-signal text-signal-on border-transparent' : 'text-ink-2'}`} style={i === 4 ? undefined : { borderColor: 'var(--line-2)' }}>{t}</span>{i < a.length - 1 && <span className="text-ink-3" aria-hidden="true">→</span>}</li>
-            ))}
-          </ol>
-          <Timeline cols={['Jan', '', 'Feb', '', 'Mar', '', 'Apr', '', 'May', '']} rows={[
-            { phase: 'd', t: 'Business context', a: 0, b: 1.1 },
-            { phase: 'd', t: 'User research', a: 1.45, b: 2.5 },
-            { phase: 'd', t: 'Synthesis and validation', a: 2, b: 3 },
-            { phase: 'd', t: 'Scoping', a: 3, b: 3.5 },
-            { phase: 's', t: 'Idea generation', a: 3, b: 4 },
-            { phase: 's', t: 'Prioritisation', a: 3.9, b: 5 },
-            { phase: 'x', t: 'Sprint: use case 1', a: 5, b: 6, sprint: true },
-            { phase: 'x', t: 'Sprint: use case 2', a: 6, b: 7, sprint: true },
-            { phase: 'x', t: 'Sprint: use case 3', a: 7, b: 8, sprint: true },
-            { phase: 'x', t: 'Sprint: use case 4', a: 8, b: 9, sprint: true },
-            { phase: 'h', t: 'Usability testing', a: 8, b: 9.5 },
-            { phase: 'h', t: 'Iterations and hand-off', a: 9, b: 10 },
-          ]} />
-          <More id="plan-more" open="See how a sprint ran, and who was in the room">
-            <SprintDays parts={[{ t: 'Explorations', days: 'Days 1 to 3' }, { t: 'Wireframes', days: 'Days 4 to 6' }, { t: 'Review and testing', days: 'Days 7 and 8' }, { t: 'Iterate and drop', days: 'Days 9 and 10' }]} />
-            <div className="mt-s40"><Team groups={[{ t: 'Design', n: 9 }, { t: 'Product', n: 5 }, { t: 'Engineering', n: 2 }, { t: 'Governance and leads', n: 3 }]} note="I led the delivery design team of five, working alongside the client’s own design team." /></div>
+          <More id="themes-more" open="See all nine solution ideas we weighed before these four">
+            <ul className="list-none p-0 m-0 grid md:grid-cols-3 gap-x-8">
+              {['A banner with network information and actions', 'A read-only space in the portal that needs no entitlement', 'A lightweight space for network functions inside the portal', 'Push notifications, with a split view for alerts you can act on', 'A dashboard with aggregated data and the top circuits', 'A pop-up at the bottom with product tool alerts and actions', 'A bar of key product tool functions below the banner', 'A menu icon listing every product tool', 'A single pane of glass with activations and utilisation'].map(t => <li key={t} className="hairline-top py-3 text-body text-ink-2">{t}</li>)}
+            </ul>
           </More>
         </Sec>
-      </Section>
-
-      {/* Chapter 4 */}
-      <Section id="decision" raised rail="The decision">
-        <Head n={4} title="Where should it live?" intro="The decision that shaped adoption most. New users had to find the tool, expert users could not be slowed down, and the portal already had patterns people knew." />
-        <Sec n="10" name="The criteria" title="Every option had to answer the same three questions.">
-          <div className="grid md:grid-cols-3 gap-4">
-            {[['Easy to find', 'Activation and bandwidth changes visible to the people who need them.'], ['Out of the experts’ way', 'Nothing that gets in front of users who already know the tool.'], ['Consistent with the portal', 'Patterns users already know, so there is less to learn.']].map(([t, d]) => (
-              <div key={t} className="hairline-top pt-5"><p className="text-title text-white">{t}</p><p className="text-body text-ink-2 mt-2">{d}</p></div>
-            ))}
-          </div>
-        </Sec>
-        <Sec n="11" name="The options" title="Seven placements explored. Six set aside after review with the portal’s digital UX team."
-          paras={['Open any option to see what worked and why it was set aside.']}>
-          <Options items={OPTIONS} />
-        </Sec>
-        <Sec n="12" name="What we kept" title="The navigation people already use, with a guided tour for what is new.">
-          <Fig src={O('dnetworx-06.png')} alt="The portal’s redesigned navigation showing the network tool’s functions in a mega menu, and a What’s New guide" caption="The mega menu shows the network functions; “What’s New” introduces them to new users." />
-          <div className="mt-s40 grid md:grid-cols-3 gap-4">
-            {['No learning curve for existing users', 'Descriptions of new features help adoption', 'Incremental change, with guided navigation'].map(t => <p key={t} className="text-body text-white hairline-top pt-4">{t}</p>)}
-          </div>
-        </Sec>
-      </Section>
-
-      {/* Chapter 5 */}
-      <Section id="craft" rail="The craft">
-        <Head n={5} title="What did customers get?" intro="A dedicated space inside the portal, four journeys designed one sprint at a time, then tested with users and refined." />
-        <Sec n="13" name="The space" title="One space, four areas, and every task close to the surface."
-          paras={['Activation and utilisation come first because they carry most of the work. Everything else sits one level below.']}>
+        <Sec n="11" name="Information architecture" title="One space with four areas, and every task close to the surface.">
           <SpaceMap
             areas={[{ t: 'Navigation', d: 'Dashboard, network products, orders, reports, help and support.' }, { t: 'Shortcuts', d: 'The most frequent tasks, one click away.' }, { t: 'Data at a glance', d: 'Circuits by status, and utilisation over and under limit.' }, { t: 'Functions', d: 'Activate, modify bandwidth, download reports.' }]}
             tree={[{ t: 'All circuits', kids: ['Circuit overview', 'Activation', 'Modify bandwidth'] }, { t: 'Bandwidth utilisation', kids: ['Circuit utilisation'] }, { t: 'Orders', kids: ['Circuit orders', 'All orders'] }, { t: 'Reports', kids: ['Circuit reports', 'All reports'] }, { t: 'Help and documentation', kids: ['Portal chat', 'Alerts and notifications'] }]} />
         </Sec>
-        <Sec n="14" name="Try it" title="Activate a circuit, or raise its bandwidth.">
-          <Proto path="prototypes/network-manager/" title="dNetWorX, interactive prototype" />
-        </Sec>
-        <Sec n="15" name="Before and after" title="Three moves, applied to every screen."
-          paras={['Compared screen by screen against the tool that existed.']}>
-          <Moves items={[
-            { t: 'Consistent interface', draw: 'layout', before: 'Dense tables with every field shown at once, and a different layout on each page.', after: 'A list of circuits beside a details panel, tabs for overview, utilisation, orders and reports, and one layout across the space.' },
-            { t: 'Usability', draw: 'help', before: 'Documentation as a long list of links, separate from the task in hand.', after: 'Help and support in a side panel next to the task: guides, important links and a way to reach a person.' },
-            { t: 'Capability', draw: 'status', before: 'Activation status as raw system output that only a specialist could read.', after: 'Activation shown as a checklist of steps, each one clearly passed, running or still to do.' },
-          ]} />
-        </Sec>
-        <Sec n="16" name="Tested and refined" title="A summative usability test, then one more round of iteration."
-          paras={['Users tested the four journeys end to end. The iteration that followed added a controlled guided tour, “What’s New”, so new customers would find the network functions on their first visit.']} />
       </Section>
 
-      {/* Chapter 6 */}
+      {/* Chapter 5: the decision */}
+      <Section id="decision" rail="The decision">
+        <Head n={5} title="Where should the tool live?" intro="The decision that shaped adoption most. New users had to find it, expert users could not be slowed down, and the portal already had patterns people knew." />
+        <Sec n="12" name="The options" title="Seven placements explored. Six set aside after review with the client’s digital UX team."
+          paras={['Each one answered the same three questions: is it easy to find, does it stay out of the experts’ way, and is it consistent with the portal. Open any placement to see what worked and why it was set aside.']}>
+          <Options items={OPTIONS} />
+        </Sec>
+        <Sec n="13" name="What we kept" title="The navigation people already use, with a guided tour for what is new.">
+          <Fig src={O('dnetworx-06.png')} alt="The portal’s redesigned navigation showing the network tool’s functions in a mega menu, and a What’s New guide" caption="The mega menu shows the network functions; “What’s New” introduces them to new users." />
+        </Sec>
+      </Section>
+
+      {/* Chapter 6: the design */}
+      <Section id="design" raised rail="The design">
+        <Head n={6} title="Four use cases, designed one sprint at a time." intro="Each use case is live below, rebuilt from the final screens with fictional data. Pick one to see the flow, then try it." />
+        <Sec n="14" name="Try the flows" title="Find it, activate a circuit, upgrade its bandwidth, get help.">
+          <UseCases items={USE_CASES} />
+        </Sec>
+        <Sec n="15" name="Before and after" title="Three moves, applied to every screen."
+          paras={['Compared screen by screen against the tool that existed, in a detailed comparison document for the client.']}>
+          <Moves items={[
+            { t: 'Consistent interface', draw: 'layout', before: 'Dense tables with every field shown at once, and a different layout on each page.', after: 'A list of circuits beside a details panel, tabs for overview, utilisation, orders and reports, and one layout across the space.' },
+            { t: 'Usability', draw: 'help', before: 'Documentation as a long list of links, separate from the task in hand.', after: 'Help and support beside the task: guides, important links and a way to reach a person.' },
+            { t: 'Capability', draw: 'status', before: 'Activation status as raw system output that only a specialist could read.', after: 'Activation shown as a checklist of steps, each one clearly passed, running or still to do, with the system output one click away.' },
+          ]} />
+        </Sec>
+      </Section>
+
+      {/* Chapter 7: validation */}
+      <Section id="validation" rail="Validation">
+        <Head n={7} title="Tested with the people who use it." intro="After the design reviews, we ran a formal summative usability test of the integrated prototype, measured task load and usability, and fixed what users struggled with." />
+        <Sec n="16" name="The test" title="Eight one-to-one sessions, six tasks, two measures."
+          paras={['Each remote session ran for an hour with a moderator, observers and one representative user who matched our target archetypes. Users thought aloud through six tasks, rated each task straight after, and gave summative feedback at the end.']}>
+          <div className="grid md:grid-cols-3 gap-4">
+            {[['Welcome and introduction', '8 to 10 min', 'Context, thinking aloud, permission to record, questions on their day-to-day use.'], ['Six tasks', '25 to 30 min', 'A scenario for each task, done without help, with questions straight after each one.'], ['Summative feedback', '5 to 10 min', 'A usability scale, what they liked most, what they did not, and anything else.']].map(([t, m, d]) => (
+              <div key={t} className="rounded-3 border p-6 bg-surface-1" style={{ borderColor: 'var(--line-1)' }}><p className="text-label text-ink-3">{m}</p><p className="text-title text-white mt-2">{t}</p><p className="text-body-sm text-ink-2 mt-2">{d}</p></div>
+            ))}
+          </div>
+          <More id="tasks-more" open="See the six tasks users performed" close="Hide the tasks">
+            <Expandable items={TASKS.map((x, i) => ({ t: x.t, kicker: `Task ${i + 1}`, body: x.d }))} />
+          </More>
+        </Sec>
+        <Sec n="17" name="How it scored" title="Low effort, low frustration, and nearly every task completed."
+          paras={['After each task, users rated it on a task load index adapted from NASA’s, on a simple five-point scale. At the end they answered a shortened System Usability Scale. Both came back positive, and both pointed at the same two weak spots.']}>
+          <TLX rows={[{ t: 'Mental demand', v: 1.2, best: 'low' }, { t: 'Effort', v: 1.6, best: 'low' }, { t: 'Frustration', v: 1.4, best: 'low' }, { t: 'Successful performance', v: 4.9, best: 'high' }]} />
+          <p className="text-body-sm text-ink-3 mt-s30">Average across all participants and tasks.</p>
+          <More id="scores-more" open="Compare the easiest task with the hardest" close="Hide the comparison">
+            <div className="grid md:grid-cols-2 gap-10">
+              <div><p className="text-title text-white mb-s30">Task 1: find a circuit’s details</p><TLX rows={[{ t: 'Mental demand', v: 1.5, best: 'low' }, { t: 'Effort', v: 1.8, best: 'low' }, { t: 'Frustration', v: 1.3, best: 'low' }, { t: 'Performance', v: 4.5, best: 'high' }]} /></div>
+              <div><p className="text-title text-white mb-s30">Task 5: utilisation and upgrade</p><TLX rows={[{ t: 'Mental demand', v: 1.7, best: 'low' }, { t: 'Effort', v: 2.3, best: 'low' }, { t: 'Frustration', v: 2, best: 'low' }, { t: 'Performance', v: 3.7, best: 'high' }]} /></div>
+            </div>
+            <p className="text-body text-ink-2 mt-s40 max-w-measure-xl">The two hardest moments: a first-time user finding notifications and alerts, and the bandwidth upgrade flow, where users looked for ways to skip inputs they did not need.</p>
+          </More>
+        </Sec>
+        <Sec n="18" name="What we changed" title="Eighteen insights went back into the design.">
+          <Metrics cols={4} items={[{ v: '18', l: 'Feedback insights incorporated' }, { v: '3', l: 'Navigation issues fixed' }, { v: '11', l: 'Interaction issues fixed' }, { v: '5', l: 'Effectiveness issues resolved' }]} />
+          <More id="fixes-more" open="See every fix, and the suggestions we chose not to take" close="Hide the fixes">
+            <div className="grid md:grid-cols-2 gap-10">
+              <div><p className="text-label text-signal-ink">Fixed after testing</p>
+                <ul className="list-none p-0 m-0 mt-s20 flex flex-col">{['A shallower menu to reach the network tool, and the option to make its dashboard your home page', 'A guided tour of what is new, for first-time users', 'A more prominent alerts icon, with push notifications', 'Search on the dashboard to find a circuit by ID', 'Circuit cards with the address and VPN name users asked for', 'Status donuts you can click to filter', 'Filters on inner pages you can switch on and off', 'A clear, consistent call to action for bandwidth changes', 'Scheduling and EF real-time CAR made optional in the upgrade', 'Orders identified by service instance ID'].map(t => <li key={t} className="hairline-top py-3 text-body text-ink-2">{t}</li>)}</ul></div>
+              <div><p className="text-label text-ink-3">Not taken, for consistency, scope or feasibility</p>
+                <ul className="list-none p-0 m-0 mt-s20 flex flex-col">{['Other entry points for first-time users beyond the global menu', 'An even more prominent notification area', 'A highlighted secondary menu', 'A fully customisable dashboard', 'An entry from the portal’s Services section'].map(t => <li key={t} className="hairline-top py-3 text-body text-ink-2">{t}</li>)}</ul></div>
+            </div>
+          </More>
+        </Sec>
+      </Section>
+
+      {/* Chapter 8: impact */}
       <Section id="impact" raised rail="The impact">
-        <Head n={6} title="What changed?" intro="Customers started doing the work themselves." />
-        <Sec n="17" name="Outcome" title="More activations through self-serve within two months of release.">
+        <Head n={8} title="Customers started doing it themselves." />
+        <Sec n="19" name="Outcome" title="More activations through self-serve, within two months of release.">
           <Metrics items={[{ v: '61.3%', l: 'Of site activations done in the tool two months after release, up from 39.9%' }, { v: '$446K', l: 'Saved through self-serve activation in those two months' }, { v: '$5M', l: 'Estimated saving' }]} />
         </Sec>
       </Section>
 
       <Closing id="reflection" label="Closing reflection" title="The best self-serve feature is the one customers can find."
-        body="Most of what made dNetWorX work was decided before the screens: who Tim is, what to fix first, and where the tool should live. We made those calls together, then held every sprint to them."
+        body="Most of what made dNetWorX work was decided before the screens: who Tim is, what to fix first, and where the tool should live. Then we tested it with the people who use it, and changed what they struggled with."
         quote="Right from day one, Amit established himself as an expert who understood the Customer Experience journey. This application is external client-facing, 70k+ customers, and customer experience is critical to the company brand, customer retention, and pivot to digital experience."
         cite="Mitesh S., Associate Director, Accenture CMT, US" />
     </div>

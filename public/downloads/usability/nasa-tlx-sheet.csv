@@ -1,0 +1,7 @@
+Participant,Task,Mental demand (0-100),Physical demand (0-100),Temporal demand (0-100),Performance (0-100; 0 = perfect),Effort (0-100),Frustration (0-100),Raw TLX (0-100),Completed (Y/P/N),Time on task (s),Notes
+P1,Task 1,,,,,,,"=AVERAGE(C2:H2)",,,
+P1,Task 2,,,,,,,"=AVERAGE(C3:H3)",,,
+P1,Task 3,,,,,,,"=AVERAGE(C4:H4)",,,
+P2,Task 1,,,,,,,"=AVERAGE(C5:H5)",,,
+P2,Task 2,,,,,,,"=AVERAGE(C6:H6)",,,
+P2,Task 3,,,,,,,"=AVERAGE(C7:H7)",,,

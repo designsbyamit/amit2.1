@@ -12,7 +12,7 @@ export function More({ open, close = 'Show less', children, id }: { open: string
   const [on, setOn] = useState(false)
   return (
     <div className="mt-s40">
-      <button type="button" className="btn btn-secondary" aria-expanded={on} aria-controls={id} onClick={() => setOn(v => !v)}>{on ? close : open}</button>
+      <button type="button" className="btn btn-secondary max-w-full whitespace-normal text-left" style={{ height: "auto", minHeight: "var(--space-40)" }} aria-expanded={on} aria-controls={id} onClick={() => setOn(v => !v)}>{on ? close : open}</button>
       <div id={id} className="mt-s40" hidden={!on}>{children}</div>
     </div>
   )
@@ -325,5 +325,86 @@ export function Proto({ path, title }: { path: string; title: string }) {
       <a className="md:hidden btn btn-primary" href={`${B}${path}`} target="_blank" rel="noreferrer">Open the prototype</a>
       <figcaption className="text-body-sm text-ink-3 mt-3">Live prototype with fictional data. Activate a pending circuit, or modify a circuit’s bandwidth.</figcaption>
     </figure>
+  )
+}
+
+/** The four use cases, each opening the live prototype at its own starting point. */
+export type UseCase = { id: string; t: string; why: string; steps: string[]; path: string; open: string }
+export function UseCases({ items }: { items: UseCase[] }) {
+  const [cur, setCur] = useState(items[0].id)
+  const u = items.find(x => x.id === cur) ?? items[0]
+  return (
+    <div>
+      <div role="tablist" aria-label="Use cases" className="flex gap-2 overflow-x-auto pb-2">
+        {items.map(x => (
+          <button key={x.id} role="tab" type="button" aria-selected={cur === x.id} aria-controls="uc-panel" onClick={() => setCur(x.id)}
+            className={`shrink-0 rounded-full border px-s20 py-s10 text-body-sm transition-colors ${cur === x.id ? 'bg-white text-black' : 'text-ink-2 hover:text-white'}`} style={line2}>{x.t}</button>
+        ))}
+      </div>
+      <div id="uc-panel" role="tabpanel" className="mt-s40 grid lg:grid-cols-[1fr_2.2fr] gap-8 items-start">
+        <div>
+          <p className="text-body text-ink-2">{u.why}</p>
+          <ol className="list-none p-0 m-0 mt-s30 flex flex-col">
+            {u.steps.map(s => <li key={s} className="hairline-top py-3 text-body-sm text-ink-2">{s}</li>)}
+          </ol>
+          <a className="btn btn-secondary mt-s30 max-w-full whitespace-normal text-left" style={{ height: "auto", minHeight: "var(--space-40)" }} href={`${B}${u.path}`} target="_blank" rel="noreferrer">{u.open}</a>
+        </div>
+        <div className="hidden md:block rounded-3 border overflow-hidden bg-white" style={line2}>
+          <div className="flex items-center gap-2 px-s20 py-s10 bg-surface-2" aria-hidden="true">{[0, 1, 2].map(i => <span key={i} className="w-2.5 h-2.5 rounded-full bg-surface-3" />)}</div>
+          <iframe key={u.id} src={`${B}${u.path}`} title={`Prototype: ${u.t}`} loading="lazy" className="block w-full border-0" style={{ aspectRatio: '16 / 10' }} />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/** Task load scores as four bars on a one to five scale. */
+export function TLX({ rows }: { rows: { t: string; v: number; best: 'low' | 'high' }[] }) {
+  return (
+    <div className="flex flex-col gap-4">
+      {rows.map(r => (
+        <div key={r.t} className="grid grid-cols-[1fr_auto] md:grid-cols-[1fr_2fr_auto] items-center gap-x-4 gap-y-2">
+          <span className="text-body text-white">{r.t}<span className="text-body-sm text-ink-3 block">{r.best === 'low' ? 'Lower is better' : 'Higher is better'}</span></span>
+          <span className="order-3 md:order-none col-span-2 md:col-span-1 h-2.5 rounded-full bg-surface-3 overflow-hidden"><span className={`block h-full ${r.best === 'high' ? 'bg-signal' : 'bg-white'}`} style={{ width: `${(r.v / 5) * 100}%` }} /></span>
+          <span className="text-title text-white tabular-nums">{r.v}<span className="text-body-sm text-ink-3">/5</span></span>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+/** A short list where each row can open to show more. */
+export function Expandable({ items }: { items: { t: string; kicker?: string; body: ReactNode }[] }) {
+  const [open, setOpen] = useState<string | null>(null)
+  return (
+    <ul className="list-none p-0 m-0 flex flex-col">
+      {items.map(x => {
+        const on = open === x.t
+        return (
+          <li key={x.t} className="hairline-top">
+            <button type="button" aria-expanded={on} onClick={() => setOpen(on ? null : x.t)} className="w-full text-left py-5 flex items-center gap-4">
+              {x.kicker && <span className="shrink-0 text-label text-ink-3 w-28">{x.kicker}</span>}
+              <span className="text-title flex-1 text-white">{x.t}</span>
+              <span className="text-ink-3 text-title" aria-hidden="true">{on ? '−' : '+'}</span>
+            </button>
+            {on && <div className="pb-6 md:pl-32 text-body text-ink-2">{x.body}</div>}
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
+/** Diverge, converge, then a loop of ideate, validate and refine before testing and release. */
+export function Approach({ steps }: { steps: { t: string; d: string; loop?: boolean }[] }) {
+  return (
+    <ol className="list-none p-0 m-0 grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+      {steps.map(s => (
+        <li key={s.t} className={`rounded-3 border p-5 ${s.loop ? 'bg-signal text-signal-on' : 'bg-surface-1'}`} style={s.loop ? undefined : line1}>
+          <p className={`text-title ${s.loop ? '' : 'text-white'}`}>{s.t}</p>
+          <p className={`text-body-sm mt-2 ${s.loop ? 'opacity-80' : 'text-ink-2'}`}>{s.d}</p>
+        </li>
+      ))}
+    </ol>
   )
 }

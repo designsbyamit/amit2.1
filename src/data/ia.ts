@@ -52,6 +52,7 @@ export const practiceItems: MenuItem[] = [
   { label: 'AI-Native Frameworks', to: '/resources/ai-native-patterns', kind: 'Playbook', mark: 'compositional', tone: 'teal' },
   { label: 'Dual Fluency', to: '/resources/dual-fluency', kind: 'Playbook', mark: 'persona', tone: 'cobalt' },
   { label: 'Conversation Experience', to: '/resources/conversation-experience', kind: 'Playbook', mark: 'convai', tone: 'plum' },
+  { label: 'Usability Testing Kit', to: '/resources/usability-testing', kind: 'Toolkit', mark: 'toolkit', tone: 'teal' },
 ]
 
 export const leadershipItems: MenuItem[] = [

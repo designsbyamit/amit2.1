@@ -64,6 +64,7 @@ const SearchPrototype = lazy(() => import('./labs/search/SearchPrototype'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 const EngazeStoryPage = lazy(() => import('./pages/EngazeStoryPage'))
 const DNetworxStoryPage = lazy(() => import('./pages/DNetworxStoryPage'))
+const UsabilityTestingPage = lazy(() => import('./pages/UsabilityTestingPage'))
 const EngazeFilmPage = lazy(() => import('./film/EngazeFilmPage'))
 const SearchFilmPage = lazy(() => import('./film/SearchFilmPage'))
 const CollectionsFilmPage = lazy(() => import('./film/CollectionsFilmPage'))
@@ -237,6 +238,7 @@ function AnimatedRoutes() {
         <Route path="/resources/leading-design" element={<PageTransition><LeadingDesignPage /></PageTransition>} />
         <Route path="/resources/leading-design/:chapter" element={<PageTransition><LeadingChapterPage /></PageTransition>} />
         <Route path="/resources/conversation-experience" element={<PageTransition><ConversationExperiencePage /></PageTransition>} />
+        <Route path="/resources/usability-testing" element={<PageTransition><UsabilityTestingPage /></PageTransition>} />
         <Route path="/design-system" element={<PageTransition><DesignSystemPage /></PageTransition>} />
         <Route path="/design-system/reference" element={<PageTransition><DesignSystemReferencePage /></PageTransition>} />
         <Route path="/contact" element={<PageTransition><ContactPage /></PageTransition>} />
