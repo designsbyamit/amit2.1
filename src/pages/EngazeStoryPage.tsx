@@ -18,7 +18,7 @@ export default function EngazeStoryPage() {
 
       {/* Chapter 1 */}
       <Section id="proposition" rail="The proposition">
-        <Head n={1} title="What is Engaze?" intro="How do you turn a complex HR ecosystem into a conversational experience that employees can actually rely on?" />
+        <Head n={1} title="What is Engaze?" intro="A conversational companion over a complex HR ecosystem, designed to be something employees can actually rely on." />
         <Sec n="01" name="Opening" size="hero" title="Meet Engaze. One conversation for the everyday business of being an employee."
           paras={['Leave, pay, benefits, trainings and approvals usually live in different places. Engaze brings them into one thread, where an employee can ask, understand, create and act.']}>
           <Fig src={O('engaze-11.png')} alt="Engaze companion open beside the workplace portal on a tablet" caption="The module that shipped: the companion sits beside the portal people already use." />

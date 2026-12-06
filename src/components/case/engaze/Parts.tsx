@@ -8,14 +8,13 @@ const B = import.meta.env.BASE_URL
 export const shot = (n: string) => `${B}images/case-studies/engaze-screens/${n}.webp`
 export const hcm = (n: string) => `${B}images/case-studies/engaze-hcm/${n}.webp`
 
-/** A section inside a chapter: its name, a headline, a few paragraphs, then the evidence. */
+/** A section inside a chapter: one step below the chapter. Its name, a heading-size headline, a few paragraphs, then the evidence. */
 export function Sec({ n, name, title, paras, size = 'support', children }: { n: string; name: string; title: string; paras?: string[]; size?: 'hero' | 'support' | 'compact'; children?: ReactNode }) {
-  const head = size === 'hero' ? 'text-display-l' : 'text-heading'
   return (
     <div className={size === 'compact' ? 'mt-s80 md:mt-24' : 'mt-24 md:mt-32'} id={`s${n}`}>
       <p className="text-label text-ink-3">{name}</p>
-      <h3 className={`${head} text-white mt-4 max-w-4xl`} style={{ textWrap: 'balance' }}>{title}</h3>
-      {paras && <div className="flex flex-col gap-4 mt-6 max-w-measure-xl">{paras.map(p => <p key={p} className="text-body-lg text-ink-2">{p}</p>)}</div>}
+      <h3 className="text-heading text-white mt-3 max-w-3xl" style={{ textWrap: 'balance' }}>{title}</h3>
+      {paras && <div className="flex flex-col gap-4 mt-5 max-w-measure-xl">{paras.map(p => <p key={p} className="text-body text-ink-2">{p}</p>)}</div>}
       {children && <div className="mt-12">{children}</div>}
     </div>
   )
@@ -55,13 +54,13 @@ export function Ecosystem() {
       <div className="flex flex-col md:flex-row md:items-stretch gap-4 md:gap-5">
         <div className="rounded-3 border p-6 md:w-48 shrink-0 bg-surface-1 flex flex-col justify-center" style={frame}>
           <p className="text-label text-ink-3">Starts here</p>
-          <p className="text-heading text-white mt-2">Employee</p>
+          <p className="text-title text-white mt-2">Employee</p>
           <p className="text-body-sm text-ink-2 mt-2">Asks in their own words.</p>
         </div>
         <div className="self-center"><Arrow /></div>
         <div className="rounded-3 p-6 md:flex-1 bg-signal text-signal-on flex flex-col justify-center">
           <p className="text-label opacity-70">The experience layer</p>
-          <p className="text-heading mt-2">Engaze</p>
+          <p className="text-title mt-2">Engaze</p>
           <p className="text-body mt-2 opacity-90">One conversation: find, understand, generate, visualise and act.</p>
         </div>
         <div className="self-center"><Arrow /></div>
@@ -210,7 +209,7 @@ export function Archetypes() {
         <li key={a.name} className="card flex flex-col gap-5">
           <div className="flex items-center gap-4">
             <span className="inline-block px-s20 py-s20 leading-none rounded-full bg-surface-3 text-title text-white shrink-0" aria-hidden="true">{a.name[0]}</span>
-            <div><p className="text-heading text-white">{a.name}</p><p className="text-body-sm text-ink-2">{a.role}</p><p className="text-caption text-ink-3">{a.meta}</p></div>
+            <div><p className="text-title text-white">{a.name}</p><p className="text-body-sm text-ink-2">{a.role}</p><p className="text-caption text-ink-3">{a.meta}</p></div>
           </div>
           <div><p className="text-overline text-ink-3">Needs</p><ul className="mt-2 flex flex-col gap-2 list-disc pl-5 marker:text-ink-3">{a.needs.map(n => <li key={n} className="text-body-sm text-ink-2">{n}</li>)}</ul></div>
           <div><p className="text-overline text-ink-3">Primary tasks</p><ul className="mt-2 flex flex-col gap-2 list-disc pl-5 marker:text-ink-3">{a.tasks.map(n => <li key={n} className="text-body-sm text-ink-2">{n}</li>)}</ul></div>
@@ -246,7 +245,7 @@ export function PersonaFramework() {
   return (
     <figure className="m-0" aria-label="The persona framework: eight dimensions">
       <div className="rounded-3 bg-signal text-signal-on p-6 md:p-8 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-        <div><p className="text-label opacity-70">The persona</p><p className="text-heading mt-2 max-w-2xl">Eight dimensions, defined before the first dialogue was written.</p></div>
+        <div><p className="text-label opacity-70">The persona</p><p className="text-title mt-2 max-w-2xl">Eight dimensions, defined before the first dialogue was written.</p></div>
         <p className="text-body-sm opacity-90 max-w-sm">Each dimension below shows what it asks for, and a line from the product where it can be seen.</p>
       </div>
       <div className="grid lg:grid-cols-4 gap-4 mt-4">

@@ -15,7 +15,7 @@ export function Section({ id, children, raised = false, rail }: { id?: string; c
 export function Head({ n, title, intro, together, drove }: { n: number; title: string; intro?: string; together?: string; drove?: string }) {
   return (
     <header className="mb-14 md:mb-16">
-      <p className="text-label text-ink-3">Chapter {n}</p>
+      <p className="text-label text-signal-ink">Chapter {n}</p>
       <h2 className="text-display-l text-white mt-4 max-w-4xl">{title}</h2>
       {intro && <p className="text-body-lg text-ink-2 mt-6 max-w-measure-xl">{intro}</p>}
       {(together || drove) && (
