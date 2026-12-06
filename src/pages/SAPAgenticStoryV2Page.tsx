@@ -1,19 +1,18 @@
 import CaseHero from '../components/case/CaseHero'
 import { Link } from 'react-router-dom'
-import { PullQuote, Narrative, TimeGap, Gates, Metrics, Closing } from '../components/case/Chapter'
+import { PullQuote, Narrative, TimeGap, Metrics, Closing } from '../components/case/Chapter'
 import Callout from '../components/ds/Callout'
 import { useState } from 'react'
+import Tabs from '../components/ds/Tabs'
 import { motion } from 'framer-motion'
 import { caseStudies } from '../data/work'
 import { sapAgenticV2 as S } from '../data/sapAgenticV2'
 import { story as T, type Chapter } from '../data/sapAgenticV2Story'
 import AsIsFlowV2 from '../components/agentic/v2/AsIsFlowV2'
-import StickyInsights from '../components/agentic/v2/StickyInsights'
 import ContractV2 from '../components/agentic/v2/ContractV2'
 import SwimlaneV2 from '../components/agentic/v2/SwimlaneV2'
 import FlowDiagramV2 from '../components/agentic/v2/FlowDiagramV2'
 import FlowPlayerV2 from '../components/agentic/v2/FlowPlayerV2'
-import { agenticShot } from '../data/sapAgenticV2'
 import { lucidRings } from '../data/agenticLucidRings'
 import RiskLogic from '../components/agentic/v2/RiskLogic'
 import PatternLoop from '../components/agentic/v2/Patterns'
@@ -21,7 +20,6 @@ import RiskVisual from '../components/agentic/RiskVisual'
 import AutonomyLadder from '../components/agentic/AutonomyLadder'
 
 const cs = caseStudies.find(c => c.id === 'sap-agentic')!
-const shot = agenticShot
 
 function Section({ id, children, tone = 'base' }: { id?: string; children: React.ReactNode; tone?: 'base' | 'raised' }) {
   return (
@@ -60,6 +58,8 @@ function Bridge({ to, children }: { to: string; children: React.ReactNode }) {
 
 export default function SAPAgenticStoryV2Page() {
   const [full, setFull] = useState(false)
+  const [rules, setRules] = useState(false)
+  const [pat, setPat] = useState('01')
   const imgs = Object.fromEntries(S.journeys.flatMap(j => j.screens).map(sc => [sc.id, sc.img]))
   const C = T.chapters
   return (
@@ -73,9 +73,9 @@ export default function SAPAgenticStoryV2Page() {
         <div className="mt-8 flex flex-col gap-5 max-w-measure-xl">
           {T.context.paras.map(p => <p key={p} className="text-body-lg text-ink-2">{p}</p>)}
         </div>
-        <ol className="mt-s120 grid md:grid-cols-2 lg:grid-cols-4 gap-x-s40 list-none p-0 m-0" aria-label="The story in seven questions">
+        <ol className="mt-s120 grid md:grid-cols-2 lg:grid-cols-3 gap-x-s40 list-none p-0 m-0" aria-label="The story in six questions">
           {T.glance.map(([q, a], i) => {
-            const ids = ['problem', 'people', 'contract', 'flow', 'risk', 'patterns', 'next']
+            const ids = ['problem', 'people', 'contract', 'journey', 'patterns', 'next']
             return (
               <li key={q} className="hairline-top py-s30">
                 <a href={`#${ids[i]}`} className="no-underline block">
@@ -95,8 +95,6 @@ export default function SAPAgenticStoryV2Page() {
         <PullQuote>{T.delayQuote}</PullQuote>
         <div className="mt-s80"><AsIsFlowV2 steps={T.asis} /></div>
         <TimeGap from={T.delayGap[0]} to={T.delayGap[1]} />
-        <h3 className="text-heading text-white mt-20">{T.stickiesTitle}</h3>
-        <StickyInsights notes={T.stickies} />
         <Bridge to="people">{T.bridges.problem}</Bridge>
       </Section>
 
@@ -105,7 +103,7 @@ export default function SAPAgenticStoryV2Page() {
         <div className="grid md:grid-cols-3 gap-4">
           {S.personas.map((p, i) => (
             <motion.article key={p.id} className="card !p-0 overflow-hidden" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.1 }}>
-              <img src={p.img} alt={`${p.name}, ${p.title}`} width={600} height={600} className="w-full aspect-square object-cover bg-white" loading="lazy" decoding="async" />
+              <img src={p.img} alt={`${p.name}, ${p.title}`} width={600} height={600} className="w-full aspect-[2/1] object-cover object-top bg-white" loading="lazy" decoding="async" />
               <div className="p-6">
                 <p className="text-label text-ink-3">{p.role}</p>
                 <p className="v2-item text-white mt-2">{p.name}</p>
@@ -134,74 +132,43 @@ export default function SAPAgenticStoryV2Page() {
             </li>
           ))}
         </ol>
-        <h3 className="text-heading text-white mt-16">{T.agentTitle}</h3>
-        <dl className="max-w-4xl mt-4">
-          {T.agent.map(([k, v]) => (
-            <div key={k} className="grid sm:grid-cols-[10rem_1fr] gap-2 sm:gap-8 py-4 hairline-top"><dt className="text-label text-ink-3 pt-1">{k}</dt><dd className="text-body text-ink-2">{v}</dd></div>
-          ))}
-        </dl>
-        <h3 className="text-heading text-white mt-16">{T.hitlTitle}</h3>
-        <p className="text-body text-ink-2 mt-3 mb-8 max-w-measure-xl">{T.hitlIntro}</p>
-        <Gates items={T.gates} />
+        <p className="text-body-lg text-ink-2 mt-s80 mb-8 max-w-measure-xl">{T.gatesLine}</p>
         <SwimlaneV2 cols={S.hitl.cols} lanes={S.hitl.lanes as never} legendA={S.hitl.legendA} legendG={S.hitl.legendG} legendH={S.hitl.legendH} />
-        <h3 className="text-heading text-white mt-s160">{T.contractTitle}</h3>
-        <p className="text-body text-ink-2 mt-3 mb-8 max-w-measure-xl">{T.contractIntro}</p>
-        <button type="button" className="btn btn-secondary" aria-expanded={full} aria-controls="full-contract" onClick={() => setFull(v => !v)}>{full ? T.contractClose : T.contractOpen}</button>
-        <div id="full-contract" className="mt-s60" hidden={!full}><ContractV2 /></div>
-        <Bridge to="flow">{T.bridges.contract}</Bridge>
+        <div className="mt-s80">
+          <button type="button" className="btn btn-secondary" aria-expanded={full} aria-controls="full-contract" onClick={() => setFull(v => !v)}>{full ? T.contractClose : T.contractOpen}</button>
+          <p className="text-body-sm text-ink-3 mt-s20 max-w-measure-xl">{T.contractIntro}</p>
+          <div id="full-contract" className="mt-s60" hidden={!full}><ContractV2 /></div>
+        </div>
+        <Bridge to="journey">{T.bridges.contract}</Bridge>
       </Section>
 
-      <Section id={C.flow.id} tone="raised">
-        <Head c={C.flow} />
+      <Section id={C.journey.id} tone="raised">
+        <Head c={C.journey} />
         <FlowDiagramV2 />
-        <div className="mt-20">
+        <div className="mt-s120">
           <FlowPlayerV2 imgs={imgs} title="Order 1505899" intro="Real screens from the prototype, played in order." rings={lucidRings} />
         </div>
         <div className="mt-s80 max-w-measure-xl"><Callout title="Interface detail">{T.flowNote}</Callout></div>
-        <Bridge to="risk">{T.bridges.flow}</Bridge>
-      </Section>
-
-      <Section id={C.risk.id}>
-        <Head c={C.risk} />
-        <RiskLogic formula={T.riskFormula} rows={T.riskRows} />
-        <p className="text-body text-ink-3 mt-6 max-w-measure-xl">{T.riskNote}</p>
-        <h3 className="text-heading text-white mt-16">{T.riskAppliedTitle}</h3>
+        <h3 className="text-heading text-white mt-s160">{T.riskAppliedTitle}</h3>
         <p className="text-body text-ink-2 mt-3 mb-8 max-w-measure-xl">{T.riskAppliedIntro}</p>
         <RiskVisual chain={S.risk.chain} examples={S.risk.examples} orderRisk={S.risk.orderRisk} confidence={S.risk.confidence} note="Real differences from one order in the prototype." />
-        <h3 className="text-heading text-white mt-20">{T.scenariosTitle}</h3>
-        <div className="grid lg:grid-cols-2 gap-8 mt-6">
-          {T.scenarios.map(sc => (
-            <div key={sc.t}>
-              <figure className="m-0 rounded-3 overflow-hidden border border-[color:var(--line-1)] bg-surface-1">
-                <img src={shot(sc.shot)} alt={sc.t} width={2880} height={1798} className="ui-shot w-full h-auto block" loading="lazy" decoding="async" />
-              </figure>
-              <p className="v2-item text-white mt-5">{sc.t}</p>
-              <p className="text-body text-ink-2 mt-2">{sc.d}</p>
-            </div>
-          ))}
+        <div className="mt-s80">
+          <button type="button" className="btn btn-secondary" aria-expanded={rules} aria-controls="risk-rules" onClick={() => setRules(v => !v)}>{rules ? T.rulesClose : T.rulesOpen}</button>
+          <div id="risk-rules" className="mt-s60" hidden={!rules}>
+            <RiskLogic formula={T.riskFormula} rows={T.riskRows} />
+            <p className="text-body text-ink-3 mt-6 max-w-measure-xl">{T.riskNote}</p>
+          </div>
         </div>
-        <Bridge to="patterns">{T.bridges.risk}</Bridge>
+        <Bridge to="patterns">{T.bridges.journey}</Bridge>
       </Section>
 
-      <Section id={C.patterns.id} tone="raised">
+      <Section id={C.patterns.id}>
         <Head c={C.patterns} />
-        <ol className="grid md:grid-cols-5 gap-x-s40 mb-s160 list-none p-0 m-0" aria-label="The five patterns">
-          {T.patterns.map(pt => (
-            <li key={pt.n} className="hairline-top py-s30">
-              <a href={`#pattern-${pt.n}`} className="no-underline block">
-                <p className="text-label text-signal-ink">{pt.n}</p>
-                <p className="text-body text-white mt-s10">{pt.name}</p>
-                <p className="text-body-sm text-ink-3 mt-s10">{pt.problem}</p>
-              </a>
-            </li>
-          ))}
-        </ol>
-        <div className="flex flex-col gap-s120 md:gap-s160">
-          {T.patterns.map(pt => (
-            <article key={pt.n} id={`pattern-${pt.n}`} className="scroll-mt-24 grid lg:grid-cols-12 gap-x-s80 gap-y-s40 items-start">
+        <Tabs label="Design patterns" variant="chip" value={pat} onChange={setPat} tabs={T.patterns.map(pt => ({ id: pt.n, label: `${pt.n} ${pt.name}` }))}>
+          {T.patterns.filter(pt => pt.n === pat).map(pt => (
+            <article key={pt.n} id={`pattern-${pt.n}`} className="grid lg:grid-cols-12 gap-x-s80 gap-y-s40 items-start">
               <div className="lg:col-span-5">
-                <p className="text-label text-signal-ink">Pattern {pt.n}</p>
-                <h3 className="text-heading text-white mt-s20">{pt.name}</h3>
+                <h3 className="text-heading text-white">{pt.name}</h3>
                 <dl className="mt-s40 flex flex-col gap-s30">
                   <div><dt className="text-label text-ink-3">The problem</dt><dd className="text-body text-ink-2 mt-s10">{pt.problem}</dd></div>
                   <div><dt className="text-label text-ink-3">The decision</dt><dd className="text-body text-ink-2 mt-s10">{pt.decision}</dd></div>
@@ -211,11 +178,11 @@ export default function SAPAgenticStoryV2Page() {
               <div className="lg:col-span-7"><PatternLoop frames={pt.frames} name={pt.name} /></div>
             </article>
           ))}
-        </div>
+        </Tabs>
         <Bridge to="next">{T.bridges.patterns}</Bridge>
       </Section>
 
-      <Section id={C.next.id}>
+      <Section id={C.next.id} tone="raised">
         <Head c={C.next} />
         <AutonomyLadder levels={S.autonomy.levels as never} next={T.next.list} />
         <div className="mt-s120">
