@@ -22,7 +22,7 @@ const ABOUT_ME = 'Somewhere between code and creative instinct, I found design. 
 type Slot = { label: string; to: string; external?: boolean }[]
 type Links = { work?: Slot; articles?: Slot; reflections?: Slot }
 
-/** The career, oldest first: each stop with what it was about and the few things that mattered there. */
+/** The career, listed on the page newest first (the data below is oldest first): each stop with what it was about and the few things that mattered there. */
 type Stop = { when: string; phase: string; role: string; org: string; intro: string; points: string[]; now?: boolean; links?: Links }
 const stops: Stop[] = [
   { when: '2011 - 2014', phase: 'Early practice', role: 'Senior UX Designer', org: 'Infosys', intro: 'Building my foundations in UX across 20+ client engagements.', points: ['Ran the UX cycle end to end: interfaces, research and artefacts.', 'Learned interaction design on real client constraints.'] },
@@ -116,7 +116,7 @@ export default function AboutPage() {
         <div className="container-site">
           <SectionHeader label="My journey" title="Five organisations. One thread: making design matter." />
           <ol>
-            {stops.map((c, i) => (
+            {[...stops].reverse().map((c, i) => (
               <motion.li key={c.when} className="grid md:grid-cols-[14rem_1fr] gap-x-6 gap-y-3"
                 initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-8%' }} transition={{ duration: 0.6, delay: i === 0 ? 0 : 0.05 }}>
                 <div className="md:pr-6">
