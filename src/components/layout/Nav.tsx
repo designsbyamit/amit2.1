@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useId } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { menuWorks, growItems, leadershipItems, practiceItems, type MenuItem } from '../../data/ia'
+import { menuWorks, selectedWorks, growItems, leadershipItems, practiceItems, type MenuItem } from '../../data/ia'
 import MenuCover from '../ds/MenuCover'
 import CaseThumb from '../ds/CaseThumb'
 import Logo from './Logo'
@@ -59,7 +59,7 @@ function MobileNav({ pathname }: { pathname: string }) {
   const allBtn = (label: string, to: string) => <li key="all"><Link to={to} className="btn btn-secondary w-full justify-center">{label}{arrowSvg}</Link></li>
 
   const content: Record<MenuKey, React.ReactNode> = {
-    Works: <>{menuWorks.map(cs => row(cs.id, <CaseThumb id={cs.id} compact />, cs.shortTitle, cs.number, `/craft/${cs.id}`))}{allBtn('All work', '/craft')}</>,
+    Works: <>{selectedWorks.map((cs, i) => row(cs.id, <CaseThumb id={cs.id} compact />, cs.shortTitle, String(i + 1).padStart(2, '0'), `/craft/${cs.id}`))}{allBtn('All work', '/craft')}</>,
     Leadership: <>{leadershipItems.map(x => row(x.label, <MenuCover mark={x.mark!} tone={x.tone!} size={30} />, x.label, x.kind, x.to))}{allBtn('All leadership', '/leadership')}</>,
     Practice: <>{practiceItems.map(x => row(x.label, <MenuCover mark={x.mark!} tone={x.tone!} size={30} />, x.label, x.kind, x.to))}{allBtn('All practice', '/resources')}</>,
     Grow: <>{growItems.map(x => row(x.label, <MenuCover mark={x.mark!} tone={x.tone!} size={30} />, x.label, x.soon ? undefined : x.kind, x.href ?? x.to, x.soon))}{allBtn('All Grow', '/learn')}</>,
@@ -180,7 +180,7 @@ export default function Nav() {
 
   const panels: Record<MenuKey, React.ReactNode> = {
     Works: panel('Selected work in enterprise AI', [
-      ...menuWorks.slice(0, 3).map(cs => ({ key: cs.id, to: `/craft/${cs.id}/details`, cover: <CaseThumb id={cs.id} compact />, kicker: `${cs.number} / ${cs.category.split(' · ').slice(0, 2).join(' · ')}`, title: cs.title })),
+      ...selectedWorks.map((cs, i) => ({ key: cs.id, to: `/craft/${cs.id}/details`, cover: <CaseThumb id={cs.id} compact />, kicker: `${String(i + 1).padStart(2, '0')} / ${cs.category.split(' · ').slice(0, 2).join(' · ')}`, title: cs.title })),
       allTile('all', '/craft', 'portfolio', `All / ${menuWorks.length} works`, 'See all work'),
     ]),
     Leadership: panel('My journey leading design', [

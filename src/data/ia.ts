@@ -20,6 +20,9 @@ export const previousWorkIds = ['sap-search', 'sap-signin', 'sap-collections', '
 /** Works dropdown and Works page: all six case studies, in the site display order, numbered 01 to 06. */
 export const menuWorks = caseStudies
 
+/** The selected work shown in the menus: the same three, in the same order, as the home page and Works. */
+export const selectedWorks = pillars[0].ids.map(id => caseStudies.find(c => c.id === id)).filter((c): c is NonNullable<typeof c> => !!c)
+
 /** In my labs: ideas still being explored. Shown as cards, never as half-finished pages. */
 export const labs = [
   { id: 'compositional', title: 'Compositional Design', text: 'How AI can compose experiences inside a design language an organisation defines, and stay inspectable.' },
