@@ -126,7 +126,7 @@ export function Principles() {
       <i aria-hidden className="hidden md:block absolute left-0 right-0 hairline-top" style={{ top: 'var(--space-20)' }} />
       {PRINCIPLES.map(([t, line, d]) => (
         <li key={t} className="relative pt-0 md:pt-12">
-          <span className="hidden md:block absolute top-s10 left-0 w-s20 h-s20 rounded-full bg-signal" aria-hidden="true" />
+          <span className="hidden md:block absolute top-s10 left-0 w-5 h-5 rounded-full bg-signal" aria-hidden="true" />
           <div className="card h-full">
             <p className="text-title text-white">{t}</p>
             <p className="text-body-sm text-signal-ink mt-2">{line}</p>

@@ -63,6 +63,7 @@ const ScmPrototype = lazy(() => import('./labs/scm/ScmPrototype'))
 const SearchPrototype = lazy(() => import('./labs/search/SearchPrototype'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 const EngazeStoryPage = lazy(() => import('./pages/EngazeStoryPage'))
+const DNetworxStoryPage = lazy(() => import('./pages/DNetworxStoryPage'))
 const EngazeFilmPage = lazy(() => import('./film/EngazeFilmPage'))
 const SearchFilmPage = lazy(() => import('./film/SearchFilmPage'))
 const CollectionsFilmPage = lazy(() => import('./film/CollectionsFilmPage'))
@@ -110,7 +111,7 @@ function LegacyHashRedirect() {
 /** The detailed case study for a project. Each of the larger projects has its own page; the rest use the standard one. */
 function CaseDetail() {
   const { id } = useParams<{ id: string }>()
-  const Page = ({ 'airline-app': AirlineStoryPage, engaze: EngazeStoryPage, 'sap-search': SAPSearchStoryPage, 'sap-agentic': SAPAgenticStoryPage, 'sap-collections': SAPCollectionsStoryPage, 'sap-signin': SAPSignInStoryPage, 'sap-compositional': SAPCompositionalStoryPage } as Record<string, React.ComponentType>)[id ?? ''] ?? CaseStudyPage
+  const Page = ({ 'airline-app': AirlineStoryPage, engaze: EngazeStoryPage, dnetworx: DNetworxStoryPage, 'sap-search': SAPSearchStoryPage, 'sap-agentic': SAPAgenticStoryPage, 'sap-collections': SAPCollectionsStoryPage, 'sap-signin': SAPSignInStoryPage, 'sap-compositional': SAPCompositionalStoryPage } as Record<string, React.ComponentType>)[id ?? ''] ?? CaseStudyPage
   const body = (
     <div className="relative">
       <CaseRail />
