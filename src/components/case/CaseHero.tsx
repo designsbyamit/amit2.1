@@ -9,7 +9,7 @@ import './case-template.css'
 const B = import.meta.env.BASE_URL
 
 /** The hero every case study shares. The words sit on solid ground and the picture sits below them, whole and unmarked
- *  by any text, so neither competes with the other. Where a case has an annotated screen, numbered pins explain it. */
+ *  by any text, so neither competes with the other. The first thing a reader sees is the work itself, with no annotations. */
 export default function CaseHero({ id, crumb, kicker, title, strap, facts, children }: {
   id: string
   crumb: string
@@ -41,23 +41,11 @@ export default function CaseHero({ id, crumb, kicker, title, strap, facts, child
         </div>
         {children}
 
-        {shot ? (
-          <figure className="annot case-hero3__fig">
-            <div className="annot__shot">
-              <img className="ui-shot" src={shot.src} alt={shot.alt} width={shot.w} height={shot.h} fetchPriority="high" decoding="async" />
-              {shot.pins.map((p, i) => <span key={p.title} className="annot__pin" style={{ left: `${p.x}%`, top: `${p.y}%` }} aria-hidden="true">{i + 1}</span>)}
-            </div>
-            <ol className="annot__list">
-              {shot.pins.map((p, i) => (
-                <li key={p.title}><span className="annot__n" aria-hidden="true">{i + 1}</span><div><p className="annot-t text-ink">{p.title}</p><p className="text-body-sm text-ink-3 mt-1">{p.body}</p></div></li>
-              ))}
-            </ol>
-          </figure>
-        ) : (
-          <figure className="case-hero3__fig case-hero3__cover">
-            <img className="ui-shot" src={`${cover}-1600.webp`} srcSet={`${cover}-640.webp 640w, ${cover}-1600.webp 1600w`} sizes="(min-width: 1280px) 1200px, 100vw" alt="" width={1800} height={1000} fetchPriority="high" decoding="async" />
-          </figure>
-        )}
+        <figure className="case-hero3__fig case-hero3__cover">
+          {shot
+            ? <img className="ui-shot" src={shot.src} alt={shot.alt} width={shot.w} height={shot.h} fetchPriority="high" decoding="async" />
+            : <img className="ui-shot" src={`${cover}-1600.webp`} srcSet={`${cover}-640.webp 640w, ${cover}-1600.webp 1600w`} sizes="(min-width: 1280px) 1200px, 100vw" alt="" width={1800} height={1000} fetchPriority="high" decoding="async" />}
+        </figure>
 
         {facts && facts.some(([, v]) => !!v) && (
           <dl className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12 pt-8 hairline-top max-w-5xl">
