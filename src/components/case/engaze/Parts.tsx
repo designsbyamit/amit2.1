@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import Tabs from '../../ds/Tabs'
 
 /** Building blocks for the Engaze story. Everything uses the site tokens; the product screens are the real ones, cropped. */
@@ -8,12 +8,12 @@ const B = import.meta.env.BASE_URL
 export const shot = (n: string) => `${B}images/case-studies/engaze-screens/${n}.webp`
 export const hcm = (n: string) => `${B}images/case-studies/engaze-hcm/${n}.webp`
 
-/** A section inside a chapter: its number and name, a headline, a few paragraphs, then the evidence. */
+/** A section inside a chapter: its name, a headline, a few paragraphs, then the evidence. */
 export function Sec({ n, name, title, paras, size = 'support', children }: { n: string; name: string; title: string; paras?: string[]; size?: 'hero' | 'support' | 'compact'; children?: ReactNode }) {
   const head = size === 'hero' ? 'text-display-l' : 'text-heading'
   return (
     <div className={size === 'compact' ? 'mt-s80 md:mt-24' : 'mt-24 md:mt-32'} id={`s${n}`}>
-      <p className="text-label text-ink-3">{n} · {name}</p>
+      <p className="text-label text-ink-3">{name}</p>
       <h3 className={`${head} text-white mt-4 max-w-4xl`} style={{ textWrap: 'balance' }}>{title}</h3>
       {paras && <div className="flex flex-col gap-4 mt-6 max-w-measure-xl">{paras.map(p => <p key={p} className="text-body-lg text-ink-2">{p}</p>)}</div>}
       {children && <div className="mt-12">{children}</div>}
@@ -105,8 +105,8 @@ export function Disconnect({ problems }: { problems: [string, string][] }) {
       </div>
       <p className="text-body text-ink-3 mt-4">Everyday questions on one side. The modules that hold the answers on the other.</p>
       <ol className="grid md:grid-cols-3 gap-4 mt-12 list-none p-0">
-        {problems.map(([t, d], i) => (
-          <li key={t} className="card"><p className="text-label text-ink-3">{String(i + 1).padStart(2, '0')}</p><p className="text-title text-white mt-2">{t}</p><p className="text-body text-ink-2 mt-3">{d}</p></li>
+        {problems.map(([t, d]) => (
+          <li key={t} className="card"><p className="text-title text-white">{t}</p><p className="text-body text-ink-2 mt-3">{d}</p></li>
         ))}
       </ol>
     </div>
@@ -125,11 +125,10 @@ export function Principles() {
   return (
     <ol className="relative grid md:grid-cols-5 gap-4 list-none p-0">
       <i aria-hidden className="hidden md:block absolute left-0 right-0 hairline-top" style={{ top: 'var(--space-20)' }} />
-      {PRINCIPLES.map(([t, line, d], i) => (
+      {PRINCIPLES.map(([t, line, d]) => (
         <li key={t} className="relative pt-0 md:pt-12">
-          <span className="hidden md:inline-block absolute top-s10 left-0 px-s10 py-s10 leading-none rounded-full bg-signal text-signal-on text-label" aria-hidden="true">{i + 1}</span>
+          <span className="hidden md:block absolute top-s10 left-0 w-s20 h-s20 rounded-full bg-signal" aria-hidden="true" />
           <div className="card h-full">
-            <p className="text-label text-ink-3 md:hidden">{String(i + 1).padStart(2, '0')}</p>
             <p className="text-title text-white">{t}</p>
             <p className="text-body-sm text-signal-ink mt-2">{line}</p>
             <p className="text-body-sm text-ink-2 mt-3">{d}</p>
@@ -160,8 +159,7 @@ export function Interaction() {
       <ol className="grid md:grid-cols-5 gap-3 list-none p-0 m-0">
         {STEPS.map(([t, d], i) => (
           <li key={t} className={`rounded-3 border p-5 ${i === 1 || i === 3 ? 'bg-surface-2' : 'bg-surface-1'}`} style={frame}>
-            <p className="text-label text-ink-3">{String(i + 1).padStart(2, '0')}</p>
-            <p className="text-body text-white mt-2">{t}</p>
+            <p className="text-body text-white">{t}</p>
             <p className="text-body-sm text-ink-2 mt-1">{d}</p>
           </li>
         ))}
@@ -187,9 +185,8 @@ const TAXONOMY: { t: string; ex: string; out: string; demand: string }[] = [
 export function Taxonomy() {
   return (
     <ol className="grid md:grid-cols-5 gap-3 list-none p-0 m-0">
-      {TAXONOMY.map((q, i) => (
+      {TAXONOMY.map((q) => (
         <li key={q.t} className="card flex flex-col gap-4">
-          <p className="text-label text-ink-3">{String(i + 1).padStart(2, '0')}</p>
           <p className="text-title text-white">{q.t}</p>
           <div><p className="text-overline text-ink-3">Example</p><p className="text-body-sm text-white mt-1">{q.ex}</p></div>
           <div><p className="text-overline text-ink-3">The answer</p><p className="text-body-sm text-ink-2 mt-1">{q.out}</p></div>
@@ -228,7 +225,7 @@ export function Archetypes() {
 type Dim = { n: string; t: string; d: string; seen?: string }
 const BANDS: { name: string; line: string; dims: Dim[] }[] = [
   { name: 'Who it is', line: 'Set once, before anything is written.', dims: [
-    { n: '01', t: 'Identity', d: 'Name, role and one-line purpose. Who it serves, and in which situations they reach for it.', seen: 'Hi! I’m Genie, your workplace bestie. Feel free to ask me anything, and also get things done.' },
+    { n: '01', t: 'Identity', d: 'Name, role and one-line purpose. Who it serves, and in which situations they reach for it.', seen: 'Hi! I’m Engaze, your workplace bestie! Feel free to ask me anything, and also get things done.' },
     { n: '02', t: 'Personality', d: 'Three traits, each with what it is and what it avoids. Warm and brief, for example.', seen: 'Aw, you’re making me blush! Always here to lend a hand.' },
   ] },
   { name: 'How it speaks', line: 'Tone and words, moment by moment.', dims: [
@@ -253,15 +250,14 @@ export function PersonaFramework() {
         <p className="text-body-sm opacity-90 max-w-sm">Each dimension below shows what it asks for, and a line from the product where it can be seen.</p>
       </div>
       <div className="grid lg:grid-cols-4 gap-4 mt-4">
-        {BANDS.map((b, bi) => (
+        {BANDS.map((b) => (
           <section key={b.name} className="flex flex-col gap-4" aria-label={b.name}>
             <header className="px-1">
-              <p className="text-label text-signal-ink">{String(bi + 1).padStart(2, '0')} · {b.name}</p>
+              <p className="text-label text-signal-ink">{b.name}</p>
               <p className="text-body-sm text-ink-3 mt-1">{b.line}</p>
             </header>
             {b.dims.map(d => (
               <article key={d.n} className="card flex flex-col gap-3 flex-1">
-                <p className="text-label text-ink-3">{d.n}</p>
                 <h4 className="text-title text-white m-0">{d.t}</h4>
                 <p className="text-body-sm text-ink-2">{d.d}</p>
                 {d.seen && <p className="text-body-sm text-white rounded-3 bg-surface-2 p-3 mt-auto"><span className="text-overline text-ink-3 block mb-1">In the product</span>{d.seen}</p>}
@@ -282,7 +278,7 @@ export function PersonaFramework() {
 type Turn = { who: 'e' | 'g'; text: string }
 const PRACTICE: { t: string; situation: string; turns: Turn[]; dims: string[]; note?: string }[] = [
   { t: 'A simple question', situation: 'Esha asks for her tasks.', turns: [
-    { who: 'e', text: 'Genie, show my to-dos for today.' },
+    { who: 'e', text: 'Show my to-dos for today.' },
     { who: 'g', text: 'Here are tasks due for you. A procurement request, a job requisition approval and a training on Gen AI essentials.' },
   ], dims: ['Voice', 'Vocabulary', 'Conversation pattern'] },
   { t: 'A request to take action', situation: 'Esha needs a sick day.', turns: [
@@ -298,9 +294,9 @@ const PRACTICE: { t: string; situation: string; turns: Turn[]; dims: string[]; n
 export function PersonaInPractice() {
   return (
     <ol className="grid md:grid-cols-3 gap-4 list-none p-0 m-0">
-      {PRACTICE.map((p, i) => (
+      {PRACTICE.map((p) => (
         <li key={p.t} className="card flex flex-col gap-5">
-          <div><p className="text-label text-ink-3">{String(i + 1).padStart(2, '0')}</p><p className="text-title text-white mt-2">{p.t}</p><p className="text-body-sm text-ink-3 mt-1">{p.situation}</p></div>
+          <div><p className="text-title text-white">{p.t}</p><p className="text-body-sm text-ink-3 mt-1">{p.situation}</p></div>
           <div className="flex flex-col gap-2">
             {p.turns.map((u, k) => (
               <p key={k} className={`text-body-sm rounded-3 px-4 py-3 max-w-[92%] ${u.who === 'e' ? 'bg-signal text-signal-on self-end' : 'bg-surface-2 text-white self-start'}`}>{u.text}</p>
@@ -355,7 +351,7 @@ export function Dialogue() {
               <p className={`text-label pt-3 ${b.key ? 'text-signal-ink' : 'text-ink-3'}`}>{b.step ?? ''}</p>
               <div className={`flex flex-col ${b.who === 'e' ? 'items-end' : 'items-start'}`}>
                 <p className={`text-body rounded-3 px-5 py-3 max-w-xl border ${b.who === 'e' ? 'bg-signal text-signal-on' : b.key ? 'bg-surface-2 text-white' : 'bg-surface-1 text-white'}`} style={{ borderColor: b.key && b.who === 'g' ? 'var(--signal-ink)' : 'transparent' }}>
-                  <span className="text-overline opacity-70 block mb-1">{b.who === 'e' ? 'Esha' : 'Genie'}</span>{b.text}
+                  <span className="text-overline opacity-70 block mb-1">{b.who === 'e' ? 'Esha' : 'Engaze'}</span>{b.text}
                 </p>
                 {b.aside && <p className="text-body-sm text-ink-3 mt-2 max-w-xl">{b.aside}</p>}
               </div>
@@ -381,9 +377,9 @@ const LAYERS: { t: string; items: string[] }[] = [
 export function Layers() {
   return (
     <ol className="flex flex-col gap-3 list-none p-0 m-0">
-      {LAYERS.map((l, i) => (
+      {LAYERS.map((l) => (
         <li key={l.t} className="card grid sm:grid-cols-[8rem_1fr] gap-4">
-          <div><p className="text-label text-ink-3">{String(i + 1).padStart(2, '0')}</p><p className="text-title text-white mt-1">{l.t}</p></div>
+          <div><p className="text-title text-white">{l.t}</p></div>
           <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2 list-disc pl-5 marker:text-ink-3">{l.items.map(x => <li key={x} className="text-body-sm text-ink-2">{x}</li>)}</ul>
         </li>
       ))}
@@ -394,4 +390,51 @@ export function Layers() {
 /** The six roles of the wider vision, as plain labels. */
 export function RoleChips({ roles }: { roles: string[] }) {
   return <ul className="flex flex-wrap gap-2 list-none p-0 m-0">{roles.map(r => <li key={r}><Tag>{r}</Tag></li>)}</ul>
+}
+
+/* The live prototype, embedded, with the seven moments of the shipped flow beside it. Picking a moment jumps the prototype there. */
+const MOMENTS: { t: string; kind: string; d: string }[] = [
+  { t: 'Greeting', kind: 'Discoverability', d: 'Three illustrated prompts, so the first question is one tap away, and a plain line on how answers are made.' },
+  { t: 'To-dos', kind: 'Informational', d: 'Tasks due, each with its date and the area of work it belongs to.' },
+  { t: 'Trainings', kind: 'Informational', d: 'Assigned and recommended courses as cards, with the priority explained first.' },
+  { t: 'Benefits', kind: 'Visualisation', d: 'Benefits as a ranked view, then the detail in plain words.' },
+  { t: 'Leave email', kind: 'Generative', d: 'A drafted out-of-office email to read, send or discard.' },
+  { t: 'Reimbursement', kind: 'Transactional', d: 'Upload the tickets, check the amount it read, submit the claim and get a ticket number.' },
+  { t: 'Thank you', kind: 'Personality', d: 'Small talk, answered in the assistant’s own voice.' },
+]
+export function ProtoFlow() {
+  const ref = useRef<HTMLIFrameElement>(null)
+  const [cur, setCur] = useState(0)
+  useEffect(() => {
+    const on = (e: MessageEvent) => {
+      if (e.origin !== window.location.origin || e.source !== ref.current?.contentWindow) return
+      if (e.data?.type === 'engaze:step' && Number.isInteger(e.data.step)) setCur(e.data.step)
+    }
+    window.addEventListener('message', on)
+    return () => window.removeEventListener('message', on)
+  }, [])
+  const go = (i: number) => { setCur(i); ref.current?.contentWindow?.postMessage({ type: 'engaze:goto', step: i }, window.location.origin) }
+  return (
+    <div className="grid lg:grid-cols-[1fr_auto] gap-10 lg:gap-16 items-start">
+      <ol className="list-none p-0 m-0 flex flex-col order-2 lg:order-1" aria-label="Moments in the conversation">
+        {MOMENTS.map((m, i) => (
+          <li key={m.t} className="hairline-top">
+            <button type="button" onClick={() => go(i)} aria-current={cur === i ? 'step' : undefined} className={`w-full text-left py-5 grid sm:grid-cols-[10rem_1fr] gap-x-6 gap-y-1 transition-colors ${cur === i ? 'text-white' : 'text-ink-2 hover:text-white'}`}>
+              <span className={`text-label pt-1 ${cur === i ? 'text-signal-ink' : 'text-ink-3'}`}>{m.kind}</span>
+              <span>
+                <span className="text-title block">{m.t}</span>
+                <span className="text-body-sm text-ink-2 block mt-1">{m.d}</span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      <figure className="m-0 order-1 lg:order-2 w-full max-w-sm mx-auto lg:sticky" style={{ top: 'var(--space-80)' }}>
+        <div className="rounded-3 overflow-hidden border bg-white" style={{ ...strong, aspectRatio: '396 / 720' }}>
+          <iframe ref={ref} src={`${B}prototypes/engaze/?embed=1`} title="Engaze, interactive prototype" loading="lazy" className="block w-full h-full border-0" />
+        </div>
+        <figcaption className="text-body-sm text-ink-3 mt-3">Live prototype. Tap a prompt, type a question, or pick a moment.</figcaption>
+      </figure>
+    </div>
+  )
 }

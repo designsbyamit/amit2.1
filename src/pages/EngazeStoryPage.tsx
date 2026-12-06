@@ -1,6 +1,6 @@
 import CaseHero from '../components/case/CaseHero'
 import { Section, Head, Fig, Metrics, Closing } from '../components/case/Chapter'
-import { Sec, Phone, Facts, Ecosystem, Disconnect, Principles, Interaction, Taxonomy, Archetypes, PersonaFramework, PersonaInPractice, Dialogue, Layers, RoleChips, Tag, shot, hcm } from '../components/case/engaze/Parts'
+import { Sec, Phone, Facts, Ecosystem, Disconnect, Principles, Interaction, Taxonomy, Archetypes, PersonaFramework, PersonaInPractice, Dialogue, Layers, RoleChips, ProtoFlow, Tag, shot, hcm } from '../components/case/engaze/Parts'
 import { caseStudies } from '../data/work'
 import { engaze as E } from '../data/engaze'
 
@@ -21,17 +21,8 @@ export default function EngazeStoryPage() {
         <Head n={1} title="What is Engaze?" intro="How do you turn a complex HR ecosystem into a conversational experience that employees can actually rely on?" />
         <Sec n="01" name="Opening" size="hero" title="Meet Engaze. One conversation for the everyday business of being an employee."
           paras={['Leave, pay, benefits, trainings and approvals usually live in different places. Engaze brings them into one thread, where an employee can ask, understand, create and act.']}>
-          <div className="grid lg:grid-cols-[1fr_1.1fr] gap-10 items-start">
-            <div className="grid grid-cols-3 gap-3">
-              <Phone src={shot('greeting')} alt="Engaze greeting with suggested prompts" caption="Greeting and suggested prompts" />
-              <Phone src={shot('tasks')} alt="A list of tasks due, shown in the conversation" caption="Tasks, in the thread" />
-              <Phone src={shot('benefits')} alt="Benefits shown as a formatted view" caption="Benefits, formatted" />
-            </div>
-            <div className="flex flex-col gap-8">
-              <Fig src={O('engaze-11.png')} alt="Engaze companion inside the workplace portal on a tablet" caption="The module that shipped: the companion sits beside the portal people already use." />
-              <Facts rows={[['Role', cs.role ?? ''], ['Timeline', cs.timeline ?? ''], ['Domain', cs.domain ?? ''], ['Scope', 'Employee experience']]} />
-            </div>
-          </div>
+          <Fig src={O('engaze-11.png')} alt="Engaze companion open beside the workplace portal on a tablet" caption="The module that shipped: the companion sits beside the portal people already use." />
+          <div className="mt-12"><Facts rows={[['Role', cs.role ?? ''], ['Timeline', cs.timeline ?? ''], ['Domain', cs.domain ?? ''], ['Scope', 'Employee experience']]} /></div>
         </Sec>
         <Sec n="02" name="Product context" size="compact" title="An experience layer for everything employees need from HR."
           paras={['Engaze does not replace the HR systems underneath. It sits above them and gives the employee one place to ask.']}>
@@ -90,64 +81,51 @@ export default function EngazeStoryPage() {
       {/* Chapter 5 */}
       <Section id="experience" rail="The experience">
         <Head n={5} title="What does that look like in practice?" intro="The persona, the taxonomy and the principles, seen in the conversations employees actually have." />
-        <Sec n="11" name="Transactional conversations" size="hero" title="When the assistant acts, clarity and confirmation matter most."
+        <Sec n="11" name="The shipped flow" size="hero" title="One thread, from the first hello to a claim that is filed."
+          paras={['The flow that shipped, rebuilt as a working prototype. It runs in the order employees met it: a greeting, their to-dos, trainings, benefits, a drafted leave email, a flight reimbursement and a thank-you.']}>
+          <ProtoFlow />
+        </Sec>
+        <Sec n="12" name="Answers in the right shape" title="Each kind of question gets the form that makes it easiest to understand."
+          paras={['The shipped screens, in the order of the flow. Lists for what is due, cards for what to learn, a ranked view for numbers, a draft for writing, and a prepared claim for action.']}>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+            <Phone src={shot('tasks')} alt="Tasks due, each with a date and an area of work" caption="What is due, with dates." tag="Informational" />
+            <Phone src={shot('trainings')} alt="Trainings shown as cards with an image and a due date" caption="What to learn next, as cards." tag="Informational" />
+            <Phone src={shot('benefits')} alt="Benefits shown as a ranked view with a list below" caption="Benefits, ranked, then explained." tag="Visualisation" />
+            <Phone src={shot('draft-email')} alt="A drafted leave email with Send and Discard" caption="A draft to send or discard." tag="Generative" />
+            <Phone src={shot('upload')} alt="Flight tickets uploaded and the amount read from them" caption="Upload, and the amount is read." tag="Transactional" />
+            <Phone src={shot('reimbursed')} alt="Reimbursement confirmed with a service ticket number" caption="Claim filed, with a ticket to track." tag="Transactional" />
+          </div>
+        </Sec>
+        <Sec n="13" name="Transactional conversations" title="When the assistant acts, clarity and confirmation matter most."
           paras={['Earlier HR assistants asked for a go-ahead in a line and moved on. These flows clarify, prepare, hand the result back for review, confirm, and close.']}>
           <Dialogue />
           <div className="mt-12"><Fig src={O('engaze-08.png')} alt="Dialog flows for applying sick leave and updating an address, as designed" caption="The two flows as they were designed." /></div>
         </Sec>
-        <Sec n="12" name="Information and generation" title="From finding information to getting useful work done."
-          paras={['Asking where something is and asking for something to be made are different jobs. The assistant answers the first and drafts for the second, and the person stays in control of what is sent.']}>
-          <div className="grid sm:grid-cols-3 gap-4">
-            <Phone src={shot('todos-ask')} alt="Asking for to-dos" caption="Ask for what is due." tag="Informational" />
-            <Phone src={shot('trainings-ask')} alt="Asking for trainings" caption="Ask what to learn next." tag="Informational" />
-            <Phone src={shot('draft-email')} alt="A drafted leave email with send and discard" caption="A draft to edit, send or discard." tag="Generative" />
-          </div>
-        </Sec>
-        <Sec n="13" name="Visualisation and multimodal responses" title="The answer should take the form that makes it easiest to understand.">
-          <div className="grid md:grid-cols-[18rem_1fr] gap-10 items-start">
-            <Phone src={shot('ctc-breakdown')} alt="CTC breakdown as a ring chart" caption="A pay breakdown as a chart, from a single request." tag="Visualisation" />
-            <div className="grid sm:grid-cols-2 gap-4">
-              <Phone src={shot('trainings')} alt="Trainings shown as cards with images" caption="Trainings as cards with an image and a due date." tag="Image and card" />
-              <Phone src={shot('benefits')} alt="Benefits shown as a formatted view" caption="Benefits in a structured view." tag="Formatted view" />
-            </div>
-          </div>
-        </Sec>
-        <Sec n="14" name="The complete interface" size="hero" title="A conversation that connects information, actions and everyday employee needs."
-          paras={['One thread carries a greeting, to-dos, trainings, benefits, a drafted email and a reimbursement, with sources and feedback controls on every answer.']}>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-            <Phone src={shot('greeting')} alt="Greeting" caption="Greeting and prompts" />
-            <Phone src={shot('tasks')} alt="Tasks" caption="To-dos" />
-            <Phone src={shot('trainings')} alt="Trainings" caption="Trainings" />
-            <Phone src={shot('draft-email')} alt="Draft email" caption="Draft email" />
-            <Phone src={shot('reimbursed')} alt="Reimbursement from an uploaded ticket" caption="Reimbursement" />
-          </div>
-          <div className="grid sm:grid-cols-2 gap-4 mt-8">
-            <Phone src={shot('upload')} alt="Uploading a ticket for reimbursement" caption="Upload a ticket and the claim is prepared." />
-            <Fig src={O('engaze-10.png')} alt="Engaze conversational screens" caption="The screens, together." />
-          </div>
-        </Sec>
-        <Sec n="15" name="Experience and visual language" size="compact" title="A recognisable experience, across every interaction."
+        <Sec n="14" name="Experience and visual language" size="compact" title="A recognisable experience, across every interaction."
           paras={['Graphik for type, a violet palette, a dark visual direction, and reusable patterns. Bold and minimal, closer to a consumer product than a compliance tool.']}>
           <Layers />
-          <div className="mt-8"><Fig src={O('engaze-09.png')} alt="Typography, components, moodboard, layout, patterns and colours" caption="Type, components, mood and colour." className="max-w-2xl" /></div>
+          <div className="grid md:grid-cols-2 gap-8 mt-8 items-start">
+            <Fig src={O('engaze-09.png')} alt="Typography, components, moodboard, layout, patterns and colours" caption="Type, components, mood and colour." />
+            <Fig src={O('engaze-10.png')} alt="The full set of conversation screens laid out as one flow" caption="The whole flow, as one board." />
+          </div>
         </Sec>
       </Section>
 
       {/* Chapter 6 */}
       <Section id="impact" raised rail="The impact">
         <Head n={6} title="What did it achieve?" />
-        <Sec n="16" name="Outcome" size="hero" title="A measurable employee experience."
+        <Sec n="15" name="Outcome" size="hero" title="A measurable employee experience."
           paras={['These results belong to the employee-experience module that shipped.']}>
           <Metrics items={[{ v: '90%', l: 'CSAT in usability testing of the employee-experience module' }, { v: '#1', l: 'The most praised HR AI product at the client' }, { v: '45+', l: 'Conversational products evaluated before the direction was set' }]} />
         </Sec>
-        <Sec n="17" name="The wider opportunity" size="compact" title="A foundation for a more connected HCM experience."
+        <Sec n="16" name="The wider opportunity" size="compact" title="A foundation for a more connected HCM experience."
           paras={['The same assistant, trust model and principles extend to other roles and stages. This is design direction, built as a case-study exercise on top of the shipped module.']}>
           <Fig src={hcm('hcm-map')} alt="Suite scope across Attract, Join, Work, Grow, Reward and Understand" caption="Design vision. Illustrative data." />
           <div className="mt-6"><RoleChips roles={E.roles.map(r => r.label)} /></div>
         </Sec>
       </Section>
 
-      <Closing id="reflection" label="18 · Closing reflection" title="The quality of a conversational experience is defined by the thinking behind every turn."
+      <Closing id="reflection" label="Closing reflection" title="The quality of a conversational experience is defined by the thinking behind every turn."
         body="A good answer is the visible part. Behind it sit a persona, a set of principles, and a team that kept testing each turn against them. We carried that thinking from one flow to the next, together."
         quote="Greatly impressed by the quality of designs, the attention to detail and delightful experience. Happy to see that the standards are set quite high and it proudly stands beside any other leading studios’ work globally."
         cite="Saran S., Managing Director, Accenture Operations" />

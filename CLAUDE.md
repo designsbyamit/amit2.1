@@ -216,3 +216,10 @@ Films to the Agentic standard (his music only); a leadership principles page tha
 ## 10. First message to use in Claude Code
 
 > Read CLAUDE.md. Open /home-v2 locally at 1440 and 390 wide, then tell me what you would polish first. Do not deploy until I say so.
+
+## 4i. Engaze prototype and page order (6 Dec 2026)
+
+- **New prototype** at `public/prototypes/engaze/` (`index.html`, `engaze.css`, `app.js`), rebuilt to match the shipped screens: lavender companion with the hexagon mark, illustrated prompt carousel, tasks, trainings, benefits funnel, drafted leave email (Send / Discard), flight reimbursement (upload, amount, claim, SR89129) and the thank-you. Desktop shows it beside a muted workplace portal; phones get the companion only. The previous Lucid desktop version is in git history (before this commit).
+- `?embed=1` shows only the companion and takes `{type:'engaze:goto', step}` messages (0 greeting to 6 thank-you); it posts `engaze:step` back. `ProtoFlow` in `components/case/engaze/Parts.tsx` embeds it with the seven moments beside it.
+- The middle carousel illustration and the first training photo are cropped from the shipped screens; the other two carousel illustrations and two training covers are drawn SVG. The email's return date was corrected from May 25th to Apr 25th in the prototype only.
+- **Case page numbering:** only chapter numbers remain; section and card numbers were removed. Screens appear once each, in the order of the flow (iPad in chapter 1; the live prototype, then six shipped screens, then the dialogue designs, then the visual language boards in chapter 5). The assistant is called Engaze throughout (was Genie in two quotes).
