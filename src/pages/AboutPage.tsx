@@ -1,41 +1,38 @@
 import { motion } from 'framer-motion'
-import PageHeader from '../components/ui/PageHeader'
-const aboutImg = '/images/about/about-hero.webp'
+import { Link } from 'react-router-dom'
 import SectionHeader from '../components/ds/SectionHeader'
 import Button from '../components/ds/Button'
 import { useContact } from '../components/contact/ContactProvider'
 import type { ContactOptions } from '../lib/contact'
 import Testimonials from '../components/sections/Testimonials'
 import { colleagueTestimonials, clientTestimonials, quoteExcerpts } from '../data/testimonials'
-import DriveGrid from '../components/sections/DriveGrid'
+import ImpactSnapshot from '../components/sections/ImpactSnapshot'
+import CareerAtlasPreview from '../components/sections/CareerAtlasPreview'
+import HumanSide from '../components/about/HumanSide'
 
+const portrait = '/images/about/about-hero.webp'
 
-const steady = [
-  { t: 'Morning runs', image: '/images/about/running.svg', alt: 'Line illustration of a morning runner', text: 'My favourite way to clear the head and occasionally outrun a few thoughts.' },
-  { t: 'Indian classical music', image: '/images/about/playing.svg', alt: 'Line illustration of a musician playing an instrument', text: 'A fascination with rhythm, improvisation and the beauty of structure.' },
-  { t: 'Science meets spirituality', image: '/images/about/science-behind-spirituality.svg', alt: 'Line illustration for the science behind spirituality', text: 'Curious about consciousness, philosophy and the questions that don’t always have straightforward answers.' },
-]
+/** One line to open the page. */
+const OPENING = 'Design once shaped objects. Now it shapes judgement.'
 
-/** How I work: four habits, each shown by something that already happened in the work. */
-const habits = [
-  { t: 'Stay close to the work.', d: 'On AI Search I built the prototype myself, with UI5 Web Components and six journeys, so the team could test a direction instead of debating a picture.', to: '/craft/sap-search', link: 'AI Search' },
-  { t: 'Design what can ship.', d: 'Collections is a Fiori application. Every decision was made inside its fixed patterns, and the ideas that were hard to build were reshaped until they could be. Phases 1 and 2 are live.', to: '/craft/sap-collections', link: 'Collections' },
-  { t: 'Write the principles that guide the screens.', d: 'On Engaze we stopped adding dialog flows and wrote five principles that taught the assistant how to behave. The module scored 90% CSAT in usability testing.', to: '/craft/engaze', link: 'Engaze' },
-  { t: 'Make the decision visible.', d: 'In agentic work the hard question is where a person decides. On order confirmations I designed the human-in-the-loop model with the agent: three gates where only a person can accept or reject, and every difference shown with its reasoning.', to: '/craft/sap-agentic', link: 'Agentic order confirmations' },
-]
+/** About me, as written. */
+const ABOUT_ME = 'Somewhere between code and creative instinct, I found design. It gave me a way to question assumptions, connect seemingly unrelated things, and turn ideas into something useful. I’ve spent my career looking beyond interfaces: at the behaviour behind an interaction, the business behind a product, and the systems behind an experience. That curiosity has shaped my journey across five organisations and continues to inform my work advancing Forward Deployed Design (FDD) within SAP’s central design team and building SAP Design Hub India, the design community at SAP Labs India.'
+
+/** Each stop has three slots for links: work, articles and reflections. An empty slot shows nothing, so a link appears only once there is a page to open. */
+type Slot = { label: string; to: string; external?: boolean }[]
+type Links = { work?: Slot; articles?: Slot; reflections?: Slot }
 
 /** The career, oldest first: each stop with what it was about and the few things that mattered there. */
-type Stop = { when: string; phase: string; role: string; org: string; intro: string; points: string[]; now?: boolean }
+type Stop = { when: string; phase: string; role: string; org: string; intro: string; points: string[]; now?: boolean; links?: Links }
 const stops: Stop[] = [
   { when: '2011 - 2014', phase: 'Early practice', role: 'Senior UX Designer', org: 'Infosys', intro: 'Building my foundations in UX across 20+ client engagements.', points: ['Ran the UX cycle end to end: interfaces, research and artefacts.', 'Learned interaction design on real client constraints.'] },
   { when: '2014 - 2015', phase: 'Founding lead', role: 'Creative UX Lead | Founding UX Lead', org: 'Photon Interactive', intro: 'The founding UX lead, creating digital experiences for e-commerce and other industries.', points: ['Built the UX capability from the start.', 'Brought research and analytics into the work.', 'Started a design culture in the team.'] },
   { when: '2015 - 2018', phase: 'Enterprise scale', role: 'Staff Product Designer', org: 'Hewlett Packard Enterprise', intro: 'Designing enterprise cloud experiences and strengthening design practices.', points: ['Led UX initiatives for the GreenLake cloud platform.', 'Contributed to the Grommet design system.', 'Set up DesignOps, design hiring and local communities of practice.'] },
-  { when: '2018 - 2024', phase: 'Strategic leadership', role: 'User Experience Manager', org: 'Accenture Song', intro: 'Scaling UX capabilities, leading multidisciplinary teams and shaping complex B2B and B2C experiences.', points: ['Led the UX practice across B2B and B2C.', 'Led teams of 6 to 30 designers.', 'Founding member of the studio’s Generative AI and Conversational AI design capabilities.', 'Worked across experience strategy and product delivery.'] },
-  { when: '2024 - Present', phase: 'AI-native era', role: 'Design Leader | User Experience Manager', org: 'SAP Labs', intro: 'Shaping connected enterprise experiences, exploring AI and agentic interactions, and contributing to SAP’s Suite-first direction.', points: ['AI-powered search and agentic experiences.', 'Driving design initiatives across enterprise products.', 'Leading SAP Design Hub India, a community of 250+ designers.', 'Curating Impulse India.'], now: true },
+  { when: '2018 - 2024', phase: 'Strategic leadership', role: 'User Experience Manager', org: 'Accenture Song', intro: 'Scaling UX capabilities, leading multidisciplinary teams and shaping complex B2B and B2C experiences.', points: ['Led the UX practice across B2B and B2C.', 'Led teams of 6 to 30 designers.', 'Founding member of the studio’s Generative AI and Conversational AI design capabilities.', 'Worked across experience strategy and product delivery.'],
+    links: { work: [{ label: 'Engaze', to: '/craft/engaze/details' }, { label: 'Network Management', to: '/craft/dnetworx/details' }], articles: [{ label: 'Conversation Experience', to: '/resources/conversation-experience' }] } },
+  { when: '2024 - Present', phase: 'AI-native era', role: 'Design Leader | User Experience Manager', org: 'SAP Labs', intro: 'Shaping connected enterprise experiences, exploring AI and agentic interactions, and contributing to SAP’s Suite-first direction.', points: ['AI-powered search and agentic experiences.', 'Driving design initiatives across enterprise products.', 'Leading SAP Design Hub India, a community of 250+ designers.', 'Curating Impulse India.'], now: true,
+    links: { work: [{ label: 'Agentic Order Confirmations', to: '/craft/sap-agentic/details' }], articles: [{ label: 'Agentic Experience Handbook', to: '/axf/', external: true }], reflections: [{ label: 'Reflections', to: '/reflections' }] } },
 ]
-
-/** Hidden for now, kept for later: the How I work section. */
-const SHOW_HOW = false
 
 /** Colleagues, clients and a mentee, mixed. Each person appears once: the short excerpts stand in for Mayura, Stepan and Mahesh. */
 const inTheirWords = [quoteExcerpts.mayura, clientTestimonials[0], colleagueTestimonials[0], colleagueTestimonials[1], clientTestimonials[1], quoteExcerpts.mahesh, colleagueTestimonials[2], clientTestimonials[2], quoteExcerpts.stepan]
@@ -78,77 +75,46 @@ function AboutContact() {
   )
 }
 
+function SlotRow({ name, items }: { name: string; items?: Slot }) {
+  if (!items || items.length === 0) return null
+  return (
+    <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+      <span className="text-overline text-ink-3 w-24 shrink-0">{name}</span>
+      {items.map(l => l.external
+        ? <a key={l.to} href={l.to} className="text-label text-ink hover:underline underline-offset-4">{l.label} &rarr;</a>
+        : <Link key={l.to} to={l.to} className="text-label text-ink hover:underline underline-offset-4">{l.label} &rarr;</Link>)}
+    </div>
+  )
+}
+
 export default function AboutPage() {
   return (
     <>
-      <PageHeader
-        label="A little about me"
-        title="I lead designers, and I stay close to the craft."
-        subtitle="I’m Amit, a design leader in enterprise products, now focused on AI-native and agentic experiences. I lead teams, and I still sketch the flow, write the spec and build the prototype, because the best decisions get made close to the work."
-        image={aboutImg} imagePosition="50% 22%" plain
-        imageAlt="Amit Kumar Tiwari speaking at a design event"
-      >
-        <p className="text-body text-ink-2 max-w-2xl">Today I lead Core Design work at SAP and SAP Design Hub India, a community of 250+ designers.</p>
-      </PageHeader>
-
-      {SHOW_HOW && <section className="section-y hairline-top scroll-mt-24" id="how">
+      {/* 1. Opening thought */}
+      <header className="pt-32 md:pt-44 pb-16 md:pb-24" id="opening">
         <div className="container-site">
-          <SectionHeader label="How I work" title="Four habits, each one visible in the work." />
-          <ol className="grid md:grid-cols-2 gap-6 list-none p-0 m-0">
-            {habits.map((h, i) => (
-              <li key={h.t} className="card flex flex-col">
-                <p className="text-label text-ink-3">{String(i + 1).padStart(2, '0')}</p>
-                <h3 className="text-title text-ink mt-3">{h.t}</h3>
-                <p className="text-body text-ink-2 mt-3 flex-1">{h.d}</p>
-                <div className="mt-6"><Button variant="secondary" to={h.to} arrow>{h.link}</Button></div>
-              </li>
-            ))}
-          </ol>
+          <p className="text-overline text-ink-3 mb-6">About</p>
+          <h1 className="text-display-xl text-ink max-w-5xl" style={{ textWrap: 'balance' }}>{OPENING}</h1>
         </div>
-      </section>}
+      </header>
 
-      <section className="section-y hairline-top" id="person">
-        <div className="container-site grid-site gap-y-10">
-          <div className="col-span-4 md:col-span-4"><p className="text-overline text-ink-3">The path here</p></div>
+      {/* 2. About me */}
+      <section className="section-y hairline-top" id="about-me" data-rail="About me">
+        <div className="container-site grid-site gap-y-10 items-start">
+          <figure className="col-span-4 md:col-span-4 m-0">
+            <img src={portrait} alt="Amit Kumar Tiwari speaking at a design event" loading="lazy" className="w-full rounded-3 object-cover" style={{ aspectRatio: '4 / 5', objectPosition: '50% 22%' }} />
+          </figure>
           <div className="col-span-4 md:col-span-7 md:col-start-6 flex flex-col gap-6">
-            <h2 className="text-heading text-ink" style={{ textWrap: 'balance' }}>Trained as an engineer, grown as a designer, shaped by the business around the work.</h2>
-            <p className="text-body-editorial text-ink-2">I trained in computer science and learned UX at Infosys, across 20+ client engagements. Since then I have designed enterprise cloud experiences at HPE, built Generative AI and Conversational AI design capability at Accenture Song, and now shape AI-native enterprise experiences at SAP.</p>
-            <p className="text-body-editorial text-ink-2">Along the way the job moved from designing interfaces to shaping products, building teams and changing how organisations think about design. The habit stayed the same: see the real problem, the real constraint and the real user before trusting an idea.</p>
-            <p className="text-body-editorial text-ink">What I care about most is the gap between a good idea and a working solution. That is where most of the craft lives.</p>
+            <p className="text-overline text-ink-3">About me</p>
+            <p className="text-body-editorial text-ink">{ABOUT_ME}</p>
           </div>
         </div>
       </section>
 
-      <section className="section-y hairline-top">
+      {/* 3. My journey */}
+      <section className="section-y hairline-top" id="journey" data-rail="My journey">
         <div className="container-site">
-          <SectionHeader label="Outside the design bubble" title="Things that keep me grounded." />
-          <ul className="grid md:grid-cols-3 gap-10 md:gap-8">
-            {steady.map(h => (
-              <li key={h.t} className="flex flex-col gap-4">
-                <figure className="relative rounded-2 overflow-hidden bg-black w-40" style={{ aspectRatio: '1 / 1' }}>
-                  <img src={h.image} alt={h.alt} loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
-                </figure>
-                <h3 className="text-title text-ink">{h.t}</h3>
-                <p className="text-body-sm text-ink-2 max-w-measure-m">{h.text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="section-y hairline-top">
-        <div className="container-site relative">
-          <SectionHeader label="My areas of interest" title="Different problems. One curiosity: what can we make better?" />
-        </div>
-        <div className="container-site relative">
-          <DriveGrid />
-          <p className="text-body text-ink-2 mt-10 max-w-2xl">Currently exploring these ideas through my work at SAP, Core Design, SAP Design Hub India and Impulse India.</p>
-        </div>
-      </section>
-
-      <section className="section-y hairline-top" id="journey">
-        <div className="container-site">
-          <SectionHeader label="The journey" title="Five organisations. One thread: making design matter." />
+          <SectionHeader label="My journey" title="Five organisations. One thread: making design matter." />
           <ol>
             {stops.map((c, i) => (
               <motion.li key={c.when} className="grid md:grid-cols-[14rem_1fr] gap-x-6 gap-y-3"
@@ -163,6 +129,13 @@ export default function AboutPage() {
                   <p className="text-body-sm text-ink-3 mt-1">{c.org}</p>
                   <p className="text-body text-ink-2 mt-4 max-w-2xl">{c.intro}</p>
                   <ul className="mt-4 flex flex-col gap-2 list-disc pl-5 marker:text-ink-3 max-w-2xl">{c.points.map(h => <li key={h} className="text-body-sm text-ink-2">{h}</li>)}</ul>
+                  {c.links && (
+                    <div className="mt-6 flex flex-col gap-2">
+                      <SlotRow name="Work" items={c.links.work} />
+                      <SlotRow name="Articles" items={c.links.articles} />
+                      <SlotRow name="Reflections" items={c.links.reflections} />
+                    </div>
+                  )}
                 </div>
               </motion.li>
             ))}
@@ -173,8 +146,29 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* 4. Impact stats */}
+      <div data-rail="Impact"><ImpactSnapshot atlas={false} /></div>
+
+      {/* 5. Career canvas */}
+      <section className="section-y hairline-top" id="canvas" data-rail="Career canvas">
+        <div className="container-site">
+          <SectionHeader label="Career canvas" title="A snapshot of the work, year by year." />
+          <CareerAtlasPreview />
+        </div>
+      </section>
+
+      {/* 6. The human side */}
+      <section className="section-y hairline-top" id="human" data-rail="The human side">
+        <div className="container-site">
+          <SectionHeader label="The human side" title="Things that keep me grounded." />
+          <HumanSide />
+        </div>
+      </section>
+
+      {/* 7. Leads and clients */}
       <Testimonials rotate label="A little perspective from others" title="The work matters. The people matter more." intro={['Grateful for the people I’ve worked with, learned from, challenged and grown alongside.']} items={inTheirWords} />
 
+      {/* 8. Contact */}
       <AboutContact />
     </>
   )

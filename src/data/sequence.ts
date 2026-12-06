@@ -1,7 +1,7 @@
 // Where each page sends you next. One place for every "next" link on the site, so the label, title, eyebrow and
 // button read the same everywhere, and every title is the item's own title (never a shortened one).
 import { caseStudies } from './work'
-import { lockedCases, hiddenCases } from './nda'
+import { pillars } from './ia'
 import { shortStories } from './shortStories'
 import { publishedStories, storySlug } from './leadership'
 import { cases } from './cases'
@@ -14,7 +14,7 @@ const after = <T,>(list: T[], i: number) => list[(i + 1) % list.length]
 /** Next project, from a case study. */
 export function nextCase(id: string): NextLink | null {
   // Only the open cases chain together; the ones shared by access code are reached from the Works page.
-  const open = caseStudies.filter(c => !lockedCases.includes(c.id) && !hiddenCases.includes(c.id))
+  const open = pillars[0].ids.map(i => caseStudies.find(c => c.id === i)).filter((c): c is NonNullable<typeof c> => !!c)
   const list = open.some(c => c.id === id) ? open : caseStudies
   const i = list.findIndex(c => c.id === id)
   if (i < 0) return null

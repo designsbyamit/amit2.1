@@ -146,7 +146,7 @@ export const playbacks: Playback[] = [
     },
     metric: { value: '$5M', label: 'Saved, as reported by the client' },
     decision: { heading: 'Seven places the functions could live. One kept.', body: 'New users had to find the network functions without expert users being slowed down. We explored seven placements, from a sticky button to a floating info button, and judged each against the same three questions: is it easy to find, does it stay out of the way of experts, does it match patterns people already use. Six were set aside, mostly for breaking an established pattern. The one kept was the navigation people already knew, redesigned, so existing users had nothing new to learn.' },
-    featured: false,
+    featured: true,
   },
   {
     id: 'sap-search',
@@ -171,7 +171,7 @@ export const playbacks: Playback[] = [
       decision: [{ embed: 'search-summary', caption: 'Try it: open the summary, then select a link icon next to an insight. Sample data.' }],
     },
     decision: { heading: 'An AI answer is only useful if you can check it', body: 'The AI summary is collapsed by default, so the results stay in view. Every insight carries a link to the results that produced it. We explored two ways to show them: a reference panel beside the summary, and pulling the source results to the top of the list.' },
-    featured: true,
+    featured: false,
   },
   {
     id: 'sap-collections',

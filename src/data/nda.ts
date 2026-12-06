@@ -3,9 +3,9 @@
 // Each gated case study has its own code. Only a salted hash is kept here. To change a code, hash the new one (uppercase, no spaces or dashes) as sha256('amit-nda-v1' + code) and replace that case's entry in ACCESS_HASHES.
 // Gated detail pages are left out of the sitemap and the prerendered pages (src/seo/site.ts).
 
-export const gatedCases: string[] = ['sap-search', 'sap-collections', 'sap-signin', 'airline-app', 'dnetworx']
-/** Locked completely: the short version, stories, film and prototype also sit behind the code. Every case except Agentic, Compositional and Engaze. Listed after them on the Works page. */
-export const lockedCases: string[] = ['sap-search', 'sap-signin', 'sap-collections', 'airline-app', 'dnetworx']
+export const gatedCases: string[] = ['sap-search', 'sap-collections', 'sap-signin', 'airline-app', 'sap-compositional']
+/** Locked completely: the short version, stories, film and prototype also sit behind the code. Every case except Agentic, Engaze and Network Management. Listed after them on the Works page. */
+export const lockedCases: string[] = ['sap-search', 'sap-signin', 'sap-collections', 'airline-app', 'sap-compositional']
 /** Hidden from the site for now: off every list, and its pages redirect to Works. */
 export const hiddenCases: string[] = ['data-ai']
 

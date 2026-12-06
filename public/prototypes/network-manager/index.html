@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dynamic Network Manager · interactive prototype</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:'Outfit';src:url(../order-confirmations/outfit.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--canvas:#F6F6F4;--surface:#fff;--line:#E3E3DF;--line-2:#CDCDC7;--ink:#0F1115;--ink-2:#383B44;--ink-3:#666A74;
+ --green:#1E8E4E;--amber:#E0A21B;--dark:#2B2D33;--red:#D93D42;--red-t:#FCE9E9;--red-ink:#A61E24;--amber-t:#FCF1E0;--amber-ink:#8A5507;--green-t:#E3F4EE;--green-ink:#0B6B50;
+ --sans:'Outfit',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--canvas);color:var(--ink);font:400 15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.top{background:#000;color:#fff;display:flex;align-items:center;gap:32px;padding:0 24px;height:56px;flex-wrap:wrap}
+.top b{font-weight:700;font-size:18px;letter-spacing:-.01em;margin-right:auto}
+.top span{font-size:14px;opacity:.9}
+.sub{background:var(--surface);border-bottom:1px solid var(--line);padding:0 24px;display:flex;gap:28px;align-items:center;min-height:52px;overflow-x:auto;white-space:nowrap}
+.sub strong{font-weight:600;margin-right:12px}
+.sub button{padding:15px 0;color:var(--ink-3);border-bottom:2px solid transparent}
+.sub button[aria-current]{color:var(--ink);border-color:var(--red)}
+main{max-width:1160px;margin:0 auto;padding:32px 24px 80px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:8px 0 16px}
+h2{font:600 26px/1.2 var(--sans);letter-spacing:-.02em}
+.pill{border:1px solid var(--ink);border-radius:999px;padding:8px 18px;font-weight:500;background:var(--surface)}
+.pill.solid{background:#000;color:#fff;border-color:#000}
+.pill:disabled{opacity:.5;cursor:default}
+.row{display:grid;grid-template-columns:260px repeat(3,minmax(0,1fr));border:1px solid var(--line);background:var(--surface);margin-bottom:40px}
+.row>div{padding:20px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.row>div:first-child{border-left:0}
+.k{font-size:12.5px;color:var(--ink-3)}.id{font-weight:600;font-size:19px}
+.tag{display:inline-block;border-radius:4px;padding:2px 8px;font-size:12.5px;font-weight:500}
+.late{background:var(--red-t);color:var(--red-ink)}.ok{background:var(--green-t);color:var(--green-ink)}.warn{background:var(--amber-t);color:var(--amber-ink)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--amber);display:inline-block;margin-right:6px}
+.dot.g{background:var(--green)}
+.grow{flex:1}
+.donut{display:grid;place-items:center;position:relative;margin:10px auto}
+.donut b{position:absolute;font-size:34px;font-weight:600;line-height:1}
+.donut small{position:absolute;margin-top:46px;color:var(--ink-3);font-size:12.5px}
+.legend{display:flex;justify-content:space-between;gap:8px;margin-top:8px}
+.legend div{border-left:3px solid;padding-left:8px;font-size:12.5px;color:var(--ink-3)}.legend b{display:block;color:var(--ink);font-size:16px}
+.pct{font-size:22px;font-weight:600}.pct.hot{color:var(--red)}.pct.mid{color:var(--amber-ink)}.pct.fine{color:var(--green-ink)}
+.bar{height:6px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}
+.bar.hot i{background:var(--red)}.bar.mid i{background:var(--amber)}
+.toast{position:fixed;right:24px;bottom:24px;background:var(--surface);border-radius:12px;padding:14px 18px;box-shadow:0 8px 24px -8px rgba(15,17,21,.25),0 0 0 1px rgba(15,17,21,.07);display:flex;gap:12px;align-items:center;transform:translateY(24px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:380px;z-index:60}
+.toast.on{opacity:1;transform:none}
+.toast .ic{width:34px;height:34px;border-radius:50%;background:var(--green-t);display:grid;place-items:center;color:var(--green);flex:none}
+.toast b{display:block;font-weight:600}.toast span{font-size:13.5px;color:var(--ink-3)}
+.scrim{position:fixed;inset:0;background:rgba(15,17,21,.4);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}.scrim.on{opacity:1;pointer-events:auto}
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--surface);z-index:50;transform:translateX(100%);transition:transform .25s;padding:28px;display:flex;flex-direction:column;gap:18px;overflow:auto}
+.panel.on{transform:none}
+.opt{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line-2);border-radius:10px;padding:12px 14px;cursor:pointer}
+.opt:has(input:checked){border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.note{font-size:13.5px;color:var(--ink-3);background:var(--canvas);border-radius:8px;padding:10px 12px}
+@media(max-width:860px){.row{grid-template-columns:1fr 1fr}.row>div:nth-child(3){border-left:0}.row>div:nth-child(n+3){border-top:1px solid var(--line)}.top{gap:14px}}
+@media(max-width:520px){.row{grid-template-columns:1fr}.row>div{border-left:0;border-top:1px solid var(--line)}.row>div:first-child{border-top:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<header class="top"><b>dNetWorX</b><span>Billing</span><span>Service</span><span>Orders</span><span>Repairs</span><span>Product Tools</span><span>Secure Messaging</span></header>
+<nav class="sub" aria-label="Dynamic Network Manager"><strong>Dynamic Network Manager</strong>
+ <button aria-current="page">Dashboard</button><button data-off>Network products</button><button data-off>Orders</button><button data-off>Reports</button><button data-off>Help and support</button></nav>
+<main>
+ <div class="head"><h2>Service activation</h2><span class="pill" style="border-color:var(--line-2);color:var(--ink-3)">Fictional data</span></div>
+ <section class="row" id="act" aria-label="Service activation"></section>
+ <div class="head"><h2>Bandwidth utilisation</h2><span class="k">Red means a circuit is near its limit</span></div>
+ <section class="row" id="bw" aria-label="Bandwidth utilisation"></section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><div><b id="tt"></b><span id="ts"></span></div></div>
+<div class="scrim" id="scrim"></div>
+<aside class="panel" id="panel" aria-label="Modify bandwidth" aria-hidden="true">
+ <div><p class="k">Modify bandwidth</p><h2 id="pid"></h2><p class="k" id="pnow"></p></div>
+ <div id="opts" style="display:grid;gap:10px"></div>
+ <p class="note" id="proj"></p>
+ <p class="note">The change is made in a separate tenant first, so a backup is always there.</p>
+ <div style="display:flex;gap:10px;margin-top:auto"><button class="pill solid grow" id="apply">Apply change</button><button class="pill" id="cancel">Cancel</button></div>
+</aside>
+<script>
+const $=s=>document.querySelector(s);
+const act=[{id:'C0008580',vpn:'BRANCH-NORTH-01',addr:'12 Harbour Way, Riverton',late:5},{id:'C0002380',vpn:'BRANCH-NORTH-02',addr:'12 Harbour Way, Riverton',late:4},{id:'C0001320',vpn:'BRANCH-EAST-07',addr:'40 Mill Lane, Riverton',late:3}];
+const state={done:7,pending:3,cancelled:4,active:new Set()};
+const bw=[{id:'C0004410',addr:'180 Allen Rd, Riverton',speed:10,use:8.6},{id:'C0004472',addr:'22 Dock St, Riverton',speed:10,use:8.2},{id:'C0004519',addr:'9 Quarry Rd, Riverton',speed:50,use:45.5}];
+const cls=p=>p>=80?'hot':p>=60?'mid':'fine';
+function donut(){const t=state.done+state.pending+state.cancelled,r=50,c=2*Math.PI*r;let off=0;
+ const seg=(n,col)=>{const l=n/t*c,s=`<circle cx="60" cy="60" r="${r}" fill="none" stroke="${col}" stroke-width="12" stroke-dasharray="${l} ${c-l}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"/>`;off+=l;return s};
+ return `<div class="donut"><svg width="132" height="132" viewBox="0 0 120 120" aria-hidden="true">${seg(state.done,'var(--green)')}${seg(state.pending,'var(--amber)')}${seg(state.cancelled,'var(--dark)')}</svg><b>${t}</b><small>Total</small></div>
+ <div class="legend"><div style="border-color:var(--green)"><b>${state.done}</b>Completed</div><div style="border-color:var(--amber)"><b>${state.pending}</b>Pending</div><div style="border-color:var(--dark)"><b>${state.cancelled}</b>Cancelled</div></div>`}
+function drawAct(){$('#act').innerHTML=`<div><span class="id">Circuit status</span>${donut()}</div>`+act.map(a=>{const on=state.active.has(a.id);return `<div><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><span class="id">${a.id}</span>${on?'':'<span class="k">Activation overdue</span>'}</div>
+ <div>${on?'<span class="tag ok"><i class="dot g"></i>Active</span>':`<span class="dot"></span>Pending activation <span class="tag late" style="margin-left:6px">${a.late} days</span>`}</div>
+ <span class="k" style="margin-top:8px">VPN</span><span>${a.vpn}</span><span class="k">Address</span><span>${a.addr}</span><span class="grow"></span>
+ <button class="pill solid" style="align-self:flex-start;margin-top:12px" data-act="${a.id}" ${on?'disabled':''}>${on?'Activated':'Activate'}</button></div>`}).join('')}
+function drawBw(){$('#bw').innerHTML=`<div><span class="id">Circuits</span><span class="k">Current use against port speed</span><span class="grow"></span><span class="k">Select Modify on a circuit to raise its port speed.</span></div>`+bw.map(b=>{const p=Math.round(b.use/b.speed*100),k=cls(p);return `<div><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="pct ${k}">${p}%</span><span class="id" style="font-size:15px">${b.id}</span></div>
+ <div class="bar ${k}" role="img" aria-label="${p}% used"><i style="width:${Math.min(p,100)}%"></i></div><span class="k" style="margin-top:6px">${b.addr}</span><span>Port speed ${b.speed} Mbps</span><span class="k">Current use ${b.use} Mbps</span><span class="grow"></span>
+ <button class="pill" style="align-self:flex-start;margin-top:12px" data-mod="${b.id}">Modify</button></div>`}).join('')}
+let tm;function toast(a,b){$('#tt').textContent=a;$('#ts').textContent=b;$('#toast').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('#toast').classList.remove('on'),3800)}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-act]');if(a){const id=a.dataset.act;a.textContent='Activating';a.disabled=true;setTimeout(()=>{state.active.add(id);state.pending--;state.done++;drawAct();toast(`Circuit ${id} is active`,'Activated in one step')},700)}
+ const m=e.target.closest('[data-mod]');if(m)openPanel(m.dataset.mod);
+ if(e.target.closest('[data-off]'))toast('Outside this prototype','It covers the dashboard, activation and bandwidth.');
+});
+let cur=null,pick=null;const SP=[10,50,100,500];
+function openPanel(id){cur=bw.find(b=>b.id===id);pick=cur.speed;$('#pid').textContent=cur.id;$('#pnow').textContent=`Now ${cur.speed} Mbps, using ${cur.use} Mbps`;
+ $('#opts').innerHTML=SP.map(s=>`<label class="opt"><span><input type="radio" name="sp" value="${s}" ${s===cur.speed?'checked':''}> &nbsp;${s} Mbps</span><span class="k">${Math.round(cur.use/s*100)}% used</span></label>`).join('');
+ proj();$('#panel').classList.add('on');$('#panel').setAttribute('aria-hidden','false');$('#scrim').classList.add('on')}
+function proj(){const d=pick===cur.speed;$('#proj').textContent=d?'Choose a higher speed to bring the use down.':`At ${pick} Mbps this circuit would run at ${Math.round(cur.use/pick*100)}% use.`;$('#apply').disabled=d}
+function close(){$('#panel').classList.remove('on');$('#panel').setAttribute('aria-hidden','true');$('#scrim').classList.remove('on')}
+$('#opts').addEventListener('change',e=>{pick=+e.target.value;proj()});
+$('#cancel').onclick=close;$('#scrim').onclick=close;document.addEventListener('keydown',e=>e.key==='Escape'&&close());
+$('#apply').onclick=()=>{cur.speed=pick;close();drawBw();toast(`${cur.id} is now ${pick} Mbps`,'Applied in a separate tenant first, with a backup in place')};
+drawAct();drawBw();
+</script></body></html>

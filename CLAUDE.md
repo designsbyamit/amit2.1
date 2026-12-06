@@ -118,6 +118,12 @@ npm run preview      # serve dist on :4173 for screenshot checks
 - **CDS story (`SAPCompositionalStoryPage.tsx`)** now has nine chapters built from Amit's "Beyond compositions v3" file: beliefs, side-by-side experiment, architecture and contracts, boundaries, diagnostic loop, eight worked artefacts, measures, designer role, research site and status. New components in `components/case/cds/` (`Experiment`, `Architecture`, `Boundary`, `Loop`, `Artefacts`). `Pipeline.tsx` is no longer used. All sample data is fictional and says so; SAP wording from the reference was removed.
 - New token `--viz-bars-h` for the small illustrative bar chart.
 
+## 4f. Works and About (6 Dec 2026)
+
+- **Open case studies are now Agentic (AI procurement), Engaze (HR) and Network Management, in that order** (`pillars` in `src/data/ia.ts`, `openCaseIds` in `HomeWork.tsx`, `nextCase` in `sequence.ts`). **Compositional is back behind its code** (`gatedCases` and `lockedCases` in `nda.ts`, film route wrapped in `Locked`); its existing hash still applies. Network Management left the gate.
+- Engaze film is switched on (`films.ts`); its prototype already existed. Network Management has a new prototype at `public/prototypes/network-manager/` (fictional data: activate a circuit, modify bandwidth). **It has no film yet**, so its hero shows only Try the prototype.
+- **About is eight sections**: opening thought, About me (Amit's text, verbatim), My journey (links slots per stop in `stops[].links`: work, articles, reflections; an empty slot shows nothing), Scale & Reach (`ImpactSnapshot atlas={false}`), Career canvas (`CareerAtlasPreview`, the river preview that neo's home shows), The human side (`components/about/HumanSide.tsx`, four drawn pictograms), quotes, contact (unchanged). The old habits, interests and "path here" blocks were removed.
+
 ## 5. Site map
 
 | Route | What |

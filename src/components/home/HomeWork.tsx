@@ -4,7 +4,7 @@ import { playbackById } from '../../data/playbacks'
 import ProjectCard from '../playback/ProjectCard'
 
 /** The three open case studies, in this order. */
-export const openCaseIds = ['sap-agentic', 'sap-compositional', 'engaze']
+export const openCaseIds = ['sap-agentic', 'engaze', 'dnetworx']
 
 /** Selected work: three projects, one frame each, stacked. No sideways scrolling. */
 /** The practice work each case ties back to. */

@@ -2,5 +2,6 @@
 export const prototypes: Record<string, string> = {
   'sap-agentic': 'prototypes/order-confirmations/',
   engaze: 'prototypes/engaze/',
+  dnetworx: 'prototypes/network-manager/',
 }
 export const prototypeUrl = (id: string) => (prototypes[id] ? `${import.meta.env.BASE_URL}${prototypes[id]}` : null)

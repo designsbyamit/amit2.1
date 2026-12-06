@@ -8,14 +8,14 @@ export const NAMES = {
 } as const
 
 /** The five major works, in order. Each opens its short story, then the detailed case study. */
-export const bigFiveIds = ['sap-agentic', 'sap-search', 'engaze', 'airline-app', 'dnetworx']
+export const bigFiveIds = ['sap-agentic', 'engaze', 'dnetworx', 'sap-search', 'airline-app']
 export const bigFive = bigFiveIds.map(id => caseStudies.find(c => c.id === id)).filter((c): c is NonNullable<typeof c> => !!c)
 
 /** Works page groups: the selected work in display order, then the case studies shared by access code. */
 export const pillars: { name: string; ids: string[] }[] = [
-  { name: 'Selected work', ids: ['sap-agentic', 'sap-compositional', 'engaze'] },
+  { name: 'Selected work', ids: ['sap-agentic', 'engaze', 'dnetworx'] },
 ]
-export const previousWorkIds = ['sap-search', 'sap-signin', 'sap-collections', 'airline-app', 'dnetworx']
+export const previousWorkIds = ['sap-search', 'sap-signin', 'sap-collections', 'airline-app', 'sap-compositional']
 
 /** Works dropdown and Works page: all six case studies, in the site display order, numbered 01 to 06. */
 export const menuWorks = caseStudies
