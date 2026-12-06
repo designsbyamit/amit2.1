@@ -130,6 +130,11 @@ npm run preview      # serve dist on :4173 for screenshot checks
 - Real product screens are cropped in `public/images/case-studies/engaze-screens/`. The wider HCM suite is labelled design vision. 90% CSAT is only for the shipped employee-experience module. No research numbers were added.
 - For Amit to review (voice or derived): chapter intros and section lead lines, the illustrative "cannot help" sample turn, the response-format and demand lines in the query taxonomy, the closing paragraph, and the "I drove" line (not added).
 
+## 4h. Agentic page flow pass (6 Dec 2026)
+
+- Amit's pasted `sap-agentic-documentary-case-study.html` is a condensed copy of the live seven-chapter story, so the live page stays the base. Flow changes only: a seven-question overview under "The order that kept waiting", a one-line "Next" bridge at the end of each chapter, the full nine-part contract collapsed behind a button (chapter 3 order: principles, agent defined, gates, swimlane, contract), and a five-pattern index at the top of chapter 6. Copy in `sapAgenticV2Story.ts` (`glance`, `bridges`). Bridge and overview wording is mine, for Amit's voice check.
+- Not taken from the paste: persona names and euro figures (the live page already uses its own personas and sample data), the reactions block (feedback is hidden), the AXF link wording.
+
 ## 5. Site map
 
 | Route | What |
