@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react'
 import { C, In, Words, Label, Scene, mono, countTo } from './ui'
 import { seg, easeOut, easeInOut, lerp, clamp } from './engine'
 import loader from '../assets/logo-loader.svg?raw'
+import { Chrome, Dashboard, Circuits, Wizard, Drawer, ConfirmOrder, Cursor, DASH, CIRC, WIZ, BW, FW, FH, pressed, type WizState, type Key } from './dnmFlow'
 
 /* Dynamic Network Manager (dNetWorX), as a short documentary.
    The supplied score runs at 120 bpm with its first beat at 0.46 s, so a bar is two seconds.
@@ -13,14 +14,13 @@ export const at = (bar: number) => 0.461 + bar * 2
 export const DURATION = 121
 export const FILM = {
   open: [0, at(4)], brief: [at(4), at(10)], tim: [at(10), at(16)], research: [at(16), at(22)], decision: [at(22), at(28)],
-  space: [at(28), at(32)], activate: [at(32), at(40)], bandwidth: [at(40), at(48)], tested: [at(48), at(53)], impact: [at(53), at(57)], sign: [at(57), DURATION],
+  activate: [at(28), at(40)], bandwidth: [at(40), at(48)], tested: [at(48), at(53)], impact: [at(53), at(57)], sign: [at(57), DURATION],
 } as const
 
 const B = import.meta.env.BASE_URL
 const F = (n: string) => `${B}images/case-studies/dnetworx-film/${n}.webp`
 export const IMAGES = [
-  ...['dash', 'act-01-circuit', 'pr-configure', 'pr-checks', 'pr-fail', 'pr-min', 'pr-confirmed', 'act-13-active', 'bw-01-utilisation', 'bw-03-modify', 'bw-04-schedule', 'bw-06-orders', 'pr-mega', 'pr-whatsnew'].map(F),
-  `${B}images/short/dnm-story.webp`,
+  ...['pr-mega', 'pr-whatsnew'].map(F),
 ]
 
 const pop = (t: number, a: number, d = 0.45) => easeOut(seg(t, a, a + d))
@@ -118,8 +118,17 @@ export function Tim({ t }: { t: number }) {
   return (
     <Scene t={t} s={s} e={e}>
       <In t={t} a={s + 0.2} o={e - 0.3} style={{ left: 120, top: 80 }}><Label>Chapter 2 · The person</Label></In>
-      <div style={{ position: 'absolute', left: 120, top: 170, width: 860, height: 760, borderRadius: 22, overflow: 'hidden', border: `1px solid ${C.line}`, background: '#fff', opacity: pop(t, s + 0.3, 0.7), transform: `translateX(${(1 - pop(t, s + 0.3, 0.7)) * -60}px)` }}>
-        <img className="ui-shot" src={`${B}images/short/dnm-story.webp`} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: `${lerp(0, 100, easeInOut(seg(t, s + 0.5, e)))}% 50%`, transform: 'scale(1.06)' }} />
+      <div style={{ position: 'absolute', left: 120, top: 170, width: 860, height: 760, borderRadius: 24, background: C.panel, border: `1px solid ${C.line}`, padding: 56, opacity: pop(t, s + 0.3, 0.7), transform: `translateX(${(1 - pop(t, s + 0.3, 0.7)) * -60}px)` }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 32 }}>
+          <svg width="150" height="150" viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="75" fill={C.panel2} /><circle cx="75" cy="60" r="26" fill="none" stroke={C.ink} strokeWidth="3" /><path d="M30 128c8-26 26-38 45-38s37 12 45 38" fill="none" stroke={C.ink} strokeWidth="3" strokeLinecap="round" /></svg>
+          <div><div style={{ fontSize: 56, fontWeight: 300, letterSpacing: '-0.03em' }}>Tim</div><div style={{ fontSize: 26, color: C.mute }}>Technology director · reports to the CIO</div></div>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 40, marginTop: 64 }}>
+          {([['NEEDS', C.lime, ['Simpler network tools', 'Reporting and alarms he can act on', 'A network that works end to end', 'A secure environment']], ['PAIN POINTS', C.red, ['Extremely overworked', 'Little say in technology decisions', 'Knows the technology better than the business', 'Worried about job security']]] as [string, string, string[]][]).map(([h, c, xs], k) => (
+            <div key={h}><div style={{ fontFamily: mono, fontSize: 20, letterSpacing: '0.14em', color: c }}>{h}</div>
+              {xs.map((x, i) => <div key={x} style={{ fontSize: 30, fontWeight: 300, lineHeight: 1.3, marginTop: 22, opacity: pop(t, s + 1.4 + k * 0.6 + i * 0.25) }}>{x}</div>)}</div>
+          ))}
+        </div>
       </div>
       <div style={{ position: 'absolute', left: 1060, top: 200, width: 760 }}>
         <In t={t} a={s + 0.8} style={{ position: 'relative' }}><div style={{ fontFamily: mono, fontSize: 24, color: C.lime, letterSpacing: '0.14em' }}>TECHNOLOGY DIRECTOR</div></In>
@@ -195,59 +204,72 @@ export function Decision({ t }: { t: number }) {
           )
         })}
       </div>
-      <Shot t={t} src={F('pr-mega')} a={s + 7.2} b={s + 9.4} from={1.02} to={1.12} fx={50} fy={10} caption="The menu people already use." sub="Existing users learn nothing new." />
-      <Shot t={t} src={F('pr-whatsnew')} a={s + 9.6} b={e - 0.1} from={1.02} to={1.08} fx={50} fy={50} caption="And a guided tour for what is new." />
+      <Shot t={t} src={F('pr-mega')} a={s + 7.2} b={s + 9.4} from={1} to={1} caption="The menu people already use." sub="Existing users learn nothing new." />
+      <Shot t={t} src={F('pr-whatsnew')} a={s + 9.6} b={e - 0.1} from={1} to={1} caption="And a guided tour for what is new." />
     </Scene>
   )
 }
 
-/* ───────────── 5 · THE SPACE ───────────── */
-export function Space({ t }: { t: number }) {
-  const [s, e] = FILM.space
+/* ───────────── 5 · THE DESIGN: an animated walk through the product ───────────── */
+const FS = 0.86, FX = (1920 - FW * FS) / 2
+function FlowFrame({ t, s, e, label, caps, children }: { t: number; s: number; e: number; label: string; caps: [number, number, string][]; children: React.ReactNode }) {
+  const o = easeOut(seg(t, s, s + 0.5))
   return (
     <Scene t={t} s={s} e={e}>
-      <In t={t} a={s + 0.1} o={e - 0.3} style={{ left: 120, top: 50 }}><Label>Chapter 5 · The design</Label></In>
-      <Shot t={t} src={F('dash')} a={s + 0.2} b={e - 0.2} from={1.0} to={1.16} fx={30} fy={45} caption="One space for the network." sub="Pending activations and busy circuits, up front." />
+      <In t={t} a={s + 0.1} o={e - 0.3} style={{ left: FX, top: 30 }}><Label>{label}</Label></In>
+      <div style={{ position: 'absolute', left: FX, top: 76, width: FW * FS, height: FH * FS, borderRadius: 16, overflow: 'hidden', border: `1px solid ${C.line}`, boxShadow: '0 40px 120px -40px rgba(0,0,0,.8)', opacity: o, transform: `translateY(${(1 - o) * 24}px)` }}>
+        <div style={{ position: 'absolute', left: 0, top: 0, width: FW, height: FH, transform: `scale(${FS})`, transformOrigin: '0 0' }}>{children}</div>
+      </div>
+      {caps.map(([a, b, c]) => <In key={c} t={t} a={s + a} o={s + b} y={12} style={{ left: FX, top: 76 + FH * FS + 26, width: FW * FS }}><div style={{ fontSize: 38, fontWeight: 300, letterSpacing: '-0.02em' }}>{c}</div></In>)}
     </Scene>
   )
 }
-
-/* ───────────── 6 · ACTIVATION (the breakdown) ───────────── */
+function wizAt(u: number): WizState {
+  const press = u >= 7.4 && u < 7.65 ? 'run' : u >= 13.8 && u < 14.05 ? 'retest' : u >= 16.6 && u < 16.85 ? 'confirm' : u >= 18 && u < 18.25 ? 'done' : undefined
+  const base = { checked: u >= 6.6, yes: u >= 15.8, done: u >= 16.7, press, fail: false, pct: 0 }
+  if (u < 7.6) return { ...base, panel: 'config', passed: 0, run: -1 }
+  if (u >= 14.9) return { ...base, panel: 'confirm', passed: 6, run: 6 }
+  if (u < 12.1) { const k = (u - 7.6) / 0.9, i = Math.floor(k); return { ...base, panel: 'checks', passed: i, run: i, pct: k - i } }
+  if (u < 12.8) return { ...base, panel: 'checks', passed: 5, run: 5, pct: (u - 12.1) / 0.9 }
+  if (u < 13.9) return { ...base, panel: 'checks', passed: 5, run: 5, fail: true }
+  if (u < 14.7) return { ...base, panel: 'checks', passed: 5, run: 5, pct: (u - 13.9) / 0.8 }
+  return { ...base, panel: 'checks', passed: 6, run: 6 }
+}
 export function Activate({ t }: { t: number }) {
   const [s, e] = FILM.activate
-  const cuts: [string, string, string | undefined, number, number, number, number][] = [
-    ['act-01-circuit', 'A circuit waits. Start activation.', 'Overdue by five days.', 1.0, 1.1, 90, 10],
-    ['pr-configure', 'Configure the router.', 'Then the tests run on their own.', 1.0, 1.1, 40, 40],
-    ['pr-checks', 'Every check, in plain words.', 'The system output is one click away.', 1.04, 1.16, 40, 40],
-    ['pr-fail', 'A failure you can recover from.', 'Retest, live chat, or the network settings.', 1.04, 1.2, 50, 60],
-    ['pr-min', 'Minimise it. Keep working.', undefined, 1.0, 1.12, 95, 95],
-    ['pr-confirmed', 'Confirm, and it’s done.', undefined, 1.02, 1.12, 40, 55],
-    ['act-13-active', 'Active.', undefined, 1.0, 1.06, 40, 10],
-  ]
-  const slot = (e - s - 0.6) / cuts.length
+  const u = t - s
+  const keys: Key[] = [[0.4, 760, 760], [2.4, DASH.card0.x, DASH.card0.y, true], [5.0, CIRC.start.x, CIRC.start.y, true], [6.6, WIZ.checkbox.x, WIZ.checkbox.y, true], [7.4, WIZ.run.x, WIZ.run.y, true], [10.5, 900, 520], [13.8, WIZ.retest.x, WIZ.retest.y, true], [15.8, WIZ.yes.x, WIZ.yes.y, true], [16.6, WIZ.confirm.x, WIZ.confirm.y, true], [18.0, WIZ.done.x, WIZ.done.y, true], [20.5, 1000, 520]]
+  const dashOut = easeOut(seg(u, 2.7, 3.05))
+  const wiz = easeOut(seg(u, 5.3, 5.7)) * (1 - easeOut(seg(u, 18.2, 18.6)))
   return (
-    <Scene t={t} s={s} e={e}>
-      <In t={t} a={s + 0.1} o={e - 0.3} style={{ left: 120, top: 50 }}><Label>Service activation</Label></In>
-      {cuts.map(([src, cap, sub, f, to, fx, fy], i) => <Shot key={src} t={t} src={F(src)} a={s + 0.3 + i * slot} b={s + 0.3 + (i + 1) * slot - 0.1} from={f} to={to} fx={fx} fy={fy} caption={cap} sub={sub} />)}
-    </Scene>
+    <FlowFrame t={t} s={s} e={e} label="The design · service activation" caps={[[0.2, 2.6, 'Start on the dashboard. Pick a circuit that is waiting.'], [2.9, 5.1, 'Everything about the circuit, on one page.'], [5.4, 7.5, 'Configure the router. Run the tests.'], [7.7, 12.6, 'Every check runs on its own, in plain words.'], [12.7, 14.7, 'A failure you can recover from.'], [14.9, 18.2, 'Confirm, and it is done.'], [18.4, 23.6, 'Active. No call, no ticket, no wait.']]}>
+      <Chrome tab={u < 2.85 ? 'Dashboard' : 'Network Products'}>
+        {dashOut < 1 && <div style={{ position: 'absolute', inset: 0, opacity: 1 - dashOut, transform: `translateX(${-50 * dashOut}px)` }}><Dashboard t={u} hover={u >= 1.8 && u < 3 ? 0 : -1} press={pressed(u, 2.4)} /></div>}
+        {u >= 2.9 && <Circuits t={u - 2.9} id="C0008580" active={u >= 18.4} banner={u >= 18.4 ? 'Circuit C0008580 has been activated successfully.' : ''} bannerAt={18.4 - 2.9} press={pressed(u, 5.0)} />}
+        {wiz > 0.001 && <Wizard s={wizAt(u)} o={wiz} />}
+        <Cursor t={u} keys={keys} />
+      </Chrome>
+    </FlowFrame>
   )
 }
-
-/* ───────────── 7 · BANDWIDTH (the drop) ───────────── */
 export function Bandwidth({ t }: { t: number }) {
   const [s, e] = FILM.bandwidth
-  const cuts: [string, string, string | undefined, number, number, number, number][] = [
-    ['bw-01-utilisation', 'See the circuit running hot.', 'Ingress and egress, day by day.', 1.0, 1.14, 70, 70],
-    ['bw-03-modify', 'Set the new speed on a gauge.', 'Port speed and EF real-time CAR.', 1.02, 1.18, 85, 30],
-    ['bw-04-schedule', 'Apply it now, or schedule it.', undefined, 1.02, 1.16, 85, 60],
-    ['bw-06-orders', 'The order exists. Instantly.', 'No call, no ticket, no wait.', 1.0, 1.1, 50, 15],
-  ]
-  const slot = (e - s - 0.4) / cuts.length
+  const u = t - s
+  const keys: Key[] = [[0.2, 1000, 520], [1.4, CIRC.bwTab.x, CIRC.bwTab.y, true], [4.6, CIRC.start.x, CIRC.start.y, true], [6.0, BW.port.x, BW.port.y, true], [7.8, BW.car.x, BW.car.y, true], [9.8, BW.submit.x, BW.submit.y, true], [11.4, BW.accept.x, BW.accept.y, true], [13.5, 1100, 600]]
+  const drawer = easeOut(seg(u, 4.8, 5.3)) * (1 - easeOut(seg(u, 10, 10.3)))
+  const conf = easeOut(seg(u, 10, 10.3)) * (1 - easeOut(seg(u, 11.6, 11.9)))
+  const port = lerp(10, 20, easeInOut(seg(u, 6.2, 7.2))), car = lerp(64, 128, easeInOut(seg(u, 8.0, 8.8)))
+  const done = u >= 11.7
+  const tab = done ? 'Orders' : u >= 1.6 ? 'Bandwidth utilization' : 'Overview'
   return (
-    <Scene t={t} s={s} e={e}>
-      <In t={t} a={s + 0.1} o={e - 0.3} style={{ left: 120, top: 50 }}><Label>Bandwidth upgrade</Label></In>
-      {cuts.map(([src, cap, sub, f, to, fx, fy], i) => <Shot key={src} t={t} src={F(src)} a={s + 0.2 + i * slot} b={s + 0.2 + (i + 1) * slot - 0.1} from={f} to={to} fx={fx} fy={fy} caption={cap} sub={sub} />)}
-    </Scene>
+    <FlowFrame t={t} s={s} e={e} label="The design · bandwidth upgrade" caps={[[0.2, 4.4, 'See the circuit running hot.'], [4.7, 9.6, 'Set the new speed. The gauge shows it.'], [9.9, 11.6, 'Confirm the order.'], [11.8, 15.6, 'Upgraded. The order exists, instantly.']]}>
+      <Chrome tab="Network Products">
+        <Circuits t={u + 1} id="C0001320" tab={tab} bw={easeInOut(seg(u, 1.7, 3.6))} newOrder={done} banner={done ? 'Your bandwidth for circuit C0001320 is upgraded. Order 3267418 has been created.' : ''} bannerAt={11.7 + 1} press={pressed(u, 4.6)} />
+        {drawer > 0.001 && <Drawer o={drawer} port={port} car={car} press={u >= 6 && u < 7.3 ? 'port' : u >= 7.8 && u < 8.9 ? 'car' : pressed(u, 9.8) ? 'submit' : undefined} />}
+        {conf > 0.001 && <ConfirmOrder o={conf} press={pressed(u, 11.4) ? 'accept' : undefined} />}
+        <Cursor t={u} keys={keys} />
+      </Chrome>
+    </FlowFrame>
   )
 }
 
