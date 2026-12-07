@@ -25,7 +25,7 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .brand{font-weight:700;font-size:19px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
 .brand i{width:34px;height:34px;border-radius:50%;background:#7a7a7a;display:inline-block}
 .nav{display:flex;gap:4px;margin:0 auto}
-.nav button{padding:8px 11px;font-weight:600;font-size:17px;border-radius:6px;color:#fff;letter-spacing:-.005em}
+.nav button{white-space:nowrap;padding:8px 11px;font-weight:600;font-size:17px;border-radius:6px;color:#fff;letter-spacing:-.005em}
 .nav button:hover,.nav button[aria-expanded=true]{background:#222}
 .hic{display:flex;gap:6px}
 .hic button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;position:relative}

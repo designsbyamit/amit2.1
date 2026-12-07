@@ -137,7 +137,7 @@ function home() {
     ${S.banner ? bannerHtml() : ''}
     <section class="pwel"><h1>Welcome Tim!</h1>
       <div class="pwel-c"><h2>Vertex Enterprise Digital Assistant</h2><p>Click ‘Chat with us’ on the bottom right-hand corner to inquire about specific billing, orders, and repairs related requests.</p></div>
-      <img src="welcome-photo.jpg" alt=""></section>
+      <img src="welcome-photo.webp" alt=""></section>
     <section class="ptiles">
       <div class="pt dark"><h2><span class="grip" aria-hidden="true">⠿</span>Orders</h2>
         <ul>${links.map(l => `<li><button data-a="noop">${l}</button></li>`).join('')}<li><button data-go="orders">Dynamic Network Manager orders</button></li></ul>
@@ -397,7 +397,7 @@ const chatReply = q => /rout|fail/i.test(q) ? 'A failed routing check is usually
 
 /* ---------- what's new and tour ---------- */
 const whatsNew = () => `<div class="scrim"></div><div class="wn2" role="dialog" aria-modal="true" aria-labelledby="wnh">
-  <img class="wn-art" src="wn-photo.jpg" alt="">
+  <img class="wn-art" src="wn-photo.webp" alt="">
   <div class="wn-txt"><button class="icb wn-x" data-a="closewn" aria-label="Close">${I('x')}</button>
     <h2 id="wnh">What’s New!</h2>
     <p>Vertex Enterprise Connect (VEC) has been updated with some new exciting features. Read below to know more about them or take an interactive tour further to locate them.</p>
