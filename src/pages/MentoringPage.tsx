@@ -47,8 +47,8 @@ const templates: { id: string; title: string; motif: 'checklist' | 'loop' | 'pha
     prompts: ['Where I want to be in twelve months (role, skills, kind of work)', 'The gap between that and today, in three bullets', 'The next three moves, smallest first', 'Who can help, and what I will ask them'],
   },
   {
-    id: 'portfolio-viz', title: 'Portfolio data visualisation', motif: 'spark', tone: 'graphite',
-    use: 'Enter your projects once and see your portfolio as a picture: range, depth and gaps.',
+    id: 'portfolio-viz', title: 'Career Canvas', motif: 'spark', tone: 'graphite',
+    use: 'Enter your projects once and visualise your career as a living story: range, depth and patterns.',
     prompts: ['Project name, year and your role', 'Type of work and the outcome you can evidence', 'Skills each project shows', 'What the picture says about the story you are telling'],
   },
 ]
