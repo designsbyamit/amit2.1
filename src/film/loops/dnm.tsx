@@ -2,7 +2,7 @@ import { Box, Txt, Ico, Stage, Float, W, H, one, center, fade, fin, clk, type Ca
 
 /* ───────────── Network manager: a pending circuit, activated, then its bandwidth (16 s) ───────────── */
 export const DNM_LOOP = 16
-const L: Look = { mesh: 'dnetworx', a: '#D52B1E', tint: '#FCE8E6', dark: '#3A0507', ui: '#fff' }
+const L: Look = { mesh: 'dnetworx', a: '#D52B1E', tint: '#FCE8E6', dark: '#2C3234', ui: '#fff' }
 const K = { ink: '#111', ink2: '#3B3B3B', mu: '#6E6E6E', faint: '#9A9A9A', ln: '#E4E4E4', red: '#D52B1E', amb: '#E39A12', ambS: '#FFF3DC', ok: '#1F8A44', okS: '#E5F4EA', or: '#F07A0F', bl: '#1B79C8' }
 const ln = (c = K.ln) => `1.5px solid ${c}`
 const wave = (seed: number, amp: number) => Array.from({ length: 64 }, (_, i) => { const x = i / 63; const v = Math.abs(Math.sin(x * 11 + seed) * 0.55 + Math.sin(x * 23 + seed * 2.1) * 0.3 + Math.sin(x * 5 + seed) * 0.35); return [x, amp * v] })
