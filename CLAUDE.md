@@ -245,3 +245,10 @@ Films to the Agentic standard (his music only); a leadership principles page tha
 - Names: Supplier Order Confirmations, Engaze, Unified Sign-in, Dynamic Network Manager, Enterprise Search, Collections, Passenger Booking, Copilot Experience (id `sap-compositional`). The numbers in the subtexts (90%+ CSAT, 15+ apps, $5M, 92%) are Amit's.
 - **AI for Community** is in the table and in `storyTitles` but has no page on the site yet, so nothing shows it. `data-ai` (not in the table) keeps its old title but is hidden.
 - For Amit: Engaze subtext says "90%+ CSAT in beta validation" while the page body says 90% in usability testing of the employee-experience module. Unified Sign-in headline now says "15+ major apps" while the page body still mentions 1,500+ apps; reconcile. Passenger Booking subtext says 92% engagement while the page body says 13% engagement and 16% bookings.
+
+## 4m. Network Management film (7 Dec 2026)
+
+- **`/craft/dnetworx/film`** (`src/film/DNetworxFilmPage.tsx`, scenes in `src/film/scenesDnm.tsx`), 121 s, on Amit's track `public/audio/dnetworx-film-score.mp3` (120 bpm, first beat 0.46 s, bar = 2 s; quiet breakdown bars 32 to 40, drop at bar 40). Listed in `films.ts`, so the case hero shows Watch the film.
+- Chapters: cold open, the brief (12K, 900, 33%, 39.9% self-serve), the person (Tim and the storyboard), research (8 / 3 / 14 / 32, journey curve with activation lowest), the decision (seven placements, one kept, mega menu and What's New), the design (dashboard), service activation (breakdown, seven slower cuts), bandwidth upgrade (drop, four cuts), tested with users (TLX 1.2 / 1.6 / 1.4 / 4.9, 18 insights), impact (39.9% to 61.3%, $446K, $5M estimated), signature (site loader mark).
+- Stills in `public/images/case-studies/dnetworx-film/`: Figma final screens with the client logo masked by a grey circle (`dash`, `act-01-circuit`, `act-13-active`, `bw-*`), and prototype captures (`pr-*`) where the Figma activation screens show the client's name. Shot images carry `ui-shot` so the greyscale photo rule does not apply.
+- For Amit: closing line "Found, used, and done without a call." and all captions are my wording.

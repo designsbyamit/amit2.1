@@ -66,6 +66,7 @@ const EngazeStoryPage = lazy(() => import('./pages/EngazeStoryPage'))
 const DNetworxStoryPage = lazy(() => import('./pages/DNetworxStoryPage'))
 const UsabilityTestingPage = lazy(() => import('./pages/UsabilityTestingPage'))
 const EngazeFilmPage = lazy(() => import('./film/EngazeFilmPage'))
+const DNetworxFilmPage = lazy(() => import('./film/DNetworxFilmPage'))
 const SearchFilmPage = lazy(() => import('./film/SearchFilmPage'))
 const CollectionsFilmPage = lazy(() => import('./film/CollectionsFilmPage'))
 const SignInFilmPage = lazy(() => import('./film/SignInFilmPage'))
@@ -195,6 +196,7 @@ function AnimatedRoutes() {
         <Route path="/home-v3" element={<HomeV3 />} />
         <Route path="/craft" element={<PageTransition><Craft /></PageTransition>} />
         <Route path="/craft/engaze/film" element={<PageTransition><EngazeFilmPage /></PageTransition>} />
+        <Route path="/craft/dnetworx/film" element={<PageTransition><DNetworxFilmPage /></PageTransition>} />
         <Route path="/craft/sap-collections/film" element={<PageTransition><Locked id="sap-collections"><CollectionsFilmPage /></Locked></PageTransition>} />
         <Route path="/craft/sap-signin/film" element={<PageTransition><Locked id="sap-signin"><SignInFilmPage /></Locked></PageTransition>} />
         <Route path="/craft/sap-compositional/film" element={<PageTransition><Locked id="sap-compositional"><CompositionalFilmPage /></Locked></PageTransition>} />
