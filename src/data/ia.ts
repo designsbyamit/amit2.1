@@ -23,11 +23,11 @@ export const menuWorks = caseStudies
 /** The selected work shown in the menus: the same three, in the same order, as the home page and Works. */
 export const selectedWorks = pillars[0].ids.map(id => caseStudies.find(c => c.id === id)).filter((c): c is NonNullable<typeof c> => !!c)
 
-/** In my labs: ideas still being explored. Shown as cards, never as half-finished pages. */
+/** Inside the Kiln: ideas still being explored. Shown as cards, never as half-finished pages. */
 export const labs = [
-  { id: 'compositional', title: 'Compositional Design', text: 'How AI can compose experiences inside a design language an organisation defines, and stay inspectable.' },
-  { id: 'maturity', title: 'AI Maturity', text: 'How design organisations move from trying AI to building it into the way they work.' },
-  { id: 'shape', title: 'The Shifting Shape of Design in the AI Era', text: 'What changes in the designer’s role, skills and craft as AI takes on more of the making.' },
+  { id: 'compositional', title: 'Compositional Design', text: 'How AI composes experiences closest to what the user intends, from a design language an organisation defines, and stays inspectable.' },
+  { id: 'maturity', title: 'AI Design Maturity Model', text: 'How design organisations move from trying AI to building it into the way they work.' },
+  { id: 'shape', title: 'The Designer’s Role, Reshaped', text: 'What shifts in a designer’s skills and craft as AI takes on more of the making.' },
 ] as const
 
 import type { MarkName } from '../components/marks/Marks'

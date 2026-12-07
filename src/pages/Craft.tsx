@@ -42,12 +42,12 @@ export default function Craft() {
         </div>
       </section>}
 
-      {/* In my labs: ideas being explored, one card each */}
+      {/* Inside the Kiln: ideas being explored, one card each */}
       <section id="labs" className="hairline-top section-y scroll-mt-24" aria-labelledby="labs-h">
         <div className="container-site">
           <div className="grid-site gap-y-4 mb-10 md:mb-12">
-            <h2 id="labs-h" className="col-span-4 md:col-span-3 text-overline text-ink-3">In my labs</h2>
-            <p className="col-span-4 md:col-span-8 text-body-lg text-ink-2 max-w-2xl">Ideas I am exploring. Each one is still taking shape.</p>
+            <h2 id="labs-h" className="col-span-4 md:col-span-3 text-title text-ink">Inside the Kiln</h2>
+            <p className="col-span-4 md:col-span-8 text-body-lg text-ink-2 max-w-2xl">Ideas I’m firing right now. Each one is still taking shape.</p>
           </div>
           <ul className="grid md:grid-cols-3 gap-6">
             {labs.map(l => (
@@ -69,30 +69,41 @@ export default function Craft() {
   )
 }
 
-/** Minimal fine-line pictograms for the labs cards. Ink and signal tokens, so they read in both themes. */
+/** Fine-line pictograms for the labs cards, in two colours: the lime and violet viz tokens. Both have light-mode values, so they read in both themes. */
 function LabPictogram({ id }: { id: string }) {
-  const ink = { stroke: 'rgb(var(--ink-rgb) / 0.7)', strokeWidth: 1.5, fill: 'none', strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
-  const dim = { ...ink, stroke: 'rgb(var(--ink-rgb) / 0.3)' }
-  const sig = { ...ink, stroke: 'rgb(var(--signal-ink-rgb))' }
+  const line = { strokeWidth: 1.75, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
+  const ink = { ...line, fill: 'none', stroke: 'rgb(var(--ink-rgb) / 0.7)' }
+  const dim = { ...line, fill: 'none', stroke: 'rgb(var(--ink-rgb) / 0.3)' }
+  const lime = { ...line, stroke: 'rgb(var(--viz-mgr))', fill: 'rgb(var(--viz-mgr) / 0.24)' }
+  const violet = { ...line, stroke: 'rgb(var(--viz-res))', fill: 'rgb(var(--viz-res) / 0.22)' }
   return (
     <svg viewBox="0 0 240 150" className="w-3/5 h-auto" aria-hidden="true">
       {id === 'compositional' && <>
-        <rect x="52" y="28" width="136" height="94" rx="8" {...dim} />
-        <rect x="64" y="40" width="54" height="34" rx="4" {...ink} />
-        <rect x="126" y="40" width="50" height="34" rx="4" {...sig} />
-        <rect x="64" y="82" width="112" height="28" rx="4" {...ink} />
-        <path d="M16 75h24M200 75h24" {...dim} strokeDasharray="2 6" />
+        <rect x="52" y="24" width="136" height="102" rx="10" {...dim} />
+        <rect x="64" y="36" width="54" height="38" rx="5" {...violet} />
+        <rect x="126" y="36" width="50" height="38" rx="5" {...lime} />
+        <rect x="64" y="84" width="112" height="30" rx="5" {...ink} />
+        <path d="M76 99h28M112 99h20" {...dim} />
+        <circle cx="160" cy="99" r="4" {...violet} />
+        <path d="M14 75h26M200 75h26" {...dim} strokeDasharray="2 6" />
+        <circle cx="40" cy="75" r="3" {...lime} />
+        <circle cx="200" cy="75" r="3" {...violet} />
       </>}
       {id === 'maturity' && <>
-        <path d="M40 122h40v-24h40v-24h40v-24h40" {...ink} />
-        <path d="M40 122h160" {...dim} />
-        <circle cx="200" cy="50" r="6" {...sig} />
-        <path d="M60 110v-4M100 86v-4M140 62v-4" {...dim} />
+        <path d="M40 124h160" {...dim} />
+        <path d="M40 124h40v-24h40v-24h40v-24h40" {...ink} />
+        <rect x="80" y="100" width="40" height="24" {...violet} fillOpacity="0.6" strokeWidth="0" />
+        <rect x="120" y="76" width="40" height="48" {...violet} strokeWidth="0" />
+        <rect x="160" y="52" width="40" height="72" {...violet} strokeWidth="0" fill="rgb(var(--viz-res) / 0.32)" />
+        <path d="M40 124h40v-24h40v-24h40v-24h40" {...ink} />
+        <circle cx="200" cy="34" r="9" {...lime} />
+        <circle cx="200" cy="34" r="15" {...dim} strokeDasharray="2 4" />
       </>}
       {id === 'shape' && <>
-        <rect x="30" y="47" width="56" height="56" rx="2" {...ink} />
-        <rect x="100" y="47" width="56" height="56" rx="16" {...dim} strokeDasharray="3 5" />
-        <circle cx="198" cy="75" r="28" {...sig} />
+        <rect x="26" y="45" width="58" height="58" rx="3" {...violet} />
+        <rect x="97" y="45" width="58" height="58" rx="17" {...dim} strokeDasharray="3 5" />
+        <circle cx="205" cy="74" r="29" {...lime} />
+        <path d="M88 74h6M159 74h6" {...ink} />
       </>}
     </svg>
   )
