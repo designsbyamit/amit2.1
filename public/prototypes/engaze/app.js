@@ -37,6 +37,17 @@ const I = {
   coin: sv('<ellipse cx="10" cy="6" rx="6" ry="2.5"/><path d="M4 6v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V6M4 10v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-4"/>'),
 }
 
+const ART_BILLS = `<svg viewBox="0 0 188 188" aria-hidden="true"><defs><linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFEEFD"/><stop offset="1" stop-color="#B7BAEF"/></linearGradient></defs><rect width="188" height="188" fill="url(#bg1)"/>
+<g transform="rotate(-8 92 108)"><rect x="52" y="52" width="76" height="104" rx="6" fill="#fff"/><path d="M52 150l8 8 8-8 8 8 8-8 8 8 8-8 8 8 8-8 10 8V150z" fill="#fff"/><rect x="62" y="66" width="40" height="6" rx="3" fill="#1E2350"/><rect x="62" y="82" width="56" height="4" rx="2" fill="#D9D6F4"/><rect x="62" y="92" width="48" height="4" rx="2" fill="#D9D6F4"/><rect x="62" y="102" width="52" height="4" rx="2" fill="#D9D6F4"/><rect x="62" y="122" width="26" height="5" rx="2.5" fill="#1E2350"/><rect x="96" y="120" width="22" height="9" rx="3" fill="#E8D9F4"/></g>
+<g transform="rotate(10 140 120)"><rect x="112" y="84" width="54" height="70" rx="5" fill="#E8D9F4"/><rect x="120" y="94" width="30" height="5" rx="2.5" fill="#1E2350"/><rect x="120" y="106" width="38" height="3.5" rx="1.75" fill="#fff"/><rect x="120" y="114" width="32" height="3.5" rx="1.75" fill="#fff"/></g>
+<g><ellipse cx="60" cy="160" rx="22" ry="7" fill="#1E2350"/><rect x="38" y="146" width="44" height="14" fill="#1E2350"/><ellipse cx="60" cy="146" rx="22" ry="7" fill="#3A3F7A"/><ellipse cx="60" cy="146" rx="13" ry="3.6" fill="none" stroke="#B7BAEF" stroke-width="1.5"/></g>
+<circle cx="40" cy="44" r="17" fill="#fff"/><rect x="38" y="33" width="4" height="14" rx="2" fill="#6A57E8"/><circle cx="40" cy="53" r="2.4" fill="#6A57E8"/></svg>`
+const ART_TRIP = `<svg viewBox="0 0 188 188" aria-hidden="true"><defs><linearGradient id="bg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFEEFD"/><stop offset="1" stop-color="#B7BAEF"/></linearGradient></defs><rect width="188" height="188" fill="url(#bg3)"/>
+<g fill="#fff"><ellipse cx="54" cy="96" rx="34" ry="10"/><ellipse cx="68" cy="88" rx="18" ry="12"/><ellipse cx="150" cy="78" rx="30" ry="8"/><ellipse cx="160" cy="71" rx="14" ry="9"/></g>
+<g transform="rotate(-14 120 40)"><path d="M70 42c0-4 4-6 10-6h70c8 0 16 3 18 6s-10 6-18 6H80c-6 0-10-2-10-6z" fill="#fff"/><path d="M110 40l-14-24h10l26 24zM110 44l-10 18h9l20-18zM78 40l-8-12h6l12 12z" fill="#DCD9F5"/><g fill="#1E2350"><circle cx="122" cy="40" r="1.6"/><circle cx="130" cy="40" r="1.6"/><circle cx="138" cy="40" r="1.6"/><circle cx="146" cy="40" r="1.6"/><path d="M160 38c3 0 6 1.5 6.5 3.5h-6.5z"/></g></g>
+<g><rect x="58" y="112" width="56" height="56" rx="8" fill="#1E2350"/><path d="M74 112v-8a4 4 0 014-4h16a4 4 0 014 4v8" fill="none" stroke="#1E2350" stroke-width="5"/><rect x="68" y="112" width="6" height="56" fill="#E8D9F4"/><rect x="98" y="112" width="6" height="56" fill="#E8D9F4"/><circle cx="68" cy="170" r="4" fill="#3A3F7A"/><circle cx="104" cy="170" r="4" fill="#3A3F7A"/></g>
+<g transform="rotate(8 142 138)"><rect x="118" y="110" width="50" height="54" rx="6" fill="#fff"/><rect x="118" y="110" width="50" height="14" rx="6" fill="#6A57E8"/><rect x="118" y="118" width="50" height="6" fill="#6A57E8"/><g fill="#D9D6F4"><rect x="126" y="132" width="8" height="7" rx="1.5"/><rect x="139" y="132" width="8" height="7" rx="1.5"/><rect x="152" y="132" width="8" height="7" rx="1.5"/><rect x="126" y="144" width="8" height="7" rx="1.5"/></g><rect x="139" y="144" width="21" height="7" rx="1.5" fill="#1E2350"/></g></svg>`
+
 /* ---------- data (illustrative: Esha is a design archetype from the case study, not a real person) ---------- */
 const ME = { n: 'Esha Sharma', f: 'Esha', role: 'Senior Dev Lead', i: 'ES' }
 const ASK = {
@@ -116,7 +127,7 @@ const leaveNote = () => S.applied ? `<p class="strip-p">${I.check}Sick leave app
 
 const PAGES = {
   home: () => `<h1>Home<small>What needs you today, in one place.</small></h1><div class="bento">
-    <section class="bc gr c2"><svg class="mk" viewBox="0 0 113 129" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${MARK_D}"/></svg><h2>Good morning, ${ME.f}.</h2><p>Three tasks are due this week.${S.ooo ? ' Your out-of-office is on until tomorrow, 9 am.' : ' Ask Engaze about leave, pay, tax or policies, and it will check with you before it acts.'}</p><div class="acts"><button class="pill p" type="button" data-a="open">Ask Engaze</button></div></section>
+    <section class="bc gr c2"><svg class="mk" viewBox="0 0 113 129" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${MARK_D}"/></svg><h2>Good morning, ${ME.f}.</h2><p>Three tasks are due this week.${S.ooo ? ' Your out-of-office is on until tomorrow, 9 am.' : ' Ask Engaze about leave, pay, tax or policies, and it will check with you before it acts.'}</p></section>
     ${bc('Time off', leaveRows() + leaveNote(), '', link('Leave', 'leave'))}
     ${bc('Last payslip', `<span class="big">${inr(152800)}</span><span class="sub">Net pay, credited to your account</span><span class="mut">Fixed pay, variable pay and deductions are in the full payslip.</span>`, '', link('Payroll', 'payroll'))}
     ${bc('My tasks', todo(), 'c2 r2', `<span class="mut">${S.tasks.filter(Boolean).length} of 3 done</span>`)}
@@ -249,21 +260,21 @@ function rail() {
   <section class="rcard"><h3>What Engaze can see</h3><ul>${SEES.map(t => `<li><i></i>${t}</li>`).join('')}</ul></section>
   <section class="rcard"><h3>What Engaze remembers</h3><ul>${REMEMBERS.map(t => `<li><i></i>${t}</li>`).join('')}</ul></section>`
 }
+const WCARDS = {
+  tax: ['You could save about ₹24,000 in tax', ART_BILLS], rule: ['One earned leave day lapses on 31 December', ART_TRIP],
+  leave: [ASK.leave, '<img src="ill-tasks.webp" alt="">'], balance: [ASK.balance, ART_TRIP], ctc: [ASK.ctc, ART_BILLS], feedback: [ASK.feedback, '<img src="ill-tasks.webp" alt="">'], ooo: [ASK.ooo, ART_TRIP],
+}
 function welcome() {
   document.getElementById('wl')?.remove()
   const w = document.createElement('section')
   w.className = 'wl'; w.id = 'wl'
-  const chips = CHIPS[S.page] || CHIPS.home
-  w.innerHTML = `<span class="orb" aria-hidden="true">${MARK}</span>
-    <h1>Good morning, ${ME.f}.</h1>
-    <p class="lead">Two things are worth a look today. Or ask me anything about your leave, pay or policies.</p>
-    <div class="ins">
-      <button class="ic" type="button" data-a="ask" data-go="tax"><span class="tile">${I.spark}</span><h4>You could save about ₹24,000 in tax</h4><p>The new regime fits your declarations better.</p><span class="go">Compare for me${I.arrow}</span></button>
-      <button class="ic" type="button" data-a="ask" data-go="rule"><span class="tile w">${I.clock}</span><h4>One earned leave day lapses on 31 December</h4><p>Ten more carry forward into next year.</p><span class="go">Show the rule${I.arrow}</span></button>
-    </div>
-    <div class="sg">${chips.map(k => `<button type="button" data-a="ask" data-go="${k}"><i></i><span>${ASK[k]}</span></button>`).join('')}</div>`
+  const keys = ['tax', 'rule', ...(CHIPS[S.page] || CHIPS.home)]
+  w.innerHTML = `<div class="car" id="car">${keys.map(k => `<button class="pc" type="button" data-a="ask" data-go="${k}"><span class="art">${WCARDS[k][1]}</span><p>${WCARDS[k][0]}</p></button>`).join('')}</div>
+    <p class="disc">Responses generated by AI. Never share sensitive information.</p>
+    <div class="gb"><div class="bub"><b>Good morning, ${ME.f}.</b> Two things are worth a look today: the tax saving and the earned leave day. Or ask me anything about your leave, pay or policies.</div><span class="av-bot" aria-hidden="true">${MARK}</span></div>`
   $('list').prepend(w)
   $('sc').scrollTop = 0
+  const car = $('car'); if (car) car.scrollLeft = 0
 }
 function hideWelcome() {
   const w = $('wl'); if (!w) return
