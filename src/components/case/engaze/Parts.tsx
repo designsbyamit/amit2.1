@@ -391,15 +391,14 @@ export function RoleChips({ roles }: { roles: string[] }) {
   return <ul className="flex flex-wrap gap-2 list-none p-0 m-0">{roles.map(r => <li key={r}><Tag>{r}</Tag></li>)}</ul>
 }
 
-/* The live prototype, embedded, with the seven moments of the shipped flow beside it. Picking a moment jumps the prototype there. */
+/* The live prototype, embedded wide, with the moments of one conversation beneath it. Picking a moment jumps the prototype there. */
 const MOMENTS: { t: string; kind: string; d: string }[] = [
-  { t: 'Greeting', kind: 'Discoverability', d: 'Three illustrated prompts, so the first question is one tap away, and a plain line on how answers are made.' },
-  { t: 'To-dos', kind: 'Informational', d: 'Tasks due, each with its date and the area of work it belongs to.' },
-  { t: 'Trainings', kind: 'Informational', d: 'Assigned and recommended courses as cards, with the priority explained first.' },
-  { t: 'Benefits', kind: 'Visualisation', d: 'Benefits as a ranked view, then the detail in plain words.' },
-  { t: 'Leave email', kind: 'Generative', d: 'A drafted out-of-office email to read, send or discard.' },
-  { t: 'Reimbursement', kind: 'Transactional', d: 'Upload the tickets, check the amount it read, submit the claim and get a ticket number.' },
-  { t: 'Thank you', kind: 'Personality', d: 'Small talk, answered in the assistant’s own voice.' },
+  { t: 'Welcome', kind: 'Discoverability', d: 'A greeting, two things worth a look today, and four questions one tap away.' },
+  { t: 'Checks', kind: 'Understanding', d: 'Engaze checks the balance, the policy and who to tell, and shows its work.' },
+  { t: 'Proposal', kind: 'Transactional', d: 'The leave is prepared with the policy and the people who will be told. Nothing happens until it is applied.' },
+  { t: 'Applied', kind: 'Transactional', d: 'One tap applies it, the balance updates, and an undo stays open for a short while.' },
+  { t: 'Out-of-office', kind: 'Generative', d: 'A second ask in the same thread: a drafted out-of-office, matched to the tone of the last one.' },
+  { t: 'Turned on', kind: 'Confirmation', d: 'A plain confirmation of what is now on, and until when.' },
 ]
 export function ProtoFlow() {
   const ref = useRef<HTMLIFrameElement>(null)
@@ -414,26 +413,24 @@ export function ProtoFlow() {
   }, [])
   const go = (i: number) => { setCur(i); ref.current?.contentWindow?.postMessage({ type: 'engaze:goto', step: i }, window.location.origin) }
   return (
-    <div className="grid lg:grid-cols-[1fr_auto] gap-10 lg:gap-16 items-start">
-      <ol className="list-none p-0 m-0 flex flex-col order-2 lg:order-1" aria-label="Moments in the conversation">
+    <div className="flex flex-col gap-8">
+      <figure className="m-0 w-full">
+        <div className="rounded-3 overflow-hidden border bg-white ez-frame" style={strong}>
+          <iframe ref={ref} src={`${B}prototypes/engaze/?embed=1`} title="Engaze, interactive prototype" loading="lazy" className="block w-full h-full border-0" />
+        </div>
+        <figcaption className="text-body-sm text-ink-3 mt-3">Live prototype. Tap a prompt, type a question, or pick a moment below.</figcaption>
+      </figure>
+      <ol className="list-none p-0 m-0 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8" aria-label="Moments in the conversation">
         {MOMENTS.map((m, i) => (
           <li key={m.t} className="hairline-top">
-            <button type="button" onClick={() => go(i)} aria-current={cur === i ? 'step' : undefined} className={`w-full text-left py-5 grid sm:grid-cols-[10rem_1fr] gap-x-6 gap-y-1 transition-colors ${cur === i ? 'text-white' : 'text-ink-2 hover:text-white'}`}>
-              <span className={`text-label pt-1 ${cur === i ? 'text-signal-ink' : 'text-ink-3'}`}>{m.kind}</span>
-              <span>
-                <span className="text-title block">{m.t}</span>
-                <span className="text-body-sm text-ink-2 block mt-1">{m.d}</span>
-              </span>
+            <button type="button" onClick={() => go(i)} aria-current={cur === i ? 'step' : undefined} className={`w-full text-left py-5 flex flex-col gap-1 transition-colors ${cur === i ? 'text-white' : 'text-ink-2 hover:text-white'}`}>
+              <span className={`text-label ${cur === i ? 'text-signal-ink' : 'text-ink-3'}`}>{m.kind}</span>
+              <span className="text-title block">{m.t}</span>
+              <span className="text-body-sm text-ink-2 block">{m.d}</span>
             </button>
           </li>
         ))}
       </ol>
-      <figure className="m-0 order-1 lg:order-2 w-full max-w-sm mx-auto lg:sticky" style={{ top: 'var(--space-80)' }}>
-        <div className="rounded-3 overflow-hidden border bg-white" style={{ ...strong, aspectRatio: '396 / 720' }}>
-          <iframe ref={ref} src={`${B}prototypes/engaze/?embed=1`} title="Engaze, interactive prototype" loading="lazy" className="block w-full h-full border-0" />
-        </div>
-        <figcaption className="text-body-sm text-ink-3 mt-3">Live prototype. Tap a prompt, type a question, or pick a moment.</figcaption>
-      </figure>
     </div>
   )
 }

@@ -624,3 +624,7 @@ html[data-theme='dark'] .case-hero { background-image: var(--mesh); background-s
 
 /* Photos are always black and white. Case study UI screens, covers and thumbnails (.thumb, .ui-shot) keep their colour. */
 html :is(img, video, picture):not(.thumb *, .ui-shot, .ui-shot *) { filter: grayscale(1); }
+
+/* The live Engaze prototype in the case page: portrait on phones, the full three-column workspace from tablets up. */
+.ez-frame{aspect-ratio:3 / 4}
+@media (min-width:1024px){.ez-frame{aspect-ratio:1500 / 820}}

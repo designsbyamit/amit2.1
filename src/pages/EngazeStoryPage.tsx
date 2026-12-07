@@ -81,12 +81,12 @@ export default function EngazeStoryPage() {
       {/* Chapter 5 */}
       <Section id="experience" rail="The experience">
         <Head n={5} title="What does that look like in practice?" intro="The persona, the taxonomy and the principles, seen in the conversations employees actually have." />
-        <Sec n="11" name="The shipped flow" size="hero" title="One thread, from the first hello to a claim that is filed."
-          paras={['The flow that shipped, rebuilt as a working prototype. It runs in the order employees met it: a greeting, their to-dos, trainings, benefits, a drafted leave email, a flight reimbursement and a thank-you.']}>
+        <Sec n="11" name="The prototype" size="hero" title="One conversation, from a sick morning to an out-of-office that is on."
+          paras={['The Engaze workspace as a working prototype, in the look of the product. One thread: a greeting, a sick-leave request that Engaze checks and prepares, an apply with an undo, and an out-of-office drafted in the same conversation.']}>
           <ProtoFlow />
         </Sec>
         <Sec n="12" name="Answers in the right shape" title="Each kind of question gets the form that makes it easiest to understand."
-          paras={['The shipped screens, in the order of the flow. Lists for what is due, cards for what to learn, a ranked view for numbers, a draft for writing, and a prepared claim for action.']}>
+          paras={['The shipped screens, in the order employees met them. Lists for what is due, cards for what to learn, a ranked view for numbers, a draft for writing, and a prepared claim for action.']}>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
             <Phone src={shot('tasks')} alt="Tasks due, each with a date and an area of work" caption="What is due, with dates." tag="Informational" />
             <Phone src={shot('trainings')} alt="Trainings shown as cards with an image and a due date" caption="What to learn next, as cards." tag="Informational" />
