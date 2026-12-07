@@ -393,12 +393,13 @@ export function RoleChips({ roles }: { roles: string[] }) {
 
 /* The live prototype, embedded wide, with the moments of one conversation beneath it. Picking a moment jumps the prototype there. */
 const MOMENTS: { t: string; kind: string; d: string }[] = [
-  { t: 'Welcome', kind: 'Discoverability', d: 'A greeting, two things worth a look today, and four questions one tap away.' },
+  { t: 'The HCM home', kind: 'Context', d: 'A bento overview of leave, pay, tasks and learning, with Engaze one tap away at the bottom right.' },
+  { t: 'Companion opens', kind: 'Discoverability', d: 'A greeting over the page, two things worth a look today, and four questions that fit where you are.' },
   { t: 'Checks', kind: 'Understanding', d: 'Engaze checks the balance, the policy and who to tell, and shows its work.' },
   { t: 'Proposal', kind: 'Transactional', d: 'The leave is prepared with the policy and the people who will be told. Nothing happens until it is applied.' },
-  { t: 'Applied', kind: 'Transactional', d: 'One tap applies it, the balance updates, and an undo stays open for a short while.' },
-  { t: 'Out-of-office', kind: 'Generative', d: 'A second ask in the same thread: a drafted out-of-office, matched to the tone of the last one.' },
-  { t: 'Turned on', kind: 'Confirmation', d: 'A plain confirmation of what is now on, and until when.' },
+  { t: 'Applied', kind: 'Transactional', d: 'One tap applies it. The balance behind the panel updates, and an undo stays open for a short while.' },
+  { t: 'Maximised', kind: 'Generative', d: 'Expanded into the workspace: history, the same thread, and what Engaze can see and remembers. A drafted out-of-office follows.' },
+  { t: 'Turned on', kind: 'Confirmation', d: 'A plain confirmation of what is now on, and until when. Minimise to return to the page.' },
 ]
 export function ProtoFlow() {
   const ref = useRef<HTMLIFrameElement>(null)

@@ -1,9 +1,9 @@
 import type { ComponentProps } from 'react'
-import { Box, Txt, Ico, Stage, Float, W, H, one, center, ty, fade, fin, clk, caret, type Cam, type Cur, type Look } from './kit'
+import { Box, Txt, Ico, Stage, W, H, one, center, ty, fade, fin, clk, caret, type Cam, type Cur, type Look } from './kit'
 import { ENGAZE_MARK_D } from './engazeMark'
 
 /* ───────────── Engaze: a sick day, handled in one conversation (16 s) ─────────────
-   The same workspace as the interactive prototype (public/prototypes/engaze): its hexagon mark, lavender and indigo, Jakarta, pill buttons.
+   The same product as the interactive prototype (public/prototypes/engaze): an HCM home, the companion panel over it, then the maximised workspace.
    Change the prototype and this preview together. */
 export const ENGAZE_LOOP = 16
 const L: Look = { mesh: 'engaze', a: '#5856E0', tint: '#E3E6FC', dark: '#2A1B78', ui: '#E4E2FA' }
@@ -32,28 +32,18 @@ const Pill = ({ x, y, w, children, primary, pressed, off }: { x: number; y: numb
 const Strip = ({ x, y, w, children }: { x: number; y: number; w: number; children: string }) =>
   <Box x={x} y={y} w={w} h={36} s={{ borderRadius: 8, background: K.green, color: K.greenInk, fontSize: 15, fontWeight: 500, display: 'flex', alignItems: 'center', gap: 8, padding: '0 12px' }}>{children}</Box>
 
-export function LoopEngaze({ t }: { t: number }) {
+function Workspace({ t }: { t: number }) {
   const MX = 268, MW = 900, CXc = MX + MW / 2
   const Q1 = 'I need a sick leave for today.', Q2 = 'Set an out-of-office for today'
-  const welcome = 1 - fade(t, 1.7, 2.0)
+  const welcome = 0
   const conv = fade(t, 1.9, 2.2)
   const scroll = 250 * fin(t, 9.2, 0.8)
   const applied = t >= 8.4, applying = t >= 7.6 && t < 8.4
   const typed2 = ty(Q2, t, 9.6, 22), sent2 = t >= 11.0
   const oooOn = t >= 14.2
   const sick = applied ? 4 : 5
-  const clicks = [1.4, 7.6, 11.0, 13.8]
-  const cam: Cam[] = [{ t: 0, s: 1, x: 750, y: 380 }, { t: 0.6, s: 1, x: 750, y: 380 }, { t: 1.4, s: 1.2, x: 875, y: 460 }, { t: 2.1, s: 1.2, x: 875, y: 300 }, { t: 9.0, s: 1.2, x: 875, y: 320 }, { t: 9.8, s: 1.2, x: 875, y: 440 }, { t: 14.6, s: 1.2, x: 875, y: 440 }, { t: 15.6, s: 1, x: 750, y: 380 }]
-  const cur: Cur[] = [[0, 1000, 600], [0.3, 1000, 600], [1.2, 520, 572], [1.6, 520, 572], [5.0, 1000, 470], [7.2, 490, 540], [7.8, 490, 540], [9.4, 700, 700], [10.6, 1080, 688], [11.2, 1080, 688], [13.0, 900, 640], [13.6, 454, 500], [14.2, 454, 500]]
-  const caps: [number, string][] = [[0, 'Ask in your own words'], [2.0, 'Engaze checks the balance, the policy and who to tell'], [5.0, 'A proposal to review, not an action taken'], [7.6, 'Applied, with an undo'], [9.6, 'One more thing, in the same conversation']]
   const yo = 120 - scroll
-  const accent = <>
-    <Float x={1250} y={765} w={430} h={150} s={{ padding: '22px 24px', fontFamily: J }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}><span style={{ width: 40, height: 40, borderRadius: 20, background: K.greenInk, ...center }}><Ico n="check" s={22} c={K.green} w={2.2} /></span><span style={{ fontSize: 22, fontWeight: 600 }}>Sick leave applied for today</span></div>
-      <div style={{ fontSize: 18, color: K.mu, marginTop: 14, lineHeight: '26px' }}>Within policy. Your manager and team know you’re out.</div>
-    </Float>
-  </>
-  return <Stage look={L} t={t} cam={cam} cur={cur} clicks={clicks} caps={caps} accent={accent}>
+  return <>
     <Box x={0} y={0} w={W} h={H} s={{ background: `radial-gradient(60% 55% at 0% 0%, ${K.hdA} 0%, transparent 70%), radial-gradient(50% 50% at 100% 100%, #F7E9FB 0%, transparent 70%), ${K.bg}`, color: K.text, fontFamily: J }} />
     {/* history */}
     <Box x={26} y={24} w={230} h={34} s={{ display: 'flex', alignItems: 'center', gap: 10 }}><Mark w={26} /><b style={{ fontWeight: 700, fontSize: 24, color: K.ink, letterSpacing: '-.01em' }}>Engaze</b></Box>
@@ -148,5 +138,105 @@ export function LoopEngaze({ t }: { t: number }) {
         <T x={MX} y={728} w={MW} h={20} size={13} color={K.mu} s={{ textAlign: 'center' }}>Only you can see this conversation. Engaze confirms before it acts for you.</T>
       </Box>
     </Box>
+  </>
+}
+
+
+/* ───────────── the whole product: HCM home, companion panel, maximised workspace ───────────── */
+const PX = 1040, PY = 78, PW = 420, PH = 590
+const panelIn = (t: number) => fin(t, 1.5, 0.45) * (1 - fin(t, 7.5, 0.3)) + fin(t, 14.6, 0.45)
+const Row = ({ x, y, w, l, n, of }: { x: number; y: number; w: number; l: string; n: number; of: number }) => <>
+  <T x={x} y={y} w={w / 2} h={22} size={15} color="#45475A">{l}</T>
+  <T x={x + w / 2} y={y} w={w / 2} h={22} size={15} weight={600} s={{ textAlign: 'right' }}>{n} of {of} left</T>
+  <Box x={x} y={y + 26} w={w} h={6} s={{ borderRadius: 3, background: K.f4 }}><Box x={0} y={0} w={w * n / of} h={6} s={{ borderRadius: 3, background: K.send }} /></Box></>
+const Card = ({ x, y, w, h, title, link, children }: { x: number; y: number; w: number; h: number; title: string; link?: string; children?: React.ReactNode }) =>
+  <Box x={x} y={y} w={w} h={h} s={{ background: '#fff', borderRadius: 18, boxShadow: `0 0 0 1px #ECEDF1` }}>
+    <T x={20} y={18} w={w - 40} h={26} size={18} weight={600}>{title}</T>
+    {link && <T x={w - 140} y={20} w={120} h={22} size={14.5} weight={600} color={K.ink2} s={{ textAlign: 'right' }}>{link}</T>}
+    {children}</Box>
+function Hcm({ t }: { t: number }) {
+  const sick = t >= 6.0 ? 4 : 5, ooo = t >= 14.2
+  const nav = ['Home', 'Profile', 'Payroll and Finance', 'Leave and Absence', 'Time and Attendance', 'Skill Development', 'Performance', 'Benefits']
+  const X0 = 276, CW = 280, G = 20, cx = (i: number) => X0 + i * (CW + G)
+  return <>
+    <Box x={0} y={0} w={W} h={H} s={{ background: '#F6F6FA' }} />
+    <Box x={0} y={0} w={236} h={H} s={{ background: '#fff', boxShadow: '1px 0 0 #ECEDF1' }}>
+      <Box x={24} y={26} w={190} h={34} s={{ display: 'flex', alignItems: 'center', gap: 10 }}><Mark w={26} /><b style={{ fontWeight: 700, fontSize: 24, color: K.ink, fontFamily: J }}>Engaze</b></Box>
+      {nav.map((q, i) => <Box key={q} x={12} y={84 + i * 46} w={212} h={42} s={{ borderRadius: 12, background: i === 0 ? K.f4 : 'transparent', color: i === 0 ? K.ink : '#5B5E6B', fontWeight: i === 0 ? 600 : 400, fontSize: 16, fontFamily: J, display: 'flex', alignItems: 'center', padding: '0 14px' }}>{q}</Box>)}
+      <Box x={14} y={H - 76} w={208} h={60} s={{ background: '#F1F2F5', borderRadius: 14, display: 'flex', alignItems: 'center', gap: 12, padding: '0 12px', fontFamily: J }}>
+        <span style={{ width: 34, height: 34, borderRadius: 17, background: 'linear-gradient(135deg,#F0C7A6,#C98A63)', color: '#4A2A16', fontSize: 13, fontWeight: 700, ...center, flex: 'none' }}>ES</span>
+        <span style={{ lineHeight: '19px' }}><span style={{ display: 'block', fontSize: 15, fontWeight: 600 }}>Esha Sharma</span><span style={{ fontSize: 13, color: K.mu }}>Senior Dev Lead</span></span></Box>
+    </Box>
+    <Box x={X0} y={16} w={520} h={44} s={{ background: '#fff', borderRadius: 22, boxShadow: 'inset 0 0 0 1px #ECEDF1', color: '#9497A3', fontSize: 15.5, fontFamily: J, display: 'flex', alignItems: 'center', padding: '0 18px' }}>Search, or ask Engaze</Box>
+    <Box x={W - 64} y={20} w={36} h={36} s={{ borderRadius: 18, background: 'linear-gradient(135deg,#F0C7A6,#C98A63)', color: '#4A2A16', fontSize: 13, fontWeight: 700, ...center }}>ES</Box>
+    <Box x={X0} y={76} w={200} h={44} s={{ fontSize: 34, fontWeight: 700, fontFamily: J, letterSpacing: '-.02em' }}>Home</Box>
+    <Box x={cx(0)} y={136} w={CW * 2 + G} h={190} s={{ borderRadius: 18, background: `linear-gradient(110deg,${K.hdA} 0%,${K.hdB} 60%,#DCD7FA 100%)`, fontFamily: J, padding: '28px' }}>
+      <div style={{ fontSize: 32, fontWeight: 700, letterSpacing: '-.02em' }}>Good morning, Esha.</div>
+      <div style={{ fontSize: 16.5, color: '#45475A', marginTop: 10, lineHeight: '25px', maxWidth: 440 }}>{ooo ? 'Your out-of-office is on until tomorrow, 9 am.' : 'Three tasks are due this week. Ask Engaze about leave, pay, tax or policies.'}</div>
+      <div style={{ marginTop: 18, display: 'inline-flex', height: 40, padding: '0 22px', borderRadius: 20, background: K.send, color: '#fff', fontSize: 15.5, fontWeight: 500, alignItems: 'center' }}>Ask Engaze</div>
+    </Box>
+    <Card x={cx(2)} y={136} w={CW} h={190} title="Time off" link="Leave">
+      {([['Sick leave', sick, 12], ['Casual leave', 4, 10], ['Earned leave', 11, 18]] as [string, number, number][]).map(([l, n, of], i) => <Row key={l} x={20} y={62 + i * 42} w={CW - 40} l={l} n={n} of={of} />)}
+    </Card>
+    <Card x={cx(3)} y={136} w={CW} h={190} title="Last payslip" link="Payroll">
+      <T x={20} y={62} w={240} h={44} size={34} weight={700}>₹1,52,800</T>
+      <T x={20} y={114} w={240} h={22} size={15} color="#45475A">Net pay, credited to your account</T>
+    </Card>
+    <Card x={cx(0)} y={346} w={CW * 2 + G} h={262} title="My tasks">
+      {[['Raise procurement request', 'Project work', 'Due today', K.peach, K.peachInk], ['Job requisition approval', 'Recruitment', 'Due Wednesday', K.peach, K.peachInk], ['Training for essentials of Gen AI', 'Learning', 'Due Friday', K.green, K.greenInk]].map(([a, b, c, bg, ink], i) => <div key={a}>
+        <Box x={20} y={64 + i * 62} w={22} h={22} s={{ borderRadius: 11, boxShadow: `inset 0 0 0 1.6px ${K.ink2}` }} />
+        <T x={56} y={58 + i * 62} w={340} h={24} size={16.5}>{a}</T><T x={56} y={82 + i * 62} w={340} h={20} size={13.5} color="#9497A3">{b}</T>
+        <Box x={CW * 2 + G - 160} y={62 + i * 62} w={140} h={28} s={{ borderRadius: 8, background: bg, color: ink, fontSize: 13.5, fontFamily: J, ...center }}>{c}</Box></div>)}
+    </Card>
+    <Card x={cx(2)} y={346} w={CW * 2 + G} h={262} title="Worth a look">
+      {[['You could save about ₹24,000 in tax', 'The new regime fits your declarations better.'], ['One earned leave day lapses on 31 December', 'Ten more carry forward into next year.']].map(([a, b], i) =>
+        <Box key={a} x={20} y={60 + i * 92} w={CW * 2 + G - 40} h={80} s={{ background: '#F1F2F5', borderRadius: 14, padding: '14px 16px', fontFamily: J }}><div style={{ fontSize: 16.5, fontWeight: 600 }}>{a}</div><div style={{ fontSize: 14.5, color: '#6D7083', marginTop: 4 }}>{b}</div></Box>)}
+    </Card>
+    <Card x={cx(0)} y={628} w={CW} h={180} title="Learning"><T x={20} y={64} w={240} h={24} size={16.5} weight={600}>Essentials of Gen AI</T><T x={20} y={90} w={240} h={22} size={14.5} color="#45475A">40% done, due Friday</T></Card>
+    <Card x={cx(1)} y={628} w={CW} h={180} title="Goals"><T x={20} y={64} w={240} h={24} size={16.5} weight={600}>4 of 6 on track</T></Card>
+    <Card x={cx(2)} y={628} w={CW * 2 + G} h={180} title="Today"><T x={20} y={62} w={400} h={22} size={15.5}>09:30  Platform stand-up</T><T x={20} y={92} w={400} h={22} size={15.5}>11:00  Release sync</T></Card>
+  </>
+}
+function Panel({ t }: { t: number }) {
+  const o = panelIn(t)
+  const Q1 = 'I need a sick leave for today.'
+  const talk = fade(t, 2.2, 2.5), applied = t >= 6.0, applying = t >= 5.6 && t < 6.0
+  return <Box x={PX} y={PY + (1 - o) * 16} w={PW} h={PH} s={{ opacity: o, visibility: o > 0.01 ? 'visible' : 'hidden', borderRadius: 24, overflow: 'hidden', background: K.bg, boxShadow: '0 30px 80px -24px rgba(40,34,120,.35), 0 0 0 1px rgba(60,56,150,.06)' }}>
+    <Box x={0} y={0} w={PW} h={60} s={{ background: `linear-gradient(100deg,${K.hdA},${K.hdB} 45%,${K.hdD})`, display: 'flex', alignItems: 'center', gap: 10, padding: '0 20px', fontFamily: J }}><Mark w={24} /><b style={{ fontSize: 19, color: K.ink }}>Engaze</b></Box>
+    <Box x={0} y={60} w={PW} h={PH - 60} s={{ background: K.greet }}>
+      <Box x={0} y={0} w={PW} h={PH - 60} s={{ opacity: 1 - talk, visibility: talk < 1 ? 'visible' : 'hidden' }}>
+        <Orb x={PW / 2} y={50} r={28} />
+        <T x={0} y={92} w={PW} h={34} size={26} weight={700} s={{ textAlign: 'center' }}>Good morning, Esha.</T>
+        <Box x={30} y={130} w={PW - 60} h={44} s={{ fontSize: 14.5, lineHeight: '22px', color: K.mu, textAlign: 'center', fontFamily: J }}>Two things are worth a look today. Or ask me anything about your leave, pay or policies.</Box>
+        {['You could save about ₹24,000 in tax', 'One earned leave day lapses on 31 December'].map((q, i) => <Box key={q} x={16} y={190 + i * 78} w={PW - 32} h={68} s={{ background: '#fff', borderRadius: 14, boxShadow: SHADOW, padding: '14px 16px', fontFamily: J, fontSize: 15.5, fontWeight: 600, lineHeight: '22px' }}>{q}<div style={{ fontSize: 13.5, color: K.ink2, marginTop: 4 }}>{i ? 'Show the rule' : 'Compare for me'}</div></Box>)}
+        {[Q1, 'My leave balance'].map((q, i) => <Box key={q} x={16} y={356 + i * 46} w={PW - 32} h={38} s={{ background: i === 0 && t >= 1.9 ? K.f4 : '#fff', boxShadow: `inset 0 0 0 1px ${i === 0 && t >= 1.9 ? K.ink2 : K.line}`, borderRadius: 10, padding: '0 14px', fontSize: 14.5, fontFamily: J, display: 'flex', alignItems: 'center' }}>{q}</Box>)}
+      </Box>
+      <Box x={0} y={0} w={PW} h={PH - 60} s={{ opacity: talk, visibility: talk > 0 ? 'visible' : 'hidden' }}>
+        <Box x={PW - 16 - 270} y={16} w={270} h={40} s={{ background: K.me, borderRadius: '14px 14px 6px 14px', fontSize: 14.5, fontFamily: J, ...center }}>{Q1}</Box>
+        {['Sick leave, for today', '5 of 12 days left', 'What the policy allows'].map((q, i) => { const o2 = fin(t, 2.6 + i * 0.4, 0.3); return <div key={q}><Check x={18} y={72 + i * 24} on={o2} /><T x={44} y={70 + i * 24} w={340} h={22} size={14} color={K.mu} s={{ opacity: o2 }}>{q}</T></div> })}
+        <Box x={16} y={150} w={PW - 32} h={76} s={{ background: `linear-gradient(160deg,${K.botA},${K.botB})`, borderRadius: '6px 14px 14px 14px', padding: '10px 14px', fontSize: 14.5, lineHeight: '22px', fontFamily: J, opacity: fin(t, 3.9, 0.4) }}>Sorry you’re unwell, Esha. Rest up. I’ve got sick leave ready for today. Have a look before I apply it.</Box>
+        {!applied ? <Box x={16} y={240} w={PW - 32} h={214} s={{ background: '#fff', borderRadius: 14, boxShadow: SHADOW, opacity: fin(t, 4.3, 0.4) }}>
+          <Tag x={14} y={14} w={96}>Sick leave</Tag>
+          {[['When', 'Today'], ['Length', '1 day'], ['After', '4 of 12']].map(([l, v], i) => <div key={l}><T x={14 + i * 124} y={56} w={120} h={18} size={12.5} color={K.mu}>{l}</T><T x={14 + i * 124} y={76} w={120} h={24} size={16} weight={600}>{v}</T></div>)}
+          <Strip x={14} y={112} w={PW - 60}>Within policy.</Strip>
+          <Pill x={14} y={158} w={170} primary off={applying} pressed={clk(t, [5.6])}>{applying ? 'Applying…' : 'Apply sick leave'}</Pill><Pill x={194} y={158} w={100}>Change</Pill>
+        </Box> : <Box x={16} y={240} w={PW - 32} h={84} s={{ background: K.green, borderRadius: 14, opacity: fin(t, 6.0, 0.4), display: 'flex', alignItems: 'center', gap: 12, padding: '0 14px', fontFamily: J, color: K.greenInk }}>
+          <span style={{ width: 34, height: 34, borderRadius: 17, background: K.greenInk, ...center, flex: 'none' }}><Ico n="check" s={20} c={K.green} w={2.4} /></span>
+          <span style={{ lineHeight: '21px' }}><span style={{ display: 'block', fontSize: 15.5, fontWeight: 600 }}>Sick leave applied for today</span><span style={{ fontSize: 13 }}>Undo · {Math.max(0, 30 - Math.floor(t - 6.0))}s</span></span></Box>}
+      </Box>
+    </Box>
+  </Box>
+}
+export function LoopEngaze({ t }: { t: number }) {
+  const wo = fin(t, 7.4, 0.5) * (1 - fin(t, 14.4, 0.4))
+  const cam: Cam[] = [{ t: 0, s: 1, x: 750, y: 380 }, { t: 1.2, s: 1, x: 750, y: 380 }, { t: 2.2, s: 1.3, x: 1250, y: 380 }, { t: 6.8, s: 1.3, x: 1250, y: 400 }, { t: 7.6, s: 1, x: 750, y: 380 }, { t: 14.4, s: 1, x: 750, y: 380 }, { t: 15.4, s: 1, x: 750, y: 380 }]
+  const clicks = [1.2, 1.9, 5.6, 7.0, 9.6, 12.8, 14.2]
+  const cur: Cur[] = [[0, 900, 500], [0.8, 1428, 708], [1.3, 1428, 708], [1.8, 1250, 436], [2.3, 1250, 436], [5.2, 1180, 556], [5.8, 1180, 556], [6.8, 1370, 94], [7.1, 1370, 94], [9.0, 700, 700], [10.0, 1080, 688], [12.0, 900, 640], [12.9, 454, 500], [14.0, 454, 500], [14.3, 1180, 90], [15.5, 1180, 90]]
+  const caps: [number, string][] = [[0, 'An HCM home, with Engaze one tap away'], [1.9, 'Ask in your own words'], [3.0, 'It checks the balance, the policy and who to tell'], [4.4, 'A proposal to review, not an action taken'], [6.0, 'Applied. The balance behind the panel updates'], [7.6, 'Expand to the full workspace'], [11.6, 'One more thing, in the same conversation'], [14.6, 'Minimise, and you are back on the page']]
+  return <Stage look={L} t={t} cam={cam} cur={cur} clicks={clicks} caps={caps}>
+    <Hcm t={t} />
+    <Panel t={t} />
+    <Box x={1400} y={680} w={56} h={56} s={{ borderRadius: 28, background: `linear-gradient(135deg,${K.send},${K.ink})`, ...center, opacity: 1 - fin(t, 7.4, 0.3), transform: clk(t, [1.2]) ? 'scale(.92)' : 'none' }}>{t < 1.3 ? <Mark w={22} c="#fff" /> : <Ico n="close" s={22} c="#fff" w={2} />}</Box>
+    <Box x={0} y={0} w={W} h={H} s={{ opacity: wo, visibility: wo > 0.01 ? 'visible' : 'hidden' }}><Workspace t={t + 1.4} /></Box>
   </Stage>
 }

@@ -81,8 +81,8 @@ export default function EngazeStoryPage() {
       {/* Chapter 5 */}
       <Section id="experience" rail="The experience">
         <Head n={5} title="What does that look like in practice?" intro="The persona, the taxonomy and the principles, seen in the conversations employees actually have." />
-        <Sec n="11" name="The prototype" size="hero" title="One conversation, from a sick morning to an out-of-office that is on."
-          paras={['The Engaze workspace as a working prototype, in the look of the product. One thread: a greeting, a sick-leave request that Engaze checks and prepares, an apply with an undo, and an out-of-office drafted in the same conversation.']}>
+        <Sec n="11" name="The prototype" size="hero" title="Engaze over an HCM home, from a sick morning to an out-of-office that is on."
+          paras={['A working prototype of an HCM application with Engaze on top. The companion opens from the launcher, checks and prepares a sick-leave request, applies it with an undo while the balance behind it updates, then expands into the full workspace for an out-of-office drafted in the same conversation.']}>
           <ProtoFlow />
         </Sec>
         <Sec n="12" name="Answers in the right shape" title="Each kind of question gets the form that makes it easiest to understand."

@@ -150,7 +150,7 @@ export const stories: Story[] = [
     highlight: 'Conversational design as the core of an AI product, and assistants with the right personality and tone of voice.',
     headline: 'In an AI product, the conversation is the design.',
     line: 'How an HR assistant learned to read what people mean, behave well beyond the happy path, and sound like one character every time.',
-    still: { src: '/images/covers/engaze-1600.webp', alt: 'The HR companion answering an employee in a chat beside the workplace portal.' },
+    still: { src: '/images/covers/engaze-1600.webp', alt: 'The HR companion open over an HCM home page, answering an employee.' },
     beats: [
       {
         statement: '“I need a sick leave for today.”',

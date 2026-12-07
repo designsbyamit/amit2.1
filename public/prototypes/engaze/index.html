@@ -1,11 +1,14 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Engaze · your workplace companion · interactive prototype</title>
+<title>Engaze · HCM with your workplace companion · interactive prototype</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#E4E2FA">
 <link rel="stylesheet" href="engaze.css">
 </head>
-<body>
-<div class="app" id="app" aria-label="Engaze"></div>
+<body data-mode="closed">
+<div class="hcm" id="hcm"></div>
+<section class="ez closed" id="ez" aria-label="Engaze companion"></section>
+<div class="mx" id="mx" aria-label="Engaze, maximised"></div>
+<button class="fab" id="fab" type="button" aria-label="Open Engaze" aria-expanded="false"></button>
 <script src="app.js"></script>
 </body></html>
