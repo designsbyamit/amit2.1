@@ -1,10 +1,11 @@
-// dNetWorX, Dynamic Network Manager: rebuilt from the shipped flows (fictional brand, people and data).
-// Flows: portal + What's New + mega menu entry · dashboard · circuits · guided activation (with a failed routing
+// Vertex Enterprise Connect, Dynamic Network Manager: rebuilt from the shipped flows (Vertex Corp. is a fictional company; people and data are fictional).
+// Flows: portal home with What's New and the four-step interactive tour (Amit's frames, 7 Dec 2026) + Product Tools menu entry · dashboard · circuits · guided activation (with a failed routing
 // check, retest, live chat and a minimised run) · bandwidth change with confirm order · orders · reports · help and chat.
 (() => {
 const $ = s => document.querySelector(s)
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
 const I = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${({
+  bento: '<circle cx="6" cy="6" r="1.3"/><circle cx="12" cy="6" r="1.3"/><circle cx="18" cy="6" r="1.3"/><circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/><circle cx="6" cy="18" r="1.3"/><circle cx="12" cy="18" r="1.3"/><circle cx="18" cy="18" r="1.3"/>',
   bell: '<path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15zM10 20.5h4"/>',
   search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
   user: '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.5 4-5 7-5s5.8 1.5 7 5"/>',
@@ -74,7 +75,7 @@ const CHECKS = [
 
 /* ---------- state ---------- */
 const S = {
-  view: 'dash', menu: false, menuCol: 'biz', notif: false, push: false, wn: false, tour: 0,
+  view: 'home', menu: false, notif: false, push: false, wn: true, tour: 0,
   cid: 'C0008580', tab: 'overview', filter: 'all', q: '', banner: '', toast: '',
   act: null, mod: null, confirm: false, chat: null, helpQ: '', helpOpen: false, helpRes: '',
   unit: 'Kbps', series: { in: true, eg: true }, month: 'January 2026', newOrder: null, nOrders: 0,
@@ -89,12 +90,12 @@ function chrome() {
   return `
   <div class="util"><span>Wireless</span><b>Wired</b><span class="sp"></span><span>Support</span><span>Stores</span><span>Great Britain - EN</span></div>
   <header class="hdr">
-    <span class="brand"><i aria-hidden="true"></i>dNetWorX</span>
-    <nav class="nav" aria-label="Portal">
+    <span class="brand"><i aria-hidden="true"></i>Vertex</span>
+    <nav class="nav" aria-label="Portal" id="topnav">
       <button data-a="noop">Billing</button><button data-a="noop">Service</button><button data-a="noop">Orders</button><button data-a="noop">Repairs</button>
       <button data-a="menu" aria-expanded="${S.menu}" id="pt">Product Tools</button><button data-a="noop">Secure Messaging</button>
     </nav>
-    <div class="hic"><button data-a="notif" aria-label="Notifications" id="bell">${I('bell')}<span class="dot"></span></button><button aria-label="Search" data-a="noop">${I('search')}</button><button aria-label="Account" data-a="noop">${I('user')}</button></div>
+    <div class="hic"><button data-a="menu" aria-label="All product tools" id="bento">${I('bento')}</button><button data-a="notif" aria-label="Notifications" id="bell">${I('bell')}<span class="dot"></span></button><button aria-label="Search" data-a="noop">${I('search')}</button><button aria-label="Account" data-a="noop">${I('user')}</button></div>
     ${S.menu ? mega() : ''}
   </header>
   ${S.view !== 'home' ? `<nav class="sub" aria-label="Dynamic Network Manager"><strong>Dynamic Network Manager</strong>
@@ -102,20 +103,19 @@ function chrome() {
     ${S.view === 'dash' ? '<button class="short" data-a="shortcuts">Shortcuts</button>' : ''}</nav>` : ''}`
 }
 function mega() {
-  const b = S.menuCol
-  return `<div class="mega" role="menu">
-    <div class="col"><h4>Product tools</h4>
-      <button class="mi" data-col="biz" aria-current="${b === 'biz'}">Business applications <span>›</span></button>
-      <button class="mi" data-col="rep" aria-current="${b === 'rep'}">Product reporting <span>›</span></button>
-      <button class="mi" data-a="noop">View all product tools <span>›</span></button></div>
-    <div class="col"><h4>${b === 'biz' ? 'Business applications' : 'Product reporting'}</h4>
-      ${(b === 'biz' ? ['Application assurance: Internet', 'Application assurance: Private IP', '<b>Dynamic Network Manager</b><span class="new">New</span>', 'Hosted feature manager', 'Managed notifications', 'Mobile workforce manager'] : ['Usage reports', 'Invoice reports', 'Network performance']).map(x => `<button class="mi" ${x.includes('Dynamic') ? 'data-col="biz" aria-current="true"' : 'data-a="noop"'}><span>${x}</span><span>›</span></button>`).join('')}</div>
+  const mi = (l, more, o = '') => `<button class="mi" ${o || 'data-a="noop"'}><span>${l}</span>${more ? '<span>›</span>' : ''}</button>`
+  return `<div class="mega" role="menu" id="mega">
+    <div class="col"><h4>Product Tools</h4>
+      ${mi('Network Management', 1, 'aria-current="true"')}${mi('Network Reporting', 1)}${mi('View All Product Tools')}${mi('Request Access')}</div>
+    <div class="col"><h4>Network Management</h4>
+      ${mi('Application Assurance - Internet', 1)}${mi('Application Assurance - PIP', 1)}${mi('Dynamic Network Manager', 0, 'aria-current="true"')}${mi('Hosted IVR Feature Manager')}${mi('Manage Custom Notifications')}${mi('Mobile Workforce Manager', 1)}${mi('Voice over IP (IAC-Admin)', 1)}</div>
     <div class="col"><h4>Dynamic Network Manager</h4>
-      <button class="mi" data-go="dash">Dashboard</button>
-      <button class="mi" data-go="circuits" data-f="pending">Service activation</button>
-      <button class="mi" data-go="circuits" data-c="C0001320" data-t="bw">View bandwidth utilisation</button>
-      <button class="mi" data-go="orders">DNM orders</button>
-      ${count('pending') ? `<button class="act" data-go="circuits" data-f="pending">Action required for ${count('pending')} pending activations ›</button>` : ''}</div>
+      <button class="mi" data-go="dash" id="mega-dash">Dashboard</button>
+      <button class="mi" data-go="circuits" data-f="pending">Start Activation</button>
+      <button class="mi" data-go="circuits" data-c="C0001320" data-t="bw">View Bandwidth Utilization</button>
+      <button class="mi" data-go="orders">DNM Orders</button>
+      <button class="mi" data-go="reports">Reports</button></div>
+    <button class="mx" data-a="menu" aria-label="Close menu">${I('x')}</button>
   </div>`
 }
 const notifs = () => [
@@ -130,22 +130,27 @@ function notifPanel() {
 
 /* ---------- views ---------- */
 function home() {
-  return `<main>
+  const parts = [[7204, '#4FA9DE', 'Install'], [284, '#F2A68A', 'Move'], [1096, '#F5B82E', 'Change'], [604, '#36B37E', 'Disconnect'], [5, '#D52B1E', 'New']]
+  const recent = [['208392271', 'Vertex VoIP', 'Order Validation'], ['1196228', 'Access|Private IP (PIP)| WAN Analysis Reporting| Access|Private IP (PIP)|WAN Analysis Reporting', 'Saved'], ['208392271', 'Access|Internet Dedicated Services', 'Pending Review']]
+  const links = ['Create new order', 'Change service', 'Move service', 'Disconnect service', 'Create service / change request', 'Manage requests', 'View order status']
+  return `<main class="portal">
     ${S.banner ? bannerHtml() : ''}
-    <div class="hero">
-      <div class="welcome"><span class="k">Welcome back, Tim</span><h1>Your network, in one place.</h1>
-        <p class="muted">Billing, orders, repairs and the tools that manage your circuits. Activations and bandwidth changes now live in Dynamic Network Manager.</p>
-        <div class="cta"><button class="btn p" data-go="dash">Open Dynamic Network Manager</button><button class="btn" data-a="wn">What’s new</button></div></div>
-      <div class="welcome"><span class="k">Needs your attention</span>
-        ${notifs().slice(0, 3).map(n => `<button class="row" style="text-align:left;padding:8px 0;border-top:1px solid var(--line)" data-go="${n.go}" ${n.f ? `data-f="${n.f}"` : ''} ${n.c ? `data-c="${n.c}"` : ''} ${n.tab ? `data-t="${n.tab}"` : ''}><span class="st ${n.f ? 'pending' : 'failed'}"></span><span>${n.t}</span></button>`).join('')}</div>
-    </div>
-    <div class="pods">
-      <div class="pod dark"><span class="k">Orders</span><h2>Orders</h2><ul>
-        <li><button data-a="noop">Create new order</button></li><li><button data-a="noop">Change service</button></li><li><button data-a="noop">Move service</button></li><li><button data-a="noop">View order status</button></li>
-        <li><button class="new" data-go="dash">Dynamic Network Manager <em>New</em></button></li></ul></div>
-      <div class="pod"><span class="k">Billing</span><h2>Billing</h2><p class="muted">Your next invoice is ready on the 12th.</p><button class="link" data-a="noop" style="margin-top:auto;text-align:left">View invoices</button></div>
-      <div class="pod"><span class="k">Repairs</span><h2>Repairs</h2><p class="muted">No open tickets.</p><button class="link" data-a="noop" style="margin-top:auto;text-align:left">Report an issue</button></div>
-    </div></main>`
+    <section class="pwel"><h1>Welcome Tim!</h1>
+      <div class="pwel-c"><h2>Vertex Enterprise Digital Assistant</h2><p>Click ‘Chat with us’ on the bottom right-hand corner to inquire about specific billing, orders, and repairs related requests.</p></div>
+      <img src="welcome-photo.jpg" alt=""></section>
+    <section class="ptiles">
+      <div class="pt dark"><h2><span class="grip" aria-hidden="true">⠿</span>Orders</h2>
+        <ul>${links.map(l => `<li><button data-a="noop">${l}</button></li>`).join('')}<li><button data-go="orders">Dynamic Network Manager orders</button></li></ul>
+        <button class="go" data-a="noop">Go to orders ›</button></div>
+      <div class="pt"><h2>Recent orders</h2>
+        <ul class="ro">${recent.map(([n, d, st]) => `<li><button class="link" data-a="noop">${n}</button><span>${d}</span><b>${st}</b><span class="k">Order date: Jan 18, 2026</span></li>`).join('')}</ul>
+        <button class="go" data-a="noop">View all ›</button></div>
+      <div class="pt"><h2>Orders by type</h2>${ringSvg(parts, 9193)}
+        <div class="plegend">${parts.map(([v, c, l]) => `<span style="border-color:${c}"><b>${v}</b>${l}</span>`).join('')}</div></div>
+      <div class="pt"><h2>Action required</h2><p class="k">Total actions: <b>180</b></p>
+        <div class="ar"><span class="ari">${I('box')}</span><span><b>106</b><span class="k">Verify Order</span></span></div>
+        <div class="ar"><span class="ari">${I('cal')}</span><span><b>74</b><span class="k">Saved Order</span></span></div></div>
+    </section></main>`
 }
 const bannerHtml = () => `<div class="banner" role="status">${I('check')}<span>${S.banner}</span><button data-a="unbanner" aria-label="Dismiss">${I('x')}</button></div>`
 const ringSvg = (parts, total) => {
@@ -391,26 +396,39 @@ function chatPanel() {
 const chatReply = q => /rout|fail/i.test(q) ? 'A failed routing check is usually a hold timer expiry while the router restarts. Wait a minute and select Retest. If it fails again, I can open a ticket with your circuit ID filled in.' : /bandwidth|speed/i.test(q) ? 'Open the circuit, go to Bandwidth utilisation and select Modify bandwidth. You can apply the change now or schedule it.' : /person|human|agent/i.test(q) ? 'Connecting you to a network specialist. Your circuit and the last test results are shared with them, so you won’t need to repeat anything.' : 'I can help with activation, bandwidth changes and orders. What are you trying to do?'
 
 /* ---------- what's new and tour ---------- */
-const whatsNew = () => `<div class="scrim"></div><div class="modal wn" role="dialog" aria-modal="true" aria-labelledby="wnh">
-  <div class="art"><svg viewBox="0 0 120 120" fill="none" stroke-width="1.5" aria-hidden="true"><circle cx="60" cy="60" r="44"/><circle cx="60" cy="60" r="26"/><path d="M60 16v18M60 86v18M16 60h18M86 60h18"/><circle cx="60" cy="60" r="5" fill="#fff"/></svg><b style="font-size:20px">Managing your network just got simpler.</b></div>
-  <div class="txt"><div class="row"><h2 id="wnh">What’s new</h2><span class="sp"></span><button class="icb" data-a="closewn" aria-label="Close">${I('x')}</button></div>
-    <p class="muted">The portal has been updated. Read what changed, or take a short tour to find it.</p>
-    <ul><li>A clearer global navigation with a menu for every product tool</li><li>A new Dynamic Network Manager dashboard for activations and bandwidth</li><li>A redesigned notification centre with alerts you can act on</li><li>Help and live chat inside Dynamic Network Manager</li></ul>
-    <label class="row" style="font-size:13px"><input type="checkbox"> Don’t show this again</label>
-    <div class="row" style="margin-top:8px"><button class="btn p" data-a="tour">Start the interactive tour</button><button class="btn" data-a="closewn">Remind me later</button></div></div></div>`
+const whatsNew = () => `<div class="scrim"></div><div class="wn2" role="dialog" aria-modal="true" aria-labelledby="wnh">
+  <img class="wn-art" src="wn-photo.jpg" alt="">
+  <div class="wn-txt"><button class="icb wn-x" data-a="closewn" aria-label="Close">${I('x')}</button>
+    <h2 id="wnh">What’s New!</h2>
+    <p>Vertex Enterprise Connect (VEC) has been updated with some new exciting features. Read below to know more about them or take an interactive tour further to locate them.</p>
+    <p class="wn-h">New Features:</p>
+    <ul><li>New well-structured global navigation menu with a trendy dark theme</li><li>All new network manager Dashboard in VEC to support dynamic network manager functions</li><li>Redesigned Notification-Center with actionable alerts</li><li>Dedicated menu (shown as Bento icon) for all product tools and its functions</li></ul>
+    <label class="wn-chk"><input type="checkbox"> Do not show the message again</label>
+    <div class="wn-cta"><button class="btn p" data-a="tour">Start the interactive tour</button><button class="btn" data-a="closewn">Remind me later</button></div></div></div>`
+/* The four tour steps, words as in the frames. */
 const TOUR = [
-  { el: '#pt', t: 'Product tools', d: 'Every tool now lives here. Dynamic Network Manager sits under Business applications.' },
-  { el: '#bell', t: 'Alerts and notifications', d: 'Pending activations, circuits near their limit and failed orders show up here, with a link to fix each one.', right: true },
+  { el: '#topnav', t: 'Navigation', d: 'New dark theme navigation with additional menu item ‘Secure Messaging’. Access secure messaging now from any section in VEC.' },
+  { el: '#mega-dash', t: 'DNM dashboard', d: 'All new network manager Dashboard in VEC to support dynamic network manager functions.', menu: true },
+  { el: '#bell', t: 'Alerts & Notifications', d: 'Dedicated section and real time alerts of all your important actions and notifications.' },
+  { el: '#bento', t: 'Bento menu', d: 'One space for all product tools and their key functions. It also supports request access feature for new product tools.' },
 ]
 function coach() {
-  const s = TOUR[S.tour - 1], el = $(s.el); if (!el) return ''
-  const r = el.getBoundingClientRect(), left = s.right ? Math.max(12, r.right - 300) : Math.max(12, r.left - 20)
-  return `<div class="coach" role="dialog" aria-label="${s.t}" style="top:${r.bottom + 14}px;left:${left}px;--ax:${r.left - left + r.width / 2 - 7}px"><b>${s.t}</b><span class="muted">${s.d}</span><div class="row"><span class="k">${S.tour} of ${TOUR.length}</span><span class="sp"></span><button class="btn sm" data-a="endtour">Skip</button><button class="btn p sm" data-a="nexttour">${S.tour < TOUR.length ? 'Next' : 'Done'}</button></div></div>`
+  const n = S.tour, s = TOUR[n - 1], el = $(s.el); if (!el) return ''
+  const r = el.getBoundingClientRect(), w = Math.min(540, innerWidth - 24), cx = r.left + r.width / 2
+  const left = Math.max(12, Math.min(innerWidth - w - 12, cx - w / 2)), last = n === TOUR.length
+  return `<div class="spot" aria-hidden="true" style="top:${r.top - 6}px;left:${r.left - 8}px;width:${r.width + 16}px;height:${r.height + 12}px"></div>
+  <div class="coach2" role="dialog" aria-labelledby="coach-h" style="top:${r.bottom + 18}px;left:${left}px;width:${w}px;--ax:${cx - left - 8}px">
+    <h3 id="coach-h">${s.t}</h3><p>${s.d}</p>
+    <div class="row">${last ? '' : '<button class="link" data-a="endtour">Skip</button>'}<span class="sp"></span>
+      ${n > 1 ? '<button class="link" data-a="prevtour">Previous</button>' : ''}
+      ${last ? '<button class="link" data-a="endtour">Got it</button>' : '<button class="nx" data-a="nexttour">Next ›</button>'}</div>
+    <span class="sr">Step ${n} of ${TOUR.length}</span></div>`
 }
 
 /* ---------- render ---------- */
 function render() {
   const app = $('#app'), sc = { x: window.scrollX, y: window.scrollY }
+  if (S.tour) { S.menu = !!TOUR[S.tour - 1].menu; sc.y = 0 }
   const body = { home, dash, circuits, orders, reports: reportsView, help }[S.view]()
   const A = S.act
   app.innerHTML = chrome() + body
@@ -424,8 +442,7 @@ function render() {
     + (S.chat ? chatPanel() : '') + (S.wn ? whatsNew() : '')
     + (S.toast ? `<div class="toast" role="status">${S.toast}</div>` : '')
     + '<button class="feedback" data-a="noop">Feedback</button>'
-  document.querySelectorAll('.hl').forEach(e => e.classList.remove('hl'))
-  if (S.tour) { const el = $(TOUR[S.tour - 1].el); if (el) { el.classList.add('hl'); app.insertAdjacentHTML('beforeend', coach()) } }
+  if (S.tour) app.insertAdjacentHTML('beforeend', coach())
   window.scrollTo(sc.x, sc.y)
   const cb = $('#cb'); if (cb) cb.scrollTop = cb.scrollHeight
 }
@@ -433,7 +450,7 @@ function render() {
 /* ---------- events ---------- */
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-a],[data-go],[data-cid],[data-tab],[data-col],[data-unit],[data-hq],[data-cq]')
-  if (!t) { if (S.menu && !e.target.closest('.mega')) { S.menu = false; render() } return }
+  if (!t) { if (S.menu && !S.tour && !e.target.closest('.mega')) { S.menu = false; render() } return }
   if (t.dataset.go) { const o = {}; if (t.dataset.f) o.filter = t.dataset.f; if (t.dataset.c) o.cid = t.dataset.c; o.tab = t.dataset.t || (t.dataset.go === 'circuits' && !t.dataset.c ? 'overview' : S.tab); if (t.dataset.go === 'help') { o.helpRes = ''; o.helpQ = '' } S.push = false; return go(t.dataset.go, o) }
   if (t.dataset.cid) { S.cid = t.dataset.cid; S.tab = 'overview'; return render() }
   if (t.dataset.tab) { S.tab = t.dataset.tab; return render() }
@@ -448,10 +465,11 @@ document.addEventListener('click', e => {
     case 'notif': S.notif = !S.notif; S.menu = false; S.push = false; return render()
     case 'unpush': S.push = false; return render()
     case 'wn': S.wn = true; return render()
-    case 'closewn': S.wn = false; render(); if (!S.pushed) { S.pushed = true; setTimeout(() => { S.push = true; render() }, 900) } return
+    case 'closewn': S.wn = false; return render()
     case 'tour': S.wn = false; S.tour = 1; return render()
-    case 'nexttour': S.tour = S.tour < TOUR.length ? S.tour + 1 : 0; if (!S.tour) { S.menu = true } return render()
-    case 'endtour': S.tour = 0; return render()
+    case 'nexttour': S.tour = Math.min(TOUR.length, S.tour + 1); return render()
+    case 'prevtour': S.tour = Math.max(1, S.tour - 1); return render()
+    case 'endtour': S.tour = 0; S.menu = false; return render()
     case 'shortcuts': return toast('Shortcuts: Activate · Modify bandwidth · Order summary')
     case 'unbanner': S.banner = ''; return render()
     case 'dl': return toast('Report downloaded (sample)')
@@ -499,7 +517,7 @@ document.addEventListener('input', e => {
 })
 document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && (e.target.id === 'dq' || e.target.id === 'dq2')) { const v = e.target.value.trim().toUpperCase(), c = CIRCUITS.find(x => x.id.includes(v)); if (c) go('circuits', { cid: c.id, filter: 'all', tab: 'overview' }); else toast('No circuit matches that ID') }
-  if (e.key === 'Escape') { if (S.menu || S.notif) { S.menu = S.notif = false; render() } else if (S.confirm) { S.confirm = false; render() } else if (S.mod) { S.mod = null; render() } else if (S.chat) { S.chat = null; render() } else if (S.wn) { S.wn = false; render() } }
+  if (e.key === 'Escape') { if (S.tour) { S.tour = 0; S.menu = false; render() } else if (S.menu || S.notif) { S.menu = S.notif = false; render() } else if (S.confirm) { S.confirm = false; render() } else if (S.mod) { S.mod = null; render() } else if (S.chat) { S.chat = null; render() } else if (S.wn) { S.wn = false; render() } }
 })
 document.addEventListener('submit', e => {
   e.preventDefault()
@@ -511,8 +529,9 @@ window.addEventListener('resize', () => { if (S.tour) render() })
 
 /* deep links for the case study: ?view=dash|circuits|help, ?flow=activate|modify */
 const P = new URLSearchParams(location.search)
-if (P.has('embed') || P.get('view') || P.get('flow')) S.wn = false
+if (P.has('embed') || P.get('view') || P.get('flow') || P.get('tour')) S.wn = false
 if (P.get('view')) S.view = P.get('view')
+if (P.get('tour')) { S.view = 'home'; S.tour = 1 }
 if (P.get('flow') === 'activate') { S.view = 'circuits'; S.filter = 'pending'; S.act = { cid: 'C0008580', group: 0, cur: -1, passed: [], pct: 0, cfgOk: false } }
 if (P.get('flow') === 'modify') { S.view = 'circuits'; S.cid = 'C0001320'; S.tab = 'bw' }
 render()
