@@ -6,6 +6,7 @@ import LogoLoader from './components/ui/LogoLoader'
 import useRouteSeo from './seo/useRouteSeo'
 import { AnimatePresence, motion } from 'framer-motion'
 import Nav from './components/layout/Nav'
+import SiteCrumb from './components/layout/SiteCrumb'
 import NdaGate from './components/case/NdaGate'
 import { gatedCases, lockedCases, hiddenCases } from './data/nda'
 import { caseStudies } from './data/work'
@@ -174,6 +175,7 @@ function Shell() {
       <ChromaRoute />
       <LegacyHashRedirect />
       {!embed && <Nav />}
+      {!embed && <SiteCrumb />}
       <main id="main" tabIndex={-1} className="outline-none">
         <AnimatedRoutes />
       </main>

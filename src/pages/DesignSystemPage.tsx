@@ -143,7 +143,6 @@ export default function DesignSystemPage() {
     <>
       <section style={{ paddingTop: 'var(--header-h)' }}>
         <div className="container-site relative pt-10 md:pt-14 pb-16">
-          <div className="mb-10"><Breadcrumb items={[{ label: 'Home', to: '/' }, { label: 'Design system' }]} /></div>
           <SectionHeader as="h1" label="Signal · Design system v2" title={<>Premium, minimal, <span className="accent-signal">clear.</span></>}
             intro="The tokens, type, layout, components and rules behind this website, in dark and light. Every page is built from what is on this page, so the experience stays consistent and meets WCAG 2.2 AA."
             action={<div className="flex items-center gap-3"><span className="text-label text-ink-3">Now: {theme}</span><ThemeToggle /></div>} />
@@ -262,8 +261,8 @@ export default function DesignSystemPage() {
             <p className="text-body text-ink-2">Panel: {tab}</p>
           </Tabs>
         </Spec>
-        <Spec name="Breadcrumb" note="On every page deeper than one level.">
-          <Breadcrumb items={[{ label: 'Resources', to: '/resources' }, { label: 'Dual Fluency' }]} />
+        <Spec name="Breadcrumb" note="One bar under the header on every page except Home: a link back up the tree, and on a section a menu of the pages next to it.">
+          <Breadcrumb items={[{ label: 'Practice', to: '/resources' }, { label: 'Dual Fluency' }]} />
         </Spec>
         <Spec name="Card" note="Static cards have no hover. Link cards lift their border and surface.">
           <div className="grid md:grid-cols-2 gap-4">

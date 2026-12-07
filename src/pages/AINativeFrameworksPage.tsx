@@ -1,5 +1,4 @@
 import { useContact } from '../components/contact/ContactProvider'
-import Breadcrumb from '../components/ds/Breadcrumb'
 import NextUp from '../components/case/NextUp'
 import { nextResource } from '../data/sequence'
 import { useState, useEffect } from 'react'
@@ -708,7 +707,6 @@ export default function AINativeFrameworksPage() {
 
         {/* Back link */}
         <div className="relative z-10 container-site w-full mb-auto pb-10">
-          <Breadcrumb items={[{ label: 'Resources', to: '/resources' }, { label: 'AI-Native Frameworks' }]} />
         </div>
 
         <div className="relative z-10 container-site w-full">

@@ -3,7 +3,6 @@ import { useState } from 'react'
 import NextUp from '../components/case/NextUp'
 import { nextResource } from '../data/sequence'
 import { motion } from 'framer-motion'
-import Breadcrumb from '../components/ds/Breadcrumb'
 import Button from '../components/ds/Button'
 import Tabs from '../components/ds/Tabs'
 import { Tag } from '../components/ds/Tag'
@@ -219,7 +218,6 @@ export default function DualFluencyPage() {
       {/* Header */}
       <section style={{ paddingTop: 'var(--header-h)' }}>
         <div className="container-site pt-10 md:pt-14 pb-16 md:pb-20">
-          <div className="mb-10"><Breadcrumb items={[{ label: 'Resources', to: '/resources' }, { label: 'Dual Fluency' }]} /></div>
           <div className="grid-site gap-y-10 items-end">
             <div className="col-span-4 md:col-span-8">
               <p className="text-overline text-ink-3 mb-5">Playbook · Design leadership</p>

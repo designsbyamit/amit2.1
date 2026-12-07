@@ -1,5 +1,4 @@
 import { Navigate, useParams } from 'react-router-dom'
-import Breadcrumb from '../components/ds/Breadcrumb'
 import ShortStoryTag from '../components/playback/ShortStoryTag'
 import NextUp from '../components/case/NextUp'
 import { nextShortStory } from '../data/sequence'
@@ -20,7 +19,6 @@ export default function ShortStoryPage() {
     <article>
       <header style={{ paddingTop: 'var(--header-h)' }}>
         <div className="container-site pt-10 md:pt-14 pb-12 md:pb-16">
-          <div className="mb-8"><Breadcrumb items={[{ label: 'Works', to: '/craft' }, { label: 'Short stories', to: '/craft#short-stories' }, { label: 'Short story' }]} /></div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1 mb-5">
             <p className="text-label text-ink-3">Short story</p>
             <span className="md:hidden"><ShortStoryTag compact /></span>

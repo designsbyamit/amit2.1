@@ -202,7 +202,7 @@ export default function Nav() {
       <a href="#main" className="skip-link">Skip to content</a>
       <header className="fixed top-0 left-0 right-0" style={{ zIndex: 'var(--z-nav)' as unknown as number, background: 'var(--header-bg)', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', borderBottom: '1px solid var(--line-1)' }}
         onMouseLeave={hoverClose}>
-        <nav aria-label="Main" className="container-site flex items-center justify-between" style={{ height: 'var(--header-h)' }}>
+        <nav aria-label="Main" className="container-site flex items-center justify-between" style={{ height: 'var(--nav-h)' }}>
           <Link to="/" className="flex items-center gap-3 text-ink" aria-label="Amit Kumar Tiwari, home">
             <Logo size={32} />
             <NameRoles />
@@ -255,7 +255,7 @@ export default function Nav() {
       {/* Mobile menu */}
       <AnimatePresence>
         {menuOpen && (
-          <motion.div className="fixed inset-x-0 bottom-0 lg:hidden overflow-y-auto" style={{ top: 'var(--header-h)', zIndex: 'var(--z-overlay)' as unknown as number, background: 'var(--bg)' }}
+          <motion.div className="fixed inset-x-0 bottom-0 lg:hidden overflow-y-auto" style={{ top: 'var(--nav-h)', zIndex: 'var(--z-overlay)' as unknown as number, background: 'var(--bg)' }}
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
             <MobileNav pathname={location.pathname} />
           </motion.div>

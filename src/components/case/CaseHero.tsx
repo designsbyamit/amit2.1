@@ -1,5 +1,4 @@
 import { useState, type ReactNode } from 'react'
-import Breadcrumb from '../ds/Breadcrumb'
 import VideoModal from '../ui/VideoModal'
 import { films } from '../../data/films'
 import { prototypeUrl } from '../../data/prototypes'
@@ -11,9 +10,9 @@ const B = import.meta.env.BASE_URL
 
 /** The hero every case study shares. The words sit on solid ground and the picture sits below them, whole and unmarked
  *  by any text, so neither competes with the other. The first thing a reader sees is the work itself, with no annotations. */
-export default function CaseHero({ id, crumb, kicker, title, strap, facts, children }: {
+export default function CaseHero({ id, kicker, title, strap, facts, children }: {
   id: string
-  crumb: string
+  crumb?: string
   kicker: string
   title: string
   strap?: string
@@ -28,11 +27,10 @@ export default function CaseHero({ id, crumb, kicker, title, strap, facts, child
   const cover = `${B}images/covers/${id}`
   // The words come from one table, so every case opens with the same name, headline and subtext as the rest of the site.
   const st = storyTitles[id]
-  if (st) { crumb = st.name; title = st.headline; strap = st.subtext }
+  if (st) { title = st.headline; strap = st.subtext }
   return (
     <header className="case-hero3">
       <div className="container-site">
-        <Breadcrumb items={[{ label: 'Works', to: '/craft' }, { label: crumb }]} />
         <p className="text-overline text-ink-3 case-hero3__kicker">{kicker}</p>
         <h1 className="text-display-xl case-hero3__title" style={{ textWrap: 'balance' }}>{title}</h1>
         <div className="case-hero3__row">

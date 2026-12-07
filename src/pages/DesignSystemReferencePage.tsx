@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
-import { Button, Card, Chip, Tag, TagList, Status, Breadcrumb, Callout, Stat, SectionHeader, ThemeToggle, useTheme, Tabs, Accordion, TextField, TextArea, Quote, MediaFrame } from '../components/ds'
+import { Button, Card, Chip, Tag, TagList, Status,  Callout, Stat, SectionHeader, ThemeToggle, useTheme, Tabs, Accordion, TextField, TextArea, Quote, MediaFrame } from '../components/ds'
 import CaseRow from '../components/ds/CaseRow'
 import { tokenHex, fieldHex, tokensByPrefix } from '../styles/tokenValues'
 import StoryCover from '../components/ds/StoryCover'
@@ -263,7 +263,6 @@ export default function DesignSystemReferencePage() {
     <>
       <section style={{ paddingTop: 'var(--header-h)' }}>
         <div className="container-site relative pt-10 md:pt-14 pb-16">
-          <div className="mb-10"><Breadcrumb items={[{ label: 'Home', to: '/' }, { label: 'Design system', to: '/design-system' }, { label: 'Full reference' }]} /></div>
           <SectionHeader as="h1" label="Signal · Design system, full reference" title={<>One system, <span className="accent-signal">kept small.</span></>}
             intro="How this site is designed and why: the principles, tokens, icons, illustration, pictograms, imagery, components, interaction and motion. Everything below is rendered with the real code, in the mode you are viewing."
             action={<div className="flex items-center gap-3"><span className="text-label text-ink-3">Now: {theme}</span><ThemeToggle /></div>} />
@@ -566,7 +565,6 @@ export default function DesignSystemReferencePage() {
         </Spec>
         <Spec name="Breadcrumb, link, key, table" note="Small parts used across pages.">
           <div className="flex flex-col gap-6">
-            <Breadcrumb items={[{ label: 'Works', to: '/craft' }, { label: 'Short stories', to: '/craft#short-stories' }, { label: 'Short story' }]} />
             <p className="text-body text-ink-2 max-w-xl">Inline links are cobalt and underlined: <a href="#components" className="link">read the playbook</a>. Press <kbd className="kbd">Esc</kbd> to close a menu.</p>
             <Table head={['Token', 'Value']} rows={[['radius-2', '6px'], ['touch-min', '44px']]} />
           </div>

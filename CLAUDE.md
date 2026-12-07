@@ -267,3 +267,10 @@ Films to the Agentic standard (his music only); a leadership principles page tha
 - `?embed=1` posts `engaze:step` and takes `engaze:goto` for **seven moments**: HCM home, Companion opens, Checks, Proposal, Applied, Maximised, Turned on. `ProtoFlow` and `MOMENTS` in `components/case/engaze/Parts.tsx` list them.
 - **The hover preview and the still cover are cut from the same product** (`src/film/loops/engaze.tsx`: `Hcm`, `Panel`, `Workspace`). Still: `npx vite --port 5199`, then `T=6.4 node tools/covers/engaze-still.mjs`. **Change the prototype and this scene together.**
 - For Amit: moment names and descriptions, the section copy on the case page, the HCM card data and every sample reply are my wording or invented sample data. The case page copy (sections 11 and 12) still describes the workspace-only prototype and needs a pass.
+
+## 4p. Site breadcrumb, Career Canvas, mentee line (7 Dec 2026)
+
+- **One breadcrumb bar for the whole site** (`components/layout/SiteCrumb.tsx`, styles `.sitecrumb` in `index.css`), fixed under the header on every inner page (not Home, `/home-*`, `/labs/*`, `/admin`, embeds). Home icon / section with a hover or tap menu of the pages next to it / page. **All routes are described in `trailFor()` in that file**: change it when the navigation is restructured. Pages whose name is not known there (stories, case pages, library entries, chapters) take the last crumb from the page's `h1`. The per-page `Breadcrumb` components were removed from every page (the `ds/Breadcrumb` component remains, shown on the design system page).
+- The bar adds a second row to the header: `--nav-h` (70px) is the main bar, `--crumb-h` (38px), and `html[data-crumb]` sets `--header-h` to 108px, so every page's top padding follows. Use `--nav-h` for anything that must sit under the main bar only.
+- Mentoring: "Portfolio data visualisation" is now "Career Canvas" with Amit's subtext. Eshwar Venkatesan's testimonial role is now "Interaction Designer III, Google".
+- Open: the site architecture simplification (Practice vs Grow vs Leadership overlap) is proposed, not started; waiting on Amit's three answers.

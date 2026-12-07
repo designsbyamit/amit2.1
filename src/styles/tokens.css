@@ -206,7 +206,9 @@ html[data-theme='light'] {
   --gutter: var(--space-20);   /* phone side margin */
   --col-gap: var(--space-20);
   --container: 1280px;         /* content width */
-  --header-h: 70px;
+  --nav-h: 70px;               /* the main bar */
+  --crumb-h: 38px;             /* the breadcrumb bar under it, on inner pages */
+  --header-h: 70px;            /* everything that sits below the header uses this; html[data-crumb] adds the breadcrumb bar */
   --section-y: var(--space-60);
   --touch-min: 44px;           /* minimum target size */
   --measure-s: 28ch;
@@ -388,3 +390,5 @@ html[data-chroma='mono'][data-theme='light'] {
   --link-hover-rgb: 0 0 0;
   --success-rgb: 24 24 27;
 }
+
+html[data-crumb] { --header-h: 108px; }  /* --nav-h + --crumb-h */

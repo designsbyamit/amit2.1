@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import Breadcrumb from '../components/ds/Breadcrumb'
 import NextUp from '../components/case/NextUp'
 import { Section, Head } from '../components/case/Chapter'
 import { Sec } from '../components/case/engaze/Parts'
@@ -178,7 +177,6 @@ export default function UsabilityTestingPage() {
   return (
     <div className="bg-surface-0 min-h-screen">
       <section className="container-site pt-s120 pb-s80">
-        <Breadcrumb items={[{ label: 'Resources', to: '/resources' }, { label: 'Usability testing kit' }]} />
         <p className="text-label text-ink-3 mt-s60">Toolkit · Research · Usability</p>
         <h1 className="text-display-xl text-white mt-s20 max-w-5xl">Formal usability testing, with SUS and NASA-TLX.</h1>
         <p className="text-body-lg text-ink-2 mt-s30 max-w-measure-xl">Prove that a design works for the people who will use it, with two measures every stakeholder can read: how hard each task was, and how usable the whole thing felt. Use the classic kit, or let AI take the drafting and sorting so you can spend your time with users.</p>

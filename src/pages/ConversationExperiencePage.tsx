@@ -1,5 +1,4 @@
 import { useContact } from '../components/contact/ContactProvider'
-import Breadcrumb from '../components/ds/Breadcrumb'
 import NextUp from '../components/case/NextUp'
 import { nextResource } from '../data/sequence'
 import { useState } from 'react'
@@ -93,7 +92,6 @@ export default function ConversationExperiencePage() {
       <section className="relative min-h-[70vh] flex flex-col justify-end pb-20 overflow-hidden" style={{ paddingTop: 'calc(var(--header-h) + 3.5rem)' }}>
         <GrainOverlay opacity={0.05} />
         <div className="relative z-10 container-site w-full mb-auto pb-10">
-          <Breadcrumb items={[{ label: 'Resources', to: '/resources' }, { label: 'Conversation Experience' }]} />
         </div>
         <div className="relative z-10 container-site w-full">
           <motion.p className="text-overline text-ink-3 mb-6"

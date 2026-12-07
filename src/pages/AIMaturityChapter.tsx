@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { useContact } from '../components/contact/ContactProvider'
-import Breadcrumb from '../components/ds/Breadcrumb'
 import Button from '../components/ds/Button'
 import { DownloadCard, Section, StepCard } from '../components/leading/ChapterParts'
 import { chapters, LEADING_DESIGN_PATH, WORKSHEET_KIT_5 } from '../data/leadingDesign'
@@ -106,7 +105,6 @@ export default function AIMaturityChapter() {
     <>
       <section style={{ paddingTop: 'var(--header-h)' }}>
         <div className="container-site pt-10 md:pt-14 pb-16 md:pb-20">
-          <div className="mb-10"><Breadcrumb items={[{ label: 'Resources', to: '/resources' }, { label: 'Leading Design', to: LEADING_DESIGN_PATH }, { label: c.title }]} /></div>
           <div className="max-w-3xl">
             <p className="text-overline text-ink-3 mb-5">Leading Design · Chapter {c.n}</p>
             <motion.h1 className="text-display-xl text-ink" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }}>{c.title}</motion.h1>

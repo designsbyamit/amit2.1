@@ -3,7 +3,6 @@ import { Navigate, useParams } from 'react-router-dom'
 import NextUp from '../components/case/NextUp'
 import { nextChapter } from '../data/sequence'
 import { useContact } from '../components/contact/ContactProvider'
-import Breadcrumb from '../components/ds/Breadcrumb'
 import Button from '../components/ds/Button'
 import { docHref, firstMonth, hiringDocs, hiringParts } from '../data/hiring'
 import { DownloadCard, Section } from '../components/leading/ChapterParts'
@@ -31,7 +30,6 @@ function BuildingADesignTeam() {
     <>
       <section style={{ paddingTop: 'var(--header-h)' }}>
         <div className="container-site pt-10 md:pt-14 pb-16 md:pb-20">
-          <div className="mb-10"><Breadcrumb items={[{ label: 'Resources', to: '/resources' }, { label: 'Leading Design', to: LEADING_DESIGN_PATH }, { label: c.title }]} /></div>
           <div className="grid-site gap-y-10 items-end">
             <div className="col-span-4 md:col-span-8">
               <p className="text-overline text-ink-3 mb-5">Leading Design · Chapter {c.n}</p>
