@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { selectedWorks, growItems, leadershipItems, practiceItems } from '../../data/ia'
+import { selectedWorks, growItems, leadershipItems, resourceItems, kitItems } from '../../data/ia'
 import { storyTitles } from '../../data/storyTitles'
 
 /** One bar under the header on every inner page: where you are, a link back up the tree, and (on a section crumb)
@@ -12,8 +12,9 @@ type Crumb = { label: string; to?: string; sibs?: Sib[]; leaf?: boolean }
 const sibs = (xs: { label: string; to: string }[]): Sib[] => xs.filter(x => x.to).map(x => ({ label: x.label, to: x.to }))
 const WORKS: Crumb = { label: 'Works', to: '/craft', sibs: selectedWorks.map(c => ({ label: storyTitles[c.id]?.name ?? c.shortTitle ?? c.title, to: `/craft/${c.id}/details` })) }
 const LEAD: Crumb = { label: 'Leadership', to: '/leadership', sibs: sibs(leadershipItems) }
-const PRACTICE: Crumb = { label: 'Practice', to: '/resources', sibs: sibs(practiceItems) }
-const GROW: Crumb = { label: 'Growth and Aspirations', to: '/learn', sibs: sibs(growItems.filter(x => !x.href)) }
+const RES: Crumb = { label: 'Resources', to: '/resources', sibs: sibs(resourceItems) }
+const KIT: Crumb = { label: 'Leaders Kit', to: '/leadership/kit', sibs: sibs(kitItems) }
+const GROW: Crumb = { label: 'Learn', to: '/learn', sibs: sibs(growItems.filter(x => !x.href && x.to !== '/learn')) }
 const name = (id: string) => storyTitles[id]?.name ?? selectedWorks.find(c => c.id === id)?.shortTitle
 const LEAF: Crumb = { label: '', leaf: true }
 
@@ -32,17 +33,18 @@ export function trailFor(path: string): Crumb[] | null {
   if (/^\/leadership\/cases\/[^/]+$/.test(p)) return [LEAD, LEAF]
   if (p === '/community') return [LEAD, { label: 'Collective' }]
   if (p === '/community/design-hub') return [LEAD, { label: 'Collective', to: '/community' }, { label: 'Design Hub India' }]
-  if (p === '/reflections') return [LEAD, { label: 'Reflections' }]
-  if (p === '/resources/leading-design') return [LEAD, { label: 'Leading Design' }]
-  if (/^\/resources\/leading-design\/[^/]+$/.test(p)) return [LEAD, { label: 'Leading Design', to: '/resources/leading-design' }, LEAF]
-  if (/^\/resources\/hiring/.test(p)) return [LEAD, LEAF]
-  if (p === '/resources') return [{ ...PRACTICE, to: undefined }]
-  if (p === '/resources/ai-native-patterns/glossary') return [PRACTICE, { label: 'AI-Native Frameworks', to: '/resources/ai-native-patterns' }, { label: 'Glossary' }]
-  if ((m = p.match(/^\/resources\/[^/]+$/))) return [PRACTICE, practiceItems.find(x => x.to === p) ? { label: practiceItems.find(x => x.to === p)!.label } : LEAF]
+  if (p === '/leadership/kit') return [LEAD, { label: 'Leaders Kit' }]
+  if (p === '/reflections') return [RES, { label: 'Reflections' }]
+  if (p === '/resources/leading-design') return [LEAD, KIT, { label: 'Leading Design' }]
+  if (/^\/resources\/leading-design\/[^/]+$/.test(p)) return [LEAD, KIT, { label: 'Leading Design', to: '/resources/leading-design' }, LEAF]
+  if (/^\/resources\/hiring/.test(p)) return [LEAD, KIT, LEAF]
+  if (p === '/resources') return [{ ...RES, to: undefined }]
+  if (p === '/resources/ai-native-patterns/glossary') return [RES, { label: 'AI-Native Frameworks', to: '/resources/ai-native-patterns' }, { label: 'Glossary' }]
+  if ((m = p.match(/^\/resources\/[^/]+$/))) return [RES, LEAF]
   if (p === '/learn') return [{ ...GROW, to: undefined }]
-  if (p === '/mentoring') return [GROW, { label: 'Mentoring' }]
-  if (p === '/learn/practice') return [GROW, { label: 'Toolkits' }]
-  if (/^\/learn\/practice\/[^/]+\/[^/]+$/.test(p)) return [GROW, { label: 'Toolkits', to: '/learn/practice' }, LEAF]
+  if (p === '/mentoring') return [RES, { label: 'Mentoring' }]
+  if (p === '/learn/practice') return [GROW, { label: 'Practice Challenges' }]
+  if (/^\/learn\/practice\/[^/]+\/[^/]+$/.test(p)) return [GROW, { label: 'Practice Challenges', to: '/learn/practice' }, LEAF]
   if (p === '/learn/portfolio') return [GROW, { label: 'Portfolio Guide' }]
   if (p === '/learn/library') return [GROW, { label: 'Library' }]
   if (/^\/learn\/library\/[^/]+$/.test(p)) return [GROW, { label: 'Library', to: '/learn/library' }, LEAF]

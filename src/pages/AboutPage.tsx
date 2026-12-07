@@ -9,7 +9,8 @@ import { colleagueTestimonials, clientTestimonials, quoteExcerpts } from '../dat
 import ImpactSnapshot from '../components/sections/ImpactSnapshot'
 import CareerAtlasPreview from '../components/sections/CareerAtlasPreview'
 import HumanSide from '../components/about/HumanSide'
-import { stops, type Slot } from '../data/aboutJourney'
+import CompanyLogo from '../components/about/CompanyLogo'
+import { stops } from '../data/aboutJourney'
 
 const portrait = '/images/about/about-hero.webp'
 
@@ -61,80 +62,81 @@ function AboutContact() {
   )
 }
 
-function SlotRow({ name, items }: { name: string; items?: Slot }) {
-  if (!items || items.length === 0) return null
-  return (
-    <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-      <span className="text-overline text-ink-3 w-24 shrink-0">{name}</span>
-      {items.map(l => l.external
-        ? <a key={l.to} href={l.to} className="text-label text-ink hover:underline underline-offset-4">{l.label} &rarr;</a>
-        : <Link key={l.to} to={l.to} className="text-label text-ink hover:underline underline-offset-4">{l.label} &rarr;</Link>)}
-    </div>
-  )
-}
-
 export default function AboutPage() {
   return (
     <>
-      {/* 1. Opening thought */}
-      <header className="pt-32 md:pt-44 pb-16 md:pb-24" id="opening">
-        <div className="container-site">
-          <p className="text-overline text-ink-3 mb-6">About</p>
-          <h1 className="text-display-xl text-ink max-w-5xl" style={{ textWrap: 'balance' }}>{OPENING}</h1>
+      {/* 1. Hero: portrait left, statement right */}
+      <header className="pt-32 md:pt-40 pb-16 md:pb-24" id="opening">
+        <div className="container-site grid-site gap-y-10 items-center">
+          <figure className="col-span-4 md:col-span-5 m-0">
+            <img src={portrait} alt="Amit Kumar Tiwari speaking at a design event" className="w-full rounded-3 object-cover" style={{ aspectRatio: '4 / 5', objectPosition: '50% 22%' }} />
+          </figure>
+          <div className="col-span-4 md:col-span-6 md:col-start-7">
+            <p className="text-overline text-ink-3 mb-6">About</p>
+            <h1 className="text-display-l text-ink" style={{ textWrap: 'balance' }}>{OPENING}</h1>
+          </div>
         </div>
       </header>
 
-      {/* 2. About me */}
+      {/* 2. About me, set as type, with the resume */}
       <section className="section-y hairline-top" id="about-me" data-rail="About me">
         <div className="container-site grid-site gap-y-10 items-start">
-          <figure className="col-span-4 md:col-span-4 m-0">
-            <img src={portrait} alt="Amit Kumar Tiwari speaking at a design event" loading="lazy" className="w-full rounded-3 object-cover" style={{ aspectRatio: '4 / 5', objectPosition: '50% 22%' }} />
-          </figure>
-          <div className="col-span-4 md:col-span-7 md:col-start-6 flex flex-col gap-6">
+          <div className="col-span-4 md:col-span-7 flex flex-col gap-8">
             <p className="text-overline text-ink-3">About me</p>
-            <p className="text-body-editorial text-ink">{ABOUT_ME}</p>
+            <h2 className="text-heading text-ink" style={{ textWrap: 'balance' }}>{ABOUT_ME.split('. ')[0]}.</h2>
+            <p className="text-body-editorial text-ink-2 max-w-measure-xl">{ABOUT_ME.slice(ABOUT_ME.indexOf('. ') + 2)}</p>
+          </div>
+          <div className="col-span-4 md:col-span-4 md:col-start-9 flex flex-col gap-6 md:pt-12">
+            <a className="btn btn-primary self-start" href="/downloads/Amit-Kumar-Tiwari-Resume.pdf" download>Download Resume</a>
+            <div className="flex flex-wrap gap-x-6 gap-y-2">
+              <a href="https://linkedin.com/in/amitkrt" target="_blank" rel="noopener noreferrer" className="text-label text-ink-3 hover:text-ink transition-colors tap-target">LinkedIn</a>
+              <a href="https://medium.com/@amitkrt" target="_blank" rel="noopener noreferrer" className="text-label text-ink-3 hover:text-ink transition-colors tap-target">Medium</a>
+              <a href="https://adplist.org/mentors/amit-kumar-tiwari" target="_blank" rel="noopener noreferrer" className="text-label text-ink-3 hover:text-ink transition-colors tap-target">ADPList</a>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 3. My journey */}
+      {/* 3. Journey: logo, designation, company, one line, three contributions, what changed */}
       <section className="section-y hairline-top" id="journey" data-rail="My journey">
         <div className="container-site">
           <SectionHeader label="My journey" title="Five organisations. One thread: making design matter." />
           <ol>
-            {[...stops].reverse().map((c, i) => (
-              <motion.li key={c.when} className="grid md:grid-cols-[14rem_1fr] gap-x-6 gap-y-3"
-                initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-8%' }} transition={{ duration: 0.6, delay: i === 0 ? 0 : 0.05 }}>
-                <div className="md:pr-6">
-                  <p className="text-label text-ink-3">{c.when}</p>
-                  <p className="text-overline text-signal-ink mt-2">{c.now ? `${c.phase} · Now` : c.phase}</p>
-                </div>
-                <div className="relative border-l pl-8 md:pl-10 pb-12" style={{ borderColor: i === stops.length - 1 ? 'transparent' : 'var(--line-2)' }}>
-                  <span aria-hidden="true" className={`absolute -left-2 top-0.5 w-4 h-4 rounded-full border-2 ${c.now ? 'bg-signal border-signal' : 'bg-bg border-[var(--line-control)]'}`} />
-                  <h3 className="text-title text-ink">{c.role}</h3>
-                  <p className="text-body-sm text-ink-3 mt-1">{c.org}</p>
-                  <p className="text-body text-ink-2 mt-4 max-w-2xl">{c.intro}</p>
-                  <ul className="mt-4 flex flex-col gap-2 list-disc pl-5 marker:text-ink-3 max-w-2xl">{c.points.map(h => <li key={h} className="text-body-sm text-ink-2">{h}</li>)}</ul>
-                  {c.changed && c.changed.length > 0 && (
-                    <div className="mt-6 max-w-2xl rounded-3 bg-surface-1 p-5 md:p-6">
-                      <p className="text-overline text-ink-3">What changed under me</p>
-                      <ul className="mt-3 flex flex-col gap-2">{c.changed.map(h => <li key={h} className="text-body-sm text-ink">{h}</li>)}</ul>
+            {[...stops].reverse().map((c, i) => {
+              const links = c.links ? [...(c.links.work ?? []), ...(c.links.articles ?? []), ...(c.links.reflections ?? [])] : []
+              return (
+                <motion.li key={c.when} className="grid md:grid-cols-[16rem_1fr] gap-x-8 gap-y-4 hairline-top py-10 md:py-12"
+                  initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-8%' }} transition={{ duration: 0.6, delay: i === 0 ? 0 : 0.05 }}>
+                  <div className="flex md:flex-col gap-4 items-start">
+                    <CompanyLogo org={c.org} />
+                    <div>
+                      <p className="text-label text-ink-2">{c.when}</p>
+                      {c.now && <p className="text-label text-signal-ink mt-1">Now</p>}
                     </div>
-                  )}
-                  {c.links && (
-                    <div className="mt-6 flex flex-col gap-2">
-                      <SlotRow name="Work" items={c.links.work} />
-                      <SlotRow name="Articles" items={c.links.articles} />
-                      <SlotRow name="Reflections" items={c.links.reflections} />
-                    </div>
-                  )}
-                </div>
-              </motion.li>
-            ))}
+                  </div>
+                  <div className="max-w-2xl">
+                    <h3 className="text-title text-ink">{c.role}</h3>
+                    <p className="text-body-sm text-ink-3 mt-1">{c.org}</p>
+                    <p className="text-body-lg text-ink mt-4">{c.intro}</p>
+                    <ul className="mt-5 flex flex-col gap-2 list-disc pl-5 marker:text-ink-3">{c.points.map(h => <li key={h} className="text-body-sm text-ink-2">{h}</li>)}</ul>
+                    {c.changed && c.changed.length > 0 && (
+                      <div className="mt-6 rounded-3 bg-surface-1 p-5 md:p-6">
+                        <p className="text-overline text-ink-3">What changed under me</p>
+                        <p className="text-body-sm text-ink mt-3">{c.changed[0]}</p>
+                        {links.length > 0 && (
+                          <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
+                            {links.map(l => l.external
+                              ? <a key={l.to} href={l.to} className="text-label text-ink-2 hover:text-ink underline-offset-4 hover:underline">{l.label} &rarr;</a>
+                              : <Link key={l.to} to={l.to} className="text-label text-ink-2 hover:text-ink underline-offset-4 hover:underline">{l.label} &rarr;</Link>)}
+                          </p>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </motion.li>
+              )
+            })}
           </ol>
-          <div className="mt-12">
-            <a className="btn btn-ghost !px-0" href="/downloads/Amit-Kumar-Tiwari-CV.pdf" download>Download my CV</a>
-          </div>
         </div>
       </section>
 
@@ -144,7 +146,7 @@ export default function AboutPage() {
       {/* 5. Career canvas */}
       <section className="section-y hairline-top" id="canvas" data-rail="Career canvas">
         <div className="container-site">
-          <SectionHeader label="Career canvas" title="A snapshot of the work, year by year." />
+          <SectionHeader label="Career Canvas" title="A snapshot of the work, year by year." />
           <CareerAtlasPreview />
         </div>
       </section>

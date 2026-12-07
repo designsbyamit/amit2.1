@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useId } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { menuWorks, selectedWorks, growItems, leadershipItems, practiceItems, type MenuItem } from '../../data/ia'
+import { menuWorks, selectedWorks, leadershipItems, resourceItems, type MenuItem } from '../../data/ia'
 import MenuCover from '../ds/MenuCover'
 import CaseThumb from '../ds/CaseThumb'
 import Logo from './Logo'
@@ -11,17 +11,17 @@ import ThemeToggle from '../ds/ThemeToggle'
 /** Static pages served outside the React app (for example the handbook at /axf/). */
 const isStatic = (to: string) => /^\/(axf|aai-toolkit)(\/|$)/.test(to)
 
-type MenuKey = 'Works' | 'Leadership' | 'Practice' | 'Grow'
-// Every item except About opens a menu: three pages, then the way to the section's own page.
+type MenuKey = 'Works' | 'Leadership' | 'Resources'
+// Works, Leadership and Resources open a menu: three pages, then the way to the section's own page. About and Learn are plain links.
 const navItems: { label: string; to: string; menu?: MenuKey; quiet?: boolean }[] = [
   { label: 'Works', to: '/craft', menu: 'Works' },
   { label: 'Leadership', to: '/leadership', menu: 'Leadership' },
-  { label: 'Practice', to: '/resources', menu: 'Practice' },
+  { label: 'Resources', to: '/resources', menu: 'Resources' },
   { label: 'About', to: '/about' },
-  { label: 'Growth and Aspirations', to: '/learn', menu: 'Grow', quiet: true },
+  { label: 'Learn', to: '/learn', quiet: true },
 ]
 
-// Resource pages that belong to Leadership in the menu, so they highlight Leadership and not Practice.
+// Resource pages that belong to Leadership (the Leaders Kit), so they highlight Leadership and not Resources.
 const LEADERSHIP_RESOURCES = ['/resources/leading-design', '/resources/hiring']
 const inLeadershipResources = (path: string) => LEADERSHIP_RESOURCES.some(x => path === x || path.startsWith(x))
 
@@ -34,7 +34,7 @@ const goChevron = <svg width="16" height="16" viewBox="0 0 16 16" fill="none" st
 
 /** The phone menu: sections that open and close, each page shown as a tappable card with its cover and an arrow. */
 function MobileNav({ pathname }: { pathname: string }) {
-  const [openKey, setOpenKey] = useState<MenuKey | null>(() => (pathname.startsWith('/leadership') || pathname.startsWith('/community') || pathname.startsWith('/reflections') || inLeadershipResources(pathname) ? 'Leadership' : pathname.startsWith('/learn') || pathname.startsWith('/mentoring') ? 'Grow' : pathname.startsWith('/resources') ? 'Practice' : 'Works'))
+  const [openKey, setOpenKey] = useState<MenuKey | null>(() => (pathname.startsWith('/leadership') || pathname.startsWith('/community') || inLeadershipResources(pathname) ? 'Leadership' : pathname.startsWith('/resources') || pathname.startsWith('/mentoring') || pathname.startsWith('/reflections') ? 'Resources' : pathname.startsWith('/craft') ? 'Works' : null))
   const isHere = (to: string) => to !== '' && (pathname === to || (to !== '/' && pathname.startsWith(to + '/'))) && !(to === '/resources' && inLeadershipResources(pathname))
 
   const row = (key: string, cover: React.ReactNode, title: string, sub: string | undefined, to: string, soon?: boolean) => {
@@ -61,8 +61,7 @@ function MobileNav({ pathname }: { pathname: string }) {
   const content: Record<MenuKey, React.ReactNode> = {
     Works: <>{selectedWorks.map((cs, i) => row(cs.id, <CaseThumb id={cs.id} compact />, cs.shortTitle, String(i + 1).padStart(2, '0'), `/craft/${cs.id}`))}{allBtn('All work', '/craft')}</>,
     Leadership: <>{leadershipItems.map(x => row(x.label, <MenuCover mark={x.mark!} tone={x.tone!} size={30} />, x.label, x.kind, x.to))}{allBtn('All leadership', '/leadership')}</>,
-    Practice: <>{practiceItems.map(x => row(x.label, <MenuCover mark={x.mark!} tone={x.tone!} size={30} />, x.label, x.kind, x.to))}{allBtn('All practice', '/resources')}</>,
-    Grow: <>{growItems.map(x => row(x.label, <MenuCover mark={x.mark!} tone={x.tone!} size={30} />, x.label, x.soon ? undefined : x.kind, x.href ?? x.to, x.soon))}{allBtn('All Grow', '/learn')}</>,
+    Resources: <>{resourceItems.map(x => row(x.label, <MenuCover mark={x.mark!} tone={x.tone!} size={30} />, x.label, x.kind, x.to))}{allBtn('All resources', '/resources')}</>,
   }
 
   return (
@@ -148,9 +147,8 @@ export default function Nav() {
   const path = location.pathname
   const activeFor = (k: MenuKey) =>
     k === 'Works' ? path.startsWith('/craft')
-    : k === 'Leadership' ? ['/leadership', '/community', '/reflections'].some(x => path.startsWith(x)) || inLeadershipResources(path)
-    : k === 'Practice' ? path.startsWith('/resources') && !inLeadershipResources(path)
-    : ['/learn', '/mentoring'].some(x => path.startsWith(x))
+    : k === 'Leadership' ? ['/leadership', '/community'].some(x => path.startsWith(x)) || inLeadershipResources(path)
+    : ['/resources', '/reflections', '/mentoring', '/axf'].some(x => path.startsWith(x)) && !inLeadershipResources(path)
 
   const titleCls = 'text-t-lg leading-snug font-light tracking-tight text-ink group-hover:underline underline-offset-4 decoration-1'
   // Every menu follows one rule: three pages with a cover, then a fourth tile that opens the section's own page.
@@ -187,13 +185,9 @@ export default function Nav() {
       ...itemTiles(leadershipItems.slice(1)),
       allTile('all', '/leadership', 'lead', 'Overview', 'The leadership journey'),
     ]),
-    Practice: panel('Frameworks for design practice', [
-      ...itemTiles(practiceItems),
-      allTile('all', '/resources', 'toolkit', 'All / Practice', 'All of my practice'),
-    ]),
-    Grow: panel('Resources to grow your craft', [
-      ...itemTiles(growItems.slice(1)),
-      allTile('all', '/learn', 'grow', 'Overview', 'Grow, for designers'),
+    Resources: panel('Frameworks, playbooks and writing', [
+      ...itemTiles(resourceItems),
+      allTile('all', '/resources', 'toolkit', 'All / Resources', 'All of the resources'),
     ]),
   }
 

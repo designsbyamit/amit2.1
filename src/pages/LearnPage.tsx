@@ -8,7 +8,7 @@ const grid = { backgroundImage: 'linear-gradient(var(--on-field-strong) 1px, tra
 
 const items: { to: string; title: string; text: string; tone: string; art: ReactNode; soon?: boolean; wide?: boolean; cta?: string }[] = [
   { to: '/mentoring', title: 'Mentoring', text: 'How I coach designers, and templates you can use with your own mentor or team.', tone: 'var(--field-cobalt)', art: <MentoringPictogram /> },
-  { to: '/learn/practice', title: 'Toolkits', text: 'Practise designing with AI, from a conversational interface to multi-agent orchestration, with exercises and reflection prompts.', tone: 'var(--field-teal)', art: <PracticePictogram /> },
+  { to: '/learn/practice', title: 'Practice Challenges', text: 'Practise designing with AI, from a conversational interface to multi-agent orchestration, with exercises and reflection prompts.', tone: 'var(--field-teal)', art: <PracticePictogram /> },
   { to: '/learn/portfolio', title: 'Portfolio Guide', text: 'Give your portfolio a character, then shape each project with a clear anatomy and a story.', tone: 'var(--field-plum)', art: <PortfolioPictogram /> },
   { to: '/learn/library', title: 'Library', text: 'Articles, frameworks and worksheets for designers who are growing, starting with what it takes to become an AI designer.', tone: 'var(--field-cobalt)', art: <ResourcesPictogram /> },
   { to: 'https://alphavector.designsbyamit.com/', title: 'AlphaVector: find your direction', text: 'For the moment you know you want to grow but cannot yet name where. AlphaVector helps you turn that feeling into a direction you can act on, and the next steps that move you along it.', tone: 'var(--field-graphite)', art: <ResourcesPictogram />, wide: true, cta: 'Try AlphaVector' },
@@ -24,7 +24,7 @@ function CardLink({ to, className, children }: { to: string; className: string; 
 export default function LearnPage() {
   return (
     <>
-      <PageHeader label="Growth and Aspirations" title="Grow with intent, wherever you are in your work." subtitle="Honest answers, practice and tools for growing personally and professionally, whether you design, build, lead or are just starting out. Mentoring, toolkits, a guide to presenting your work and a library of articles."
+      <PageHeader label="Learn" title="Grow with intent, wherever you are in your work." subtitle="Honest answers, practice and tools for growing personally and professionally, whether you design, build, lead or are just starting out. Mentoring, toolkits, a guide to presenting your work and a library of articles."
         image="/images/about/grow-hero.webp" imagePosition="50% 35%" mono imageAlt="Amit speaking to a room of designers during a session" />
       <section className="section-y hairline-top">
         <div className="container-site">

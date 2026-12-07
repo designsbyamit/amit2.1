@@ -36,30 +36,36 @@ import type { FieldTone } from '../components/ds/MediaFrame'
 /** A page listed in a main-nav menu. The first three show a cover; the rest are listed on the right. */
 export interface MenuItem { label: string; to: string; kind: string; mark?: MarkName; tone?: FieldTone; soon?: boolean; note?: string; href?: string }
 
-/** The Grow section: three places, and two still to come. */
+/** Learn: the page for designers who are growing. Each place also sits in its Resources group. */
 export const growItems: MenuItem[] = [
-  { label: 'Grow', to: '/learn', kind: 'Overview', mark: 'grow', tone: 'cobalt' },
+  { label: 'Learn', to: '/learn', kind: 'Overview', mark: 'grow', tone: 'cobalt' },
   { label: 'Mentoring', to: '/mentoring', kind: 'Mentoring', mark: 'mentor', tone: 'cobalt' },
-  { label: 'Toolkits', to: '/learn/practice', kind: 'Toolkits', mark: 'toolkit', tone: 'teal' },
+  { label: 'Practice Challenges', to: '/learn/practice', kind: 'Toolkit', mark: 'toolkit', tone: 'teal' },
   { label: 'Portfolio Guide', to: '/learn/portfolio', kind: 'Guide', mark: 'portfolio', tone: 'plum' },
   { label: 'Library', to: '/learn/library', kind: 'Articles', mark: 'notes', tone: 'cobalt' },
   { label: 'AlphaVector', to: '', href: 'https://alphavector.designsbyamit.com/', kind: 'Find your direction', mark: 'wingspan', tone: 'graphite' },
 ]
 
-/** Practice: the frameworks and playbooks on the Practice page that have a page of their own. */
-export const practiceItems: MenuItem[] = [
-  { label: 'Agentic Experience Handbook', to: '/axf/', kind: 'Handbook', mark: 'toolkit', tone: 'graphite' },
-  { label: 'AI-Native Frameworks', to: '/resources/ai-native-patterns', kind: 'Playbook', mark: 'compositional', tone: 'teal' },
-  { label: 'Agent-Agent Interaction Toolkit', to: '/aai-toolkit/', kind: 'Toolkit', mark: 'network', tone: 'teal' },
-  { label: 'Dual Fluency', to: '/resources/dual-fluency', kind: 'Playbook', mark: 'persona', tone: 'cobalt' },
-  { label: 'Conversation Experience', to: '/resources/conversation-experience', kind: 'Playbook', mark: 'convai', tone: 'plum' },
-  { label: 'Usability Testing Kit', to: '/resources/usability-testing', kind: 'Toolkit', mark: 'toolkit', tone: 'teal' },
+/** Resources: five groups on one page. The menu shows the first three; the page lists all five. */
+export const resourceItems: MenuItem[] = [
+  { label: 'Frameworks', to: '/resources#frameworks', kind: 'AI-Native, Agent-Agent, Dual Fluency', mark: 'compositional', tone: 'teal' },
+  { label: 'Playbooks', to: '/resources#playbooks', kind: 'Handbooks and worksheets', mark: 'toolkit', tone: 'graphite' },
+  { label: 'Writings', to: '/resources#writings', kind: 'Library and Reflections', mark: 'notes', tone: 'cobalt' },
+  { label: 'Mentoring', to: '/resources#mentoring', kind: 'Mentoring', mark: 'mentor', tone: 'cobalt' },
+  { label: 'AlphaVector', to: '/resources#alphavector', kind: 'Find your direction', mark: 'wingspan', tone: 'graphite' },
+]
+
+/** Pages in the Leaders Kit, under Leadership. */
+export const kitItems: MenuItem[] = [
+  { label: 'Leading Design', to: '/resources/leading-design', kind: 'Guide', mark: 'toolkit', tone: 'plum' },
+  { label: 'Hiring Guide', to: '/resources/hiring-experience', kind: 'Guide', mark: 'experience', tone: 'teal' },
+  { label: 'How I Hire', to: '/resources/hiring', kind: 'Playbook', mark: 'experience', tone: 'graphite' },
+  { label: 'Reading List', to: '/leadership/kit#reading-list', kind: 'Reading list', mark: 'notes', tone: 'cobalt' },
 ]
 
 export const leadershipItems: MenuItem[] = [
   { label: NAMES.leadership, to: '/leadership', kind: 'Career', mark: 'lead', tone: 'cobalt' },
   { label: 'Experience', to: '/leadership/stories', kind: 'Stories', mark: 'experience', tone: 'teal' },
   { label: 'Collective', to: '/community', kind: 'Community', mark: 'community', tone: 'plum' },
-  { label: NAMES.diary, to: '/reflections', kind: 'Writing', mark: 'notes', tone: 'cobalt' },
-  { label: 'Leading Design', to: '/resources/leading-design', kind: 'Guide', mark: 'toolkit', tone: 'plum' },
+  { label: 'Leaders Kit', to: '/leadership/kit', kind: 'Guides', mark: 'toolkit', tone: 'plum' },
 ]

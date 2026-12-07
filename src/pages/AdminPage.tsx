@@ -101,6 +101,8 @@ function Inbox({ onOut }: { onOut: () => void }) {
           <p className="text-body text-ink-2 mt-3">{total} in total{counts.new ? ` · ${counts.new} new` : ''}</p>
         </div>
         <div className="flex gap-3">
+          <Button small variant="secondary" to="/design-system">Design system</Button>
+          <Button small variant="secondary" to="/design-system/reference">Full reference</Button>
           <Button small variant="secondary" onClick={csv} disabled={!rows.length}>Export CSV</Button>
           <Button small variant="secondary" onClick={signOut}>Sign out</Button>
         </div>

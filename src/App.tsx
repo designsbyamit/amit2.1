@@ -13,6 +13,7 @@ import { caseStudies } from './data/work'
 import Footer from './components/layout/Footer'
 import LicenseNote from './components/ui/LicenseNote'
 import { NextCase } from './components/case/StoryLinks'
+import LeadersKitPage from './pages/LeadersKitPage'
 import ScrollToTop from './components/ui/ScrollToTop'
 import ScrollProgressLine from './components/ui/ScrollProgressLine'
 import { useLenis } from './hooks/useLenis'
@@ -226,6 +227,7 @@ function AnimatedRoutes() {
         <Route path="/learn/library/:slug" element={<PageTransition><LibraryEntryPage /></PageTransition>} />
         {/* Curious Minds is hidden for now: its page is src/pages/grow/CuriousPage.tsx. Re-add the route and the Grow card to bring it back. */}
         <Route path="/learn/curious" element={<Navigate to="/learn" replace />} />
+        <Route path="/leadership/kit" element={<PageTransition><LeadersKitPage /></PageTransition>} />
         <Route path="/leadership/stories" element={<PageTransition><LeadershipStoriesPage /></PageTransition>} />
         <Route path="/leadership/stories/:slug" element={<PageTransition><LeadershipStoryPage /></PageTransition>} />
         <Route path="/mentoring" element={<PageTransition><MentoringPage /></PageTransition>} />

@@ -3,9 +3,7 @@ import { motion } from 'framer-motion'
 import { NAMES } from '../data/ia'
 import PageHeader from '../components/ui/PageHeader'
 import Journey from '../components/sections/Journey'
-import { ExperiencePictogram, CollectivePictogram, ReflectionsFinePictogram, HiringPictogram } from '../components/ds/HubPictograms'
-import ResourceCover from '../components/ds/ResourceCover'
-import Button from '../components/ds/Button'
+import { ExperiencePictogram, CollectivePictogram, HiringPictogram } from '../components/ds/HubPictograms'
 import type { ReactNode } from 'react'
 
 const heroImg = '/images/about/leadership-hero.webp'
@@ -14,8 +12,7 @@ const grid = { backgroundImage: 'linear-gradient(var(--on-field-strong) 1px, tra
 const tiles: { to: string; title: string; text: string; tone: string; art: ReactNode }[] = [
   { to: '/leadership/stories', title: 'Experience', text: 'Moments that shaped how I lead: the conflicts, the first team, the community and the culture work.', tone: 'var(--field-cobalt)', art: <ExperiencePictogram /> },
   { to: '/community', title: 'Collective', text: 'The community initiatives, events and collaborations that extend the practice beyond organisational walls.', tone: 'var(--field-teal)', art: <CollectivePictogram /> },
-  { to: '/reflections', title: NAMES.diary, text: 'Essays and observations on where design, AI and the systems we are building go next.', tone: 'var(--field-plum)', art: <ReflectionsFinePictogram /> },
-  { to: '/resources/hiring-experience', title: 'Hiring', text: 'Hiring as an experience to design: the patterns that hold design hiring back, an on-site assignment case study, and worksheets for your team.', tone: 'var(--field-graphite)', art: <HiringPictogram /> },
+  { to: '/leadership/kit', title: 'Leaders Kit', text: 'Leading Design, a hiring guide and a reading list for people who lead design teams.', tone: 'var(--field-graphite)', art: <HiringPictogram /> },
 ]
 
 /** The pages under Leadership, as tiles: the same pattern as the Grow hub. */
@@ -47,23 +44,6 @@ function Tiles() {
 }
 
 
-/** Leading Design: the guide for new and mid-level design managers, listed here and under Resources. */
-function LeadingDesignBand() {
-  return (
-    <section className="section-y hairline-top" aria-labelledby="leading-design-h">
-      <div className="container-site grid-site gap-y-8 items-center">
-        <div className="col-span-4 sm:col-span-2 md:col-span-3 max-w-note"><ResourceCover title="Leading Design" kind="Guide" motif="phases" tone="plum" /></div>
-        <div className="col-span-4 md:col-span-8 md:col-start-5 flex flex-col gap-5">
-          <p className="text-overline text-ink-3">Guide for design managers</p>
-          <h2 id="leading-design-h" className="text-heading text-ink max-w-measure-s">Leading Design</h2>
-          <p className="text-body text-ink-2 max-w-measure-xl">Stories, points and worksheets for new and mid-level design managers, in four chapters: building the team, growing people, design quality, and AI maturity.</p>
-          <div className="flex flex-wrap gap-3 pt-2"><Button to="/resources/leading-design" arrow>Read the guide</Button></div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
 export default function LeadershipPage() {
   return (
     <>
@@ -76,7 +56,6 @@ export default function LeadershipPage() {
         imageAlt="Amit Kumar Tiwari on stage"
       />
       <Journey />
-      <LeadingDesignBand />
       <Tiles />
     </>
   )

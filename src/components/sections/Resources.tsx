@@ -3,17 +3,15 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import Button from '../ds/Button'
-import Chip from '../ds/Chip'
 import { TagList } from '../ds/Tag'
 import ResourceCover from '../ds/ResourceCover'
-import { featuredResourceIds } from '../../data/featured'
 
 // ── Data ────────────────────────────────────────────────────────────────────
 
-const allFilters = ['All', 'AI', 'UX', 'Leadership', 'Research', 'Workshops', 'Strategy', 'Career Growth', 'Community']
 
-interface Resource {
+export interface Resource {
   id: string
+  group: 'Frameworks' | 'Playbooks' | 'Writings' | 'Mentoring' | 'AlphaVector' | 'Leaders Kit'
   title: string
   type: string[]
   description: string
@@ -35,9 +33,10 @@ interface Resource {
   topics: string[]
 }
 
-const allResources: Resource[] = [
+export const allResources: Resource[] = [
   {
     id: 'agentic-experience-handbook',
+    group: 'Playbooks',
     motif: 'phases',
     tone: 'graphite',
     kind: 'Handbook',
@@ -55,6 +54,7 @@ const allResources: Resource[] = [
   },
   {
     id: 'ai-native-patterns',
+    group: 'Frameworks',
     motif: 'spark',
     tone: 'teal',
     kind: 'Playbook',
@@ -75,6 +75,7 @@ const allResources: Resource[] = [
   },
   {
     id: 'aai-toolkit',
+    group: 'Frameworks',
     motif: 'network',
     tone: 'teal',
     kind: 'Toolkit',
@@ -93,6 +94,7 @@ const allResources: Resource[] = [
   },
   {
     id: 'leading-design',
+    group: 'Leaders Kit',
     motif: 'phases',
     tone: 'plum',
     kind: 'Guide',
@@ -110,6 +112,7 @@ const allResources: Resource[] = [
   },
   {
     id: 'dual-fluency',
+    group: 'Frameworks',
     motif: 'loop',
     tone: 'cobalt',
     kind: 'Playbook',
@@ -130,6 +133,7 @@ const allResources: Resource[] = [
   },
   {
     id: 'conversation-experience',
+    group: 'Playbooks',
     motif: 'conversation',
     tone: 'plum',
     kind: 'Playbook',
@@ -150,6 +154,7 @@ const allResources: Resource[] = [
   },
   {
     id: 'usability-testing',
+    group: 'Playbooks',
     motif: 'checklist',
     tone: 'teal',
     kind: 'Toolkit',
@@ -167,6 +172,7 @@ const allResources: Resource[] = [
   },
   {
     id: 'reading-list',
+    group: 'Leaders Kit',
     motif: 'books',
     tone: 'graphite',
     kind: 'Reading list',
@@ -184,6 +190,7 @@ const allResources: Resource[] = [
   },
   {
     id: 'kickoff-questionnaire',
+    group: 'Playbooks',
     motif: 'checklist',
     tone: 'cobalt',
     kind: 'Worksheet',
@@ -202,10 +209,33 @@ const allResources: Resource[] = [
     requestAccess: true,
     requestLabel: 'Request editable worksheet',
   },
+  { id: 'portfolio-guide', group: 'Playbooks', motif: 'checklist', tone: 'plum', kind: 'Guide', topics: ['portfolio', 'storytelling'], title: 'Portfolio Guide',
+    type: ['Guide'], description: 'Give your portfolio a character, then shape each project with a clear anatomy and a story.', outcomes: ['A portfolio with a point of view', 'Projects told as stories'], tags: ['Portfolio', 'Career Growth'], filterTags: [],
+    imageId: '', imageAlt: '', internalUrl: '/learn/portfolio', previewLabel: 'Open the guide' },
+  { id: 'practice-challenges', group: 'Playbooks', motif: 'loop', tone: 'teal', kind: 'Toolkit', topics: ['practice', 'AI design'], title: 'Practice Challenges',
+    type: ['Toolkit'], description: 'Practise designing with AI, from a conversational interface to multi-agent orchestration, with exercises and reflection prompts.', outcomes: ['Exercises on a ladder of AI design', 'Reflection prompts'], tags: ['AI', 'Practice'], filterTags: [],
+    imageId: '', imageAlt: '', internalUrl: '/learn/practice', previewLabel: 'Start practising' },
+  { id: 'library', group: 'Writings', motif: 'books', tone: 'cobalt', kind: 'Articles', topics: ['articles', 'frameworks', 'worksheets'], title: 'Library',
+    type: ['Articles'], description: 'Articles, frameworks and worksheets for designers who are growing, starting with what it takes to become an AI designer.', outcomes: ['Articles', 'Frameworks', 'Worksheets'], tags: ['Writing', 'Career Growth'], filterTags: [],
+    imageId: '', imageAlt: '', internalUrl: '/learn/library', previewLabel: 'Open the library' },
+  { id: 'reflections', group: 'Writings', motif: 'spark', tone: 'graphite', kind: 'Writing', topics: ['essays', 'AI', 'design'], title: 'Reflections',
+    type: ['Essays'], description: 'Essays and observations on where design, AI and the systems we are building go next.', outcomes: ['Essays', 'Observations'], tags: ['Writing', 'AI'], filterTags: [],
+    imageId: '', imageAlt: '', internalUrl: '/reflections', previewLabel: 'Read the reflections' },
+  { id: 'mentoring', group: 'Mentoring', motif: 'conversation', tone: 'cobalt', kind: 'Mentoring', topics: ['mentoring', 'coaching'], title: 'Mentoring',
+    type: ['Mentoring'], description: 'How I coach designers, and templates you can use with your own mentor or team.', outcomes: ['A way to work with a mentor', 'Templates for your own mentoring'], tags: ['Mentoring', 'Career Growth'], filterTags: [],
+    imageId: '', imageAlt: '', internalUrl: '/mentoring', previewLabel: 'Open mentoring' },
+  { id: 'alphavector', group: 'AlphaVector', motif: 'network', tone: 'graphite', kind: 'Find your direction', topics: ['direction', 'growth'], title: 'AlphaVector: find your direction',
+    type: ['Tool'], description: 'For the moment you know you want to grow but cannot yet name where. AlphaVector helps you turn that feeling into a direction you can act on, and the next steps that move you along it.', outcomes: ['A direction you can act on', 'Next steps along it'], tags: ['Career Growth'], filterTags: [],
+    imageId: '', imageAlt: '', previewUrl: 'https://alphavector.designsbyamit.com/', previewLabel: 'Try AlphaVector' },
 ]
 
-/** The resources shown on the site (see data/featured.ts). */
-const resources: Resource[] = featuredResourceIds.map(id => allResources.find(r => r.id === id)).filter((r): r is Resource => !!r)
+export const resourceGroups: { name: Resource['group']; id: string; line: string; ids: string[] }[] = [
+  { name: 'Frameworks', id: 'frameworks', line: 'Ways of thinking you can apply to your own work.', ids: ['ai-native-patterns', 'aai-toolkit', 'dual-fluency'] },
+  { name: 'Playbooks', id: 'playbooks', line: 'Step by step guides, worksheets and practice you can pick up and use.', ids: ['agentic-experience-handbook', 'conversation-experience', 'kickoff-questionnaire', 'portfolio-guide', 'usability-testing', 'practice-challenges'] },
+  { name: 'Writings', id: 'writings', line: 'Articles and essays.', ids: ['library', 'reflections'] },
+  { name: 'Mentoring', id: 'mentoring', line: 'Working with a mentor, and mentoring others.', ids: ['mentoring'] },
+  { name: 'AlphaVector', id: 'alphavector', line: 'Find the direction you want to grow in.', ids: ['alphavector'] },
+]
 
 const readingItems = {
   articles: [
@@ -222,7 +252,7 @@ const readingItems = {
   ],
 }
 
-function ReadingListContent() {
+export function ReadingListContent() {
   return (
     <div className="mt-8 border-t border-white border-opacity-10 pt-8">
       <p className="text-overline text-ink-3 mb-6">Articles</p>
@@ -255,7 +285,7 @@ function ReadingListContent() {
 
 // ── Resource item: sheet cover + summary + actions ─────────────────────────
 
-function ResourceCard({ resource, index }: { resource: Resource; index: number }) {
+export function ResourceCard({ resource, index }: { resource: Resource; index: number }) {
   const { open } = useContact()
   const [expanded, setExpanded] = useState(false)
   const titleId = `res-${resource.id}`
@@ -305,20 +335,22 @@ function ResourceCard({ resource, index }: { resource: Resource; index: number }
 
 export default function Resources() {
   const { open } = useContact()
-  const [activeFilter, setActiveFilter] = useState('All')
-  const filtered = activeFilter === 'All' ? resources : resources.filter(r => r.filterTags.includes(activeFilter))
   return (
     <section className="relative pb-24 md:pb-32" id="resources">
       <div className="container-site">
-        <div className="flex flex-wrap gap-2 mb-6" role="group" aria-label="Filter resources">
-          {allFilters.filter(f => f === 'All' || resources.some(r => r.filterTags.includes(f))).map(f => {
-            const n = f === 'All' ? resources.length : resources.filter(r => r.filterTags.includes(f)).length
-            return <Chip key={f} pressed={activeFilter === f} onClick={() => setActiveFilter(f)}>{f} <span className="opacity-60">{n}</span></Chip>
-          })}
-        </div>
-        <p className="text-label text-ink-3 mb-8" aria-live="polite">{filtered.length} {filtered.length === 1 ? 'resource' : 'resources'}{activeFilter === 'All' ? '' : ` in ${activeFilter}`}</p>
-        <div>{filtered.map((r, i) => <ResourceCard key={r.id} resource={r} index={i} />)}</div>
-        <div className="hairline-top pt-16 mt-4 grid md:grid-cols-[2fr_1fr] gap-10 items-end">
+        <nav aria-label="Resource groups" className="flex flex-wrap gap-x-6 gap-y-2 mb-4">
+          {resourceGroups.map(g => <a key={g.id} href={`#${g.id}`} className="text-label text-ink-2 hover:text-ink transition-colors underline-offset-4 hover:underline tap-target">{g.name}</a>)}
+        </nav>
+        {resourceGroups.map(g => (
+          <div key={g.id} id={g.id} className="scroll-mt-32 pt-12 md:pt-16">
+            <div className="flex flex-col md:flex-row md:items-baseline gap-x-8 gap-y-2">
+              <h2 className="text-display-l text-ink">{g.name}</h2>
+              <p className="text-body text-ink-2">{g.line}</p>
+            </div>
+            <div className="mt-6">{g.ids.map((id, i) => { const r = allResources.find(x => x.id === id); return r ? <ResourceCard key={r.id} resource={r} index={i} /> : null })}</div>
+          </div>
+        ))}
+        <div className="hairline-top pt-16 mt-12 grid md:grid-cols-[2fr_1fr] gap-10 items-end">
           <div>
             <p className="text-overline text-ink-3 mb-4">Looking for something specific?</p>
             <p className="text-heading text-ink mb-3">Many of these came from real projects, workshops, mentoring conversations and community work.</p>
