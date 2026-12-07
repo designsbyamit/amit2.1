@@ -9,6 +9,7 @@ import { colleagueTestimonials, clientTestimonials, quoteExcerpts } from '../dat
 import ImpactSnapshot from '../components/sections/ImpactSnapshot'
 import CareerAtlasPreview from '../components/sections/CareerAtlasPreview'
 import HumanSide from '../components/about/HumanSide'
+import { stops, type Slot } from '../data/aboutJourney'
 
 const portrait = '/images/about/about-hero.webp'
 
@@ -18,24 +19,9 @@ const OPENING = 'Design once shaped objects. Now it shapes judgement.'
 /** About me, as written. */
 const ABOUT_ME = 'Somewhere between code and creative instinct, I found design. It gave me a way to question assumptions, connect seemingly unrelated things, and turn ideas into something useful. I’ve spent my career looking beyond interfaces: at the behaviour behind an interaction, the business behind a product, and the systems behind an experience. That curiosity has shaped my journey across five organisations and continues to inform my work advancing Forward Deployed Design (FDD) within SAP’s central design team and building SAP Design Hub India, the design community at SAP Labs India.'
 
-/** Each stop has three slots for links: work, articles and reflections. An empty slot shows nothing, so a link appears only once there is a page to open. */
-type Slot = { label: string; to: string; external?: boolean }[]
-type Links = { work?: Slot; articles?: Slot; reflections?: Slot }
-
-/** The career, listed on the page newest first (the data below is oldest first): each stop with what it was about and the few things that mattered there. */
-type Stop = { when: string; phase: string; role: string; org: string; intro: string; points: string[]; now?: boolean; links?: Links }
-const stops: Stop[] = [
-  { when: '2011 - 2014', phase: 'Early practice', role: 'Senior UX Designer', org: 'Infosys', intro: 'Building my foundations in UX across 20+ client engagements.', points: ['Ran the UX cycle end to end: interfaces, research and artefacts.', 'Learned interaction design on real client constraints.'] },
-  { when: '2014 - 2015', phase: 'Founding lead', role: 'Creative UX Lead | Founding UX Lead', org: 'Photon Interactive', intro: 'The founding UX lead, creating digital experiences for e-commerce and other industries.', points: ['Built the UX capability from the start.', 'Brought research and analytics into the work.', 'Started a design culture in the team.'] },
-  { when: '2015 - 2018', phase: 'Enterprise scale', role: 'Staff Product Designer', org: 'Hewlett Packard Enterprise', intro: 'Designing enterprise cloud experiences and strengthening design practices.', points: ['Led UX initiatives for the GreenLake cloud platform.', 'Contributed to the Grommet design system.', 'Set up DesignOps, design hiring and local communities of practice.'] },
-  { when: '2018 - 2024', phase: 'Strategic leadership', role: 'User Experience Manager', org: 'Accenture Song', intro: 'Scaling UX capabilities, leading multidisciplinary teams and shaping complex B2B and B2C experiences.', points: ['Led the UX practice across B2B and B2C.', 'Led teams of 6 to 30 designers.', 'Founding member of the studio’s Generative AI and Conversational AI design capabilities.', 'Worked across experience strategy and product delivery.'],
-    links: { work: [{ label: 'Engaze', to: '/craft/engaze/details' }, { label: 'Dynamic Network Manager', to: '/craft/dnetworx/details' }], articles: [{ label: 'Conversation Experience', to: '/resources/conversation-experience' }] } },
-  { when: '2024 - Present', phase: 'AI-native era', role: 'Design Leader | User Experience Manager', org: 'SAP Labs', intro: 'Shaping connected enterprise experiences, exploring AI and agentic interactions, and contributing to SAP’s Suite-first direction.', points: ['AI-powered search and agentic experiences.', 'Driving design initiatives across enterprise products.', 'Leading SAP Design Hub India, a community of 250+ designers.', 'Curating Impulse India.'], now: true,
-    links: { work: [{ label: 'Supplier Order Confirmations', to: '/craft/sap-agentic/details' }], articles: [{ label: 'Agentic Experience Handbook', to: '/axf/', external: true }], reflections: [{ label: 'Reflections', to: '/reflections' }] } },
-]
-
-/** Colleagues, clients and a mentee, mixed. Each person appears once: the short excerpts stand in for Mayura, Stepan and Mahesh. */
-const inTheirWords = [quoteExcerpts.mayura, clientTestimonials[0], colleagueTestimonials[0], colleagueTestimonials[1], clientTestimonials[1], quoteExcerpts.mahesh, colleagueTestimonials[2], clientTestimonials[2], quoteExcerpts.stepan]
+/** Ordered by who is speaking, leadership first (Amit, 7 Dec 2026): Stepan, Manjusha, Liz, then the rest. Each person appears once. */
+const byName = (n: string) => [...colleagueTestimonials, ...clientTestimonials].find(t => t.name.startsWith(n))!
+const inTheirWords = [byName('Stepan'), byName('Manjusha'), byName('Liz'), byName('Saran'), byName('Tej'), byName('Mitesh'), byName('Naveen'), quoteExcerpts.mayura]
 
 type Path = { label: string; body: string; cta: string } & ({ to: string } | { open: ContactOptions })
 const paths: Path[] = [
@@ -129,6 +115,12 @@ export default function AboutPage() {
                   <p className="text-body-sm text-ink-3 mt-1">{c.org}</p>
                   <p className="text-body text-ink-2 mt-4 max-w-2xl">{c.intro}</p>
                   <ul className="mt-4 flex flex-col gap-2 list-disc pl-5 marker:text-ink-3 max-w-2xl">{c.points.map(h => <li key={h} className="text-body-sm text-ink-2">{h}</li>)}</ul>
+                  {c.changed && c.changed.length > 0 && (
+                    <div className="mt-6 max-w-2xl rounded-3 bg-surface-1 p-5 md:p-6">
+                      <p className="text-overline text-ink-3">What changed under me</p>
+                      <ul className="mt-3 flex flex-col gap-2">{c.changed.map(h => <li key={h} className="text-body-sm text-ink">{h}</li>)}</ul>
+                    </div>
+                  )}
                   {c.links && (
                     <div className="mt-6 flex flex-col gap-2">
                       <SlotRow name="Work" items={c.links.work} />

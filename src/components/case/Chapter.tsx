@@ -162,12 +162,19 @@ export function Metrics({ items, cols = 3 }: { items: { v: string; l: string }[]
 }
 
 /** The ending of a story: the question it leaves, one paragraph, and where to go next. */
-export function Closing({ id, label, title, body, quote, cite, children }: { id?: string; label: string; title: string; body: string; quote?: string; cite?: string; children?: ReactNode }) {
+/** `differently` is Amit's own line on what he would change next time. It shows only once he has written it. */
+export function Closing({ id, label, title, body, quote, cite, differently, children }: { id?: string; label: string; title: string; body: string; quote?: string; cite?: string; differently?: string; children?: ReactNode }) {
   return (
     <Section id={id} raised>
       <p className="text-label text-ink-3">{label}</p>
       <h2 className="text-display-l text-white mt-4 max-w-4xl">{title}</h2>
       <p className="text-body-lg text-ink-2 mt-6 max-w-measure-xl">{body}</p>
+      {differently && (
+        <div className="mt-s40 max-w-measure-xl hairline-top pt-s30">
+          <h3 className="text-title text-ink">What I’d do differently</h3>
+          <p className="text-body text-ink-2 mt-3">{differently}</p>
+        </div>
+      )}
       {quote && <blockquote className="quote m-0 mt-s80 max-w-4xl hairline-top pt-s40">{quote}{cite && <footer className="text-body-sm text-ink-3 mt-s30">{cite}</footer>}</blockquote>}
       {children && <div className="mt-s80 flex flex-wrap gap-s20">{children}</div>}
     </Section>

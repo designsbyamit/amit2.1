@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import Button from '../ds/Button'
+import { SCOPE } from '../../data/aboutJourney'
 
 const lines = ['Think independently.', 'Practice continuously.', 'Lead consequentially.']
 const ease = [0.16, 1, 0.3, 1] as const
@@ -29,9 +30,10 @@ export default function HomeHero() {
               </span>
             ))}
           </h1>
-          <motion.p className="text-body-lg text-ink-2" initial={{ opacity: 0, y: reduced ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7, duration: 0.8, ease }}>
-            Design Leader, Core Design, SAP Labs. Bengaluru.
-          </motion.p>
+          <motion.div className="flex flex-col gap-2 max-w-measure-xl" initial={{ opacity: 0, y: reduced ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7, duration: 0.8, ease }}>
+            <p className="text-body-lg text-ink">Design Leader, Core Design, SAP Labs. Bengaluru.</p>
+            <p className="text-body text-ink-2">{SCOPE}</p>
+          </motion.div>
           <motion.div className="flex flex-wrap items-center gap-3" initial={{ opacity: 0, y: reduced ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.85, duration: 0.8, ease }}>
             <Button to="/craft" arrow>See the work</Button>
             <Button to="/about" variant="secondary">About me</Button>

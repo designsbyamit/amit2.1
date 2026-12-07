@@ -18,7 +18,8 @@ function CountUp({ target, suffix = '' }: { target: number; suffix: string }) {
     }
     requestAnimationFrame(step)
   }, [inView, target])
-  return <span ref={ref}>{count}{suffix}</span>
+  // The final figure is always in the markup for screen readers, crawlers and AI tools; the count-up is visual only.
+  return <span ref={ref}><span className="sr-only">{target}{suffix}</span><span aria-hidden="true">{count}{suffix}</span></span>
 }
 
 function Value({ value, count }: { value: string; count?: boolean }) {
