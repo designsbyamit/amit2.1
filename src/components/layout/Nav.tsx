@@ -9,7 +9,7 @@ import NameRoles from './RoleRotator'
 import ThemeToggle from '../ds/ThemeToggle'
 
 /** Static pages served outside the React app (for example the handbook at /axf/). */
-const isStatic = (to: string) => /^\/axf(\/|$)/.test(to)
+const isStatic = (to: string) => /^\/(axf|aai-toolkit)(\/|$)/.test(to)
 
 type MenuKey = 'Works' | 'Leadership' | 'Practice' | 'Grow'
 // Every item except About opens a menu: three pages, then the way to the section's own page.

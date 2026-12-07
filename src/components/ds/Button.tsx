@@ -31,7 +31,7 @@ const Arrow = ({ external }: { external?: boolean }) => (
 export default function Button({ variant = 'primary', small, to, href, onClick, children, className = '', type = 'button', disabled, arrow, ...rest }: Props) {
   const v = variant === 'tertiary' ? 'ghost' : variant
   const cls = `btn btn-${v} ${small ? 'btn-sm' : ''} ${className}`.trim()
-  const external = !!href && (/^https?:/.test(href) || /^\/axf(\/|$)/.test(href))
+  const external = !!href && (/^https?:/.test(href) || /^\/(axf|aai-toolkit)(\/|$)/.test(href))
   const content = <>{children}{arrow && <Arrow external={external} />}</>
   if (to && !disabled) return <Link to={to} className={cls} {...rest}>{content}</Link>
   if (href && !disabled) {
