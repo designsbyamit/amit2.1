@@ -50,7 +50,7 @@ function Artefact({ src, alt, caption }: { src: string; alt: string; caption: st
 export default function TravelStoryPage() {
   return (
     <article>
-      <CaseHero id="airline-app" crumb="Travel Booking" kicker={T.kicker} title={T.headline} strap={T.intro} facts={T.glance.slice(0, 4) as [string, string][]} />
+      <CaseHero id="airline-app" crumb="Passenger Booking" kicker={T.kicker} title={T.headline} strap={T.intro} facts={T.glance.slice(0, 4) as [string, string][]} />
       <div className="container-site pt-12 md:pt-16">
           <div className="" role="img" aria-label="The redesigned app’s screens, light and dark: sign in, home, search, results, fares, seats, passenger details, add-ons, review and pay, confirmation and boarding pass."><Suspense fallback={<Fallback />}><Collage /></Suspense></div>
       </div>

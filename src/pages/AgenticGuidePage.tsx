@@ -248,7 +248,7 @@ export default function AgenticGuidePage({ variant }: { variant?: 'lucid' } = {}
       {/* ── first screen: the story and its promise, and what it covers ── */}
       <header className="story-hero" style={{ paddingTop: 'var(--header-h)' }}>
         <div className="container-site pt-10 md:pt-14 pb-14 md:pb-20">
-          <div className="mb-8"><Breadcrumb items={[{ label: 'Works', to: '/craft' }, { label: 'Agentic Order Confirmations' }]} /></div>
+          <div className="mb-8"><Breadcrumb items={[{ label: 'Works', to: '/craft' }, { label: 'Supplier Order Confirmations' }]} /></div>
           <p className="text-label text-ink-3">{G.label}</p>
           <h1 className="font-serif text-ink mt-5 max-w-5xl" style={{ fontSize: 'var(--fs-d-2xl)', lineHeight: 1.02, letterSpacing: 'var(--track-title)', textWrap: 'balance' }}>{G.headline}</h1>
           <p className="text-body-lg text-ink-2 mt-6 max-w-2xl">{G.line}</p>

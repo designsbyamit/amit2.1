@@ -34,6 +34,8 @@ export interface CaseStudy {
   distinct?: { title: string; body: string }
 }
 
+import { storyTitles } from './storyTitles'
+
 const B = import.meta.env.BASE_URL
 
 const allCaseStudies: CaseStudy[] = [
@@ -517,5 +519,6 @@ const ORDER: [string, NonNullable<CaseStudy['tone']>][] = [
 
 export const caseStudies: CaseStudy[] = ORDER.map(([id, tone], i) => {
   const cs = allCaseStudies.find(c => c.id === id)!
-  return { ...cs, tone, number: String(i + 1).padStart(2, '0') }
+  const t = storyTitles[id]
+  return { ...cs, ...(t && { title: t.headline, shortTitle: t.name, tagline: t.subtext }), tone, number: String(i + 1).padStart(2, '0') }
 })

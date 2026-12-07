@@ -70,7 +70,7 @@ const TASKS = [
 export default function DNetworxStoryPage() {
   return (
     <div className="bg-surface-0 min-h-screen">
-      <CaseHero id={cs.id} crumb="Network Management" kicker={cs.category} title={cs.title} strap={cs.tagline} facts={[['Role', cs.role ?? ''], ['Timeline', 'Jan to May'], ['Domain', cs.domain ?? ''], ['Estimated saving', '$5M']]}>
+      <CaseHero id={cs.id} crumb="Dynamic Network Manager" kicker={cs.category} title={cs.title} strap={cs.tagline} facts={[['Role', cs.role ?? ''], ['Timeline', 'Jan to May'], ['Domain', cs.domain ?? ''], ['Estimated saving', '$5M']]}>
         <div className="flex flex-wrap gap-2 mt-8">{(cs.tags ?? []).map(t => <Tag key={t}>{t}</Tag>)}</div>
       </CaseHero>
 

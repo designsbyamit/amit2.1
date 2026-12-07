@@ -4,6 +4,7 @@ import VideoModal from '../ui/VideoModal'
 import { films } from '../../data/films'
 import { prototypeUrl } from '../../data/prototypes'
 import { heroShots } from '../../data/heroShots'
+import { storyTitles } from '../../data/storyTitles'
 import './case-template.css'
 
 const B = import.meta.env.BASE_URL
@@ -25,6 +26,9 @@ export default function CaseHero({ id, crumb, kicker, title, strap, facts, child
   const proto = prototypeUrl(id)
   const shot = heroShots[id]
   const cover = `${B}images/covers/${id}`
+  // The words come from one table, so every case opens with the same name, headline and subtext as the rest of the site.
+  const st = storyTitles[id]
+  if (st) { crumb = st.name; title = st.headline; strap = st.subtext }
   return (
     <header className="case-hero3">
       <div className="container-site">

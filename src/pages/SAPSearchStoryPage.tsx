@@ -37,7 +37,7 @@ export default function SAPSearchStoryPage() {
   return (
     <div className="bg-surface-0 min-h-screen">
       {/* Hero */}
-      <CaseHero id={cs.id} crumb="AI-Powered Search" kicker={cs.category} title={cs.title} strap={cs.tagline} facts={[['Role', cs.role], ['Timeline', cs.timeline], ['Team', '8 designers, 3 workstreams'], ['Status', 'Validated, prototyped']]} />
+      <CaseHero id={cs.id} crumb="Enterprise Search" kicker={cs.category} title={cs.title} strap={cs.tagline} facts={[['Role', cs.role], ['Timeline', cs.timeline], ['Team', '8 designers, 3 workstreams'], ['Status', 'Validated, prototyped']]} />
 
 
       {/* 01 · Problem */}

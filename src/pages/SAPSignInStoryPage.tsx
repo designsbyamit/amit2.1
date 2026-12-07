@@ -66,7 +66,7 @@ const recovery = [
 export default function SAPSignInStoryPage() {
   return (
     <div className="bg-surface-0 min-h-screen">
-      <CaseHero id={cs.id} crumb="Unified Sign-in/Out" kicker={cs.category} title={cs.title} strap="A product standard for the moment of entry. Three flow types, one anatomy, one way to recover, and a sign out that tells you what happened." facts={facts as [string, string][]} />
+      <CaseHero id={cs.id} crumb="Unified Sign-in" kicker={cs.category} title={cs.title} strap="A product standard for the moment of entry. Three flow types, one anatomy, one way to recover, and a sign out that tells you what happened." facts={facts as [string, string][]} />
 
 
       <Section id="problem" raised>

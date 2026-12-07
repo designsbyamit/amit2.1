@@ -64,7 +64,7 @@ export default function SAPAgenticStoryV2Page() {
   const C = T.chapters
   return (
     <div className="bg-surface-0 min-h-screen">
-      <CaseHero id={cs.id} crumb="Agentic Order Confirmations" kicker={cs.category} title={cs.title} strap={T.hero.strap} facts={T.hero.facts as [string, string][]} />
+      <CaseHero id={cs.id} crumb="Supplier Order Confirmations" kicker={cs.category} title={cs.title} strap={T.hero.strap} facts={T.hero.facts as [string, string][]} />
 
 
       <Section id="context" tone="raised">

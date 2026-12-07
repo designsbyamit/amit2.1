@@ -41,11 +41,13 @@ export interface Playback {
   featured: boolean
 }
 
+import { storyTitles } from './storyTitles'
+
 const B = import.meta.env.BASE_URL
 const S = (n: string) => `${B}images/short/${n}.webp`
 const C = (n: string) => `${B}images/case-studies/${n}`
 
-export const playbacks: Playback[] = [
+const allPlaybacks: Playback[] = [
   {
     id: 'sap-agentic',
     headline: 'Supplier order confirmations, where agents do the legwork and humans make the call',
@@ -267,5 +269,8 @@ export const playbacks: Playback[] = [
     featured: false,
   },
 ]
+
+/** Headlines come from storyTitles, so they match every other place a story is named. */
+export const playbacks: Playback[] = allPlaybacks.map(p => (storyTitles[p.id] ? { ...p, headline: storyTitles[p.id].headline } : p))
 
 export const playbackById = (id: string) => playbacks.find(p => p.id === id)

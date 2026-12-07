@@ -84,7 +84,7 @@ export default function SAPCollectionsStoryPage() {
   const [open, setOpen] = useState(false)
   return (
     <div className="bg-surface-0 min-h-screen">
-      <CaseHero id={cs.id} crumb="Agentic AR Collections" kicker={cs.category} title={cs.title} strap="An assistant for accounts receivable. The agent ranks the work and recommends the next action. A person approves everything that reaches a customer." facts={facts as [string, string][]} />
+      <CaseHero id={cs.id} crumb="Collections" kicker={cs.category} title={cs.title} strap="An assistant for accounts receivable. The agent ranks the work and recommends the next action. A person approves everything that reaches a customer." facts={facts as [string, string][]} />
 
 
       <Section id="context" raised>
