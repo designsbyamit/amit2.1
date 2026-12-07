@@ -43,12 +43,9 @@ const OPTIONS: Option[] = [
 ]
 
 const USE_CASES: UseCase[] = [
-  { id: 'find', t: 'Find it in the portal', path: 'prototypes/network-manager/', open: 'Open the portal with What’s New and the guided tour',
-    why: 'Customers meet the tool where they already work: a redesigned global navigation, entry points, alerts and a push notification for pending work.',
-    steps: ['Portal landing with the redesigned global navigation', 'Entry points into the network tool', 'Alerts and notifications', 'Push notification for pending activations'] },
   { id: 'activate', t: 'Service activation', path: 'prototypes/network-manager/?flow=activate', open: 'Activate circuit C0008580 yourself',
     why: 'Activation became one guided window: the network path at the top, every check in plain words, a failure you can recover from, and a run you can minimise while you keep working.',
-    steps: ['Network dashboard', 'All network products and circuits', 'Circuit details overview', 'Configure the router, then run the tests', 'Device and provider edge checks, with retest and live chat when one fails', 'Confirm activation'] },
+    steps: ['Network dashboard: service activation, bandwidth, orders and reports', 'All network products and circuits', 'Circuit details overview', 'Configure the router, then run the tests', 'Device and provider edge checks, with retest and live chat when one fails', 'Confirm activation'] },
   { id: 'bandwidth', t: 'Bandwidth upgrade', path: 'prototypes/network-manager/?flow=modify', open: 'Upgrade the bandwidth on circuit C0001320',
     why: 'Utilisation and the change sit side by side: see the circuit running hot, set the new port speed and EF real-time CAR on gauges, schedule it or apply it now, and get an order number at once.',
     steps: ['Circuit details: bandwidth utilisation', 'Modify bandwidth, with gauges for the new settings', 'Schedule the change for later, or apply it now', 'Confirm the order and its effect on charges', 'Circuit orders, with the new order on top', 'All network orders'] },

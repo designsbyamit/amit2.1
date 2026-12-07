@@ -29,20 +29,20 @@ const I = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${({
 
 /* ---------- fictional data ---------- */
 const CIRCUITS = [
-  { id: 'C0008580', st: 'pending', due: 5, type: 'Public IP / Internet', svc: '53327416', pvc: '5820282', vpn: 'RIVERTON-NORTH-01', vrf: 'V1042:Riverton Ltd', addr: '12 Harbour Way, Riverton', port: 10, cur: 0, car: 64 },
-  { id: 'C0002380', st: 'pending', due: 4, type: 'Public IP / Internet', svc: '53327402', pvc: '5820240', vpn: 'RIVERTON-NORTH-02', vrf: 'V1042:Riverton Ltd', addr: '12 Harbour Way, Riverton', port: 10, cur: 0, car: 64 },
-  { id: 'C0008621', st: 'pending', due: 3, type: 'Private IP', svc: '53327455', pvc: '5820301', vpn: 'RIVERTON-EAST-07', vrf: 'V1043:Riverton Ltd', addr: '40 Mill Lane, Riverton', port: 10, cur: 0, car: 64 },
-  { id: 'C0001320', st: 'active', type: 'Private IP / Internet', svc: '14612467', pvc: '5810077', vpn: 'RIVERTON-HQ', vrf: 'V1001:Riverton Ltd', addr: '180 Allen Rd, Riverton', port: 10, cur: 8.6, car: 64 },
-  { id: 'C0004472', st: 'active', type: 'Private IP', svc: '14612511', pvc: '5810102', vpn: 'RIVERTON-DOCK', vrf: 'V1001:Riverton Ltd', addr: '22 Dock St, Riverton', port: 10, cur: 8.2, car: 64 },
-  { id: 'C0004519', st: 'active', type: 'Ethernet', svc: '14612530', pvc: '5810133', vpn: 'RIVERTON-QUARRY', vrf: 'V1002:Riverton Ltd', addr: '9 Quarry Rd, Riverton', port: 50, cur: 45.5, car: 768 },
-  { id: 'C0002974', st: 'active', type: 'Public IP / Internet', svc: '14612588', pvc: '5810150', vpn: 'RIVERTON-WEST', vrf: 'V1001:Riverton Ltd', addr: '3 Kiln Ave, Riverton', port: 20, cur: 7.1, car: 128 },
-  { id: 'C0001244', st: 'active', type: 'Private IP', svc: '14612601', pvc: '5810161', vpn: 'RIVERTON-LAB', vrf: 'V1003:Riverton Ltd', addr: '71 Foundry Ln, Riverton', port: 10, cur: 3.2, car: 64 },
-  { id: 'C0001093', st: 'active', type: 'Ethernet', svc: '14612622', pvc: '5810177', vpn: 'RIVERTON-SOUTH', vrf: 'V1002:Riverton Ltd', addr: '5 Pier Rd, Riverton', port: 20, cur: 9.4, car: 128 },
-  { id: 'C0003871', st: 'active', type: 'Private IP', svc: '14612650', pvc: '5810190', vpn: 'RIVERTON-DEPOT', vrf: 'V1003:Riverton Ltd', addr: '88 Canal St, Riverton', port: 10, cur: 2.8, car: 64 },
-  { id: 'C0002937', st: 'cancelled', type: 'Private IP', svc: '14612671', pvc: '5810203', vpn: 'RIVERTON-OLD-1', vrf: 'V1001:Riverton Ltd', addr: '2 Mill Lane, Riverton', port: 10, cur: 0, car: 64 },
-  { id: 'C0001038', st: 'cancelled', type: 'Ethernet', svc: '14612690', pvc: '5810214', vpn: 'RIVERTON-OLD-2', vrf: 'V1002:Riverton Ltd', addr: '2 Mill Lane, Riverton', port: 10, cur: 0, car: 64 },
-  { id: 'C0001427', st: 'cancelled', type: 'Public IP / Internet', svc: '14612702', pvc: '5810220', vpn: 'RIVERTON-OLD-3', vrf: 'V1001:Riverton Ltd', addr: '2 Mill Lane, Riverton', port: 10, cur: 0, car: 64 },
-  { id: 'C0003300', st: 'cancelled', type: 'Private IP', svc: '14612715', pvc: '5810231', vpn: 'RIVERTON-OLD-4', vrf: 'V1003:Riverton Ltd', addr: '2 Mill Lane, Riverton', port: 10, cur: 0, car: 64 },
+  { id: 'C0008580', st: 'pending', due: 5, type: 'Public IP/Internet', svc: '53327416', pvc: '5820282', vpn: 'SPRINKLEDOODLES215', vrf: 'V457192:Riverton Ltd', addr: '14 Harbour Way, Riverton 40123', port: 10, cur: 0, car: 64 },
+  { id: 'C0001320', st: 'active', type: 'Private IP/Internet', svc: '14612467', pvc: '5810077', vpn: 'SPRINKLEDOODLES215', vrf: 'V457192:Riverton Ltd', addr: '180 Allen Rd, Riverton 40126', port: 10, cur: 8, car: 64 },
+  { id: 'C0008621', st: 'pending', due: 5, type: 'Private IP', svc: '53327455', pvc: '5820301', vpn: 'SPRINKLEDOODLES215', vrf: 'V457193:Riverton Ltd', addr: '40 Mill Lane, Riverton 40127', port: 10, cur: 0, car: 64 },
+  { id: 'C0002974', st: 'active', type: 'Public IP/Internet', svc: '14612588', pvc: '5810150', vpn: 'SPRINKLEDOODLES215', vrf: 'V457192:Riverton Ltd', addr: '3 Kiln Ave, Riverton 40128', port: 10, cur: 8, car: 128 },
+  { id: 'C0001244', st: 'active', type: 'Private IP', svc: '14612601', pvc: '5810161', vpn: 'SPRINKLEDOODLES215', vrf: 'V457194:Riverton Ltd', addr: '71 Foundry Ln, Riverton 40129', port: 10, cur: 8, car: 64 },
+  { id: 'C0001093', st: 'active', type: 'Ethernet', svc: '14612622', pvc: '5810177', vpn: 'SPRINKLEDOODLES215', vrf: 'V457194:Riverton Ltd', addr: '5 Pier Rd, Riverton 40130', port: 20, cur: 2.1, car: 128 },
+  { id: 'C0003871', st: 'active', type: 'Private IP', svc: '14612650', pvc: '5810190', vpn: 'SPRINKLEDOODLES215', vrf: 'V457195:Riverton Ltd', addr: '88 Canal St, Riverton 40131', port: 10, cur: 2.8, car: 64 },
+  { id: 'C0002937', st: 'active', type: 'Private IP', svc: '14612671', pvc: '5810203', vpn: 'SPRINKLEDOODLES215', vrf: 'V457195:Riverton Ltd', addr: '2 Mill Lane, Riverton 40127', port: 10, cur: 1, car: 64 },
+  { id: 'C0001038', st: 'active', type: 'Ethernet', svc: '14612690', pvc: '5810214', vpn: 'SPRINKLEDOODLES215', vrf: 'V457196:Riverton Ltd', addr: '2 Mill Lane, Riverton 40127', port: 10, cur: 1, car: 64 },
+  { id: 'C0002380', st: 'pending', due: 5, type: 'Public IP/Internet', svc: '53327402', pvc: '5820240', vpn: 'SPRINKLEDOODLES215', vrf: 'V457192:Riverton Ltd', addr: '14 Harbour Way, Riverton 40123', port: 10, cur: 0, car: 64 },
+  { id: 'C0001427', st: 'cancelled', type: 'Public IP/Internet', svc: '14612702', pvc: '5810220', vpn: 'SPRINKLEDOODLES215', vrf: 'V457196:Riverton Ltd', addr: '2 Mill Lane, Riverton 40127', port: 10, cur: 0, car: 64 },
+  { id: 'C0003300', st: 'cancelled', type: 'Private IP', svc: '14612715', pvc: '5810231', vpn: 'SPRINKLEDOODLES215', vrf: 'V457196:Riverton Ltd', addr: '2 Mill Lane, Riverton 40127', port: 10, cur: 0, car: 64 },
+  { id: 'C0004472', st: 'cancelled', type: 'Private IP', svc: '14612511', pvc: '5810102', vpn: 'SPRINKLEDOODLES215', vrf: 'V457197:Riverton Ltd', addr: '22 Dock St, Riverton 40132', port: 10, cur: 0, car: 64 },
+  { id: 'C0004519', st: 'cancelled', type: 'Ethernet', svc: '14612530', pvc: '5810133', vpn: 'SPRINKLEDOODLES215', vrf: 'V457197:Riverton Ltd', addr: '9 Quarry Rd, Riverton 40133', port: 10, cur: 0, car: 64 },
 ]
 const ORDERS = [
   { no: '3265935', sid: 'SI-14612467', c: 'C0001320', st: 'Completed', created: '2026/02/05 16:35', sched: '-', speed: '10 Mbps', type: 'Bandwidth change' },
@@ -58,23 +58,23 @@ const count = st => CIRCUITS.filter(c => (st === 'completed' ? c.st === 'active'
 
 /* ---------- activation script ---------- */
 const GROUPS = [
-  { g: 'Configure router', node: 0, subs: [] },
-  { g: 'Network interface device', node: 1, subs: ['Check EVC status', 'Check EVC statistics', 'Check subscriber status'] },
-  { g: 'Provider edge', node: 2, subs: ['Check interface', 'Check connectivity', 'Check routing'] },
-  { g: 'Confirm activation', node: 3, subs: [] },
+  { g: 'Configure Router', node: 0, subs: [] },
+  { g: 'Network Interface Device', node: 1, subs: ['Check EVC Status', 'Check EVC Statistics', 'Check Subscriber Status'] },
+  { g: 'Provider Edge', node: 2, subs: ['Check Interface', 'Check Connectivity', 'Check Routing'] },
+  { g: 'Confirm Activation', node: 3, subs: [] },
 ]
 const CHECKS = [
-  { g: 1, t: 'Check EVC status', ok: 'The virtual circuit answers: 5 of 5 test packets came back, no loss.', log: 'WorkFlow: Check EVC Status - Subflow: ImpPing started\nPING 10.163.204.238: 1024 data bytes\n5 packets transmitted, 5 packets received, 0% packet loss\nWorkFlow: Check EVC Status - Subflow: ImpPing success' },
-  { g: 1, t: 'Check EVC statistics', ok: 'Traffic counters are moving in both directions.', log: 'RxBytesMin: 291772037460\nRxPacketsDelta: 325\nTxBytesDelta: 105321\nTxPacketsDelta: 238\nWorkflow: Check EVC Statistics - Subflow: TrafficCounters success' },
-  { g: 1, t: 'Check subscriber status', ok: 'Port is up at 100 Mbps, full duplex, auto negotiation on.', log: 'SpeedAdmin: 100 Mbps\nDuplexOper: full\nInnerVlanId: 100-299\nWorkflow: Check Subscriber Status - Subflow: Configuration success' },
-  { g: 2, t: 'Check interface', ok: 'The provider edge interface is up and passing packets.', log: 'Flags: Up SNMP-Traps VLAN-Tag\nEncapsulation: ENET2\nInput packets 955272, Output packets 932314\nWorkflow: Check Interface: success' },
-  { g: 2, t: 'Check connectivity', ok: 'The site reaches the provider network: 5 of 5 replies, about 2.7 ms.', log: 'PING 10.163.204.238: 56 data bytes\n5 packets transmitted, 5 packets received, 0% packet loss\nround-trip min/avg/max = 2.625/2.681/2.727 ms' },
-  { g: 2, t: 'Check routing', ok: 'Routes are exchanged and the session is established.', fail: 'Routing check failed: the session timed out before routes were exchanged.', log: 'State: Established\nLast Error: Hold Timer Expired Error\nHoldtime: 90  Preference: 170\nNumber of flaps: 5\nKeepalive Interval: 30' },
+  { g: 1, t: 'Check EVC Status', ok: 'The virtual circuit answers.', log: '########################################################\nWorkFlow: Check EVC Status - Subflow: ImpPing started\n########################################################\n\n- PingResponse: PING 1024 data bytes\n1032 bytes from NID-RIV-0268.example.net (10.163.204.21): icmp_seq=1 time=14.1 ms\n1032 bytes from NID-RIV-0268.example.net (10.163.204.21): icmp_seq=2 time=13.0 ms\n1032 bytes from NID-RIV-0268.example.net (10.163.204.21): icmp_seq=3 time=11.7 ms\n--- Statistics: 5 packets transmitted, 5 packets received,\n0% packet loss, round-trip (ms) min/avg/max = 11.7/13.1/14.1\n\n########################################################\nWorkFlow: Check EVC Status - Subflow: ImpPing success\n########################################################' },
+  { g: 1, t: 'Check EVC Statistics', ok: 'Traffic counters are moving.', log: 'RxBytesMin: 291772037460\nRxPacketsAvg: 390861543.500000\nRxPacketsDelta: 325\nRxPacketsMax: 390861706\nRxPacketsMin: 390861381\nTxBytesAvg: 44982847249.500000\nTxBytesDelta: 105321\nTxBytesMax: 1449892899910\nTxBytesMin: 144982794589\nTxPacketsAvg: 294731997.000000\nTxPacketsDelta: 238\nTxPacketsMax: 294732116\nTxPacketsMin: 294731878\n\n########################################################\nWorkflow: Check EVC Statistics - Subflow: TrafficCounters success\n########################################################' },
+  { g: 1, t: 'Check Subscriber Status', ok: 'The port is up.', log: 'BenchmarkStateAdmin: Not Available\nBenchmarkStateOper: Not Available\nDuplexAdmin: full\nDuplexAdvertisedAdmin: Not Available\nDuplexOper: full\nSpeedAdmin: 100 Mbps\nSpeedOper: 100 Mbps\nInnerVlanId: 100-299\nInnerVlanType: Ranged\n\n########################################################\nWorkflow: Check Subscriber Status - Subflow: Configuration success\n########################################################' },
+  { g: 2, t: 'Check Interface', ok: 'The interface is up.', log: 'Flags: Up SNMP-Traps 0x4000 VLAN-Tag | 0x8100.80 0x8100.200 1\nEncapsulation: ENET2\nInterface set: xe-5/0/9 OTag=80\nInput packets: 955272\nOutput packets: 932314\nProtocol inet, MTU: 1500\nMax nh cache: 75000, New hold nh limit: 75000, Curr nh cnt: 1\nCurr new hold cnt: 0, NH drop cnt: 0\nAddresses, Flags: Is-Preferred Is-Primary\nDestination: 10.163.204.236/30, Local: 10.163.204.237\nBroadcast: 10.163.204.239\nProtocol multiservice, MTU: Unlimited\n\n########################################################\nWorkflow: Check Interface: success\n########################################################' },
+  { g: 2, t: 'Check Connectivity', ok: 'The site is reachable.', log: 'Check Connectivity started\nResponse after Check, Connectivity execution:\nPING 10.163.204.238 (10.163.204.238): 56 data bytes\n64 bytes from 10.163.204.238: icmp_seq=0 ttl=64 time=2.625 ms\n64 bytes from 10.163.204.238: icmp_seq=1 ttl=64 time=2.638 ms\n64 bytes from 10.163.204.238: icmp_seq=2 ttl=64 time=2.719 ms\n64 bytes from 10.163.204.238: icmp_seq=3 ttl=64 time=2.698 ms\n64 bytes from 10.163.204.238: icmp_seq=4 ttl=64 time=2.727 ms\n\n--- 10.163.204.238 ping statistics ---\n5 packets transmitted, 5 packets received, 0% packet loss\nround-trip min/avg/max/stddev = 2.625/2.681/2.727/0.042 ms\n\nCheck Connectivity Success' },
+  { g: 2, t: 'Check Routing', ok: 'Routes are exchanged.', fail: 'Check Routing Failed!', log: 'Group: RIV-0705-Core IPv4 Routing-Instance. RIV0705-Core\nForwarding routing-instance: RIV0705-Core\nType: External    State: Established    Flags: <Sync>\nLast State: EstabSynt\nLast Event: RecvKeepAlive\nLast Error: Hold Timer Expired Error\nExport: [ redistribute static direct deny-as-65000 ]\nOptions: <Preference LocalAddress HoldTime AddressFamily PeerAS Rib-group Refresh>\nHoldtime: 90   Preference: 170\nNumber of flaps: 5\nLast flap event: RecvNotify\nError: Hold Timer Expired Error (sent 4, recv 0)\nError: Cease (sent 0, recv 1)\nPeer ID: 10.10.101.254   Local ID: 10.163.204.237\nActive Holdtime: 90   Keepalive Interval: 30\nGroup index: 437   Peer index: 4   SNMP index: 1217' },
 ]
 
 /* ---------- state ---------- */
 const S = {
-  view: 'home', menu: false, menuCol: 'biz', notif: false, push: false, wn: true, tour: 0,
+  view: 'dash', menu: false, menuCol: 'biz', notif: false, push: false, wn: false, tour: 0,
   cid: 'C0008580', tab: 'overview', filter: 'all', q: '', banner: '', toast: '',
   act: null, mod: null, confirm: false, chat: null, helpQ: '', helpOpen: false, helpRes: '',
   unit: 'Kbps', series: { in: true, eg: true }, month: 'January 2026', newOrder: null, nOrders: 0,
@@ -148,51 +148,51 @@ function home() {
     </div></main>`
 }
 const bannerHtml = () => `<div class="banner" role="status">${I('check')}<span>${S.banner}</span><button data-a="unbanner" aria-label="Dismiss">${I('x')}</button></div>`
-function donut() {
-  const parts = [['completed', count('completed'), 'var(--green)', 'Completed'], ['pending', count('pending'), 'var(--amber)', 'Pending activation'], ['cancelled', count('cancelled'), '#2b2d33', 'Cancelled']]
-  const total = parts.reduce((a, p) => a + p[1], 0), R = 52, C = 66
+const ringSvg = (parts, total) => {
+  const sum = parts.reduce((a, p) => a + p[0], 0), R = 52, C = 66
   let a0 = -Math.PI / 2
-  const arcs = parts.map(([k, v, col]) => {
-    const a1 = a0 + (v / total) * Math.PI * 2, large = a1 - a0 > Math.PI ? 1 : 0
-    const p = `M ${C + R * Math.cos(a0)} ${C + R * Math.sin(a0)} A ${R} ${R} 0 ${large} 1 ${C + R * Math.cos(a1 - .02)} ${C + R * Math.sin(a1 - .02)}`
+  const arcs = parts.map(([v, col, , go]) => {
+    const a1 = a0 + (v / sum) * Math.PI * 2, large = a1 - a0 > Math.PI ? 1 : 0
+    const d = `M ${C + R * Math.cos(a0)} ${C + R * Math.sin(a0)} A ${R} ${R} 0 ${large} 1 ${C + R * Math.cos(a1 - .02)} ${C + R * Math.sin(a1 - .02)}`
     a0 = a1
-    return `<path d="${p}" stroke="${col}" stroke-width="14" fill="none" data-go="circuits" data-f="${k === 'completed' ? 'active' : k}"><title>${v} ${k}</title></path>`
+    return `<path d="${d}" stroke="${col}" stroke-width="14" fill="none" ${go || ''}><title>${v}</title></path>`
   }).join('')
-  return `<div class="donut"><svg viewBox="0 0 132 132">${arcs}</svg><div class="c"><b>${total}</b><span class="k">Total</span></div></div>
-  <div class="legend">${parts.map(([k, v, col, l]) => `<button style="border-color:${col}" data-go="circuits" data-f="${k === 'completed' ? 'active' : k}"><b>${v}</b>${l}</button>`).join('')}</div>`
+  return `<div class="donut"><svg viewBox="0 0 132 132">${arcs}</svg><div class="c"><b>${total}</b><span class="k">Total</span></div></div>`
 }
-function ring2() {
-  const act = CIRCUITS.filter(c => c.st === 'active'), hot = over().length, opt = 2, under = act.length - hot - opt
-  const parts = [[hot, 'var(--red)'], [opt, 'var(--amber)'], [under, '#2b2d33']], tot = act.length, R = 52, C = 66
-  let a0 = -Math.PI / 2
-  return `<div class="donut"><svg viewBox="0 0 132 132">${parts.map(([v, col]) => { const a1 = a0 + v / tot * Math.PI * 2, l = a1 - a0 > Math.PI ? 1 : 0, d = `M ${C + R * Math.cos(a0)} ${C + R * Math.sin(a0)} A ${R} ${R} 0 ${l} 1 ${C + R * Math.cos(a1 - .02)} ${C + R * Math.sin(a1 - .02)}`; a0 = a1; return `<path d="${d}" stroke="${col}" stroke-width="14" fill="none" data-go="circuits" data-c="C0001320" data-t="bw"/>` }).join('')}</svg><div class="c"><b>${tot}</b><span class="k">Active</span></div></div>`
-}
+const legendHtml = parts => `<div class="legend">${parts.map(([v, col, l, go]) => `<button style="border-color:${col}" ${go || ''}><b>${v}</b>${l}</button>`).join('')}</div>`
+const calIcon = I('cal')
 function dash() {
-  const pend = CIRCUITS.filter(c => c.st === 'pending')
-  const hot = over()
+  const pend = CIRCUITS.filter(c => c.st === 'pending'), hot = over()
+  const cs = [[count('completed'), 'var(--green)', 'Completed', 'data-go="circuits" data-f="active"'], [count('pending'), 'var(--amber)', 'Pending Activation', 'data-go="circuits" data-f="pending"'], [count('cancelled'), '#2b2d33', 'Cancelled', 'data-go="circuits" data-f="cancelled"']]
+  const bw = [[14, '#2b2d33', 'Under utilization', ''], [3, 'var(--amber)', 'Optimum utilization', ''], [35, 'var(--red)', 'Over utilization', '']]
+  const od = [[70, 'var(--green)', 'Completed', ''], [20, 'var(--amber)', 'In Progress', ''], [50, '#ed7000', 'Failed', '']]
   const pick = (id, ph) => `<label class="selbox"><input id="${id}" list="cl" placeholder="${ph}" style="border:0;outline:none;flex:1;font-size:15px;min-width:0" value="${id === 'dq' ? S.q : ''}">${I('back').replace('M19 12H5M11 6l-6 6 6 6', 'M6 9l6 6 6-6')}</label>`
+  const rows = [['3265935', 'C0108468', 'LG', 'Completed'], ['328437', 'C0176838', 'LG', 'Failed'], ['3235482', 'C013900', 'DBW', 'Completed'], ['3265935', 'WOW31374', 'DBW', 'Failed'], ['3247896', 'UDE204928', 'DBW', 'Failed']]
+  const rep = [['DNM Order Summary for PIP', 'Download all order status reports', 'Show reports'], ['Network Transit Delay', 'Download all network transit delays', 'View details'], ['Utilization Report', 'Download all network transit delays', 'View report']]
   return `<main>${S.banner ? bannerHtml() : ''}
     <datalist id="cl">${CIRCUITS.map(c => `<option value="${c.id}">`).join('')}</datalist>
     <div class="sec" style="margin-top:24px"><h1 class="dash-title">Service Activation</h1><div class="row">${pick('dq', 'Type here')}<button class="btn" style="height:48px;padding:0 44px;font-size:17px" data-go="circuits" data-f="all">View All</button></div></div>
-    <div class="dash-row"><div><h3>Circuit Status</h3>${donut()}</div>
+    <div class="dash-row"><div><h3>Circuit Status</h3>${ringSvg(cs, CIRCUITS.length)}${legendHtml(cs)}</div>
       ${pend.slice(0, 3).map(c => `<div><div class="row"><span class="cid">${c.id}</span><span class="sp"></span><span class="ovd">Activation overdue</span></div>
         <div class="row"><span class="st pending" style="font-size:15px"><span style="color:var(--ink)">Pending Activation</span></span><span class="sp"></span><span class="days">${c.due} days</span></div>
         <span class="vl">VPN:</span><span>${c.vpn}</span><span class="vl">VPN Address:</span><span>${c.addr}</span>
         <div class="cardfoot"><button class="btn p" style="height:38px" data-a="activate" data-c="${c.id}">Activate</button></div></div>`).join('') || '<div style="grid-column:span 3;justify-content:center"><b>Every circuit is active.</b><span class="k">New circuits waiting for activation will appear here.</span></div>'}
     </div>
-    <div class="sec" style="margin-top:56px"><h1 class="dash-title">Bandwidth Utilization</h1><div class="row">${pick('dq2', 'Over utilized')}<button class="btn" style="height:48px;padding:0 44px;font-size:17px" data-go="circuits" data-c="C0001320" data-t="bw">View All</button></div></div>
-    <div class="dash-row"><div><h3>Circuit Status</h3>${ring2()}
-        <div class="legend" style="margin-top:auto"><button style="border-color:var(--red)"><b>${hot.length}</b>Over utilized</button><button style="border-color:var(--amber)"><b>2</b>Optimum</button><button style="border-color:#2b2d33"><b>${CIRCUITS.filter(c => c.st === 'active').length - hot.length - 2}</b>Under utilized</button></div></div>
-      ${hot.slice(0, 3).map(c => { const p = Math.round(c.cur / c.port * 100); return `<div><div class="row"><span class="pct hot">↑ ${p}%</span><span class="sp"></span><span class="ovd">Over utilized</span></div>
-        <span class="cid" style="margin-top:6px">${c.id}</span><span class="vl" style="margin-top:2px">${c.addr}</span>
-        <div class="bar" style="margin-top:10px"><i style="width:${p}%"></i></div>
-        <span class="vl">Port speed:</span><span>${c.port} Mbps</span><span class="vl">Current speed:</span><span>${c.cur} Mbps</span>
-        <div class="cardfoot"><button class="btn" style="height:38px" data-a="modify" data-c="${c.id}">Modify</button></div></div>` }).join('')}
+    <div class="sec" style="margin-top:56px"><h1 class="dash-title">Bandwidth Utilization</h1><div class="row">${pick('dq2', 'Type here')}<button class="btn" style="height:48px;padding:0 44px;font-size:17px" data-go="circuits" data-c="C0001320" data-t="bw">View All</button></div></div>
+    <div class="dash-row"><div><div class="row"><h3>Utilization</h3><span class="sp"></span><span class="cal">Mar, 2022 ${calIcon}</span></div>${ringSvg([...bw].reverse(), 52)}${legendHtml(bw)}</div>
+      ${hot.slice(0, 3).map(c => { const p = Math.round(c.cur / c.port * 100); return `<div><div class="row"><span class="cid">${c.id}</span><span class="sp"></span><span class="ovd">Over utilized</span></div>
+        <div class="row"><span class="st active" style="font-size:15px"><span style="color:var(--ink)">Active</span></span><span class="sp"></span><span class="days">${p}%</span></div>
+        <span class="vl">VPN:</span><span>${c.vpn}</span><span class="vl">VPN Address:</span><span>${c.addr}</span>
+        <div class="cardfoot"><button class="btn p" style="height:38px" data-a="modify" data-c="${c.id}">Modify bandwidth</button></div></div>` }).join('')}
     </div>
-    <div class="mini" style="margin-top:56px">
-      <div class="card" style="padding:24px"><h3 style="font-size:21px">DNM Order Status</h3><table><tr><td>In Progress</td><td>${S.newOrder && S.newOrder.st === 'Scheduled' ? 1 : 0}</td></tr><tr><td>Failed</td><td>1</td></tr><tr><td>Completed</td><td>${3 + S.nOrders - (S.newOrder && S.newOrder.st === 'Scheduled' ? 1 : 0)}</td></tr></table><button class="link" style="margin-top:12px" data-go="orders">Get DNM order summary</button></div>
-      <div class="card" style="padding:24px;grid-column:span 2"><h3 style="font-size:21px">Reports</h3><table><tr><td>DNM order summary for this month</td><td><button class="link" data-a="dl">Download all order summaries</button></td></tr><tr><td>Network transit delay</td><td><button class="link" data-a="dl">Download all network transit reports</button></td></tr><tr><td>Utilization report</td><td><button class="link" data-a="dl">Download all network utilization</button></td></tr></table></div>
+    <div class="sec" style="margin-top:56px"><h1 class="dash-title">DNM Order Status</h1><div class="row"><button class="btn" style="height:48px;padding:0 44px;font-size:17px" data-go="orders">View Orders</button></div></div>
+    <div class="dash-row"><div><div class="row"><h3>Order Status</h3></div><span class="cal" style="margin-top:-2px">Dec. 27, 2019 ${calIcon}</span>${ringSvg(od, 140)}${legendHtml(od)}</div>
+      <div class="tbl"><table class="ot"><thead><tr><th>Order ID</th><th>Circuit ID</th><th>Date of creation</th><th>Order type</th><th>Change type</th><th>Status</th></tr></thead><tbody>
+        ${rows.map(r => `<tr><td><button class="link" data-go="orders">${r[0]}</button></td><td>${r[1]}</td><td>2021/10/05 16:35:06 GMT</td><td>${r[2]}</td><td>Admin Status</td><td>${r[3]}</td></tr>`).join('')}</tbody></table></div>
     </div>
+    <div class="sec" style="margin-top:56px"><h1 class="dash-title">Reports</h1><div class="row"><button class="icb" aria-label="Previous reports" data-a="noop">${I('back')}</button><button class="icb" aria-label="Next reports" data-a="noop" style="transform:scaleX(-1)">${I('back')}</button></div></div>
+    <div class="repgrid"><div><p>Get DNM Order Summary, Network Transit Delay and many more reports.</p><button class="btn" style="height:44px;padding:0 40px;margin-top:20px" data-go="reports">View All</button></div>
+      ${rep.map(r => `<div class="rcard"><span class="ico">${I('check')}</span><h3>${r[0]}</h3><p>${r[1]}</p><button class="link" data-a="dl">${r[2]} ›</button></div>`).join('')}</div>
     <button class="chatpill" data-a="chat">Chat with us</button></main>`
 }
 function circuits() {
@@ -216,10 +216,10 @@ function circuits() {
     </div></main>`
 }
 const overview = c => `<dl class="facts">
-  <div><dt>Activation status</dt><dd>${c.st === 'pending' ? `<span class="st failed">Pending</span> · overdue by ${c.due} days` : c.st === 'active' ? '<span class="st active">Active</span>' : 'Cancelled'}</dd></div>
-  <div><dt>PVC</dt><dd>${c.pvc}</dd></div><div><dt>VPN address</dt><dd>${c.addr}</dd></div>
-  <div><dt>Circuit type</dt><dd>${c.type}</dd></div><div><dt>VPN</dt><dd>${c.vpn}</dd></div><div><dt>Port speed</dt><dd>${c.port} Mbps</dd></div>
-  <div><dt>Service ID</dt><dd>${c.svc}</dd></div><div><dt>VRF name</dt><dd>${c.vrf}</dd></div><div><dt>EF real-time CAR</dt><dd>${c.car} kbps</dd></div></dl>`
+  <div><dt>Activation Status</dt><dd>${c.st === 'pending' ? `<span class="st failed">Pending</span> | Overdue by ${c.due} Days` : c.st === 'active' ? '<span class="st active">Active</span>' : '<span class="st cancelled">Cancelled</span>'}</dd></div>
+  <div><dt>PVC</dt><dd>${c.pvc}</dd></div><div><dt>VPN Address</dt><dd>${c.addr}</dd></div>
+  <div><dt>Circuit type</dt><dd>${c.type}</dd></div><div><dt>VPN</dt><dd>${c.vpn}</dd></div><div></div>
+  <div><dt>Service ID</dt><dd>${c.svc}</dd></div><div><dt>VRF Name</dt><dd>${c.vrf}</dd></div></dl>`
 function series(seed, n, base, amp) { let x = seed; return Array.from({ length: n }, (_, i) => { x = (x * 9301 + 49297) % 233280; return Math.max(0, base + amp * Math.sin(i / 2.2 + seed) + (x / 233280 - .5) * amp * 1.4) }) }
 function bandwidth(c) {
   if (c.st !== 'active') return '<p class="muted">Utilisation appears once the circuit is active.</p>'
@@ -281,51 +281,71 @@ function activationModal() {
   const A = S.act, c = byId(A.cid)
   const nodeState = i => A.done ? 'done' : A.err && i === 2 ? 'err' : i < A.group ? 'done' : i === A.group ? 'now' : ''
   const ring = (state, label) => `<span class="ring ${state}">${state === 'done' ? '✓' : state === 'err' ? '!' : ''}</span>${label}`
-  const subState = (gi, si) => { const idx = CHECKS.findIndex(x => x.g === gi && x.t === GROUPS[gi].subs[si]); return A.passed.includes(idx) ? 'done' : A.err && A.cur === idx ? 'err' : A.cur === idx && A.running ? 'run' : A.cur === idx ? 'now' : '' }
-  const nodes = [['router', 'Router', 'Customer edge'], ['box', 'NID', 'NID-1200'], ['box', 'PE', 'PE-MX960'], ['net', 'Provider network', 'Core']]
+  const subState = (gi, si) => { const idx = CHECKS.findIndex(x => x.g === gi && x.t === GROUPS[gi].subs[si]); return A.passed.includes(idx) || (A.cur === idx && A.shown && !A.err) ? 'done' : A.err && A.cur === idx ? 'err' : A.cur === idx && A.running ? 'run' : A.cur === idx ? 'now' : '' }
+  const nodes = [['router', 'Router', ''], ['box', 'NID', 'CISCO · CISCO_MX960'], ['box', 'PE', 'JUNIPER · JUNIPER_MX960'], ['net', 'Provider Network', '']]
   return `<div class="scrim"></div><div class="modal" role="dialog" aria-modal="true" aria-labelledby="ah">
-    <div class="mhead"><h2 id="ah">Activate circuit ${c.id}</h2><button class="icb" data-a="minimise" aria-label="Minimise and keep working">${I('min')}</button><button class="icb" data-a="closeact" aria-label="Close">${I('x')}</button></div>
-    <div class="topo" aria-label="Network path">${nodes.map(([ic, t, s], i) => `${i ? `<span class="wire ${nodeState(i) === 'done' || nodeState(i - 1) === 'done' && nodeState(i) ? 'done' : ''}"></span>` : ''}<div class="node ${nodeState(i)}">${I(ic)}<span>${t}<small>${s}</small></span></div>`).join('')}
-      <button class="link ns" data-a="netset">Network settings</button></div>
+    <div class="mhead"><h2 id="ah">Activate Circuit ${c.id}</h2><button class="icb" data-a="minimise" aria-label="Minimise and keep working">${I('min')}</button><button class="icb" data-a="closeact" aria-label="Close">${I('x')}</button></div>
+    <div class="topo" aria-label="Network path">${nodes.map(([ic, t, s], i) => `${i ? `<span class="wire ${nodeState(i) === 'done' || nodeState(i - 1) === 'done' && nodeState(i) ? 'done' : ''}"></span>` : ''}<div class="node ${nodeState(i)}">${I(ic)}<span>${t}${s ? `<small>${s}</small>` : ''}</span></div>`).join('')}
+      <button class="link ns" data-a="netset">Network Settings</button></div>
     <div class="mbody" style="position:relative">
       <div class="steps" aria-label="Activation steps"><span class="k" style="margin-bottom:6px">Activation steps</span>
         ${GROUPS.map((g, gi) => `<div class="g">${ring(A.done || gi < A.group ? 'done' : A.err && gi === 2 ? 'err' : gi === A.group ? 'now' : '', g.g)}</div>${g.subs.map((s, si) => `<div class="s">${ring(subState(gi, si), s)}</div>`).join('')}`).join('')}
         <div class="foot"><button class="link" style="text-align:left" data-a="helpdoc">Help documentation</button><button class="link" style="text-align:left" data-a="chat">Support</button></div></div>
       <div class="pane">${pane(A, c)}</div>
-      ${A.side ? `<aside class="side" aria-label="Network settings"><div class="row"><h3>Network settings</h3><span class="sp"></span><button class="icb" data-a="netset" aria-label="Close">${I('x')}</button></div>
-        <p class="k" style="margin-top:12px">Provider edge settings</p><dl><dt>Router name</dt><dd>PE-RIV-04</dd><dt>Interface</dt><dd>xe-7/0/11.502</dd><dt>Encapsulation</dt><dd>ETHERNET</dd><dt>IPv4 address</dt><dd>10.163.204.237/30</dd><dt>Routing protocol</dt><dd>BGP</dd><dt>Hold time</dt><dd>90 s</dd></dl>
-        <p class="k" style="margin-top:16px">The last error was a hold timer expiry. Retesting usually clears it once the router finishes its restart.</p></aside>` : ''}
+      ${A.side ? `<aside class="side" aria-label="Network settings"><div class="row"><h3>Network Settings</h3><span class="sp"></span><button class="icb" data-a="netset" aria-label="Close">${I('x')}</button></div>
+        <p class="k" style="margin-top:12px;font-weight:600;color:var(--ink)">Provider Edge Settings</p><p class="k" style="margin-top:8px;border-top:1px solid var(--ink);padding-top:6px">General Interface Configuration</p>
+        <dl><dt>Router Name</dt><dd>9O4XE01</dd><dt>Router Type</dt><dd>JUNIPER_MX</dd><dt>Access Type</dt><dd>ETH10Gig</dd><dt>Interface Name</dt><dd>xe-7/0/11.502</dd><dt>Encapsulation</dt><dd>ETHERNET</dd><dt>IPv4 Address / Prefix</dt><dd>147.225.117.93 / 30</dd><dt>Routing Protocol</dt><dd>BGP</dd><dt>IPv4 MTU</dt><dd>-</dd></dl>
+        <p class="k" style="margin-top:14px">Shape Adjustment for Ethernet</p><div class="prog" style="margin-top:4px"><i style="width:94%"></i></div><p class="k" style="margin-top:2px">94%</p>
+        <p class="k" style="margin-top:14px;border-top:1px solid var(--ink);padding-top:6px">General Interface Configuration</p>
+        <dl><dt>VRF Name</dt><dd>V457192:Riverton Ltd</dd><dt>Topology</dt><dd>HUB</dd><dt>Max Routes</dt><dd>2500</dd><dt>Max Path</dt><dd>0</dd></dl></aside>` : ''}
     </div></div>`
 }
+const CHK_HEAD = { 1: 'Network Interface Device Activation', 2: 'Provider Edge Activation' }
+const CHK_SUB = ['Check Ethernet Virtual Circuit Status', 'Check Ethernet Virtual Circuit Statistics', 'Check Subscriber Status', 'Check Interface', 'Check Connectivity', 'Check Routing']
+const nidcfg = () => `<div class="nidcfg"><b>NID Subscriber Port Configuration</b>
+  <div class="g2"><div><span>Admin Port State</span><label><input type="radio" checked disabled> Up</label> <label><input type="radio" disabled> Down</label></div>
+  <div><span>Auto Negotiation</span><label><input type="radio" checked disabled> Enable</label> <label><input type="radio" disabled> Disable</label></div>
+  <div><span>Vlan loopback</span><label><input type="radio" checked disabled> Up</label> <label><input type="radio" disabled> Down</label></div>
+  <div><span>Loopback Vlan id</span>-</div>
+  <div><span>Speed</span><select disabled><option>100</option></select></div><div><span>Duplex</span><select disabled><option>fullDuplex</option></select></div></div>
+  <div class="row" style="margin-top:14px"><button class="btn sm" disabled>Update</button><button class="btn sm" disabled>Retest</button></div></div>`
 function pane(A, c) {
-  if (A.group === 0) return `<h3>Configure router</h3><p class="k">Use these details to configure your router, then confirm and the tests start on their own.</p>
-    ${[['Static routes', [['Location', 'Riverton'], ['Routing protocol', 'Static'], ['CE IP address', '204.148.171.214/30'], ['Interface ID', 'ge-0/0/8']]], ['Customer edge settings', [['Address / prefix', '-'], ['Layer 2 encapsulation', 'Ethernet'], ['Server level', '-'], ['VLAN', '502']]], ['Demarcation', [['Site type', 'Customer'], ['Address', c.addr], ['LD1', 'Building'], ['LD2', 'Floor 2']]], ['Layer 1/2', [['Connector', 'RJ45'], ['Handoff', 'GigE'], ['VLAN set to', '-'], ['Auto negotiation', 'On']]]]
-      .map(([h, rows]) => `<div class="cfg"><div class="h">${h}<button class="link row" data-a="copy">${I('copy')}Copy</button></div><dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>`).join('')}
-    <div class="row" style="margin-top:6px"><label class="row" style="cursor:pointer"><input type="checkbox" id="rdone" ${A.cfgOk ? 'checked' : ''}> I’ve finished the router configuration</label><button class="btn p" data-a="runtests" ${A.cfgOk ? '' : 'disabled'}>Run tests</button></div>`
-  if (A.group === 3 || A.done) return `<h3>Confirm activation</h3><p class="k">Network testing passed.</p>
-    <div class="check"><b>All network tests passed for ${c.id}.</b><span>Check that your router passes traffic, then confirm the activation.</span>
-      <div class="radio"><label><input type="radio" name="cf" value="y" ${A.yes === true ? 'checked' : ''} ${A.done ? 'disabled' : ''}>Yes, confirm</label><label><input type="radio" name="cf" value="n" ${A.yes === false ? 'checked' : ''} ${A.done ? 'disabled' : ''}>No</label></div></div>
+  if (A.group === 0) return `<h3>Configure Router</h3><p class="k">Use below details to configure your router. Confirm once completed and tests will start running.</p>
+    ${[['Configure Static Routers', 5, [['Location', 'Riverton'], ['Your Routing Protocol is Configured to', 'STATIC'], ['CE IP Address', '204.148.171.214/30'], ['Description', '-'], ['Interface ID', 'ge-0/0/8'], ['Should be in the router', '-'], ['To be removed from the router', '-']]],
+      ['Customer Edge Settings', 3, [['Address / Prefix', '-'], ['Layer 2 Encapsulation', '-'], ['Server Level', '-']]],
+      ['Demarcation Information (104943669C)', 5, [['Site Type', 'CUST'], ['Address', '14 Harbour Way<br>Riverton 40123'], ['LD1 : BLDG<br>LV1: MAIN', ''], ['LD2 : FL<br>LV2: IST', ''], ['LD3 : RM<br>LV3: TELCO', '']]],
+      ['Layer 1/2 Information', 3, [['Connector Type', 'RJ45'], ['CE WAN Interface/Handoff Type', 'GigET'], ['VLAN set to', '-']]]]
+      .map(([h, n, rows]) => `<div class="cfg"><div class="h">${h}<button class="link row" data-a="copy">${I('copy')}Copy</button></div><dl style="grid-template-columns:repeat(${n},1fr)">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>`).join('')}
+    <div class="row" style="margin-top:6px"><label class="row" style="cursor:pointer"><input type="checkbox" id="rdone" ${A.cfgOk ? 'checked' : ''}> I’ve finished router configuration</label><button class="btn p" data-a="runtests" ${A.cfgOk ? '' : 'disabled'}>Run tests</button></div>`
+  if (A.group === 3 || A.done) return `<h3>Confirm Activation</h3>
+    <div class="sub2">Network Testing Passed!<div class="prog"><i style="width:100%"></i></div></div>
+    <p>All the network test has been passed for this circuit.</p>
+    <p>Please check your router if it’s able to pass traffic, then confirm activation</p>
+    <div class="radio"><label><input type="radio" name="cf" value="y" ${A.yes === true ? 'checked' : ''} ${A.done ? 'disabled' : ''}>Yes, confirm</label><label><input type="radio" name="cf" value="n" ${A.yes === false ? 'checked' : ''} ${A.done ? 'disabled' : ''}>No</label></div>
     ${A.yes === false ? `<div class="check err"><b>Traffic is not passing yet?</b><span>Check the router configuration against the details from step one, or get help.</span><div class="row"><button class="btn sm" data-a="backcfg">Review router configuration</button><button class="btn sm" data-a="chat">Live chat</button></div></div>` : ''}
-    ${A.done ? `<div class="okbox">${I('check')}<span><b>Circuit ${c.id} activated.</b><br>Thanks for confirming. This circuit is ready to use.</span></div><div><button class="btn p" data-a="finish">Ok, I’m done</button></div>` : `<div><button class="btn p" data-a="confirm" ${A.yes === true ? '' : 'disabled'}>Confirm activation</button></div>`}`
-  const gi = A.group, list = CHECKS.map((x, i) => ({ ...x, i })).filter(x => x.g === gi)
-  return `<h3>${GROUPS[gi].g}</h3><p class="k">The checks run on their own. You can minimise this window and keep working.</p>
-    ${list.map(x => { const done = A.passed.includes(x.i), now = A.cur === x.i, err = now && A.err
-      return `<div class="check ${err ? 'err' : ''}" ${!done && !now ? 'style="opacity:.55"' : ''}><div class="r">${err ? '<span class="ring err">!</span>' : done ? '<span class="ring done">✓</span>' : now ? '<span class="ring run"></span>' : '<span class="ring"></span>'}<b>${x.t}</b><span class="k">${done ? 'Passed' : err ? 'Failed' : now ? 'Running' : 'Waiting'}</span></div>
-      ${now && !err ? `<div class="prog"><i style="width:${A.pct}%"></i></div>` : ''}
-      ${done ? `<span>${x.ok}</span>` : ''}${err ? `<span>${x.fail}</span><div class="row"><button class="btn p sm" data-a="retest">Retest</button><button class="btn sm" data-a="chat">Live chat</button><button class="btn sm" data-a="helpdoc">Help and documentation</button></div>` : ''}
-      ${done || err ? `<details class="log"><summary>View system output</summary><pre>${x.log}</pre></details>` : ''}</div>` }).join('')}`
+    ${A.done ? `<div class="okbox">${I('check')}<span><b>Circuit ${c.id} activated!</b><br>Thanks for confirming the circuit ${c.id} activation.<br>This circuit is now ready to be used.</span></div><div><button class="btn p" data-a="finish">Ok, I’m done</button></div>` : ''}`
+  const i = A.cur >= 0 ? A.cur : 0, x = CHECKS[i], ok = A.shown && !A.err, err = A.err, fin = ok || err
+  return `<h3>${CHK_HEAD[x.g]}</h3>
+    <div class="sub2">${err ? 'Check Routing Failed!' : CHK_SUB[i]}<div class="prog ${err ? 'bad' : ''}"><i style="width:${fin ? 100 : A.pct}%"></i></div></div>
+    ${fin ? `<div class="logrow"><pre class="out">${x.log}</pre>${i === 2 && ok ? nidcfg() : ''}</div>` : '<p class="k">Running the check…</p>'}
+    ${i === 2 && ok ? `<b style="font-size:14px">Update History</b><div class="uh"><span>User</span><span>Admin state</span><span>Status</span><span>VLANID</span><span>PVC</span><span>Speed</span><span>Update time</span><span>Autonegotiation</span></div>` : ''}
+    ${err ? `<p>Please use one of the options below or use Live chat for resolving your issue</p><div class="row"><button class="btn p" data-a="retest">Retest</button><button class="btn" data-a="chat">Live chat</button><button class="btn" data-a="helpdoc">Help &amp; documentation</button></div>` : ok ? `<div><button class="btn p" data-a="retest">Retest</button></div>` : ''}`
 }
 let actT
-function startChecks() { const A = S.act; A.group = 1; A.cur = 0; A.running = true; A.pct = 0; tick() }
+function startChecks() { const A = S.act; A.group = 1; A.cur = 0; A.running = true; A.pct = 0; A.shown = false; tick() }
 function tick() {
   clearTimeout(actT); const A = S.act; if (!A || A.done || A.err || !A.running) return
   A.pct = Math.min(100, A.pct + (reduce ? 100 : 25)); render()
   if (A.pct < 100) { actT = setTimeout(tick, 260); return }
   const chk = CHECKS[A.cur]
   if (chk.fail && !A.retried) { A.err = true; A.running = false; A.side = !A.min; render(); return }
-  A.passed.push(A.cur); A.cur++; A.pct = 0
-  if (A.cur >= CHECKS.length) { A.group = 3; A.running = false; A.cur = -1; render(); return }
-  A.group = CHECKS[A.cur].g; render(); actT = setTimeout(tick, 300)
+  A.shown = true; render()
+  actT = setTimeout(() => {
+    if (!S.act || S.act !== A) return
+    A.shown = false; A.passed.push(A.cur); A.cur++; A.pct = 0
+    if (A.cur >= CHECKS.length) { A.group = 3; A.running = false; A.cur = -1; render(); return }
+    A.group = CHECKS[A.cur].g; render(); actT = setTimeout(tick, 300)
+  }, reduce ? 600 : 2200)
 }
 
 /* ---------- modify bandwidth ---------- */
@@ -438,7 +458,7 @@ document.addEventListener('click', e => {
     case 'copy': return toast('Copied to clipboard')
     case 'activate': clearTimeout(actT); S.act = { cid: t.dataset.c, group: 0, cur: -1, passed: [], pct: 0, cfgOk: false }; S.cid = t.dataset.c; return render()
     case 'runtests': return startChecks()
-    case 'retest': A.err = false; A.retried = true; A.side = false; A.running = true; A.pct = 0; return tick()
+    case 'retest': clearTimeout(actT); A.err = false; A.retried = true; A.side = false; A.shown = false; A.running = true; A.pct = 0; return tick()
     case 'netset': A.side = !A.side; return render()
     case 'minimise': A.min = true; render(); return toast('Activation keeps running. You can carry on.')
     case 'restore': A.min = false; return render()
@@ -466,7 +486,7 @@ document.addEventListener('change', e => {
   if ((t.id === 'dq' || t.id === 'dq2') && byId(t.value.trim().toUpperCase())) return go('circuits', { cid: t.value.trim().toUpperCase(), filter: 'all', tab: t.id === 'dq2' ? 'bw' : 'overview' })
   if (t.id === 'cf') { S.filter = t.value; return render() }
   if (t.id === 'rdone') { S.act.cfgOk = t.checked; return render() }
-  if (t.name === 'cf') { S.act.yes = t.value === 'y'; return render() }
+  if (t.name === 'cf') { S.act.yes = t.value === 'y'; if (S.act.yes) S.act.done = true; return render() }
   if (t.id === 'mp') { S.mod.port = +t.value; return render() }
   if (t.id === 'mc') { S.mod.car = +t.value; return render() }
   if (t.id === 'mo') { S.month = t.value; return render() }

@@ -317,3 +317,31 @@ details.log pre{margin-top:8px;font:12px/1.5 ui-monospace,Menlo,monospace;backgr
  .mini .card{grid-column:auto!important}.chatpill{right:16px}
  .tabs{gap:20px;overflow-x:auto}
 }
+
+/* ---- fidelity pass (7 Dec): dashboard blocks, activation panes */
+.dash-row .tbl{grid-column:span 3;padding:0!important;border-left:1.5px solid var(--line)}
+.ot{width:100%;border-collapse:collapse}
+.ot th{text-align:left;font-size:14px;font-weight:600;padding:16px 20px}
+.ot td{padding:16px 20px;border-top:1.5px solid var(--line);font-size:14.5px}
+.ot td .link{text-decoration:underline;font-size:14.5px}
+.cal{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;border-bottom:1.5px solid var(--ink);padding-bottom:2px}
+.cal .i{width:16px;height:16px}
+.repgrid{display:grid;grid-template-columns:260px repeat(3,minmax(0,1fr));gap:20px;margin-top:20px;align-items:start}
+.repgrid>div:first-child p{font-size:14.5px;max-width:230px}
+.rcard{background:#f4f4f2;padding:30px;min-height:250px;display:flex;flex-direction:column;gap:8px}
+.rcard .ico{width:26px;height:26px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-content:center}
+.rcard .ico .i{width:14px;height:14px}
+.rcard h3{margin-top:26px;font-size:20px;font-weight:700}
+.rcard .link{margin-top:auto;font-weight:600;font-size:13.5px;text-align:left}
+.sub2{font-weight:500;font-size:15px;max-width:440px}
+.sub2 .prog{height:3px;margin-top:8px}
+.prog.bad i{background:var(--red)}
+.logrow{display:flex;gap:28px;align-items:flex-start}
+.out{font:12.5px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;color:var(--ink);margin:0;flex:1;min-width:0}
+.nidcfg{flex:0 0 330px;font-size:13px}
+.nidcfg .g2{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin-top:12px}
+.nidcfg .g2>div{display:flex;flex-direction:column;gap:4px}
+.nidcfg .g2 span{color:var(--ink-3);font-size:12px}
+.nidcfg select{height:30px;border:0;border-bottom:1px solid var(--ink);background:none}
+.uh{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;font-size:12.5px;border-top:1px solid var(--line);padding-top:8px}
+@media(max-width:980px){.repgrid{grid-template-columns:1fr}.dash-row .tbl{grid-column:auto;overflow-x:auto}.logrow{flex-direction:column}.nidcfg{flex:none}}
