@@ -42,11 +42,11 @@ function Rotator({ label, title, intro, items }: { label: string; title: string;
   )
 }
 
-export default function Testimonials({ label, title, intro, items, rotate }: { label: string; title: string; intro?: string[]; items: Testimonial[]; rotate?: boolean }) {
+export default function Testimonials({ label, title, intro, items, rotate, lead: pinned }: { label: string; title: string; intro?: string[]; items: Testimonial[]; rotate?: boolean; lead?: Testimonial }) {
   if (rotate && items.length > 1) return <Rotator label={label} title={title} intro={intro} items={items} />
   // A quote is only set large if it is short enough to read as a statement.
   const shortest = [...items].sort((a, b) => a.quote.length - b.quote.length)[0]
-  const lead = shortest.quote.length <= 160 ? shortest : null
+  const lead = pinned ?? (shortest.quote.length <= 160 ? shortest : null)
   const rest = items.filter(t => t !== lead)
   return (
     <section className="section-y hairline-top">
