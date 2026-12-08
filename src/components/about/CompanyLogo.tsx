@@ -18,7 +18,7 @@ export default function CompanyLogo({ org }: { org: string }) {
       {m
         ? <svg viewBox={m.viewBox} className={`${KEY[org] === 'hpe' ? 'w-9 h-auto' : 'w-9 h-9'} fill-current`} aria-hidden="true"><path d={m.d} /></svg>
         : org.startsWith('Photon')
-          ? <><img src={`${import.meta.env.BASE_URL}images/brands/photon-mark-dark.png`} alt="" className="brand-dark w-9 h-auto" /><img src={`${import.meta.env.BASE_URL}images/brands/photon-mark-light.png`} alt="" className="brand-light w-9 h-auto" /></>
+          ? <><img src={`${import.meta.env.BASE_URL}images/brands/photon-mark-dark.webp`} alt="" className="brand-dark w-9 h-auto" /><img src={`${import.meta.env.BASE_URL}images/brands/photon-mark-light.webp`} alt="" className="brand-light w-9 h-auto" /></>
           : <span className="w-7 h-7 rounded-full" style={{ background: 'var(--line-control)' }} aria-hidden="true" />}
     </span>
   )

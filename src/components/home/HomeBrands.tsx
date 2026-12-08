@@ -36,8 +36,8 @@ export default function HomeBrands() {
         const w = Math.round(s.width), h = Math.round(s.height)
         return (
           <li key={l.id} className="list-none flex items-center" style={{ height: 40 }}>
-            <img src={`${base}images/brands/${l.id}-dark.png`} alt={copy === 0 ? l.name : ''} width={w} height={h} className="brand-dark" />
-            <img src={`${base}images/brands/${l.id}-light.png`} alt="" aria-hidden="true" width={w} height={h} className="brand-light" />
+            <img src={`${base}images/brands/${l.id}-dark.webp`} alt={copy === 0 ? l.name : ''} width={w} height={h} className="brand-dark" />
+            <img src={`${base}images/brands/${l.id}-light.webp`} alt="" aria-hidden="true" width={w} height={h} className="brand-light" />
           </li>
         )
       })}
