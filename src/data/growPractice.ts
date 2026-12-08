@@ -102,7 +102,7 @@ export const topics: Topic[] = [
         id: 'trust-and-i-dont-know', title: 'Sources, confidence and “I don’t know”', level: 'Stretch', minutes: 45,
         scenario: 'The assistant answers policy questions from company documents. Sometimes the documents conflict or do not cover the question.',
         task: ['Design how an answer shows where it came from.', 'Design the “I don’t know” response and where it sends the person next.', 'Design what happens when two sources disagree.'],
-        constraints: ['No confidence number unless you can say what it means for the person.', 'The “I don’t know” must be useful, not a dead end.'],
+        constraints: ['No confidence number unless you can say what it means for the person.', 'The “I don’t know” must be useful and lead somewhere.'],
         reflect: ['How much of the source is enough to build trust without cluttering the answer?', 'When would you rather the assistant stayed silent?', 'How does the system learn from the cases it could not answer?'],
         approaches: [
           { name: 'Inline sources', how: 'Link each claim to the exact passage it came from.', tradeoff: 'Verifiable at a glance; adds visual weight to every answer.' },
@@ -139,14 +139,14 @@ export const topics: Topic[] = [
         reflect: ['What made one task safe to hand over and another not?', 'Who decides when to move up a level?', 'How would you take autonomy back if it went wrong?'],
         approaches: [
           { name: 'Start low, widen with trust', how: 'Begin with recommendations and give more autonomy as results prove out.', tradeoff: 'Safe and credible; slower to show value.' },
-          { name: 'Different levels per task', how: 'Match autonomy to the risk of each task, not to the agent as a whole.', tradeoff: 'Fits real risk; more to explain and to design.' },
+          { name: 'Different levels per task', how: 'Set autonomy per task, matched to the risk of each.', tradeoff: 'Fits real risk; more to explain and to design.' },
           { name: 'Let the person set it', how: 'Give the person a dial for how much the agent may do.', tradeoff: 'Gives control; most people leave defaults, so the defaults carry the weight.' },
         ],
       },
       {
         id: 'the-human-gate', title: 'Design the human gate', level: 'Stretch', minutes: 45,
         scenario: 'An agent prepares decisions about supplier order confirmations. A person must decide at a few points, and you choose where.',
-        task: ['Map the flow from document received to order closed and mark what the agent does.', 'Choose where a person decides and say why each gate exists.', 'Describe what the person sees at a gate so a decision takes seconds, not minutes.'],
+        task: ['Map the flow from document received to order closed and mark what the agent does.', 'Choose where a person decides and say why each gate exists.', 'Describe what the person sees at a gate so a decision takes seconds.'],
         constraints: ['The agent may never accept or reject a deviation on its own.', 'Every gate must name its owner.'],
         reflect: ['Which gate could you later relax, and what would you need to see first?', 'What did you make the agent explain, and in what words?', 'Who is accountable when the agent is wrong?'],
         approaches: [

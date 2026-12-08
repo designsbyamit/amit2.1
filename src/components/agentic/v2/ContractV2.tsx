@@ -62,7 +62,7 @@ export default function ContractV2() {
       <div className="grid lg:grid-cols-3 gap-px border-t" style={{ background: 'var(--line-1)', borderColor: 'var(--line-1)' }}>
         <Block n={1} title="Purpose and scope" sub="Why an agent, and what it covers.">
           <dl>
-            <Field k="Goal" v="Order confirmation in hours, not weeks." />
+            <Field k="Goal" v="Order confirmation in hours." />
             <Field k="Users" v="Operations, buyer, goods recipient." />
             <Field k="In scope" v="Read, compare, rate, route, draft, log." />
             <Field k="Out of scope" v="Deciding. Self-confirming. Answering the supplier." />
@@ -111,7 +111,7 @@ export default function ContractV2() {
           <dl>
             <Field k="Watch" v="Pending validation. Average confidence. Time to confirm." />
             <Field k="Check" v="Operations validates every extraction." />
-            <Field k="Aim" v="Hours, not weeks." />
+            <Field k="Aim" v="Hours." />
           </dl>
         </Block>
         <Block n={9} title="Evolution" sub="How the contract changes." delay={0.12}>

@@ -15,7 +15,7 @@ export const qas: QA[] = [
 
   // Craft
   { id: 'what-is-craft', theme: 'Craft', q: 'What do you mean when you say “craft”?',
-    a: ['Care that you can see in the details, and that makes the next decision easier for the person using the thing. Alignment, wording, states nobody reviews, the empty screen, the error message.', 'It is not decoration, and it is not slow. It is the habit of asking “is this the best I can do within the time I have?” and being honest about the answer.'] },
+    a: ['Care that you can see in the details, and that makes the next decision easier for the person using the thing. Alignment, wording, states nobody reviews, the empty screen, the error message.', 'It shows up as the habit of asking “is this the best I can do within the time I have?” and being honest about the answer.'] },
   { id: 'improve-taste', theme: 'Craft', q: 'How do I improve my taste?',
     a: ['Look at a lot of good work and ask why it is good, then try to copy a piece of it closely to find out. Reproducing something teaches you what you were not seeing.', 'Then show your work to someone with better taste than yours, and listen for what they notice first. Your taste is usually ahead of your hands. Keep making until your hands catch up.'] },
   { id: 'speed-vs-quality', theme: 'Craft', q: 'How do I keep quality when the deadline is short?',
@@ -31,7 +31,7 @@ export const qas: QA[] = [
 
   // Intuition
   { id: 'trust-intuition', theme: 'Intuition', q: 'Can I trust my intuition as a designer?',
-    a: ['Trust it as a hypothesis, not as an answer. Intuition is experience compressed, so it is only as good as the experience behind it, and it carries your blind spots too.', 'Use it to decide where to look, then check it with people and evidence. When intuition and evidence disagree, learn why before you decide.'] },
+    a: ['Trust it as a hypothesis. Intuition is experience compressed, so it is only as good as the experience behind it, and it carries your blind spots too.', 'Use it to decide where to look, then check it with people and evidence. When intuition and evidence disagree, learn why before you decide.'] },
   { id: 'build-intuition', theme: 'Intuition', q: 'How do I build intuition faster?',
     a: ['Shorten the loop between making something and seeing how people use it. Watch real people, often, and notice what surprises you.', 'Write down your guess before you test it. The gap between the guess and the result is where intuition grows.'] },
   { id: 'ancient-wisdom', theme: 'Intuition', q: 'Why do you write about ancient Indian philosophy in a design context?',

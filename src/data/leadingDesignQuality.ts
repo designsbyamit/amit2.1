@@ -30,16 +30,16 @@ export const chapterFour = {
     culture: 'One shared design quality culture connects both horizons: craft, understanding of customers, consistency and collaboration.',
     points: [
       { title: 'Protect the promise, then extend it', text: 'A great design organisation is as good at guarding what it ships today as at imagining what it could ship tomorrow. One protects the experience promise. The other expands it.', ask: 'Write one sentence on what each horizon means for your team.' },
-      { title: 'Collaboration is how, not what', text: 'Collaboration is not another outcome to measure. It is the way the four outcomes get done, so build it into each of them instead of running a separate programme.', ask: 'Pick one pillar and name the collaboration that holds it up.' },
+      { title: 'Collaboration is the how', text: 'Collaboration is the way the four outcomes get done, so build it into each of them instead of running a separate programme.', ask: 'Pick one pillar and name the collaboration that holds it up.' },
     ] as Point[],
   },
 
   basics: {
     lead: 'The first two pillars are the foundation: a quality standard people share, and experiences that hold together across products.',
     points: [
-      { title: 'Quality is a standard, not a taste', text: 'If quality means what the most senior person likes, it will move with the person. Write down what good looks like in usability, accessibility, craft, content and edge cases, and score against it.', ask: 'List the six areas you would score a flow on.' },
-      { title: 'Fix the pattern, not the person', text: 'When several teams repeat the same weakness, that is a gap in the organisation, not in five designers. Look for the pattern before you coach the individual.', ask: 'Find one issue that keeps recurring and ask what is missing in the system.' },
-      { title: 'Follow the journey, not the org chart', text: 'People cross products without noticing the boundaries. Check consistency along the journey they take, and agree on terms, patterns and flows once.', ask: 'Walk one real customer journey across two products and note every difference.' },
+      { title: 'Quality is a written standard', text: 'If quality means what the most senior person likes, it will move with the person. Write down what good looks like in usability, accessibility, craft, content and edge cases, and score against it.', ask: 'List the six areas you would score a flow on.' },
+      { title: 'Fix the pattern first', text: 'When several teams repeat the same weakness, that points to a gap in the organisation. Look for the pattern before you coach the individual.', ask: 'Find one issue that keeps recurring and ask what is missing in the system.' },
+      { title: 'Follow the journey across teams', text: 'People cross products without noticing the boundaries. Check consistency along the journey they take, and agree on terms, patterns and flows once.', ask: 'Walk one real customer journey across two products and note every difference.' },
       { title: 'Some differences are right', text: 'Consistency is not sameness. A dense table for analysts may be better than a spacious one for occasional users. Record deliberate differences, so they stop looking like mistakes.', ask: 'Name one difference that you would keep on purpose.' },
     ] as Point[],
   },
@@ -48,7 +48,7 @@ export const chapterFour = {
     lead: 'In a large organisation, many teams ship many things at once. Even with good designers and a design system, quality varies. Excellence reviews are the independent check that makes it less so, without turning the manager into a bottleneck.',
     challenge: 'How do you make sure every experience being released meets a consistent standard, whichever team, product or designer made it?',
     points: [
-      { title: 'A review protects the customer, not the organisation', text: 'A good review improves the work and helps the next team avoid the same mistake. If it feels like a defence against criticism, it has lost its purpose.', ask: 'Ask your last reviewed team what they would change about the process.' },
+      { title: 'A review protects the customer', text: 'A good review improves the work and helps the next team avoid the same mistake. If it feels like a defence against criticism, it has lost its purpose.', ask: 'Ask your last reviewed team what they would change about the process.' },
       { title: 'Match the scrutiny to the stakes', text: 'A small change to a familiar component should not face the same scrutiny as a new customer journey. Define clearly which features enter which level.', ask: 'Write the criteria for what counts as a major journey in your organisation.' },
       { title: 'Never waive the critical issues', text: 'Serious usability, accessibility, security-related or functional problems are not traded away because a date is close. Say this before the pressure arrives.', ask: 'Agree with your product partners which kinds of issue are never waived.' },
       { title: 'Separate design failure from trade-off', text: 'Not every deviation is a design failure. Some are engineering constraints, some are product decisions. Understand each, and accept the meaningful ones on purpose.', ask: 'Record who accepted each deviation, and why.' },
@@ -67,7 +67,7 @@ export const chapterFour = {
       { n: 2, name: 'Experience review', cx: 'Medium complexity', fits: 'Significant feature changes, new workflows, changes that touch several touchpoints.', does: ['A structured experience-quality assessment', 'Usability and scenario validation', 'Consistency and harmonisation review', 'A cross-functional design review'], owner: 'A senior designer, design manager or experience reviewer' },
       { n: 3, name: 'Excellence review', cx: 'High complexity', fits: 'New product experiences, major journeys, cross-product capabilities, AI-driven interactions and strategic initiatives.', does: ['An independent expert review', 'Customer validation and evidence', 'End-to-end journey evaluation', 'Design-system and ecosystem impact', 'Implementation readiness, with escalation where needed'], owner: 'An excellence panel or central design leadership' },
     ],
-    gatesLead: 'Reviews run as a structured process, not an informal conversation. The first three gates can happen before development is finished, which spares you from finding fundamental problems at the last minute.',
+    gatesLead: 'Reviews run as a structured process. The first three gates can happen before development is finished, which spares you from finding fundamental problems at the last minute.',
     gates: [
       { n: 1, name: 'Problem validation', q: 'Is the problem well understood? Are customer needs, use cases and intended outcomes clear?', when: 'Before development' },
       { n: 2, name: 'Experience validation', q: 'Is the experience intuitive, complete, usable and accessible? Have the relevant scenarios been considered?', when: 'Before development' },
@@ -176,7 +176,7 @@ export const chapterFour = {
   },
 
   together: {
-    lead: 'Collaboration is not one more pillar to measure. It is the way every pillar works.',
+    lead: 'Collaboration is the way every pillar works.',
     rows: [
       { pillar: 'Design quality', how: 'Peer critique, expert review and design pairing' },
       { pillar: 'Consistency', how: 'Cross-product councils and clear ownership of patterns' },

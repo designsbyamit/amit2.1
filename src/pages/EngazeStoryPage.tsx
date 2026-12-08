@@ -66,10 +66,10 @@ export default function EngazeStoryPage() {
       <Section id="behaviour" raised rail="The behaviour">
         <Head n={4} title="How should it interact?" intro="The same assistant has to behave the same way, whoever is asking and whatever they ask." />
         <Sec n="08" name="Employee contexts" title="The same assistant has to make sense in different working lives."
-          paras={['Navin, Esha and Manoj are design archetypes, not research participants. They kept the work anchored to real situations.']}>
+          paras={['Navin, Esha and Manoj are design archetypes. They kept the work anchored to real situations.']}>
           <Archetypes />
         </Sec>
-        <Sec n="09" name="The central design contribution" size="hero" title="Consistency starts with the assistant’s identity, not its individual answers."
+        <Sec n="09" name="The central design contribution" size="hero" title="Consistency starts with the assistant’s identity."
           paras={['The team looked at 45+ conversational and generative AI products. What most lacked was a persona defined up front. So the persona was written first, in eight dimensions, and every later turn was tested against it.']}>
           <PersonaFramework />
         </Sec>

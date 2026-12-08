@@ -10,13 +10,13 @@ const CHAPTERS = [
     id: 'intent',
     number: '01',
     title: 'Intent Design',
-    summary: 'Designing for what users mean, not what they say. The foundation of every conversational experience.',
-    body: 'Intent design precedes interface design. Before you design a single message, you need to map the full universe of what users are trying to accomplish, not just the task, but the context, the emotional state, and the constraints they\'re operating within. Most conversational AI fails because it was designed to respond to inputs, not to understand intentions.',
+    summary: 'Designing for what users mean. The foundation of every conversational experience.',
+    body: 'Intent design precedes interface design. Before you design a single message, you need to map the full universe of what users are trying to accomplish: the task, the context, the emotional state, and the constraints they\'re operating within. Most conversational AI fails because it was designed to respond to inputs.',
     principles: [
       'Define intent categories before designing dialog flows',
       'Map the gap between what users say and what they mean: this gap is your design opportunity',
       'Build intent models collaboratively with the engineers training the AI model',
-      'Test with real utterances from real users, not hypothetical ones from a workshop',
+      'Test with real utterances from real users',
     ],
   },
   {
@@ -24,12 +24,12 @@ const CHAPTERS = [
     number: '02',
     title: 'Prompt & Response Systems',
     summary: 'The language layer. Response architecture, tone calibration, and content strategy for conversational products.',
-    body: 'Most conversational AI fails on language before it fails on capability. The model can answer the question, but the response is formatted like a database output, not a conversation. Response systems design is the discipline of defining how information is structured, sequenced, and voiced: across every interaction type, at every emotional register.',
+    body: 'Most conversational AI fails on language before it fails on capability. The model can answer the question, but the response is formatted like a database output. Response systems design is the discipline of defining how information is structured, sequenced, and voiced: across every interaction type, at every emotional register.',
     principles: [
-      'Define response architecture by interaction type, not by topic',
+      'Define response architecture by interaction type',
       'Informational, transactional, clarifying, and escalating responses each have a different optimal structure',
       'Failure states deserve as much design attention as success states: more, actually',
-      'Tone calibration is a design decision, not a copywriting afterthought',
+      'Tone calibration is a design decision',
     ],
   },
   {
@@ -63,12 +63,12 @@ const CHAPTERS = [
     number: '05',
     title: 'The Future of Conversational UX',
     summary: 'Where the discipline is going. Agentic systems, multimodal conversations, and the disappearing interface.',
-    body: 'Conversational UX is not a feature category: it\'s becoming the primary interaction model for intelligent software. The next frontier is agentic: systems that don\'t just respond to requests but proactively act, escalate, and operate on behalf of users. The interface is disappearing. The relationship between human intent and system action is becoming the product.',
+    body: 'Conversational UX is becoming the primary interaction model for intelligent software. The next frontier is agentic: systems that don\'t just respond to requests but proactively act, escalate, and operate on behalf of users. The interface is disappearing. The relationship between human intent and system action is becoming the product.',
     principles: [
       'Agentic systems require oversight design, not just interaction design',
       'Multimodal conversations (voice, text, image) require consistent intent models across modalities',
       'The collapse of the screen as primary canvas is not a threat to UX designers: it\'s the biggest opportunity',
-      'Measure conversational experiences differently: task completion, containment rate, and trust signals, not page views',
+      'Measure conversational experiences differently: task completion, containment rate, and trust signals',
     ],
   },
 ]
@@ -108,7 +108,7 @@ export default function ConversationExperiencePage() {
               style={{ fontSize: 'var(--fs-lede)', fontWeight: 300, lineHeight: 1.65, letterSpacing: 'var(--track-snug)' }}
               initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2 }}>
               A practical guide for designing conversational, assistant-driven, and agentic experiences.
-              Built from three years of production conversational AI work, not from conference slides.
+              Built from three years of production conversational AI work.
             </motion.p>
             <motion.div className="space-y-3"
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.4 }}>

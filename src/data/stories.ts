@@ -69,7 +69,7 @@ export const stories: Story[] = [
         nuance: true,
       },
       {
-        statement: 'The same 10% is not the same risk.',
+        statement: 'The same 10% carries a different risk in each field.',
         body: 'Each field gets its own tolerance, set by what the difference does downstream. A 10% shortfall on a part with safety stock is an inconvenience. A 10% price rise on a high-value order is a financial problem. A wording change never raises risk.',
         visual: { kind: 'diagram', name: 'agentic-risk' },
         note: 'The logic I proposed, refined with product. Tolerances are levers that can be tuned.',
@@ -106,7 +106,7 @@ export const stories: Story[] = [
         spectrum: 0,
       },
       {
-        statement: 'It is not keywords or conversation. It is not 0 or 1.',
+        statement: 'A middle ground between keywords and conversation.',
         body: 'A modern AI assistant exists. But people on established systems still live with traditional search and its limits. Asking them to jump straight to a conversation is a leap. The way across is a middle ground.',
         visual: { kind: 'diagram', name: 'search-gap' },
         spectrum: 0.1,
@@ -205,7 +205,7 @@ export const stories: Story[] = [
         visual: { kind: 'diagram', name: 'travel-scale' },
       },
       {
-        statement: 'A trip is not one flow. It is a hundred use cases, end to end.',
+        statement: 'A trip is a hundred use cases, end to end.',
         body: 'Mixed cabins, an infant on a lap, multi-city trips, branded fares, a booking on hold, three passengers with missing passport details, a transit visa, a group check-in, a delay that needs rebooking. Each one had to feel like the same app.',
         visual: { kind: 'diagram', name: 'travel-trip' },
         nuance: true,

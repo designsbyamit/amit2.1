@@ -68,7 +68,7 @@ export const sapAgenticV2 = {
     },
     collaboration: {
       title: 'How should people and agents work together?',
-      intro: 'This is the central idea of the project. It was not a decision to automate a procurement workflow. It was a decision about how work and decisions move between people and an agent.',
+      intro: 'This is the central idea of the project. It was a decision about how work and decisions move between people and an agent.',
       principles: [
         { t: 'Delegate the work, keep the accountability', d: 'The agent reads, compares and prepares. People keep the decisions that need business judgement.' },
         { t: 'Make risk understandable before asking for trust', d: 'The agent shows the differences and their severity, so a person can see why attention is needed.' },

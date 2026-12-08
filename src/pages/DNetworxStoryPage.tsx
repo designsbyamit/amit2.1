@@ -67,7 +67,7 @@ const TASKS = [
 export default function DNetworxStoryPage() {
   return (
     <div className="bg-surface-0 min-h-screen">
-      <CaseHero id={cs.id} crumb="Dynamic Network Manager" kicker={cs.category} title={cs.title} strap={cs.tagline} facts={[['Role', cs.role ?? ''], ['Timeline', 'Jan to May'], ['Domain', cs.domain ?? ''], ['Estimated saving', '$5M']]}>
+      <CaseHero id={cs.id} crumb="Dynamic Network Manager" kicker={cs.category} title={cs.title} strap={cs.tagline} facts={[['Role', cs.role ?? ''], ['Timeline', 'Jan to May'], ['Domain', cs.domain ?? ''], ['Saving, reported by the client', '$5M']]}>
         <div className="flex flex-wrap gap-2 mt-8">{(cs.tags ?? []).map(t => <Tag key={t}>{t}</Tag>)}</div>
       </CaseHero>
 
@@ -270,7 +270,7 @@ export default function DNetworxStoryPage() {
       <Section id="impact" raised rail="The impact">
         <Head n={8} title="Customers started doing it themselves." />
         <Sec n="19" name="Outcome" title="More activations through self-serve, within two months of release.">
-          <Metrics items={[{ v: '61.3%', l: 'Of site activations done in the tool two months after release, up from 39.9%' }, { v: '$446K', l: 'Saved through self-serve activation in those two months' }, { v: '$5M', l: 'Estimated saving' }]} />
+          <Metrics items={[{ v: '61.3%', l: 'Of site activations done in the tool two months after release, up from 39.9%' }, { v: '$446K', l: 'Saved through self-serve activation in those two months' }, { v: '$5M', l: 'Saving reported by the client' }]} />
         </Sec>
       </Section>
 

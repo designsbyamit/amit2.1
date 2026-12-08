@@ -312,7 +312,7 @@ export function Impact({ t }: { t: number }) {
         <div style={{ fontSize: 110, fontWeight: 200, letterSpacing: '-0.04em', lineHeight: 1 }}>$446K</div><div style={{ fontSize: 30, color: C.mute, marginTop: 8 }}>saved through self-serve activation, in two months</div>
       </In>
       <In t={t} a={s + 4.4} o={e - 0.3} style={{ left: 1000, top: 700 }}>
-        <div style={{ fontSize: 110, fontWeight: 200, letterSpacing: '-0.04em', lineHeight: 1, color: C.lime }}>$5M</div><div style={{ fontSize: 30, color: C.mute, marginTop: 8 }}>estimated saving</div>
+        <div style={{ fontSize: 110, fontWeight: 200, letterSpacing: '-0.04em', lineHeight: 1, color: C.lime }}>$5M</div><div style={{ fontSize: 30, color: C.mute, marginTop: 8 }}>saving reported by the client</div>
       </In>
     </Scene>
   )

@@ -5,7 +5,7 @@ export const airline = {
   title: 'Airline app: the mobile experience for a carrier serving 30M+ guests a year',
   kicker: 'Service design · OmniChannel · B2C',
   hero: I('airline-hero'),
-  heroAlt: 'The redesigned airline app on two phones',
+  heroAlt: 'Screens from the redesigned airline app, from sign-in to booking confirmation',
   headline: [
     ['9 → 2', 'steps to check in'],
     ['+16%', 'more bookings'],
@@ -66,7 +66,7 @@ export const airline = {
       { image: I('airline-08'), alt: 'Journey map: pre-trip, pre-flight, in-flight', note: 'Day before to in-flight' },
       { image: I('airline-09'), alt: 'Journey map: post-flight, on trip, post trip', note: 'Landing to post-trip' },
     ] as { image: string; alt: string; note: string }[],
-    workshop: { image: I('airline-12'), alt: 'Co-creation workshop with sticky notes and the empathise and insights method cards', note: 'Co-creation with stakeholders: personas, how-might-we questions and a feasibility matrix.' },
+    workshop: { image: I('airline-12'), alt: 'A co-creation workshop wall covered in sticky notes grouped by traveller persona', note: 'Co-creation with stakeholders: personas and how-might-we questions on one wall.' },
   },
 
   lead: {
@@ -86,8 +86,8 @@ export const airline = {
     label: '06 · The experience',
     title: 'Five journeys, redesigned.',
     intro: 'The same content, in the right place, at the right moment. No new features.',
-    booking: { image: I('airline-13'), alt: 'Booking flow screens: where to, flight search, dates, passengers, fares, seats and extras', note: 'Plan and book: search, dates, passengers, fares, extras and seats.', points: ['Booking time down 9%', 'Multi-city flight selection in 3 minutes', 'Booking in 7 minutes with the eWallet'] },
-    manage: { image: I('airline-14'), alt: 'Manage and check-in screens: trips, passenger check-in, travel documents and boarding pass', note: 'Manage and check in: trips, passengers, documents and the boarding pass.', points: ['Check-in in 2 steps, down from 9', 'Claiming miles in 1 step', 'eVisa application in 3 steps'] },
+    booking: { image: I('airline-13'), alt: 'Booking screens: where to, flight search, destinations, seat map and passengers', note: 'Plan and book: search, destinations, passengers and seats.', points: ['Booking time down 9%', 'Multi-city flight selection in 3 minutes', 'Booking in 7 minutes with the eWallet'] },
+    manage: { image: I('airline-14'), alt: 'Boarding pass, add-ons and booking confirmation screens', note: 'Manage and check in: the boarding pass, add-ons and the confirmation.', points: ['Check-in in 2 steps, down from 9', 'Claiming miles in 1 step', 'eVisa application in 3 steps'] },
     ancillaries: 'Add-ons were brought into the journey at the moments they matter, and choosing a seat took 30% less effort.',
     lifestyle: { image: I('airline-15'), alt: 'The app in use', note: 'The app in use.' },
   },

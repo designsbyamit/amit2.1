@@ -65,9 +65,9 @@ function AgenticLadder() {
 
 function AgenticSignals() {
   const signals = [
-    { k: 'Did I read it right?', s: 'Extraction signals', out: 'Confidence', term: '0.25 × (1 − confidence)', tone: 'var(--risk-medium)', ex: ['“voraussichtlich Kalenderwoche 13” is an approximate week, not a date. The agent infers it at low confidence and asks for a written date instead of trusting its guess.', 'A column headed “PREIS” is mapped to unit price, and the mapping is shown.'] },
-    { k: 'What actually differs?', s: 'Deviation signals', out: 'Severity', term: '0.55 × deviation', tone: 'var(--risk-high)', ex: ['Each difference is measured against what it does downstream, not against a flat percentage.'] },
-    { k: 'Error or pattern?', s: 'Context signals', out: 'Supplier history', term: '0.20 × history', tone: 'var(--risk-low)', ex: ['A third price deviation from the same supplier in a year is a pattern, not a typo.'] },
+    { k: 'Did I read it right?', s: 'Extraction signals', out: 'Confidence', term: '0.25 × (1 − confidence)', tone: 'var(--risk-medium)', ex: ['“voraussichtlich Kalenderwoche 13” is an approximate week. The agent infers it at low confidence and asks for a written date instead of trusting its guess.', 'A column headed “PREIS” is mapped to unit price, and the mapping is shown.'] },
+    { k: 'What actually differs?', s: 'Deviation signals', out: 'Severity', term: '0.55 × deviation', tone: 'var(--risk-high)', ex: ['Each difference is measured against what it does downstream.'] },
+    { k: 'Error or pattern?', s: 'Context signals', out: 'Supplier history', term: '0.20 × history', tone: 'var(--risk-low)', ex: ['A third price deviation from the same supplier in a year is a pattern.'] },
   ]
   return (
     <div>
@@ -115,7 +115,7 @@ function AgenticValue() {
   const items: [string, string][] = [
     ['Attention where it is needed.', 'The worklist is ordered by order risk, then order value, so the risky confirmations come first.'],
     ['Reading and comparing done.', 'No one checks a German PDF against the order line by line.'],
-    ['Uncertainty shown, not hidden.', 'A low-confidence field is flagged next to the source document, so no one acts on a guess.'],
+    ['Uncertainty shown.', 'A low-confidence field is flagged next to the source document, so no one acts on a guess.'],
     ['Each decision with its owner.', 'Cost to the buyer, quantity and dates to the goods recipient, and nothing sent without a person.'],
     ['Every round tracked.', 'A revised confirmation comes back as a new version, so what was agreed in the last round is never lost.'],
     ['One trail for every action.', 'The agent and each person are named on one timeline, so an escalation already carries its reasoning.'],

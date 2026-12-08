@@ -135,7 +135,7 @@ export default function SAPCollectionsStoryPage() {
         <p className="text-body text-ink-3 mt-6 max-w-measure-xl">Two agent capabilities run in the product: a unified collections agent that validates configuration, runs the steps and keeps state, and an arrears prediction that informs priority and never acts.</p>
       </Section>
 
-      <Section id="fiori" raised>
+      <Section id="fiori" raised rail="Design system">
         <Head n={4} title="Working inside Fiori." intro="This is a Fiori application. Its menu, navigation, filters and worklist patterns are fixed points, and every decision here was made inside them." />
         <p className="text-body-lg text-ink-2 mb-16 max-w-measure-xl">Many of the patterns we designed were hard to build. Customised filters and the navigation menu options are two examples, and each was reshaped to what could be implemented.</p>
         <h3 className="text-heading text-white mb-6">One decision in detail: what is a row?</h3>

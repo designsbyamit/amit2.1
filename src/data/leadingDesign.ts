@@ -77,7 +77,7 @@ export const chapterOne = {
     { title: 'Have a point of view on what the team must become',
       text: 'Filling roles is not building a team. Before you hire, ask what this team should be able to do in a year that it cannot do now.',
       ask: 'Write one paragraph describing the team you want in twelve months, and test it with someone senior.' },
-    { title: 'Start from the vision, not the requisition',
+    { title: 'Start from the vision, before the requisition',
       text: 'The open role is a symptom. Spend time with senior leadership on the vision and the capability they are trying to create, then decide who the team needs.',
       ask: 'Book a conversation with your leader about direction before you open the next role.' },
     { title: 'Build culture on purpose',
@@ -87,7 +87,7 @@ export const chapterOne = {
       text: 'The same process is lived by the candidate, the interviewer and the person who decides, and then by the new joiner. The first ninety days decide whether the promises made while hiring were true.',
       ask: 'Map the journey from all three sides, then add the new joiner’s first week.' },
     { title: 'Decide on evidence, and close every loop',
-      text: 'Score against the work, not the impression. Reply to every candidate, promptly and specifically. People remember how a process ended long after they forget how it began.',
+      text: 'Score against the work you saw. Reply to every candidate, promptly and specifically. People remember how a process ended long after they forget how it began.',
       ask: 'Agree a reply time for every stage with your HR partner, and keep to it for one hire.' },
   ] as Principle[],
   teamFramework: {

@@ -112,7 +112,7 @@ export default function ContractWorksheet({ d }: { d: ContractData }) {
           <dl>
             <Field k="Key metrics" v="Pending validation and average confidence on the worklist. Time to process an order confirmation." />
             <Field k="Quality check" v="Operations validates every extraction." />
-            <Field k="Success" v="An order confirmation processed in a few hours, not weeks." />
+            <Field k="Success" v="An order confirmation processed in a few hours." />
           </dl>
         </Block>
         <Block n={9} title="Learning and evolution" sub="How the contract changes over time." delay={0.12}>

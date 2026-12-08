@@ -118,7 +118,7 @@ const FRAMEWORKS = [
     id: 'intelligence-opportunity',
     number: '02',
     title: 'Intelligence Opportunity Discovery',
-    tagline: 'Find where AI creates value, not where it\'s impressive.',
+    tagline: 'Find where AI creates value.',
     challenge: 'Organizations want to add AI everywhere. The result is a set of AI features that are technically sophisticated but don\'t meaningfully reduce work or improve decisions. Intelligence opportunity discovery applies a rigorous filter.',
     whyBreaks: 'Traditional feature prioritisation uses user stories and impact/effort matrices. These don\'t capture the specific types of value AI creates: the value of automation, prediction, synthesis, and coordination at scale. A different model is needed.',
     mentalModel: [
@@ -136,8 +136,8 @@ const FRAMEWORKS = [
     ],
     pitfalls: [
       'Prioritising impressive AI over valuable AI: automation that saves 30 seconds per day is better than AI that\'s technically impressive but rarely used',
-      'Ignoring risk: high-value opportunities with high error costs need more trust design, not less',
-      'Missing coordination opportunities: often the biggest value in enterprise AI is orchestration, not individual task automation',
+      'Ignoring risk: high-value opportunities with high error costs need more trust design',
+      'Missing coordination opportunities: often the biggest value in enterprise AI is orchestration across tasks',
     ],
     related: ['Context Engineering', 'Agent Mission Blueprint'],
   },
@@ -166,7 +166,7 @@ const FRAMEWORKS = [
     pitfalls: [
       'Designing for maximum autonomy instead of appropriate autonomy: more autonomy requires more trust design investment',
       'Vague escalation triggers - "when uncertain" is not a trigger, it\'s a placeholder',
-      'Missing the collaborating agents dimension: most enterprise agents work in systems, not isolation',
+      'Missing the collaborating agents dimension: most enterprise agents work inside larger systems',
     ],
     related: ['Intelligence Opportunity Discovery', 'AI-native Experience Blueprint'],
   },
@@ -178,10 +178,10 @@ const FRAMEWORKS = [
     challenge: 'Most AI product design treats the interface as the product. In AI-native design, the interface is the mechanism for human-agent collaboration. Designing the screens without designing the collaboration model produces an interface that works technically but fails at trust.',
     whyBreaks: 'Traditional interaction design assumes a user who initiates every action and receives feedback. In agentic systems, the agent initiates, acts, and completes, and the user\'s role is oversight. This requires a completely different design vocabulary: oversight, escalation, transparency, and recovery.',
     mentalModel: [
-      { step: 'Human Checkpoints', description: 'The specific moments where human judgment is required. Designed, not defaulted.' },
+      { step: 'Human Checkpoints', description: 'The specific moments where human judgment is required. Always designed on purpose.' },
       { step: 'Trust Ladder', description: 'How trust is built progressively as the agent demonstrates reliability in low-stakes situations.' },
       { step: 'Transparency', description: 'What the agent surfaces about its reasoning, and when. Progressive disclosure by default.' },
-      { step: 'Escalation', description: 'How exceptions are communicated and acted on. A first-class interaction pattern, not a fallback.' },
+      { step: 'Escalation', description: 'How exceptions are communicated and acted on. A first-class interaction pattern.' },
       { step: 'Recovery', description: 'What happens when the agent is wrong. Recovery design determines whether trust is maintained.' },
       { step: 'Feedback Loop', description: 'How user corrections are acknowledged and inform future agent behaviour.' },
     ],
@@ -202,7 +202,7 @@ const FRAMEWORKS = [
     number: '05',
     title: 'Prototype & Validation',
     tagline: 'At this level of maturity, the prototype is the argument.',
-    challenge: 'AI-native experiences are hard to specify in static documents. Stakeholders can\'t evaluate an architecture diagram the way they can evaluate an interactive experience. Prototyping is not the end of design: it is the medium of design argument.',
+    challenge: 'AI-native experiences are hard to specify in static documents. Stakeholders can\'t evaluate an architecture diagram the way they can evaluate an interactive experience. Prototyping is the medium of design argument.',
     whyBreaks: 'Traditional UX prototyping validates task flows and information architecture. AI-native prototyping must also validate the trust model, the communication hierarchy, the escalation experience, and the recovery experience. These can only be evaluated interactively.',
     mentalModel: [
       { step: 'Figma', description: 'Static screens, flows, and the visual design system. The reference for all other prototype tools.' },

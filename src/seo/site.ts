@@ -38,7 +38,7 @@ const T = (s: string) => `${s} · ${SITE.name}`
 const base: RouteMeta[] = [
   { path: '/', title: `${SITE.name} - Design Leader for AI-native enterprise experiences`, description: 'Design Leader at SAP with 16+ years shaping AI-native enterprise experiences: agentic AI, conversational design, AI search and design systems, delivered at scale.', type: 'profile' },
   { path: '/craft', title: T('Selected work'), description: 'Case studies across AI experiences, conversational design, enterprise UX and large-scale design systems. Every project is live in market.' },
-  { path: '/leadership', title: T('Journey'), description: 'The career arc, the philosophy and what I have learned about making design matter inside large organisations, where influence is earned, not assigned.' },
+  { path: '/leadership', title: T('Journey'), description: 'The career arc, the philosophy and what I have learned about making design matter inside large organisations, where influence is earned.' },
   { path: '/leadership/stories', title: T('Experience'), description: 'Moments that shaped how I lead: the conflicts, the first team, the community and the culture work. Each story ends with what I learned.' },
   { path: '/about', title: T('About'), description: 'Amit, a design leader, product thinker and technology enthusiast. 16+ years exploring the sweet spot between people, business and technology: enterprise experiences, AI-native products and design teams.', type: 'profile' },
   { path: '/leadership/kit', title: T('Leaders Kit'), description: 'Leading Design, a hiring guide and a reading list for people who lead design teams.' },
@@ -83,7 +83,7 @@ const extras: RouteMeta[] = [
 const projects: RouteMeta[] = playbacks.filter(p => !hiddenCases.includes(p.id)).flatMap(p => {
   const cs = caseStudies.find(c => c.id === p.id)
   const locked = lockedCases.includes(p.id)
-  const out: RouteMeta[] = [locked ? { path: `/craft/${p.id}`, title: T(`${cs?.shortTitle ?? p.headline}: access code`), description: 'This case study is shared by access code.', noindex: true } : { path: `/craft/${p.id}`, title: T(p.headline), description: p.dek, image: `/og/${p.id}.jpg`, type: 'article' }]
+  const out: RouteMeta[] = [locked ? { path: `/craft/${p.id}`, title: T(`${cs?.shortTitle ?? p.headline}: access code`), description: 'This case study is shared by access code.', noindex: true } : { path: `/craft/${p.id}`, title: T(p.headline), description: p.dek, image: `/og/${p.id}.jpg`, type: 'article', noindex: !!cs }]
   if (cs && !gatedCases.includes(p.id)) out.push({ path: `/craft/${p.id}/details`, title: T(`${cs.shortTitle}: the detailed case study`), description: cs.tagline, image: `/og/${p.id}.jpg`, type: 'article' })
   if (cs && gatedCases.includes(p.id)) out.push({ path: `/craft/${p.id}/details`, title: T(`${cs.shortTitle}: access code`), description: 'The detailed case study is shared by access code.', noindex: true })
   return out

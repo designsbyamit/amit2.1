@@ -122,7 +122,7 @@ const allPlaybacks: Playback[] = [
     visuals: {
       challenge: [{ src: C('airline/airline-03.webp'), alt: 'Homepage audit showing 183 issues and a benchmark of 54 competitors', ratio: '871 / 855', caption: 'The homepage audit: 183 issues, benchmarked against 54 competitors.', narrow: true }],
       decision: [{ src: C('airline/airline-04.webp'), alt: 'Modular collaboration model: five journey pods, each with design, product and engineering, surrounded by client stakeholders, legal and marketing', ratio: '2116 / 1098', caption: 'Five journey pods, each with design, product and engineering.' }],
-      solution: [{ src: C('airline/airline-13.webp'), alt: 'Booking flow screens: where to, flight search, dates, passengers, fares, seats and extras', ratio: '2200 / 1530', caption: 'Plan and book: search, dates, passengers, fares, seats and extras.' }],
+      solution: [{ src: C('airline/airline-13.webp'), alt: 'Booking screens: where to, flight search, destinations, seat map and passengers', ratio: '1600 / 889', caption: 'Plan and book: search, destinations, passengers and seats.' }],
     },
     metric: { value: '9 → 2', label: 'Steps to check in' },
     decision: { heading: 'The passenger journey was the product.', body: 'When a business wants to grow digital bookings from $2M to $100M, every stakeholder sees a booking flow problem. Reframing it as a service ecosystem problem changed what we built. The pod structure that delivered the work was itself a design decision: when designers own journeys instead of features, they design for coherence rather than correctness.' },

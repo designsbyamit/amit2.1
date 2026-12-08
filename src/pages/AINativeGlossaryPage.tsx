@@ -64,7 +64,7 @@ export default function AINativeGlossaryPage() {
           <div className="grid md:grid-cols-[1fr_2fr] gap-12 md:gap-20 mb-16">
             <div>
               <p className="text-overline text-ink-3 mb-4">Glossary</p>
-              <h1 className="text-heading text-white">Terms for practitioners, not academics.</h1>
+              <h1 className="text-heading text-white">Terms for practitioners.</h1>
             </div>
             <div className="self-end">
               <p className="text-body text-ink-3 mb-6">

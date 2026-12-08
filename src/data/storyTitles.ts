@@ -21,12 +21,12 @@ export const storyTitles: Record<string, StoryTitle> = {
   engaze: {
     name: 'Engaze',
     headline: 'Bringing AI-powered conversations into the employee experience.',
-    subtext: 'An enterprise conversational HR assistant achieving 90%+ CSAT in beta validation.',
+    subtext: 'An enterprise conversational HR assistant achieving 90% CSAT in usability testing.',
   },
   'sap-signin': {
     name: 'Unified Sign-in',
     headline: 'Creating one unified sign-in experience across enterprise apps.',
-    subtext: 'Bringing consistency to authentication across 15+ major apps and hundreds more.',
+    subtext: 'Bringing consistency to authentication across 15+ top-tier products and 1,500+ apps in total.',
   },
   dnetworx: {
     name: 'Dynamic Network Manager',
@@ -46,7 +46,7 @@ export const storyTitles: Record<string, StoryTitle> = {
   'airline-app': {
     name: 'Passenger Booking',
     headline: 'Making airline booking effortless.',
-    subtext: 'Simplifying the omnichannel travel experience, resulting in a 92% engagement boost.',
+    subtext: 'Simplifying the omnichannel travel experience, lifting engagement by 13% and bookings by 16%.',
   },
   'sap-compositional': {
     name: 'Copilot Experience',
