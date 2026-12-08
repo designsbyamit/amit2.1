@@ -1,6 +1,6 @@
 /** Company marks for the About timeline, drawn in one ink colour so the page stays black and white.
  *  SAP, Accenture and Infosys come from the Simple Icons set; the HPE Element is from HPE's own logo repository.
- *  Photon Interactive has no mark available to use, so it shows a plain grey circle. */
+ *  Photon Interactive uses its hexagon from Amit's logo sheet; anything else without a mark shows a plain grey circle. */
 type Mark = { viewBox: string; d: string }
 const MARKS: Record<string, Mark> = {
   sap: { viewBox: '0 0 24 24', d: 'M0 6.064v11.872h12.13L24 6.064zm3.264 2.208h.005c.863.001 1.915.245 2.676.633l-.82 1.43c-.835-.404-1.255-.442-1.73-.467-.708-.038-1.064.215-1.069.488-.007.332.669.633 1.305.838.964.306 2.19.715 2.377 1.9L7.77 8.437h2.046l2.064 5.576-.007-5.575h2.37c2.257 0 3.318.764 3.318 2.519 0 1.575-1.09 2.514-2.936 2.514h-.763l-.01 2.094-3.588-.003-.25-.908c-.37.122-.787.189-1.23.189-.456 0-.885-.071-1.263-.2l-.358.919-2 .006.09-.462c-.029.025-.057.05-.087.074-.535.43-1.208.629-2.037.644l-.213.002a5.075 5.075 0 0 1-2.581-.675l.73-1.448c.79.467 1.286.572 1.956.558.347-.007.598-.07.761-.239a.557.557 0 0 0 .156-.369c.007-.376-.53-.553-1.185-.756-.531-.164-1.135-.389-1.606-.735-.559-.41-.825-.924-.812-1.65a1.99 1.99 0 0 1 .566-1.377c.519-.537 1.357-.863 2.363-.863zm10.597 1.67v1.904h.521c.694 0 1.247-.23 1.248-.964 0-.709-.554-.94-1.248-.94zm-5.087.767l-.748 2.362c.223.085.481.133.757.133.268 0 .52-.047.742-.126l-.736-2.37z' },
@@ -17,7 +17,9 @@ export default function CompanyLogo({ org }: { org: string }) {
     <span className="grid place-items-center shrink-0 rounded-3 border w-14 h-14 text-ink" style={{ borderColor: 'var(--line-2)', background: 'var(--surface-1)' }} role="img" aria-label={`${org} logo`}>
       {m
         ? <svg viewBox={m.viewBox} className={`${KEY[org] === 'hpe' ? 'w-9 h-auto' : 'w-9 h-9'} fill-current`} aria-hidden="true"><path d={m.d} /></svg>
-        : <span className="w-7 h-7 rounded-full" style={{ background: 'var(--line-control)' }} aria-hidden="true" />}
+        : org.startsWith('Photon')
+          ? <><img src={`${import.meta.env.BASE_URL}images/brands/photon-mark-dark.png`} alt="" className="brand-dark w-9 h-auto" /><img src={`${import.meta.env.BASE_URL}images/brands/photon-mark-light.png`} alt="" className="brand-light w-9 h-auto" /></>
+          : <span className="w-7 h-7 rounded-full" style={{ background: 'var(--line-control)' }} aria-hidden="true" />}
     </span>
   )
 }
