@@ -29,21 +29,27 @@ const size = (ratio: number) => {
 
 export default function HomeBrands() {
   const base = import.meta.env.BASE_URL
+  const group = (copy: number) => (
+    <ul className="flex items-center gap-x-16 pr-16 shrink-0" aria-hidden={copy === 1 ? true : undefined}>
+      {logos.map(l => {
+        const s = size(l.ratio)
+        const w = Math.round(s.width), h = Math.round(s.height)
+        return (
+          <li key={l.id} className="list-none flex items-center" style={{ height: 40 }}>
+            <img src={`${base}images/brands/${l.id}-dark.png`} alt={copy === 0 ? l.name : ''} width={w} height={h} className="brand-dark" />
+            <img src={`${base}images/brands/${l.id}-light.png`} alt="" aria-hidden="true" width={w} height={h} className="brand-light" />
+          </li>
+        )
+      })}
+    </ul>
+  )
   return (
-    <section className="section-y hairline-top" aria-labelledby="home-brands-h">
-      <div className="container-site grid-site gap-y-8">
-        <h2 id="home-brands-h" className="col-span-4 md:col-span-3 text-overline text-ink-3">Brands I have designed for</h2>
-        <ul className="col-span-4 md:col-span-9 flex flex-wrap items-center gap-x-10 gap-y-9">
-          {logos.map(l => {
-            const s = size(l.ratio)
-            return (
-              <li key={l.id} className="list-none flex items-center" style={{ height: 40 }}>
-                <img src={`${base}images/brands/${l.id}-dark.png`} alt={l.name} width={Math.round(s.width)} height={Math.round(s.height)} className="brand-dark" loading="lazy" />
-                <img src={`${base}images/brands/${l.id}-light.png`} alt="" aria-hidden="true" width={Math.round(s.width)} height={Math.round(s.height)} className="brand-light" loading="lazy" />
-              </li>
-            )
-          })}
-        </ul>
+    <section className="section-y hairline-top overflow-hidden" aria-labelledby="home-brands-h">
+      <div className="container-site mb-10 md:mb-12">
+        <h2 id="home-brands-h" className="text-overline text-ink-3">Brands I have designed for</h2>
+      </div>
+      <div className="marquee marquee-always" style={{ ['--dur' as string]: '70s' }}>
+        <div className="marquee-track">{group(0)}{group(1)}</div>
       </div>
     </section>
   )

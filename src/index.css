@@ -654,3 +654,5 @@ html :is(img, video, picture):not(.thumb *, .ui-shot, .ui-shot *) { filter: gray
 .brand-light { display: none; }
 html[data-theme='light'] .brand-dark { display: none; }
 html[data-theme='light'] .brand-light { display: block; }
+/* The brands marquee never pauses. */
+.marquee-always:hover .marquee-track, .marquee-always:focus-within .marquee-track { animation-play-state: running; }
