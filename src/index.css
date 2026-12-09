@@ -664,3 +664,11 @@ html[data-theme='light'] .brand-dark { display: none; }
 html[data-theme='light'] .brand-light { display: block; }
 /* The brands marquee never pauses. */
 .marquee-always:hover .marquee-track, .marquee-always:focus-within .marquee-track { animation-play-state: running; }
+
+/* Scroll nudge under the home hero: a hairline with a travelling dot. Static when motion is reduced. */
+.scroll-nudge { display: inline-flex; flex-direction: column; align-items: center; gap: var(--space-10); color: rgb(var(--ink-rgb) / 0.7); transition: color var(--dur-base) var(--ease-out); }
+.scroll-nudge:hover { color: rgb(var(--ink-rgb) / 1); }
+.scroll-nudge-line { position: relative; display: block; width: var(--space-1); height: var(--space-40); background: rgb(var(--ink-rgb) / 0.25); overflow: hidden; }
+.scroll-nudge-line::after { content: ''; position: absolute; left: 0; top: 0; width: var(--space-1); height: 40%; background: rgb(var(--ink-rgb) / 0.95); animation: nudge-run var(--dur-loop) var(--ease-out) infinite; }
+@keyframes nudge-run { 0% { transform: translateY(-100%); } 70%, 100% { transform: translateY(250%); } }
+@media (prefers-reduced-motion: reduce) { .scroll-nudge-line::after { animation: none; transform: translateY(80%); } }

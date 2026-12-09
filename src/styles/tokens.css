@@ -241,6 +241,7 @@ html[data-theme='light'] {
   --dur-fast: 160ms;
   --dur-base: 280ms;
   --dur-slow: 600ms;
+  --dur-loop: 2200ms;
 
   /* Layers */
   --z-nav: 50;
