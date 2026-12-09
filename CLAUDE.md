@@ -317,3 +317,8 @@ Films to the Agentic standard (his music only); a leadership principles page tha
 - **Grow Your AI Acumen** (`growPractice.ts`) is 12 challenges in four connected flows (Frame the problem, Shape the architecture, Design the behaviour, Run it as a system) on one running case, each tagged with a skill. Old `grow.practice.done` keys no longer match.
 - **Fix Your Portfolio** is four stages (Know yourself, Shape each project, Prove and present, Check and ship) with a stage stepper and step accordions.
 - For Amit: all Design Critique and Career Canvas copy, the rewritten challenges, stage names, AI Stack picks and book blurbs are my wording or selection.
+
+## 4v. Perspectives (9 Dec 2026)
+
+- `/perspectives` now follows the About pattern: hero hook with a photo, then the content. Filters are **topics** (AI and the future of design, Leadership, Community and culture, Craft and practice), not formats; the format (Essay, Article, Story) shows as a tag. Everything is sorted newest first by month (`when` in `PerspectivesPage.tsx`).
+- Dates: Medium essays use their Medium dates (found by search: Design Leader Jun 2023, Ever-evolving Oct 2023, Vedic series Nov 2023, Conversational May 2024, Framework May 2024, Trends Aug 2024; Jun 2023, Nov 2023 and Conversational are approximate). The library article is Nov 2026. Stories and the case have no recorded date, so they carry Nov 2026, when they went live here. Amit to confirm. Topic mapping is mine.
