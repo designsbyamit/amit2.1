@@ -500,7 +500,8 @@ h1[class], h2[class], h3[class], h4[class], h5[class], h6[class] {
 }
 
 /* Voice: Home and Works use the sans display voice. Scoped, so every other page keeps the serif. */
-.voice-sans :is(h1, h2, h3, h4):not(.text-overline, .text-label)[class] { font-family: var(--font-serif); font-weight: var(--w-voice); letter-spacing: var(--track-voice); }
+.voice-sans :is(h1, h2, h3, h4):not(.text-overline, .text-label, .home-label)[class] { font-family: var(--font-serif); font-weight: var(--w-voice); letter-spacing: var(--track-voice); }
+.home-label { font-family: var(--font-sans); font-weight: 400; letter-spacing: 0; }
 .voice-sans .text-voice-hero { font-size: var(--fs-voice-hero); line-height: 1.05; }
 .voice-sans .text-voice-statement { font-size: var(--fs-voice-statement); line-height: 1.07; text-wrap: balance; }
 .voice-sans .text-voice-h2 { font-size: var(--fs-voice-h2); line-height: 1.05; }

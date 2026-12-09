@@ -1,4 +1,4 @@
-import { Link, useMatch } from 'react-router-dom'
+import { useMatch } from 'react-router-dom'
 import { useContact } from '../contact/ContactProvider'
 
 export default function Footer() {
@@ -8,7 +8,7 @@ export default function Footer() {
   return (
     <footer className={story ? 'py-6' : 'hairline-top py-8'}>
       <div className="container-site flex flex-col-reverse gap-6 md:flex-row md:items-center md:justify-between">
-        <p className="text-label text-ink-3">© {new Date().getFullYear()} Amit Kumar Tiwari · Bengaluru, India · Design Leader · <Link to="/admin" className="hover:text-white transition-colors underline-offset-4 hover:underline">Admin</Link></p>
+        <p className="text-label text-ink-3">© {new Date().getFullYear()} Amit Kumar Tiwari</p>
 
         <div className="flex items-center gap-5">
           <a

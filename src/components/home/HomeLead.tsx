@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { stories, storySlug } from '../../data/leadership'
+import { SectionLabel, SectionMore } from './HomeLabel'
 
 /** Leadership in one statement, one story from it, and the way to the rest. */
 export default function HomeLead() {
@@ -7,10 +8,7 @@ export default function HomeLead() {
   return (
     <section className="section-y hairline-top" aria-labelledby="home-lead-h">
       <div className="container-site flex flex-col gap-10 items-start">
-        <div className="flex items-end justify-between gap-6 w-full">
-          <h2 id="home-lead-h" className="text-voice-h2 text-ink">Leadership</h2>
-          <Link to="/leadership" className="btn btn-ghost">Explore my leadership</Link>
-        </div>
+        <SectionLabel id="home-lead-h">Leadership &middot; Design Hub India</SectionLabel>
         <p className="text-heading text-ink">More than any institution, the design community has been my alma mater, where I found my people, gathered the stories that stayed with me, and stepped into rooms I was lucky to be in.</p>
         {story && (
           <Link to={`/leadership/stories/${storySlug(story)}`} className="card group grid md:grid-cols-2 gap-6 !p-0 overflow-hidden w-full transition-colors hover:bg-surface-1">
@@ -23,6 +21,7 @@ export default function HomeLead() {
             </div>
           </Link>
         )}
+        <div className="w-full"><SectionMore to="/leadership/stories">View all stories</SectionMore></div>
       </div>
     </section>
   )

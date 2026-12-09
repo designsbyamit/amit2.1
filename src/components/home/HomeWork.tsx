@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { caseStudies } from '../../data/work'
 import { playbackById } from '../../data/playbacks'
 import ProjectCard from '../playback/ProjectCard'
+import { SectionLabel, SectionMore } from './HomeLabel'
 
 /** The three open case studies, in this order. */
 export const openCaseIds = ['sap-agentic', 'engaze', 'dnetworx']
@@ -20,10 +21,7 @@ export default function HomeWork() {
   return (
     <section className="section-y hairline-top" id="selected-work" aria-labelledby="home-work-h">
       <div className="container-site">
-        <div className="flex items-end justify-between gap-6 mb-8 md:mb-10">
-          <h2 id="home-work-h" className="text-voice-h2 text-ink">Selected work</h2>
-          <Link to="/craft" className="btn btn-ghost">See all work</Link>
-        </div>
+        <SectionLabel id="home-work-h">Selected Works</SectionLabel>
         <ul>
           {items.map(({ cs, pb }, i) => (
             <li key={cs.id} className={`list-none ${i > 0 ? 'hairline-top' : ''}`}>
@@ -39,6 +37,7 @@ export default function HomeWork() {
             </li>
           ))}
         </ul>
+        <SectionMore to="/craft">View all works</SectionMore>
       </div>
     </section>
   )

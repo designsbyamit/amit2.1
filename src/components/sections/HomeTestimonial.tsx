@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { SectionLabel, SectionMore } from '../home/HomeLabel'
 import { colleagueTestimonials, clientTestimonials, type Testimonial } from '../../data/testimonials'
 
 /** The opening words of a quote, cut at a word, for the closed card. */
@@ -32,19 +32,17 @@ function Card({ t }: { t: Testimonial }) {
 export default function HomeTestimonial() {
   const items = [
     colleagueTestimonials.find(x => x.name.startsWith('Stepan')),
-    colleagueTestimonials.find(x => x.name.startsWith('Manjusha')),
     clientTestimonials[0],
+    colleagueTestimonials.find(x => x.name.startsWith('Manjusha')),
   ].filter((x): x is Testimonial => !!x)
   return (
     <section className="section-y hairline-top" aria-labelledby="home-voices-h">
       <div className="container-site">
-        <div className="flex items-end justify-between gap-6 mb-8 md:mb-10">
-          <h2 id="home-voices-h" className="text-voice-h2 text-ink">Testimonials</h2>
-          <Link to="/about#testimonials" className="btn btn-ghost">More on the About page</Link>
-        </div>
+        <SectionLabel id="home-voices-h">A little perspective from others</SectionLabel>
         <div className="grid md:grid-cols-3 gap-6 items-start">
           {items.map(t => <Card key={t.name} t={t} />)}
         </div>
+        <SectionMore to="/about#testimonials">View all quotes</SectionMore>
       </div>
     </section>
   )
