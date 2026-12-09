@@ -375,6 +375,13 @@
     letter-spacing: var(--track-tight);
     line-height: 1.12;
   }
+  /* About: every section heading matches the opening line of About me; only the hero title is larger. */
+  .about-page h2 {
+    font-size: var(--fs-heading);
+    font-weight: 300;
+    letter-spacing: var(--track-tight);
+    line-height: 1.12;
+  }
   .text-title {
     font-size: var(--fs-title);
     font-weight: 300;

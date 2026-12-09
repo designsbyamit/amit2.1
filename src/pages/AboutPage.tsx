@@ -65,8 +65,7 @@ function AboutContact() {
 
 export default function AboutPage() {
   return (
-    <>
-      {/* 1. Hero: the same header as the other pages, portrait fading into the page */}
+    <div className="about-page">      {/* 1. Hero: the same header as the other pages, portrait fading into the page */}
       <PageHeader label="About" title={OPENING} image={portrait} imagePosition="60% 36%" mono imageAlt="Amit Kumar Tiwari speaking at a design event" />
 
       {/* 2. About me, set as type, with the resume */}
@@ -144,6 +143,6 @@ export default function AboutPage() {
 
       {/* 8. Contact */}
       <AboutContact />
-    </>
+    </div>
   )
 }
