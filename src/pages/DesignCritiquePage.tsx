@@ -69,7 +69,7 @@ export default function DesignCritiquePage() {
   const [copied, setCopied] = useState(false)
   return (
     <>
-      <PageHeader label="Resources · Frameworks" title="Design Critique." subtitle="A framework for giving and getting critique: set the frame, react, reason, then decide what changes."
+      <PageHeader mark="persona" label="Resources · Frameworks" title="Design Critique." subtitle="A framework for giving and getting critique: set the frame, react, reason, then decide what changes."
         image="/images/about/works-focus.webp" imagePosition="45% 34%" mono imageAlt="Amit explaining a flow diagram on a screen" />
 
       <section className="section-y hairline-top">

@@ -1,5 +1,5 @@
 import PageHeader from '../components/ui/PageHeader'
-import { hubById } from '../data/resourceHub'
+import { hubById, SECTION_MARKS } from '../data/resourceHub'
 import { books } from '../data/designBooks'
 
 /** Resources · Design Books: thirteen books, one list. */
@@ -7,7 +7,7 @@ export default function DesignBooksPage() {
   const s = hubById['design-books']
   return (
     <>
-      <PageHeader label={`Resources · ${s.name}`} title={s.title} subtitle={s.subtitle} image={s.image} imagePosition={s.imagePosition} mono imageAlt={s.imageAlt} />
+      <PageHeader label={`Resources · ${s.name}`} title={s.title} subtitle={s.subtitle} mark={SECTION_MARKS[s.id]} />
       <section className="section-y hairline-top">
         <div className="container-site">
           <ol>

@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 import PageHeader from '../components/ui/PageHeader'
 import ResourceCover from '../components/ds/ResourceCover'
 import Button from '../components/ds/Button'
-import { hubById, type HubItem, type HubSection } from '../data/resourceHub'
+import { hubById, type HubItem, type HubSection, SECTION_MARKS } from '../data/resourceHub'
 
 function ItemCard({ item, index }: { item: HubItem; index: number }) {
   const soon = !item.to && !item.href
@@ -44,7 +44,7 @@ export default function ResourceSectionPage({ section }: { section: HubSection['
   const s = hubById[section]
   return (
     <>
-      <PageHeader label={`Resources · ${s.name}`} title={s.title} subtitle={s.subtitle} image={s.image} imagePosition={s.imagePosition} mono imageAlt={s.imageAlt} />
+      <PageHeader label={`Resources · ${s.name}`} title={s.title} subtitle={s.subtitle} mark={SECTION_MARKS[s.id]} />
       {s.groups.map((g, gi) => (
         <section key={g.name} className="section-y hairline-top" id={g.name.toLowerCase()}>
           <div className="container-site">

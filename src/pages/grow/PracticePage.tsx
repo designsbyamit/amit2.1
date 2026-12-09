@@ -11,7 +11,7 @@ export default function PracticePage() {
   const count = done.length
   return (
     <>
-      <PageHeader label="Grow · Grow Your AI Acumen" title="Grow your AI acumen." subtitle="Four connected flows around one running case, an AI assistant for a people team: frame the problem, shape the architecture, design the behaviour, then run it as a system. Each challenge carries your work into the next. Your answers stay in this browser."
+      <PageHeader mark="grow" label="Grow · Grow Your AI Acumen" title="Grow your AI acumen." subtitle="Four connected flows around one running case, an AI assistant for a people team: frame the problem, shape the architecture, design the behaviour, then run it as a system. Each challenge carries your work into the next. Your answers stay in this browser."
         breadcrumb={[{ label: 'Grow', to: '/resources/grow' }, { label: 'Grow Your AI Acumen' }]} />
       <section className="hairline-top">
         <div className="container-site py-6 flex flex-wrap items-center justify-between gap-4">

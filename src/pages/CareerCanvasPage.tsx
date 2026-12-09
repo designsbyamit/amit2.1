@@ -38,7 +38,7 @@ export default function CareerCanvasPage() {
   const text = ['MY CAREER CANVAS', '', ...signals.flatMap(s => [s.name.toUpperCase(), sheet[s.id] || '', '']), 'WHERE ALL THREE OVERLAP', sheet.overlap || ''].join('\n')
   return (
     <>
-      <PageHeader label="Resources · Frameworks" title="Career Canvas." subtitle="Your experience holds more clues than you think. Three signals, read together, point to a direction you can act on."
+      <PageHeader mark="portfolio" label="Resources · Frameworks" title="Career Canvas." subtitle="Your experience holds more clues than you think. Three signals, read together, point to a direction you can act on."
         image="/images/about/works-focus.webp" imagePosition="45% 34%" mono imageAlt="Amit explaining a flow diagram on a screen" />
 
       <section className="section-y hairline-top">

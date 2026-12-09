@@ -1,5 +1,5 @@
 import PageHeader from '../components/ui/PageHeader'
-import { hubById } from '../data/resourceHub'
+import { hubById, SECTION_MARKS } from '../data/resourceHub'
 import { shelves, type StackItem } from '../data/aiStack'
 import { copyText } from '../hooks/useLocalState'
 import { useState } from 'react'
@@ -33,7 +33,7 @@ export default function AIStackPage() {
   const s = hubById['ai-stack']
   return (
     <>
-      <PageHeader label={`Resources · ${s.name}`} title={s.title} subtitle={s.subtitle} image={s.image} imagePosition={s.imagePosition} mono imageAlt={s.imageAlt} />
+      <PageHeader label={`Resources · ${s.name}`} title={s.title} subtitle={s.subtitle} mark={SECTION_MARKS[s.id]} />
       <nav aria-label="Shelves" className="hairline-top">
         <ul className="container-site py-5 flex flex-wrap gap-x-6 gap-y-2">
           {shelves.map(sh => <li key={sh.id}><a href={`#${sh.id}`} className="text-label text-ink-3 hover:text-ink">{sh.title}</a></li>)}

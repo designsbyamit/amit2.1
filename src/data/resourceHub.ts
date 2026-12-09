@@ -27,6 +27,13 @@ export type HubSection = {
   groups: HubGroup[]
 }
 
+import type { MarkName } from '../components/marks/Marks'
+
+/** Pictogram shown in each section page's header. */
+export const SECTION_MARKS: Record<HubSection['id'], MarkName> = {
+  grow: 'grow', frameworks: 'compositional', playbooks: 'toolkit', 'ai-stack': 'agentic', 'design-books': 'notes',
+}
+
 export const hubSections: HubSection[] = [
   {
     id: 'grow', to: '/resources/grow', name: 'Grow',

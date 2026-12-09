@@ -37,7 +37,7 @@ export default function PageHeader({ label, title, subtitle, image, imageAlt, im
         </div>
       )}
       {mark && !image && (
-        <div className="hidden md:block absolute inset-x-0 bottom-14 pointer-events-none">
+        <div className="hidden md:block absolute inset-x-0 bottom-14 pointer-events-none" style={{ ['--mk-accent' as string]: 'rgb(var(--ink-rgb))' }}>
           <div className="container-site flex justify-end"><Mark name={mark} size={176} className="text-ink-3" /></div>
         </div>
       )}

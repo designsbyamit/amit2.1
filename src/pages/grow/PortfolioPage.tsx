@@ -119,7 +119,7 @@ export default function PortfolioPage() {
 
   return (
     <>
-      <PageHeader label="Grow · Fix Your Portfolio" title="Give your portfolio a character." subtitle="Four stages, one at a time. Define its character, shape each project, prove the impact, then check it and ship. Open a step to work on it."
+      <PageHeader mark="portfolio" label="Grow · Fix Your Portfolio" title="Give your portfolio a character." subtitle="Four stages, one at a time. Define its character, shape each project, prove the impact, then check it and ship. Open a step to work on it."
         breadcrumb={[{ label: 'Grow', to: '/resources/grow' }, { label: 'Fix Your Portfolio' }]} />
 
       <section className="hairline-top">
