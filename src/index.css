@@ -539,6 +539,8 @@ html[data-theme='light'] .hero-portrait.is-mono img { filter: grayscale(1) contr
 .pg-shuttle { animation: pg-shuttle 3.6s ease-in-out infinite; }
 .pg-bob { animation: pg-bob 3s ease-in-out infinite; }
 .pg-pulse { animation: pg-pulse 2.8s ease-in-out infinite; }
+.pg-breathe { animation: pg-breathe calc(var(--dur-loop) * 1.5) ease-in-out infinite; }
+@keyframes pg-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
 .pg-draw { animation: pg-draw 4.5s ease-in-out infinite; }
 .pg-blink { animation: pg-blink 1s steps(2, jump-none) infinite; }
 .pg-climb { animation: pg-climb 6s ease-in-out infinite; }
