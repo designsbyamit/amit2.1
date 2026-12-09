@@ -9,6 +9,7 @@ import { colleagueTestimonials, clientTestimonials, quoteExcerpts } from '../dat
 import ImpactSnapshot from '../components/sections/ImpactSnapshot'
 import CareerAtlasPreview from '../components/sections/CareerAtlasPreview'
 import HumanSide from '../components/about/HumanSide'
+import PageHeader from '../components/ui/PageHeader'
 import CompanyLogo from '../components/about/CompanyLogo'
 import { stops } from '../data/aboutJourney'
 
@@ -65,18 +66,8 @@ function AboutContact() {
 export default function AboutPage() {
   return (
     <>
-      {/* 1. Hero: portrait left, statement right */}
-      <header className="pt-32 md:pt-40 pb-16 md:pb-24" id="opening">
-        <div className="container-site grid-site gap-y-10 items-center">
-          <figure className="col-span-4 md:col-span-5 m-0">
-            <img src={portrait} alt="Amit Kumar Tiwari speaking at a design event" className="w-full rounded-3 object-cover" style={{ aspectRatio: '4 / 5', objectPosition: '50% 22%' }} />
-          </figure>
-          <div className="col-span-4 md:col-span-6 md:col-start-7">
-            <p className="text-overline text-ink-3 mb-6">About</p>
-            <h1 className="text-display-l text-ink" style={{ textWrap: 'balance' }}>{OPENING}</h1>
-          </div>
-        </div>
-      </header>
+      {/* 1. Hero: the same header as the other pages, portrait fading into the page */}
+      <PageHeader label="About" title={OPENING} image={portrait} imagePosition="88% 25%" mono imageAlt="Amit Kumar Tiwari speaking at a design event" />
 
       {/* 2. About me, set as type, with the resume */}
       <section className="section-y hairline-top" id="about-me" data-rail="About me">

@@ -16,7 +16,7 @@ export default function CuriousPage() {
   return (
     <>
       <PageHeader label="Grow · Curious Minds" title="Questions designers ask." subtitle="Meaningful questions from conversations with designers, answered through experience and a point of view."
-        breadcrumb={[{ label: 'Grow', to: '/learn' }, { label: 'Curious Minds' }]} />
+        breadcrumb={[{ label: 'Grow', to: '/resources/grow' }, { label: 'Curious Minds' }]} />
       <section className="section-y hairline-top">
         <div className="container-site">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">

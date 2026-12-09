@@ -8,7 +8,7 @@ const DOORS: { label: string; to: string; line: string; glyph: NavGlyphKind }[] 
   { label: 'Leadership', to: '/leadership', line: 'The journey, its stories and cases.', glyph: 'leadership' },
   { label: 'Practice', to: '/resources', line: 'Toolkits and playbooks to use.', glyph: 'practice' },
   { label: 'About', to: '/about', line: 'Background, path and principles.', glyph: 'about' },
-  { label: 'Learn', to: '/learn', line: 'Learning, mentoring and guides.', glyph: 'grow' },
+  { label: 'Learn', to: '/resources/grow', line: 'Learning, mentoring and guides.', glyph: 'grow' },
 ]
 
 const Arrow = () => (

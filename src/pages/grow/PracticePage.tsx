@@ -12,7 +12,7 @@ export default function PracticePage() {
   return (
     <>
       <PageHeader label="Grow · Practice Toolkits" title="Practice designing with AI." subtitle="A ladder in four steps: a conversational interface, a conversational system, an agentic experience, then many agents working together. Do the exercise, reflect, then compare your approach with others. Your answers stay in this browser."
-        breadcrumb={[{ label: 'Grow', to: '/learn' }, { label: 'Practice Toolkits' }]} />
+        breadcrumb={[{ label: 'Grow', to: '/resources/grow' }, { label: 'Practice Toolkits' }]} />
       <section className="hairline-top">
         <div className="container-site py-6 flex flex-wrap items-center justify-between gap-4">
           <p className="text-label text-ink-3">{topics.length} stages · {totalChallenges} challenges</p>

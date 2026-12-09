@@ -27,7 +27,7 @@ export default function ChallengePage() {
   return (
     <>
       <PageHeader label={`${topic.title} · ${c.level} · ${c.minutes} min`} title={c.title} subtitle={c.scenario}
-        breadcrumb={[{ label: 'Grow', to: '/learn' }, { label: 'Practice Toolkits', to: '/learn/practice' }, { label: c.title }]} />
+        breadcrumb={[{ label: 'Grow', to: '/resources/grow' }, { label: 'Practice Toolkits', to: '/learn/practice' }, { label: c.title }]} />
 
       <section className="section-y hairline-top">
         <div className="container-site grid md:grid-cols-12 gap-12">

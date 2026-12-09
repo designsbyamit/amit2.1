@@ -12,13 +12,13 @@ import ThemeToggle from '../ds/ThemeToggle'
 const isStatic = (to: string) => /^\/(axf|aai-toolkit)(\/|$)/.test(to)
 
 type MenuKey = 'Works' | 'Leadership' | 'Resources'
-// Works, Leadership and Resources open a menu: three pages, then the way to the section's own page. About and Learn are plain links.
+// Works, Leadership and Resources open a menu: three pages, then the way to the section's own page. About and Perspectives are plain links.
 const navItems: { label: string; to: string; menu?: MenuKey; quiet?: boolean }[] = [
   { label: 'Works', to: '/craft', menu: 'Works' },
   { label: 'Leadership', to: '/leadership', menu: 'Leadership' },
   { label: 'Resources', to: '/resources', menu: 'Resources' },
+  { label: 'Perspectives', to: '/perspectives' },
   { label: 'About', to: '/about' },
-  { label: 'Learn', to: '/learn', quiet: true },
 ]
 
 // Resource pages that belong to Leadership (the Leaders Kit), so they highlight Leadership and not Resources.
@@ -34,7 +34,7 @@ const goChevron = <svg width="16" height="16" viewBox="0 0 16 16" fill="none" st
 
 /** The phone menu: sections that open and close, each page shown as a tappable card with its cover and an arrow. */
 function MobileNav({ pathname }: { pathname: string }) {
-  const [openKey, setOpenKey] = useState<MenuKey | null>(() => (pathname.startsWith('/leadership') || pathname.startsWith('/community') || inLeadershipResources(pathname) ? 'Leadership' : pathname.startsWith('/resources') || pathname.startsWith('/mentoring') || pathname.startsWith('/reflections') ? 'Resources' : pathname.startsWith('/craft') ? 'Works' : null))
+  const [openKey, setOpenKey] = useState<MenuKey | null>(() => (pathname.startsWith('/leadership') || pathname.startsWith('/community') || inLeadershipResources(pathname) ? 'Leadership' : pathname.startsWith('/resources') || pathname.startsWith('/mentoring') || pathname.startsWith('/learn') ? 'Resources' : pathname.startsWith('/craft') ? 'Works' : null))
   const isHere = (to: string) => to !== '' && (pathname === to || (to !== '/' && pathname.startsWith(to + '/'))) && !(to === '/resources' && inLeadershipResources(pathname))
 
   const row = (key: string, cover: React.ReactNode, title: string, sub: string | undefined, to: string, soon?: boolean) => {
@@ -148,7 +148,7 @@ export default function Nav() {
   const activeFor = (k: MenuKey) =>
     k === 'Works' ? path.startsWith('/craft')
     : k === 'Leadership' ? ['/leadership', '/community'].some(x => path.startsWith(x)) || inLeadershipResources(path)
-    : ['/resources', '/reflections', '/mentoring', '/axf'].some(x => path.startsWith(x)) && !inLeadershipResources(path)
+    : ['/resources', '/learn/practice', '/learn/portfolio', '/mentoring', '/axf'].some(x => path.startsWith(x)) && !inLeadershipResources(path)
 
   const titleCls = 'text-t-lg leading-snug font-light tracking-tight text-ink group-hover:underline underline-offset-4 decoration-1'
   // Every menu follows one rule: three pages with a cover, then a fourth tile that opens the section's own page.
@@ -185,7 +185,7 @@ export default function Nav() {
       ...itemTiles(leadershipItems.slice(1)),
       allTile('all', '/leadership', 'lead', 'Overview', 'The leadership journey'),
     ]),
-    Resources: panel('Frameworks, playbooks and writing', [
+    Resources: panel('Grow, AI frameworks and playbooks', [
       ...itemTiles(resourceItems),
       allTile('all', '/resources', 'toolkit', 'All / Resources', 'All of the resources'),
     ]),

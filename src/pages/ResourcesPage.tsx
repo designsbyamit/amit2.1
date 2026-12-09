@@ -1,7 +1,19 @@
+import { Link } from 'react-router-dom'
+import { motion } from 'framer-motion'
+import type { ReactNode } from 'react'
 import PageHeader from '../components/ui/PageHeader'
-import Resources from '../components/sections/Resources'
+import Button from '../components/ds/Button'
+import { useContact } from '../components/contact/ContactProvider'
+import { hubSections } from '../data/resourceHub'
+import { MentoringPictogram, ResourcesPictogram, PracticePictogram } from './grow/GrowPictograms'
 
+const grid = { backgroundImage: 'linear-gradient(var(--on-field-strong) 1px, transparent 1px), linear-gradient(90deg, var(--on-field-strong) 1px, transparent 1px)', backgroundSize: '20px 20px' }
+const art: Record<string, ReactNode> = { grow: <MentoringPictogram />, 'ai-frameworks': <ResourcesPictogram />, playbooks: <PracticePictogram /> }
+const tones: Record<string, string> = { grow: 'var(--field-cobalt)', 'ai-frameworks': 'var(--field-teal)', playbooks: 'var(--field-graphite)' }
+
+/** Resources is one page with three places to go: the same pattern as Leadership. */
 export default function ResourcesPage() {
+  const { open } = useContact()
   return (
     <>
       <PageHeader
@@ -10,7 +22,36 @@ export default function ResourcesPage() {
         subtitle="Frameworks, playbooks, writing and mentoring, built from years of experimentation, workshops, mentoring conversations and enterprise design challenges."
         image="/images/about/practice-hero.webp" imagePosition="55% 30%" mono imageAlt="Amit working through an exercise with designers at a workshop table"
       />
-      <Resources />
+      <section className="section-y hairline-top">
+        <div className="container-site">
+          <ul className="grid md:grid-cols-3 gap-5 md:gap-6">
+            {hubSections.map((s, k) => (
+              <motion.li key={s.id} initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-5%' }} transition={{ duration: 0.5, delay: k * 0.08 }}>
+                <Link to={s.to} className="group card !p-0 flex flex-col h-full overflow-hidden hover:bg-surface-1 transition-colors">
+                  <div className="relative aspect-[16/11] overflow-hidden" style={{ background: tones[s.id] }}>
+                    <div className="absolute inset-0 opacity-[0.07]" style={grid} />
+                    <span className="absolute left-5 top-4 font-mono text-t-tiny tracking-overline uppercase" style={{ color: 'var(--on-field-accent)' }}>{String(k + 1).padStart(2, '0')} / {String(hubSections.length).padStart(2, '0')}</span>
+                    <div className="absolute inset-0 px-[18%] py-[12%] transition-transform duration-slow group-hover:scale-[1.04]">{art[s.id]}</div>
+                  </div>
+                  <div className="p-7 md:p-8 flex flex-col gap-3 flex-1">
+                    <h2 className="text-heading text-ink" style={{ fontWeight: 300 }}>{s.name}</h2>
+                    <p className="text-body text-ink-2 max-w-measure-m">{s.line}</p>
+                    <p className="text-label text-ink-3 group-hover:text-ink mt-auto pt-4">Open &rarr;</p>
+                  </div>
+                </Link>
+              </motion.li>
+            ))}
+          </ul>
+          <div className="hairline-top pt-16 mt-16 grid md:grid-cols-[2fr_1fr] gap-10 items-end">
+            <div>
+              <p className="text-overline text-ink-3 mb-4">Looking for something specific?</p>
+              <p className="text-heading text-ink mb-3">Many of these came from real projects, workshops, mentoring conversations and community work.</p>
+              <p className="text-body text-ink-2">If you need something particular, reach out.</p>
+            </div>
+            <div className="flex md:justify-end"><Button variant="secondary" onClick={() => open({ topic: 'other' })}>Get in touch</Button></div>
+          </div>
+        </div>
+      </section>
     </>
   )
 }

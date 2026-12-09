@@ -29,15 +29,14 @@ const LeadershipPage = lazy(() => import('./pages/LeadershipPage'))
 const LeadershipStoriesPage = lazy(() => import('./pages/LeadershipStoriesPage'))
 const LeadershipStoryPage = lazy(() => import('./pages/LeadershipStoryPage'))
 const LeadershipCasePage = lazy(() => import('./pages/LeadershipCasePage'))
-const LearnPage = lazy(() => import('./pages/LearnPage'))
+const ResourceSectionPage = lazy(() => import('./pages/ResourceSectionPage'))
 const HiringPlaybookPage = lazy(() => import('./pages/HiringPlaybookPage'))
 const HiringExperiencePage = lazy(() => import('./pages/HiringExperiencePage'))
 const PracticePage = lazy(() => import('./pages/grow/PracticePage'))
 const ChallengePage = lazy(() => import('./pages/grow/ChallengePage'))
 const PortfolioGuidePage = lazy(() => import('./pages/grow/PortfolioPage'))
-const LibraryPage = lazy(() => import('./pages/grow/LibraryPage'))
 const LibraryEntryPage = lazy(() => import('./pages/grow/LibraryEntryPage'))
-const ReflectionsPage = lazy(() => import('./pages/ReflectionsPage'))
+const PerspectivesPage = lazy(() => import('./pages/PerspectivesPage'))
 const ShortStoryPage = lazy(() => import('./pages/ShortStoryPage'))
 const DesignHubPage = lazy(() => import('./pages/DesignHubPage'))
 const CommunityPage = lazy(() => import('./pages/CommunityPage'))
@@ -82,7 +81,7 @@ const ConversationExperiencePage = lazy(() => import('./pages/ConversationExperi
 /** Warm every page chunk once the browser is idle, so the first click on any nav item is instant. */
 function usePrefetchRoutes() {
   useEffect(() => {
-    const load = () => { import('./pages/Craft'); import('./pages/LeadershipPage'); import('./pages/LeadershipStoriesPage'); import('./pages/LeadershipStoryPage'); import('./pages/ReflectionsPage'); import('./pages/CommunityPage'); import('./pages/AboutPage'); import('./pages/CaseStudyPage'); import('./pages/ResourcesPage'); import('./pages/ContactPage'); import('./pages/DualFluencyPage'); import('./pages/AINativeFrameworksPage'); import('./pages/SAPSearchStoryPage'); import('./pages/SAPAgenticStoryPage'); import('./pages/MentoringPage'); import('./pages/DesignSystemPage'); import('./pages/ConversationExperiencePage') }
+    const load = () => { import('./pages/Craft'); import('./pages/LeadershipPage'); import('./pages/LeadershipStoriesPage'); import('./pages/LeadershipStoryPage'); import('./pages/PerspectivesPage'); import('./pages/CommunityPage'); import('./pages/AboutPage'); import('./pages/CaseStudyPage'); import('./pages/ResourcesPage'); import('./pages/ContactPage'); import('./pages/DualFluencyPage'); import('./pages/AINativeFrameworksPage'); import('./pages/SAPSearchStoryPage'); import('./pages/SAPAgenticStoryPage'); import('./pages/MentoringPage'); import('./pages/DesignSystemPage'); import('./pages/ConversationExperiencePage') }
     const w = window as Window & { requestIdleCallback?: (cb: () => void) => number }
     const id = w.requestIdleCallback ? w.requestIdleCallback(load) : window.setTimeout(load, 1200)
     return () => { if (!w.requestIdleCallback) clearTimeout(id) }
@@ -157,7 +156,7 @@ function Locked({ id: fixed, children }: { id?: string; children: ReactNode }) {
 }
 
 /** Colour is kept for case studies, articles and frameworks. Everything else is black and white (tokens.css, index.css). */
-const COLOUR_ROUTES = [/^\/craft\/[^/]+/, /^\/leadership\/(stories|cases)\/[^/]+/, /^\/resources\/[^/]+/, /^\/learn\/library\/[^/]+/, /^\/reflections/]
+const COLOUR_ROUTES = [/^\/craft\/[^/]+/, /^\/leadership\/(stories|cases)\/[^/]+/, /^\/resources\/[^/]+/, /^\/learn\/library\/[^/]+/, /^\/perspectives/]
 function ChromaRoute() {
   const { pathname } = useLocation()
   useEffect(() => {
@@ -219,23 +218,27 @@ function AnimatedRoutes() {
         <Route path="/craft/:id" element={<ShortVersion />} />
         <Route path="/leadership" element={<PageTransition><LeadershipPage /></PageTransition>} />
         <Route path="/leadership/cases/:slug" element={<PageTransition><LeadershipCasePage /></PageTransition>} />
-        <Route path="/learn" element={<PageTransition><LearnPage /></PageTransition>} />
+        <Route path="/learn" element={<Navigate to="/resources/grow" replace />} />
         <Route path="/learn/practice" element={<PageTransition><PracticePage /></PageTransition>} />
         <Route path="/learn/practice/:topic/:id" element={<PageTransition><ChallengePage /></PageTransition>} />
         <Route path="/learn/portfolio" element={<PageTransition><PortfolioGuidePage /></PageTransition>} />
-        <Route path="/learn/library" element={<PageTransition><LibraryPage /></PageTransition>} />
+        <Route path="/learn/library" element={<Navigate to="/perspectives" replace />} />
         <Route path="/learn/library/:slug" element={<PageTransition><LibraryEntryPage /></PageTransition>} />
         {/* Curious Minds is hidden for now: its page is src/pages/grow/CuriousPage.tsx. Re-add the route and the Grow card to bring it back. */}
-        <Route path="/learn/curious" element={<Navigate to="/learn" replace />} />
+        <Route path="/learn/curious" element={<Navigate to="/resources/grow" replace />} />
         <Route path="/leadership/kit" element={<PageTransition><LeadersKitPage /></PageTransition>} />
         <Route path="/leadership/stories" element={<PageTransition><LeadershipStoriesPage /></PageTransition>} />
         <Route path="/leadership/stories/:slug" element={<PageTransition><LeadershipStoryPage /></PageTransition>} />
         <Route path="/mentoring" element={<PageTransition><MentoringPage /></PageTransition>} />
         <Route path="/community/design-hub" element={<PageTransition><DesignHubPage /></PageTransition>} />
         <Route path="/community" element={<PageTransition><CommunityPage /></PageTransition>} />
-        <Route path="/reflections" element={<PageTransition><ReflectionsPage /></PageTransition>} />
+        <Route path="/reflections" element={<Navigate to="/perspectives" replace />} />
+        <Route path="/perspectives" element={<PageTransition><PerspectivesPage /></PageTransition>} />
         <Route path="/about" element={<PageTransition><AboutPage /></PageTransition>} />
         <Route path="/resources" element={<PageTransition><ResourcesPage /></PageTransition>} />
+        <Route path="/resources/grow" element={<PageTransition><ResourceSectionPage section="grow" /></PageTransition>} />
+        <Route path="/resources/ai-frameworks" element={<PageTransition><ResourceSectionPage section="ai-frameworks" /></PageTransition>} />
+        <Route path="/resources/playbooks" element={<PageTransition><ResourceSectionPage section="playbooks" /></PageTransition>} />
         <Route path="/resources/hiring" element={<PageTransition><HiringPlaybookPage /></PageTransition>} />
         <Route path="/resources/hiring-experience" element={<PageTransition><HiringExperiencePage /></PageTransition>} />
         <Route path="/resources/dual-fluency" element={<PageTransition><DualFluencyPage /></PageTransition>} />

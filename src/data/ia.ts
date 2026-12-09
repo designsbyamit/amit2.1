@@ -36,24 +36,8 @@ import type { FieldTone } from '../components/ds/MediaFrame'
 /** A page listed in a main-nav menu. The first three show a cover; the rest are listed on the right. */
 export interface MenuItem { label: string; to: string; kind: string; mark?: MarkName; tone?: FieldTone; soon?: boolean; note?: string; href?: string }
 
-/** Learn: the page for designers who are growing. Each place also sits in its Resources group. */
-export const growItems: MenuItem[] = [
-  { label: 'Learn', to: '/learn', kind: 'Overview', mark: 'grow', tone: 'cobalt' },
-  { label: 'Mentoring', to: '/mentoring', kind: 'Mentoring', mark: 'mentor', tone: 'cobalt' },
-  { label: 'Practice Challenges', to: '/learn/practice', kind: 'Toolkit', mark: 'toolkit', tone: 'teal' },
-  { label: 'Portfolio Guide', to: '/learn/portfolio', kind: 'Guide', mark: 'portfolio', tone: 'plum' },
-  { label: 'Library', to: '/learn/library', kind: 'Articles', mark: 'notes', tone: 'cobalt' },
-  { label: 'AlphaVector', to: '', href: 'https://alphavector.designsbyamit.com/', kind: 'Find your direction', mark: 'wingspan', tone: 'graphite' },
-]
-
-/** Resources: five groups on one page. The menu shows the first three; the page lists all five. */
-export const resourceItems: MenuItem[] = [
-  { label: 'Frameworks', to: '/resources#frameworks', kind: 'AI-Native, Agent-Agent, Dual Fluency', mark: 'compositional', tone: 'teal' },
-  { label: 'Playbooks', to: '/resources#playbooks', kind: 'Handbooks and worksheets', mark: 'toolkit', tone: 'graphite' },
-  { label: 'Writings', to: '/resources#writings', kind: 'Library and Reflections', mark: 'notes', tone: 'cobalt' },
-  { label: 'Mentoring', to: '/resources#mentoring', kind: 'Mentoring', mark: 'mentor', tone: 'cobalt' },
-  { label: 'AlphaVector', to: '/resources#alphavector', kind: 'Find your direction', mark: 'wingspan', tone: 'graphite' },
-]
+/** Resources: the three sections (Grow, AI Frameworks, Playbooks). Defined in resourceHub.ts. */
+export { hubMenuItems as resourceItems } from './resourceHub'
 
 /** Pages in the Leaders Kit, under Leadership. */
 export const kitItems: MenuItem[] = [

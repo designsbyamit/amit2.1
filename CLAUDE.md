@@ -294,3 +294,11 @@ Films to the Agentic standard (his music only); a leadership principles page tha
 - **Airline images:** the hero now falls back to the neutral cover (entry removed from `heroShots.ts`); `airline-hero`, `airline-13` and `airline-14` (webp and png) are neutral crops of the cover; `airline-12` is cropped to the workshop photo. **Still carrying Saudi context:** `airline-06` (persona cities and apps), `airline-11`, `airline-15`, `airline-16`. Needs source frames to redo.
 - **SEO:** sitemap no longer lists pages that robots.txt blocks (films) or the redirecting `/craft/<id>` short pages (now noindex). 38 URLs.
 - Atlas: the "Sign-in" row already exists as a name-only record, so the 61st project is still unidentified (data has 60 rows, the count says 61). Photon Interactive logo not added: the host is blocked from the workspace.
+
+## 4s. Resources hub, Perspectives, Learn removed (9 Dec 2026)
+
+- **Nav is Works, Leadership, Resources, Perspectives, About.** Learn is gone from the menu; `/learn` and `/learn/curious` redirect to `/resources/grow`. `/reflections` and `/learn/library` redirect to `/perspectives` (library entry pages stay at `/learn/library/:slug`).
+- **`/resources` is a hub like Leadership** with three tiles: Grow, AI Frameworks, Playbooks (one word). Each has its own page (`ResourceSectionPage.tsx`, routes `/resources/grow|ai-frameworks|playbooks`). All copy, mapping and "Coming soon" items live in `src/data/resourceHub.ts`; the menu, breadcrumbs and pages read from it. Items without `to`/`href` show "Coming soon" (Patterns, Design Critique, Collaborative games and workshops). Experiments is left out until Amit announces it.
+- **`/perspectives` (`PerspectivesPage.tsx`)** lists the 6 Medium essays, the library article, the leadership stories and the leadership case, with filters. The 6 unpublished short stories in `shortStories.ts` stay hidden (they are case-like one-pagers).
+- About hero now uses the shared `PageHeader` with the photo and fade.
+- For Amit: all section tile and subtitle copy, the Perspectives subtitle, and which items are "Coming soon" are my wording or mapping.

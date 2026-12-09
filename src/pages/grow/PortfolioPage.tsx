@@ -17,7 +17,7 @@ export default function PortfolioPage() {
   return (
     <>
       <PageHeader label="Grow · Portfolio Best Practices" title="Give your portfolio a character." subtitle="Your portfolio is a reflection of you. Define its character, build it into every surface, then shape each project with a clear anatomy and a story worth reading."
-        breadcrumb={[{ label: 'Grow', to: '/learn' }, { label: 'Portfolio Best Practices' }]} />
+        breadcrumb={[{ label: 'Grow', to: '/resources/grow' }, { label: 'Portfolio Best Practices' }]} />
 
       <div className="container-site hairline-top">
         <div className="grid lg:grid-cols-12 gap-x-12">
