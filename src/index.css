@@ -674,8 +674,6 @@ html[data-theme='light'] .brand-light { display: block; }
 @media (prefers-reduced-motion: reduce) { .scroll-nudge-line::after { animation: none; transform: translateY(80%); } }
 
 /* Home hero: headline, grain, mic bars, magnet */
-.axiom-stack { display: grid; }
-.axiom-stack > * { grid-area: 1 / 1; }
 .axiom-slot { display: inline-grid; vertical-align: baseline; }
 .axiom-slot > * { grid-area: 1 / 1; justify-self: start; }
 .ax-l1 { transition: opacity var(--dur-slow) var(--ease-out); }
@@ -684,10 +682,6 @@ html[data-theme='light'] .brand-light { display: block; }
   .axiom-h1:hover .ax-l1 { opacity: 0.55; }
   .axiom-h1:hover .ax-l2 { -webkit-text-stroke-width: 0.012em; }
 }
-.axiom-count { align-self: flex-start; }
-.axiom-bar { display: block; width: var(--space-60); height: var(--space-1); background: rgb(var(--ink-rgb) / 0.55); transform-origin: left center; animation: axiom-run var(--dur-axiom) linear forwards; }
-.axiom-wrap:hover .axiom-bar, .axiom-wrap:focus-within .axiom-bar { animation-play-state: paused; }
-@keyframes axiom-run { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 .film-grain { position: absolute; inset: -20%; pointer-events: none; opacity: 0.05; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); animation: grain var(--dur-grain) steps(1) infinite; will-change: transform; }
 @keyframes grain {
