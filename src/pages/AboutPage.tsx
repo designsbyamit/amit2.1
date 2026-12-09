@@ -76,14 +76,7 @@ export default function AboutPage() {
             <p className="text-overline text-ink-3">About me</p>
             <h2 className="text-heading text-ink" style={{ textWrap: 'balance' }}>{ABOUT_ME.split('. ')[0]}.</h2>
             <p className="text-body-editorial text-ink-2 max-w-measure-xl">{ABOUT_ME.slice(ABOUT_ME.indexOf('. ') + 2)}</p>
-          </div>
-          <div className="col-span-4 md:col-span-4 md:col-start-9 flex flex-col gap-6 md:pt-12">
             <a className="btn btn-primary self-start" href="/downloads/Amit-Kumar-Tiwari-Resume.pdf" download>Download Resume</a>
-            <div className="flex flex-wrap gap-x-6 gap-y-2">
-              <a href="https://linkedin.com/in/amitkrt" target="_blank" rel="noopener noreferrer" className="text-label text-ink-3 hover:text-ink transition-colors tap-target">LinkedIn</a>
-              <a href="https://medium.com/@amitkrt" target="_blank" rel="noopener noreferrer" className="text-label text-ink-3 hover:text-ink transition-colors tap-target">Medium</a>
-              <a href="https://adplist.org/mentors/amit-kumar-tiwari" target="_blank" rel="noopener noreferrer" className="text-label text-ink-3 hover:text-ink transition-colors tap-target">ADPList</a>
-            </div>
           </div>
         </div>
       </section>
