@@ -46,7 +46,7 @@ export default function HomeBrands() {
   return (
     <section className="section-y hairline-top overflow-hidden" aria-labelledby="home-brands-h">
       <div className="container-site mb-10 md:mb-12">
-        <h2 id="home-brands-h" className="text-overline text-ink-3">Brands I have designed for</h2>
+        <h2 id="home-brands-h" className="text-voice-h2 text-ink">Brands I have designed for</h2>
       </div>
       <div className="marquee marquee-always" style={{ ['--dur' as string]: '70s' }}>
         <div className="marquee-track">{group(0)}{group(1)}</div>

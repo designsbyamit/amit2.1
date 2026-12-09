@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import Button from '../ds/Button'
 import { stories, storySlug } from '../../data/leadership'
 
 /** Leadership in one statement, one story from it, and the way to the rest. */
@@ -8,7 +7,11 @@ export default function HomeLead() {
   return (
     <section className="section-y hairline-top" aria-labelledby="home-lead-h">
       <div className="container-site flex flex-col gap-10 items-start">
-        <h2 id="home-lead-h" className="text-heading text-ink">More than any institution, the design community has been my alma mater, where I found my people, gathered the stories that stayed with me, and stepped into rooms I was lucky to be in.</h2>
+        <div className="flex items-end justify-between gap-6 w-full">
+          <h2 id="home-lead-h" className="text-voice-h2 text-ink">Leadership</h2>
+          <Link to="/leadership" className="btn btn-ghost">Explore my leadership</Link>
+        </div>
+        <p className="text-heading text-ink">More than any institution, the design community has been my alma mater, where I found my people, gathered the stories that stayed with me, and stepped into rooms I was lucky to be in.</p>
         {story && (
           <Link to={`/leadership/stories/${storySlug(story)}`} className="card group grid md:grid-cols-2 gap-6 !p-0 overflow-hidden w-full transition-colors hover:bg-surface-1">
             <img src={`${import.meta.env.BASE_URL}images/about/community-focus.webp`} alt="Amit Kumar Tiwari speaking at Experience Day 2026" style={{ objectPosition: "45% 30%" }} className="w-full h-full object-cover aspect-video md:aspect-auto" loading="lazy" />
@@ -20,7 +23,6 @@ export default function HomeLead() {
             </div>
           </Link>
         )}
-        <Button to="/leadership" arrow>Explore my leadership</Button>
       </div>
     </section>
   )

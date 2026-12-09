@@ -20,7 +20,7 @@ export default function HomeWork() {
   return (
     <section className="section-y hairline-top" id="selected-work" aria-labelledby="home-work-h">
       <div className="container-site">
-        <div className="flex items-end justify-between gap-6 mb-4 md:mb-6">
+        <div className="flex items-end justify-between gap-6 mb-8 md:mb-10">
           <h2 id="home-work-h" className="text-voice-h2 text-ink">Selected work</h2>
           <Link to="/craft" className="btn btn-ghost">See all work</Link>
         </div>

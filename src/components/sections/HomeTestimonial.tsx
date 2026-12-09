@@ -39,7 +39,7 @@ export default function HomeTestimonial() {
     <section className="section-y hairline-top" aria-labelledby="home-voices-h">
       <div className="container-site">
         <div className="flex items-end justify-between gap-6 mb-8 md:mb-10">
-          <h2 id="home-voices-h" className="text-overline text-ink-3">What clients and leads say</h2>
+          <h2 id="home-voices-h" className="text-voice-h2 text-ink">Testimonials</h2>
           <Link to="/about#testimonials" className="btn btn-ghost">More on the About page</Link>
         </div>
         <div className="grid md:grid-cols-3 gap-6 items-start">
