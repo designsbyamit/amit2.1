@@ -96,18 +96,13 @@ export default function AboutPage() {
             {[...stops].reverse().map((c, i) => {
               const links = c.links ? [...(c.links.work ?? []), ...(c.links.articles ?? []), ...(c.links.reflections ?? [])] : []
               return (
-                <motion.li key={c.when} className="grid md:grid-cols-[16rem_1fr] gap-x-8 gap-y-4 hairline-top py-10 md:py-12"
+                <motion.li key={c.when} className="hairline-top py-10 md:py-12"
                   initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-8%' }} transition={{ duration: 0.6, delay: i === 0 ? 0 : 0.05 }}>
-                  <div className="flex md:flex-col gap-4 items-start">
-                    <CompanyLogo org={c.org} />
-                    <div>
-                      <p className="text-label text-ink-2">{c.when}</p>
-                      {c.now && <p className="text-label text-signal-ink mt-1">Now</p>}
-                    </div>
-                  </div>
-                  <div className="max-w-2xl">
-                    <h3 className="text-title text-ink">{c.role}</h3>
-                    <p className="text-body-sm text-ink-3 mt-1">{c.org}</p>
+                  <div className="grid grid-cols-[auto_1fr] gap-x-5 items-center">
+                    <div className="row-span-2"><CompanyLogo org={c.org} /></div>
+                    <h3 className="text-title text-ink self-end">{c.role}</h3>
+                    <p className="text-body text-ink-2 self-start mt-1">{c.org}<span aria-hidden="true" className="mx-2">&bull;</span>{c.when}{c.now && <span className="text-signal-ink ml-3 text-label">Now</span>}</p>
+                  <div className="col-span-2 md:col-span-1 md:col-start-2 max-w-2xl mt-6">
                     <p className="text-body-lg text-ink mt-4">{c.intro}</p>
                     <ul className="mt-5 flex flex-col gap-2 list-disc pl-5 marker:text-ink-3">{c.points.map(h => <li key={h} className="text-body-sm text-ink-2">{h}</li>)}</ul>
                     {c.changed && c.changed.length > 0 && (
@@ -123,6 +118,7 @@ export default function AboutPage() {
                         )}
                       </div>
                     )}
+                  </div>
                   </div>
                 </motion.li>
               )

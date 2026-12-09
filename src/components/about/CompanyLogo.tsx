@@ -14,7 +14,7 @@ const KEY: Record<string, string> = { 'SAP Labs': 'sap', 'Accenture Song': 'acce
 export default function CompanyLogo({ org }: { org: string }) {
   const m = MARKS[KEY[org] ?? '']
   return (
-    <span className="grid place-items-center shrink-0 rounded-3 border w-14 h-14 text-ink" style={{ borderColor: 'var(--line-2)', background: 'var(--surface-1)' }} role="img" aria-label={`${org} logo`}>
+    <span className="grid place-items-center shrink-0 rounded-3 border w-16 h-16 text-ink" style={{ borderColor: 'var(--line-2)', background: 'var(--surface-1)' }} role="img" aria-label={`${org} logo`}>
       {m
         ? <svg viewBox={m.viewBox} className={`${KEY[org] === 'hpe' ? 'w-9 h-auto' : 'w-9 h-9'} fill-current`} aria-hidden="true"><path d={m.d} /></svg>
         : org.startsWith('Photon')
