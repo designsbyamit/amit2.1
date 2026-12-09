@@ -13,7 +13,7 @@ import PageHeader from '../components/ui/PageHeader'
 import CompanyLogo from '../components/about/CompanyLogo'
 import { stops } from '../data/aboutJourney'
 
-const portrait = '/images/about/about-hero.webp'
+const portrait = '/images/about/about-focus.webp'
 
 /** One line to open the page. */
 const OPENING = 'Design once shaped objects. Now it shapes judgement.'
@@ -67,7 +67,7 @@ export default function AboutPage() {
   return (
     <>
       {/* 1. Hero: the same header as the other pages, portrait fading into the page */}
-      <PageHeader label="About" title={OPENING} image={portrait} imagePosition="88% 25%" mono imageAlt="Amit Kumar Tiwari speaking at a design event" />
+      <PageHeader label="About" title={OPENING} image={portrait} imagePosition="60% 36%" mono imageAlt="Amit Kumar Tiwari speaking at a design event" />
 
       {/* 2. About me, set as type, with the resume */}
       <section className="section-y hairline-top" id="about-me" data-rail="About me">

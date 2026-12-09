@@ -302,3 +302,9 @@ Films to the Agentic standard (his music only); a leadership principles page tha
 - **`/perspectives` (`PerspectivesPage.tsx`)** lists the 6 Medium essays, the library article, the leadership stories and the leadership case, with filters. The 6 unpublished short stories in `shortStories.ts` stay hidden (they are case-like one-pagers).
 - About hero now uses the shared `PageHeader` with the photo and fade.
 - For Amit: all section tile and subtitle copy, the Perspectives subtitle, and which items are "Coming soon" are my wording or mapping.
+
+## 4t. Hero photos (9 Dec 2026)
+
+- `PageHeader` now starts the photo **below the header and breadcrumb** (`top: var(--header-h)`), so nothing is cropped by the fixed bars.
+- Heroes use pre-framed crops `public/images/about/{about,grow,leadership,practice,works}-focus.webp` (aspect 1.2, face on the right third, eye line about a third from the top, headroom, face lightened and edges darkened for emphasis). `imagePosition` is the face position in the crop (for example `60% 36%`) so the face stays in frame at any width. For a new hero photo: crop the same way and set `imagePosition` to the face position.
+- Works and AI Frameworks share one photo, and Leadership and Playbooks share one, as before.

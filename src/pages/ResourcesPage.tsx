@@ -20,7 +20,7 @@ export default function ResourcesPage() {
         label="Resources"
         title="A practitioner's toolkit. A knowledge vault."
         subtitle="Frameworks, playbooks, writing and mentoring, built from years of experimentation, workshops, mentoring conversations and enterprise design challenges."
-        image="/images/about/practice-hero.webp" imagePosition="55% 30%" mono imageAlt="Amit working through an exercise with designers at a workshop table"
+        image="/images/about/practice-focus.webp" imagePosition="58% 29%" mono imageAlt="Amit working through an exercise with designers at a workshop table"
       />
       <section className="section-y hairline-top">
         <div className="container-site">

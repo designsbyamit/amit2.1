@@ -6,7 +6,7 @@ import Journey from '../components/sections/Journey'
 import { ExperiencePictogram, CollectivePictogram, HiringPictogram } from '../components/ds/HubPictograms'
 import type { ReactNode } from 'react'
 
-const heroImg = '/images/about/leadership-hero.webp'
+const heroImg = '/images/about/leadership-focus.webp'
 const grid = { backgroundImage: 'linear-gradient(var(--on-field-strong) 1px, transparent 1px), linear-gradient(90deg, var(--on-field-strong) 1px, transparent 1px)', backgroundSize: '20px 20px' }
 
 const tiles: { to: string; title: string; text: string; tone: string; art: ReactNode }[] = [
@@ -52,7 +52,7 @@ export default function LeadershipPage() {
         label={NAMES.leadership}
         title="Design is a leadership practice."
         subtitle="The career arc, the philosophy, and what I've learned about making design matter inside large organizations, where influence is earned."
-        image={heroImg} imagePosition="100% 62%"
+        image={heroImg} imagePosition="85% 36%"
         imageAlt="Amit Kumar Tiwari on stage"
       />
       <Journey />

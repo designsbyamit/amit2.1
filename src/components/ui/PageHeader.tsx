@@ -11,7 +11,7 @@ interface PageHeaderProps {
   children?: ReactNode
   image?: string
   imageAlt?: string
-  /** CSS object-position for the portrait, e.g. '50% 0%' */
+  /** CSS object-position for the portrait. Use the face position in the crop (e.g. '60% 36%') so the face stays in frame at any width. */
   imagePosition?: string
   /** Pure black-and-white portrait, no cobalt tint */
   mono?: boolean
@@ -30,7 +30,7 @@ export default function PageHeader({ label, title, subtitle, image, imageAlt, im
   return (
     <section className={`relative overflow-hidden ${image ? 'md:min-h-[72vh] flex flex-col justify-end' : ''}`} style={{ paddingTop: 'var(--header-h)' }}>
       {image && (
-        <div className="absolute right-0 top-0 w-full h-[42vh] md:h-full md:w-1/2">
+        <div className="absolute right-0 w-full h-[42vh] md:h-auto md:bottom-0 md:w-1/2" style={{ top: 'var(--header-h)' }}>
           <div className={`hero-portrait${mono ? ' is-mono' : ''}${plain ? ' is-plain' : ''}`}><img src={image} alt={imageAlt || ''} style={imagePosition ? { objectPosition: imagePosition } : undefined} /></div>
           <div className="absolute inset-0 hidden md:block" style={{ background: 'linear-gradient(90deg, var(--bg) 0%, rgb(var(--bg-rgb) / 0) 45%)' }} />
           <div className="absolute inset-0" style={{ background: 'linear-gradient(0deg, var(--bg) 0%, rgb(var(--bg-rgb) / 0) 40%)' }} />

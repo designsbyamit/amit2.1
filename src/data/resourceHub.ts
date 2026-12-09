@@ -33,7 +33,7 @@ export const hubSections: HubSection[] = [
     line: 'Everything that helps you grow as a designer.',
     title: 'Everything that helps you grow as a designer.',
     subtitle: 'Mentoring, practice, portfolio guidance and a way to find your direction.',
-    image: '/images/about/grow-hero.webp', imagePosition: '50% 35%', imageAlt: 'Amit speaking to a room of designers during a session',
+    image: '/images/about/grow-focus.webp', imagePosition: '60% 36%', imageAlt: 'Amit speaking to a room of designers during a session',
     groups: [{ name: 'Grow', items: [
       { title: 'Get mentored', text: 'Mentoring programmes and guidance: book a session, or work together over weeks.', to: '/mentoring', kind: 'Mentoring', motif: 'conversation', tone: 'cobalt' },
       { title: 'Practice Challenges', text: 'Design exercises and challenges, from a conversational interface to multi-agent orchestration.', to: '/learn/practice', kind: 'Exercises', motif: 'loop', tone: 'teal' },
@@ -46,7 +46,7 @@ export const hubSections: HubSection[] = [
     line: 'Resources that help you become a better builder with AI.',
     title: 'Resources that help you become a better builder with AI.',
     subtitle: 'Frameworks, toolkits and patterns for designing intelligent and agentic experiences.',
-    image: '/images/about/works-hero.webp', imagePosition: '60% 30%', imageAlt: 'Amit explaining a flow diagram on a screen',
+    image: '/images/about/works-focus.webp', imagePosition: '45% 34%', imageAlt: 'Amit explaining a flow diagram on a screen',
     groups: [
       { name: 'Frameworks', line: 'Reusable AI and Agentic Design frameworks.', items: [
         { title: 'AI-Native Frameworks', text: 'Five frameworks for designing intelligent, agentic enterprise experiences, each producing a tangible artifact.', to: '/resources/ai-native-patterns', kind: 'Frameworks', motif: 'spark', tone: 'teal' },
@@ -64,7 +64,7 @@ export const hubSections: HubSection[] = [
     line: 'Practice it by playing it with deep attention.',
     title: 'Practice it by playing it with deep attention.',
     subtitle: 'Step by step playbooks, worksheets and exercises you can pick up and use.',
-    image: '/images/about/leadership-hero.webp', imagePosition: '70% 55%', imageAlt: 'Amit leading a hands-on workshop for designers',
+    image: '/images/about/leadership-focus.webp', imagePosition: '85% 36%', imageAlt: 'Amit leading a hands-on workshop for designers',
     groups: [{ name: 'Playbooks', items: [
       { title: 'AI Design Exercises', text: 'Practise designing with AI on a ladder of exercises, with reflection prompts.', to: '/learn/practice', kind: 'Exercises', motif: 'loop', tone: 'teal' },
       { title: 'Dual-Fluency Playbook', text: 'Become fluent in both the language of design and the language of business: the translation gap, metric mapping and the Dual Fluency Loop.', to: '/resources/dual-fluency', kind: 'Playbook', motif: 'loop', tone: 'cobalt' },
