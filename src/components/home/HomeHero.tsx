@@ -1,8 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import Button from '../ds/Button'
-import { SCOPE } from '../../data/aboutJourney'
 
-const lines = ['Think independently.', 'Practice continuously.', 'Lead consequentially.']
+const lines = ['Function is a commodity.', 'Form follows conviction.']
 const ease = [0.16, 1, 0.3, 1] as const
 const portrait = `${import.meta.env.BASE_URL}images/about/amit-hero-bw.webp`
 
@@ -31,12 +30,12 @@ export default function HomeHero() {
             ))}
           </h1>
           <motion.div className="flex flex-col gap-2 max-w-measure-xl" initial={{ opacity: 0, y: reduced ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7, duration: 0.8, ease }}>
-            <p className="text-body-lg text-ink">Design Leader, Core Design, SAP Labs. Bengaluru.</p>
-            <p className="text-body text-ink-2">{SCOPE}</p>
+            <p className="text-body-lg text-ink">Shaping products, systems, and teams with conviction for the ideas that deserve to exist.</p>
+            <p className="text-body text-ink-2">Driving Forward Deployed Design initiatives in SAP’s central design team, advancing accelerated AI innovation with customers.</p>
           </motion.div>
           <motion.div className="flex flex-wrap items-center gap-3" initial={{ opacity: 0, y: reduced ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.85, duration: 0.8, ease }}>
-            <Button to="/craft" arrow>See the work</Button>
-            <Button to="/about" variant="secondary">About me</Button>
+            <Button to="/craft" arrow>Explore Works</Button>
+            <Button to="/about" variant="secondary">About Me</Button>
           </motion.div>
         </div>
       </div>
