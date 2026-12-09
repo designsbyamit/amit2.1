@@ -308,3 +308,12 @@ Films to the Agentic standard (his music only); a leadership principles page tha
 - `PageHeader` now starts the photo **below the header and breadcrumb** (`top: var(--header-h)`), so nothing is cropped by the fixed bars.
 - Heroes use pre-framed crops `public/images/about/{about,grow,leadership,practice,works}-focus.webp` (aspect 1.2, face on the right third, eye line about a third from the top, headroom, face lightened and edges darkened for emphasis). `imagePosition` is the face position in the crop (for example `60% 36%`) so the face stays in frame at any width. For a new hero photo: crop the same way and set `imagePosition` to the face position.
 - Works and AI Frameworks share one photo, and Leadership and Playbooks share one, as before.
+
+## 4u. Resources architecture (9 Dec 2026)
+
+- **`/resources` is five places** (`hubSections` in `src/data/resourceHub.ts`): Grow, Frameworks, Playbooks and Toolkits, AI Stack, Design Books. `/resources/ai-frameworks` redirects to `/resources/frameworks`. Nothing is hidden any more.
+- **Grow**: Get Mentored, Grow Your AI Acumen (`/learn/practice`), Fix Your Portfolio (`/learn/portfolio`). **Frameworks**: AI-Native Experience, Dual Fluency, Design Critique (`DesignCritiquePage`), Career Canvas (`CareerCanvasPage`, art in `illustrations/CareerCanvasArt.tsx`, links to AlphaVector). **Playbooks and Toolkits**: Agentic Experience (`/axf/`), AAI Toolkit (`/aai-toolkit/`), Conversational Design, Kick-Off Discovery, Usability Testing. The title "Agentic Experience Playbook" must stay (HomeResources reads it).
+- **AI Stack** (`AIStackPage`, data `src/data/aiStack.ts`): skills, repos, plugins (Claude, ChatGPT), builder tools by stage, AI books, research hubs. **Design Books** (`DesignBooksPage`, `src/data/designBooks.ts`): 13 books in Amit's order.
+- **Grow Your AI Acumen** (`growPractice.ts`) is 12 challenges in four connected flows (Frame the problem, Shape the architecture, Design the behaviour, Run it as a system) on one running case, each tagged with a skill. Old `grow.practice.done` keys no longer match.
+- **Fix Your Portfolio** is four stages (Know yourself, Shape each project, Prove and present, Check and ship) with a stage stepper and step accordions.
+- For Amit: all Design Critique and Career Canvas copy, the rewritten challenges, stage names, AI Stack picks and book blurbs are my wording or selection.

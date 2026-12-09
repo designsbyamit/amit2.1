@@ -1,4 +1,4 @@
-// The three sections of Resources, in one place: the hub cards, each section page, the menus and the breadcrumbs all read from here.
+// The five sections of Resources, in one place: the hub cards, each section page, the menus and the breadcrumbs all read from here.
 import type { MenuItem } from './ia'
 
 export type HubItem = {
@@ -15,7 +15,7 @@ export type HubItem = {
 }
 export type HubGroup = { name: string; line?: string; items: HubItem[] }
 export type HubSection = {
-  id: 'grow' | 'ai-frameworks' | 'playbooks'
+  id: 'grow' | 'frameworks' | 'playbooks' | 'ai-stack' | 'design-books'
   to: string
   name: string
   line: string
@@ -30,59 +30,68 @@ export type HubSection = {
 export const hubSections: HubSection[] = [
   {
     id: 'grow', to: '/resources/grow', name: 'Grow',
-    line: 'Everything that helps you grow as a designer.',
+    line: 'For the early stage of a design career.',
     title: 'Everything that helps you grow as a designer.',
-    subtitle: 'Mentoring, practice, portfolio guidance and a way to find your direction.',
+    subtitle: 'For the early stage of a design career: get mentored, grow your AI acumen and fix your portfolio.',
     image: '/images/about/grow-focus.webp', imagePosition: '60% 36%', imageAlt: 'Amit speaking to a room of designers during a session',
     groups: [{ name: 'Grow', items: [
-      { title: 'Get mentored', text: 'Mentoring programmes and guidance: book a session, or work together over weeks.', to: '/mentoring', kind: 'Mentoring', motif: 'conversation', tone: 'cobalt' },
-      { title: 'Practice Challenges', text: 'Design exercises and challenges, from a conversational interface to multi-agent orchestration.', to: '/learn/practice', kind: 'Exercises', motif: 'loop', tone: 'teal' },
-      { title: 'Portfolio Guide', text: 'Portfolio building, storytelling and reviews: give your portfolio a character, then shape each project into a story.', to: '/learn/portfolio', kind: 'Guide', motif: 'checklist', tone: 'plum' },
-      { title: 'AlphaVector: find your direction', text: 'For the moment you know you want to grow but cannot yet name where. AlphaVector helps you turn that feeling into a direction you can act on, and the next steps that move you along it.', href: 'https://alphavector.designsbyamit.com/', feature: { label: 'New', cta: 'Try AlphaVector' }, kind: 'Direction', motif: 'network', tone: 'graphite' },
+      { title: 'Get Mentored', text: 'Mentoring programmes and guidance: book a session, or work together over weeks.', to: '/mentoring', kind: 'Mentoring', motif: 'conversation', tone: 'cobalt' },
+      { title: 'Grow Your AI Acumen', text: 'Twelve challenges in four connected flows, from framing the problem to running a system of agents. Architecture, problem solving, critical thinking and systems thinking, not only interfaces.', to: '/learn/practice', kind: 'Challenges', motif: 'loop', tone: 'teal' },
+      { title: 'Fix Your Portfolio', text: 'Four stages, one at a time: give it a character, shape each project into a story, show evidence, then review and ship.', to: '/learn/portfolio', kind: 'Guide', motif: 'checklist', tone: 'plum' },
     ] }],
   },
   {
-    id: 'ai-frameworks', to: '/resources/ai-frameworks', name: 'AI Frameworks',
-    line: 'Resources that help you become a better builder with AI.',
-    title: 'Resources that help you become a better builder with AI.',
-    subtitle: 'Frameworks, toolkits and patterns for designing intelligent and agentic experiences.',
+    id: 'frameworks', to: '/resources/frameworks', name: 'Frameworks',
+    line: 'Ways of thinking you can apply to your own work.',
+    title: 'Ways of thinking you can apply to your own work.',
+    subtitle: 'Four frameworks: designing AI-native experiences, working fluently with business, running design critique and finding your career direction.',
     image: '/images/about/works-focus.webp', imagePosition: '45% 34%', imageAlt: 'Amit explaining a flow diagram on a screen',
-    groups: [
-      { name: 'Frameworks', line: 'Reusable AI and Agentic Design frameworks.', items: [
-        { title: 'AI-Native Frameworks', text: 'Five frameworks for designing intelligent, agentic enterprise experiences, each producing a tangible artifact.', to: '/resources/ai-native-patterns', kind: 'Frameworks', motif: 'spark', tone: 'teal' },
-      ] },
-      { name: 'Toolkits', line: 'Prompts, templates and practical resources.', items: [
-        { title: 'Agent-Agent Interaction (AAI) Toolkit', text: '22 guidelines, 14 reusable interaction patterns with worksheets, and a four-step playbook for designing how agents work with each other.', href: '/aai-toolkit/', kind: 'Toolkit', motif: 'network', tone: 'teal' },
-      ] },
-      { name: 'Patterns', line: 'Emerging interaction and agentic experience patterns.', items: [
-        { title: 'Interaction and agentic patterns', text: 'Emerging patterns for how people and agents work together.', kind: 'Patterns', motif: 'phases', tone: 'graphite' },
-      ] },
-    ],
+    groups: [{ name: 'Frameworks', items: [
+      { title: 'AI-Native Experience Framework', text: 'Five frameworks for designing intelligent, agentic enterprise experiences, each producing a tangible artifact.', to: '/resources/ai-native-patterns', kind: 'Framework', motif: 'spark', tone: 'teal' },
+      { title: 'Dual Fluency', text: 'Become fluent in both the language of design and the language of business: the translation gap, metric mapping and the Dual Fluency Loop.', to: '/resources/dual-fluency', kind: 'Framework', motif: 'loop', tone: 'cobalt' },
+      { title: 'Design Critique', text: 'A framework for giving and getting critique: set the frame, react, reason, then decide what changes.', to: '/resources/design-critique', kind: 'Framework', motif: 'conversation', tone: 'plum' },
+      { title: 'Career Canvas', text: 'Three signals read together to find a career direction: what your work shows, what energises you and where things are heading.', to: '/resources/career-canvas', kind: 'Framework', motif: 'network', tone: 'graphite' },
+    ] }],
   },
   {
-    id: 'playbooks', to: '/resources/playbooks', name: 'Playbooks',
-    line: 'Practice it by playing it with deep attention.',
+    id: 'playbooks', to: '/resources/playbooks', name: 'Playbooks and Toolkits',
+    line: 'Step by step playbooks and toolkits you can pick up and use.',
     title: 'Practice it by playing it with deep attention.',
-    subtitle: 'Step by step playbooks, worksheets and exercises you can pick up and use.',
+    subtitle: 'Playbooks, toolkits and worksheets you can pick up and use.',
     image: '/images/about/leadership-focus.webp', imagePosition: '85% 36%', imageAlt: 'Amit leading a hands-on workshop for designers',
-    groups: [{ name: 'Playbooks', items: [
-      { title: 'AI Design Exercises', text: 'Practise designing with AI on a ladder of exercises, with reflection prompts.', to: '/learn/practice', kind: 'Exercises', motif: 'loop', tone: 'teal' },
-      { title: 'Dual-Fluency Playbook', text: 'Become fluent in both the language of design and the language of business: the translation gap, metric mapping and the Dual Fluency Loop.', to: '/resources/dual-fluency', kind: 'Playbook', motif: 'loop', tone: 'cobalt' },
+    groups: [{ name: 'Playbooks and Toolkits', items: [
       { title: 'Agentic Experience Playbook', text: 'Take an agentic challenge from a one-page brief to a validated prototype, in eight chapters with an AI skill for each.', href: '/axf/', kind: 'Handbook', motif: 'phases', tone: 'graphite' },
+      { title: 'Agent-Agent Interaction (AAI) Toolkit', text: '22 guidelines, 14 reusable interaction patterns with worksheets, and a four-step playbook for designing how agents work with each other. Part of the Agentic Experience playbook.', href: '/aai-toolkit/', kind: 'Toolkit', motif: 'network', tone: 'teal' },
       { title: 'Conversational Design Playbook', text: 'Intent design, prompt and response systems, multi-turn flows, trust and safety.', to: '/resources/conversation-experience', kind: 'Playbook', motif: 'conversation', tone: 'plum' },
-      { title: 'Usability Testing Guide', text: 'Plan, run, score and report a formal usability test with SUS and NASA-TLX, classic or AI-assisted.', to: '/resources/usability-testing', kind: 'Toolkit', motif: 'checklist', tone: 'teal' },
-      { title: 'Design Critique', text: 'A playbook for giving and getting design critique.', kind: 'Playbook', motif: 'conversation', tone: 'cobalt' },
-      { title: 'Collaborative games and workshops', text: 'Games and workshop formats to run with your team.', kind: 'Workshops', motif: 'network', tone: 'plum' },
-      { title: 'Kick-Off Questionnaire', text: 'A project kick-off worksheet that surfaces context, assumptions, constraints and risks before design work begins.', href: 'https://forms.gle/FHJ1qEvRRsXzmkvu8', kind: 'Worksheet', motif: 'checklist', tone: 'cobalt' },
+      { title: 'Kick-Off Discovery', text: 'A project kick-off worksheet that surfaces context, assumptions, constraints and risks before design work begins.', href: 'https://forms.gle/FHJ1qEvRRsXzmkvu8', kind: 'Worksheet', motif: 'checklist', tone: 'cobalt' },
+      { title: 'Practical Guide for Usability Testing', text: 'Plan, run, score and report a formal usability test with SUS and NASA-TLX, classic or AI-assisted.', to: '/resources/usability-testing', kind: 'Toolkit', motif: 'checklist', tone: 'teal' },
     ] }],
+  },
+  {
+    id: 'ai-stack', to: '/resources/ai-stack', name: 'AI Stack',
+    line: 'Skills, repos, plugins, tools and reading for building with AI.',
+    title: 'The skills, tools and references for building with AI.',
+    subtitle: 'Six shelves: skills for design, repos worth cloning, plugins, a builders\' tool stack, an AI reading list and a research library.',
+    image: '/images/about/practice-focus.webp', imagePosition: '58% 29%', imageAlt: 'Amit working through an exercise with designers at a workshop table',
+    groups: [],
+  },
+  {
+    id: 'design-books', to: '/resources/design-books', name: 'Design Books',
+    line: 'Thirteen books on design, habits, teams and creative work.',
+    title: 'Thirteen books on design, habits, teams and creative work.',
+    subtitle: 'The books that sit behind the practice: how things work, how people decide, how teams and organisations are shaped.',
+    image: '/images/about/about-focus.webp', imagePosition: '60% 30%', imageAlt: 'Amit Kumar Tiwari',
+    groups: [],
   },
 ]
 
 export const hubById = Object.fromEntries(hubSections.map(s => [s.id, s])) as Record<HubSection['id'], HubSection>
 
-/** The menu entries: the three sections. */
+/** The menu entries: the five sections. */
 export const hubMenuItems: MenuItem[] = [
-  { label: 'Grow', to: '/resources/grow', kind: 'Mentoring, practice, portfolio', mark: 'grow', tone: 'cobalt' },
-  { label: 'AI Frameworks', to: '/resources/ai-frameworks', kind: 'Frameworks, toolkits, patterns', mark: 'compositional', tone: 'teal' },
-  { label: 'Playbooks', to: '/resources/playbooks', kind: 'Play it with attention', mark: 'toolkit', tone: 'graphite' },
+  { label: 'Grow', to: '/resources/grow', kind: 'Mentoring, AI acumen, portfolio', mark: 'grow', tone: 'cobalt' },
+  { label: 'Frameworks', to: '/resources/frameworks', kind: 'Ways of thinking', mark: 'compositional', tone: 'teal' },
+  { label: 'Playbooks and Toolkits', to: '/resources/playbooks', kind: 'Pick up and use', mark: 'toolkit', tone: 'graphite' },
+  { label: 'AI Stack', to: '/resources/ai-stack', kind: 'Skills, tools, references', mark: 'toolkit', tone: 'plum' },
+  { label: 'Design Books', to: '/resources/design-books', kind: 'Thirteen books', mark: 'grow', tone: 'cobalt' },
 ]

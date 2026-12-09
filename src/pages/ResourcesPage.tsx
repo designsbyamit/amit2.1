@@ -5,13 +5,13 @@ import PageHeader from '../components/ui/PageHeader'
 import Button from '../components/ds/Button'
 import { useContact } from '../components/contact/ContactProvider'
 import { hubSections } from '../data/resourceHub'
-import { MentoringPictogram, ResourcesPictogram, PracticePictogram } from './grow/GrowPictograms'
+import { MentoringPictogram, ResourcesPictogram, PracticePictogram, StackPictogram, BooksPictogram } from './grow/GrowPictograms'
 
 const grid = { backgroundImage: 'linear-gradient(var(--on-field-strong) 1px, transparent 1px), linear-gradient(90deg, var(--on-field-strong) 1px, transparent 1px)', backgroundSize: '20px 20px' }
-const art: Record<string, ReactNode> = { grow: <MentoringPictogram />, 'ai-frameworks': <ResourcesPictogram />, playbooks: <PracticePictogram /> }
-const tones: Record<string, string> = { grow: 'var(--field-cobalt)', 'ai-frameworks': 'var(--field-teal)', playbooks: 'var(--field-graphite)' }
+const art: Record<string, ReactNode> = { grow: <MentoringPictogram />, frameworks: <ResourcesPictogram />, playbooks: <PracticePictogram />, 'ai-stack': <StackPictogram />, 'design-books': <BooksPictogram /> }
+const tones: Record<string, string> = { grow: 'var(--field-cobalt)', frameworks: 'var(--field-teal)', playbooks: 'var(--field-graphite)', 'ai-stack': 'var(--field-plum)', 'design-books': 'var(--field-cobalt)' }
 
-/** Resources is one page with three places to go: the same pattern as Leadership. */
+/** Resources is one page with five places to go: the same pattern as Leadership. */
 export default function ResourcesPage() {
   const { open } = useContact()
   return (
@@ -24,9 +24,9 @@ export default function ResourcesPage() {
       />
       <section className="section-y hairline-top">
         <div className="container-site">
-          <ul className="grid md:grid-cols-3 gap-5 md:gap-6">
+          <ul className="grid md:grid-cols-6 gap-5 md:gap-6">
             {hubSections.map((s, k) => (
-              <motion.li key={s.id} initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-5%' }} transition={{ duration: 0.5, delay: k * 0.08 }}>
+              <motion.li key={s.id} className={k < 3 ? 'md:col-span-2' : 'md:col-span-3'} initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-5%' }} transition={{ duration: 0.5, delay: k * 0.08 }}>
                 <Link to={s.to} className="group card !p-0 flex flex-col h-full overflow-hidden hover:bg-surface-1 transition-colors">
                   <div className="relative aspect-[16/11] overflow-hidden" style={{ background: tones[s.id] }}>
                     <div className="absolute inset-0 opacity-[0.07]" style={grid} />

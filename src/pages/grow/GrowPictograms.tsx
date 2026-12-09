@@ -69,3 +69,21 @@ export const PortfolioPictogram = () => (
     ))}
   </S>
 )
+
+export const StackPictogram = () => (
+  <S>
+    {[[22, 44, 0.35], [30, 32, 0.6], [38, 20, 1]].map(([x, y, o], i) => (
+      <rect key={y} x={x} y={y} width="64" height="18" rx="4" {...(i === 2 ? lime : ring)} strokeOpacity={o} />
+    ))}
+    <circle className="pg pg-bob" cx="92" cy="29" r="4" fill={L} />
+  </S>
+)
+
+export const BooksPictogram = () => (
+  <S>
+    {[[18, 18, 44], [38, 18, 52], [58, 18, 40], [78, 18, 50]].map(([x, w, h], i) => (
+      <rect key={x} x={x} y={62 - h} width={w} height={h} rx="2.5" {...(i === 1 ? lime : ring)} strokeOpacity={i === 1 ? 1 : 0.6} />
+    ))}
+    <path d="M100 62 L112 20" stroke={I} strokeWidth="1.1" strokeOpacity=".6" />
+  </S>
+)

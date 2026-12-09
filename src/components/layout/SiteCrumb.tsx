@@ -16,8 +16,8 @@ const LEAD: Crumb = { label: 'Leadership', to: '/leadership', sibs: sibs(leaders
 const RES: Crumb = { label: 'Resources', to: '/resources', sibs: sibs(resourceItems) }
 const KIT: Crumb = { label: 'Leaders Kit', to: '/leadership/kit', sibs: sibs(kitItems) }
 const GROW: Crumb = { label: 'Grow', to: '/resources/grow', sibs: hubById.grow.groups[0].items.filter(x => x.to).map(x => ({ label: x.title, to: x.to! })) }
-const AIF: Crumb = { label: 'AI Frameworks', to: '/resources/ai-frameworks' }
-const PLAY: Crumb = { label: 'Playbooks', to: '/resources/playbooks' }
+const AIF: Crumb = { label: 'Frameworks', to: '/resources/frameworks', sibs: hubById.frameworks.groups.flatMap(g => g.items).filter(x => x.to).map(x => ({ label: x.title, to: x.to! })) }
+const PLAY: Crumb = { label: 'Playbooks and Toolkits', to: '/resources/playbooks' }
 const PERSP: Crumb = { label: 'Perspectives', to: '/perspectives' }
 const name = (id: string) => storyTitles[id]?.name ?? selectedWorks.find(c => c.id === id)?.shortTitle
 const LEAF: Crumb = { label: '', leaf: true }
@@ -43,17 +43,20 @@ export function trailFor(path: string): Crumb[] | null {
   if (/^\/resources\/hiring/.test(p)) return [LEAD, KIT, LEAF]
   if (p === '/resources') return [{ ...RES, to: undefined }]
   if (p === '/resources/grow') return [RES, { label: 'Grow' }]
-  if (p === '/resources/ai-frameworks') return [RES, { label: 'AI Frameworks' }]
-  if (p === '/resources/playbooks') return [RES, { label: 'Playbooks' }]
-  if (p === '/resources/ai-native-patterns/glossary') return [RES, AIF, { label: 'AI-Native Frameworks', to: '/resources/ai-native-patterns' }, { label: 'Glossary' }]
+  if (p === '/resources/frameworks') return [RES, { label: 'Frameworks' }]
+  if (p === '/resources/playbooks') return [RES, { label: 'Playbooks and Toolkits' }]
+  if (p === '/resources/ai-stack') return [RES, { label: 'AI Stack' }]
+  if (p === '/resources/design-books') return [RES, { label: 'Design Books' }]
+  if (p === '/resources/ai-native-patterns/glossary') return [RES, AIF, { label: 'AI-Native Experience Framework', to: '/resources/ai-native-patterns' }, { label: 'Glossary' }]
   if (p === '/resources/ai-native-patterns') return [RES, AIF, LEAF]
-  if (/^\/resources\/(dual-fluency|conversation-experience|usability-testing)$/.test(p)) return [RES, PLAY, LEAF]
+  if (/^\/resources\/(dual-fluency|design-critique|career-canvas)$/.test(p)) return [RES, AIF, LEAF]
+  if (/^\/resources\/(conversation-experience|usability-testing)$/.test(p)) return [RES, PLAY, LEAF]
   if ((m = p.match(/^\/resources\/[^/]+$/))) return [RES, LEAF]
   if (p === '/mentoring') return [RES, GROW, { label: 'Get mentored' }]
   if (p === '/perspectives') return [{ label: 'Perspectives' }]
-  if (p === '/learn/practice') return [RES, GROW, { label: 'Practice Challenges' }]
-  if (/^\/learn\/practice\/[^/]+\/[^/]+$/.test(p)) return [RES, GROW, { label: 'Practice Challenges', to: '/learn/practice' }, LEAF]
-  if (p === '/learn/portfolio') return [RES, GROW, { label: 'Portfolio Guide' }]
+  if (p === '/learn/practice') return [RES, GROW, { label: 'Grow Your AI Acumen' }]
+  if (/^\/learn\/practice\/[^/]+\/[^/]+$/.test(p)) return [RES, GROW, { label: 'Grow Your AI Acumen', to: '/learn/practice' }, LEAF]
+  if (p === '/learn/portfolio') return [RES, GROW, { label: 'Fix Your Portfolio' }]
   if (/^\/learn\/library\/[^/]+$/.test(p)) return [PERSP, LEAF]
   if (p === '/about') return [{ label: 'About' }]
   if (p === '/contact') return [{ label: 'Contact' }]
