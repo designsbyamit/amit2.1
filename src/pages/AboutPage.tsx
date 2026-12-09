@@ -16,7 +16,7 @@ import { stops } from '../data/aboutJourney'
 const portrait = '/images/about/about-focus.webp'
 
 /** One line to open the page. */
-const OPENING = 'Design once shaped objects. Now it shapes judgement.'
+const OPENING = 'Design and life run in parallel: non-linear, iterative, and consequential.'
 
 /** About me, as written. */
 const ABOUT_ME = 'Somewhere between code and creative instinct, I found design. It gave me a way to question assumptions, connect seemingly unrelated things, and turn ideas into something useful. I’ve spent my career looking beyond interfaces: at the behaviour behind an interaction, the business behind a product, and the systems behind an experience. That curiosity has shaped my journey across five organisations and continues to inform my work advancing Forward Deployed Design (FDD) within SAP’s central design team and building SAP Design Hub India, the design community at SAP Labs India.'
