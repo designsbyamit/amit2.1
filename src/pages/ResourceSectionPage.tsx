@@ -3,7 +3,6 @@ import { motion } from 'framer-motion'
 import PageHeader from '../components/ui/PageHeader'
 import ResourceCover from '../components/ds/ResourceCover'
 import Button from '../components/ds/Button'
-import AlphaVectorMock from '../components/illustrations/AlphaVectorMock'
 import { hubById, type HubItem, type HubSection } from '../data/resourceHub'
 
 function ItemCard({ item, index }: { item: HubItem; index: number }) {
@@ -25,14 +24,11 @@ function ItemCard({ item, index }: { item: HubItem; index: number }) {
 }
 
 /** A wide card of its own: the visual on the left, the words on the right. */
-function FeatureCard({ item, count, total }: { item: HubItem; count: number; total: number }) {
+function FeatureCard({ item }: { item: HubItem }) {
   const f = item.feature!
   return (
     <div className="card !p-0 overflow-hidden grid md:grid-cols-[1.35fr_1fr]">
-      <div className="relative min-h-full">
-        <div style={{ aspectRatio: '16 / 10' }} className="w-full" />
-        <AlphaVectorMock label={`${String(count).padStart(2, '0')} / ${String(total).padStart(2, '0')}`} />
-      </div>
+      <div className="relative min-h-full overflow-hidden"><img src="/images/alphavector-mockup.webp" alt="The AlphaVector portal on a laptop, showing the Strengths, Passion and Market demand signals" loading="lazy" className="ui-shot w-full h-full object-cover" /></div>
       <div className="p-7 md:p-12 flex flex-col justify-center gap-5">
         <p className="text-label text-ink-2">{f.label}</p>
         <h2 className="text-display-l text-ink">{item.title}</h2>
@@ -67,7 +63,7 @@ export default function ResourceSectionPage({ section }: { section: HubSection['
             </ul>
             {g.items.filter(it => it.feature).map(it => (
               <motion.div key={it.title} className="mt-12" initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-5%' }} transition={{ duration: 0.5 }}>
-                <FeatureCard item={it} count={g.items.indexOf(it) + 1} total={g.items.length} />
+                <FeatureCard item={it} />
               </motion.div>
             ))}
           </div>

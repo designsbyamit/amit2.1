@@ -2,7 +2,6 @@ import { useState } from 'react'
 import PageHeader from '../components/ui/PageHeader'
 import Button from '../components/ds/Button'
 import NextUp from '../components/case/NextUp'
-import AlphaVectorMock from '../components/illustrations/AlphaVectorMock'
 import { StrengthsArt, PassionArt, DemandArt } from '../components/illustrations/CareerCanvasArt'
 import { nextResource } from '../data/sequence'
 import { copyText, useLocalState } from '../hooks/useLocalState'
@@ -121,7 +120,7 @@ export default function CareerCanvasPage() {
       <section className="section-y hairline-top">
         <div className="container-site">
           <div className="card !p-0 overflow-hidden grid md:grid-cols-[1.35fr_1fr]">
-            <div className="relative min-h-full"><div style={{ aspectRatio: '16 / 10' }} className="w-full" /><AlphaVectorMock /></div>
+            <div className="relative min-h-full overflow-hidden"><img src="/images/alphavector-mockup.webp" alt="The AlphaVector portal on a laptop, showing the Strengths, Passion and Market demand signals" loading="lazy" className="ui-shot w-full h-full object-cover" /></div>
             <div className="p-7 md:p-12 flex flex-col justify-center gap-5">
               <p className="text-label text-ink-2">The Career Canvas, as a tool</p>
               <h2 className="text-display-l text-ink">AlphaVector</h2>
