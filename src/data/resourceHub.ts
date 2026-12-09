@@ -7,6 +7,8 @@ export type HubItem = {
   /** Where it goes. Omit for a piece that is not ready: it shows as coming soon. */
   to?: string
   href?: string
+  /** A wide card of its own, under the grid. */
+  feature?: { label: string; cta: string }
   kind: string
   motif: 'loop' | 'phases' | 'conversation' | 'books' | 'checklist' | 'spark' | 'network'
   tone: 'cobalt' | 'teal' | 'plum' | 'graphite'
@@ -30,14 +32,13 @@ export const hubSections: HubSection[] = [
     id: 'grow', to: '/resources/grow', name: 'Grow',
     line: 'Everything that helps you grow as a designer.',
     title: 'Everything that helps you grow as a designer.',
-    subtitle: 'Mentoring, practice, portfolio guidance, writing and a way to find your direction.',
+    subtitle: 'Mentoring, practice, portfolio guidance and a way to find your direction.',
     image: '/images/about/grow-hero.webp', imagePosition: '50% 35%', imageAlt: 'Amit speaking to a room of designers during a session',
     groups: [{ name: 'Grow', items: [
       { title: 'Get mentored', text: 'Mentoring programmes and guidance: book a session, or work together over weeks.', to: '/mentoring', kind: 'Mentoring', motif: 'conversation', tone: 'cobalt' },
       { title: 'Practice Challenges', text: 'Design exercises and challenges, from a conversational interface to multi-agent orchestration.', to: '/learn/practice', kind: 'Exercises', motif: 'loop', tone: 'teal' },
       { title: 'Portfolio Guide', text: 'Portfolio building, storytelling and reviews: give your portfolio a character, then shape each project into a story.', to: '/learn/portfolio', kind: 'Guide', motif: 'checklist', tone: 'plum' },
-      { title: 'Perspectives', text: 'Articles, stories and thought leadership.', to: '/perspectives', kind: 'Writing', motif: 'books', tone: 'graphite' },
-      { title: 'AlphaVector', text: 'Career intelligence, direction and opportunities: turn the feeling that you want to grow into a direction you can act on.', href: 'https://alphavector.designsbyamit.com/', kind: 'Direction', motif: 'network', tone: 'graphite' },
+      { title: 'AlphaVector: find your direction', text: 'For the moment you know you want to grow but cannot yet name where. AlphaVector helps you turn that feeling into a direction you can act on, and the next steps that move you along it.', href: 'https://alphavector.designsbyamit.com/', feature: { label: 'New', cta: 'Try AlphaVector' }, kind: 'Direction', motif: 'network', tone: 'graphite' },
     ] }],
   },
   {

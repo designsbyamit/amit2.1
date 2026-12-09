@@ -4,9 +4,9 @@ import type { ReactNode } from 'react'
    resource covers: lime and light ink line motifs on a colour field. */
 const L = 'var(--on-field-accent)'
 const I = 'var(--on-field)'
-const ring = { fill: 'none', stroke: I, strokeWidth: 2 } as const
-const lime = { fill: 'none', stroke: L, strokeWidth: 2 } as const
-const dash = { stroke: I, strokeOpacity: 0.55, strokeWidth: 1.2, strokeDasharray: '3 3', fill: 'none' } as const
+const ring = { fill: 'none', stroke: I, strokeWidth: 1.1 } as const
+const lime = { fill: 'none', stroke: L, strokeWidth: 1.1 } as const
+const dash = { stroke: I, strokeOpacity: 0.55, strokeWidth: 0.7, strokeDasharray: '3 3', fill: 'none' } as const
 const S = ({ children }: { children: ReactNode }) => <svg viewBox="0 0 120 70" className="w-full h-full" aria-hidden>{children}</svg>
 const d = (s: number) => ({ animationDelay: `${s}s` })
 
@@ -25,7 +25,7 @@ export const ResourcesPictogram = () => (
     <rect x="30" y="18" width="64" height="40" rx="4" {...ring} strokeOpacity=".65" />
     <g className="pg pg-bob">
       <rect x="38" y="24" width="64" height="40" rx="4" fill={L} />
-      <path d="M48 36 H90 M48 44 H78 M48 52 H66" stroke="var(--field-deep)" strokeWidth="2" strokeLinecap="round" />
+      <path d="M48 36 H90 M48 44 H78 M48 52 H66" stroke="var(--field-deep)" strokeWidth="1.1" strokeLinecap="round" />
     </g>
   </S>
 )
@@ -52,7 +52,7 @@ export const ReflectionsPictogram = () => (
 export const PracticePictogram = () => (
   <S>
     {[[12, 14], [36, 24], [60, 34], [84, 44]].map(([x, h], i) => (
-      <rect key={x} x={x} y={62 - h} width="24" height={h} rx="3" fill={i === 3 ? 'none' : 'none'} stroke={i === 3 ? L : I} strokeWidth="2" strokeOpacity={i === 3 ? 1 : 0.55 + i * 0.15} />
+      <rect key={x} x={x} y={62 - h} width="24" height={h} rx="3" fill={i === 3 ? 'none' : 'none'} stroke={i === 3 ? L : I} strokeWidth="1.1" strokeOpacity={i === 3 ? 1 : 0.55 + i * 0.15} />
     ))}
     <circle className="pg pg-climb" cx="24" cy="42" r="5" fill={L} />
   </S>
@@ -63,7 +63,7 @@ export const PortfolioPictogram = () => (
     <rect x="14" y="6" width="92" height="58" rx="4" {...ring} />
     {[[22, 14, 76, 10], [22, 30, 34, 26], [62, 30, 36, 26]].map(([x, y, w, h], i) => (
       <g key={i}>
-        <rect x={x} y={y} width={w} height={h} rx="2.5" {...ring} strokeOpacity=".45" strokeWidth="1.5" />
+        <rect x={x} y={y} width={w} height={h} rx="2.5" {...ring} strokeOpacity=".45" strokeWidth="0.8" />
         <rect className="pg pg-hl" style={d(i * 1.4)} x={x} y={y} width={w} height={h} rx="2.5" fill={L} />
       </g>
     ))}
