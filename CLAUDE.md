@@ -322,3 +322,8 @@ Films to the Agentic standard (his music only); a leadership principles page tha
 
 - `/perspectives` now follows the About pattern: hero hook with a photo, then the content. Filters are **topics** (AI and the future of design, Leadership, Community and culture, Craft and practice), not formats; the format (Essay, Article, Story) shows as a tag. Everything is sorted newest first by month (`when` in `PerspectivesPage.tsx`).
 - Dates: Medium essays use their Medium dates (found by search: Design Leader Jun 2023, Ever-evolving Oct 2023, Vedic series Nov 2023, Conversational May 2024, Framework May 2024, Trends Aug 2024; Jun 2023, Nov 2023 and Conversational are approximate). The library article is Nov 2026. Stories and the case have no recorded date, so they carry Nov 2026, when they went live here. Amit to confirm. Topic mapping is mine.
+
+## 4w. Home hero motion (9 Dec 2026)
+
+- `components/home/HomeHero.tsx` now has: a strike-through opening ("Form follows function." then "conviction." on first load only), `Axioms.tsx` (three two-line axioms, counter `01 / 03`, auto-advance every 7s via the `.axiom-bar` CSS animation, paused on hover or focus), hover focus pull on the headline, 24fps film grain (`.film-grain`), cursor parallax (photo opposite 10px, text with 5px) with the feather gradient breathing, mic equaliser (`.mic-bars`), magnetic primary button (`Magnetic.tsx`) and a margin note under About Me, plus a scroll nudge. Everything is off or static under reduced motion.
+- New tokens `--dur-loop`, `--dur-grain`, `--dur-axiom`. For Amit: axioms 2 and 3, the margin note wording ("16+ yrs · Systems, Teams & Unlearning") and the counter are from his brief.

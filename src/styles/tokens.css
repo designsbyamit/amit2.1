@@ -242,6 +242,8 @@ html[data-theme='light'] {
   --dur-base: 280ms;
   --dur-slow: 600ms;
   --dur-loop: 2200ms;
+  --dur-grain: 340ms;
+  --dur-axiom: 7000ms;
 
   /* Layers */
   --z-nav: 50;
