@@ -40,7 +40,7 @@ export default function PerspectivesPage() {
         label="Perspectives"
         title="Thinking out loud about where design goes next."
         subtitle="Essays, articles and stories on design, AI and leading design teams: the questions worth asking out loud."
-        image="/images/about/grow-focus.webp" imagePosition="60% 36%" mono imageAlt="Amit speaking to a room of designers during a session"
+        image="/images/about/perspectives-focus.webp" imagePosition="50% 34%" mono imageAlt="Amit sketching on paper at an exhibition"
       />
       <section className="section-y hairline-top" id="perspectives">
         <div className="container-site">
