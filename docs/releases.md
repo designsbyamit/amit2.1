@@ -6,7 +6,7 @@ neo.designsbyamit.com is served by the Vercel project `amit-portfolio-production
 
 | Item | Value |
 |---|---|
-| Git tag | `neo-v1-2026-11-30` (annotated, on `main`) |
+| Git branch | `archive/neo-v1-2026-11-30` (frozen at `d22d583`; never commit to it) |
 | Commit | `d22d583` on `main` (content from staging `22c385f`, released 30 Nov) |
 | Vercel deployment | `dpl_6KpHVgH8sDGT8j47LwqyAsjBPoFP` |
 | Deployment URL | https://amit-portfolio-production-g5cf47p67-uxbyamit-8545s-projects.vercel.app |
@@ -27,10 +27,10 @@ vercel alias set amit-portfolio-production-g5cf47p67-uxbyamit-8545s-projects.ver
 ### Rebuild from source (if the deployment is ever gone)
 
 ```bash
-git checkout neo-v1-2026-11-30
+git checkout archive/neo-v1-2026-11-30
 npm install && npm run build
 ```
 
 ## Convention
 
-Before each promotion to neo: tag what neo serves now (`neo-vN-YYYY-MM-DD`, annotated, with the deployment id in the message), add a row here, then promote. Promotion only on Amit's explicit go-ahead.
+Before each promotion to neo: archive what neo serves now as a branch (`archive/neo-vN-YYYY-MM-DD`; tags cannot be pushed from the Claude Code workspace) and note its deployment id here, add a row here, then promote. Promotion only on Amit's explicit go-ahead.
