@@ -73,9 +73,9 @@ export default function DNetworxStoryPage() {
 
       {/* Chapter 1: the problem */}
       <Section id="brief" rail="The problem">
-        <Head n={1} title="Customers kept calling support for what they could do themselves." intro="One of the world’s largest telecom providers asked us to fix how its enterprise customers manage their own networks. Self-serve existed, and most of the work still went through people." />
+        <Head n={1} title="Customers kept calling support for what they could do themselves." intro="Vertex, one of the world’s largest telecom providers, asked us to fix how its enterprise customers manage their own networks. Self-serve existed, and most of the work still went through people." />
         <Sec n="01" name="The business" title="Business and government customers, running networks that cannot go down."
-          paras={['The provider’s enterprise portal is where these customers handle billing, orders and repairs. Inside it sat a tool for activating sites and changing bandwidth, and every change lands on live infrastructure that has to stay up around the clock.']}>
+          paras={['Vertex’s enterprise portal is where these customers handle billing, orders and repairs. Inside it sat a tool for activating sites and changing bandwidth, and every change lands on live infrastructure that has to stay up around the clock.']}>
           <Metrics cols={4} items={[{ v: '12K', l: 'Log-ons a month, on average' }, { v: '900', l: 'Transactions a month, on average' }, { v: '33%', l: 'Of transactions are port bandwidth changes' }, { v: '39.9%', l: 'Of site activations done by customers. The rest went through people.' }]} />
         </Sec>
         <Sec n="02" name="What each side faced" title="Support calls and cost for the business, lost time and confusion for customers."
@@ -117,9 +117,9 @@ export default function DNetworxStoryPage() {
             <SprintDays parts={[{ t: 'Explorations', days: 'Days 1 to 3' }, { t: 'Wireframes', days: 'Days 4 to 6' }, { t: 'Review and testing', days: 'Days 7 and 8' }, { t: 'Iterate and drop', days: 'Days 9 and 10' }]} />
           </More>
         </Sec>
-        <Sec n="04" name="The team" title="Our designers, working beside the client’s own."
-          paras={['We led design and ran the research, workshops and testing, with the client’s product owners, engineers and leads in the room throughout.']}>
-          <Team groups={[{ t: 'Our delivery design team', n: 5, us: true }, { t: 'The client’s designers', n: 4 }]} note="Our delivery design team of five worked alongside the client’s four designers." />
+        <Sec n="04" name="The team" title="Our designers, working beside Vertex’s own."
+          paras={['We led design and ran the research, workshops and testing, with Vertex’s product owners, engineers and leads in the room throughout.']}>
+          <Team groups={[{ t: 'Our delivery design team', n: 5, us: true }, { t: 'Vertex’s designers', n: 4 }]} note="Our delivery design team of five worked alongside Vertex’s four designers." />
         </Sec>
       </Section>
 
@@ -138,7 +138,7 @@ export default function DNetworxStoryPage() {
         </Sec>
         <Sec n="06" name="The person we designed for" title="Tim keeps the network up, and he has no time to spare."
           paras={['A persona drawn from the interviews: the person who answers to the CIO when the network goes down.']}>
-          <Persona name="Tim, technology director" line="Ten years as a network administrator. Reports to the CIO and is in charge of IT strategy and the systems the business runs on."
+          <Persona name="Tim, technology director at RCB Bank" line="Ten years as a network administrator, and a Vertex customer. Reports to the CIO and is in charge of IT strategy and the systems the business runs on."
             needs={['Simpler network tools that make the job easier', 'Reporting and alarms he can act on', 'Assurance the network works end to end', 'A secure environment that meets standards']}
             pains={['Extremely overworked', 'Little say in technology decisions', 'Knows the technology better than the business side', 'Worried about job security']} />
           <div className="grid md:grid-cols-2 gap-6 mt-s40">
@@ -200,7 +200,7 @@ export default function DNetworxStoryPage() {
       {/* Chapter 5: the decision */}
       <Section id="decision" rail="The decision">
         <Head n={5} title="Where should the tool live?" intro="The decision that shaped adoption most. New users had to find it, expert users could not be slowed down, and the portal already had patterns people knew." />
-        <Sec n="12" name="The options" title="Seven placements explored. Six set aside after review with the client’s digital UX team."
+        <Sec n="12" name="The options" title="Seven placements explored. Six set aside after review with Vertex’s digital UX team."
           paras={['Each one answered the same three questions: is it easy to find, does it stay out of the experts’ way, and is it consistent with the portal. Open any placement to see what worked and why it was set aside.']}>
           <Options items={OPTIONS} />
         </Sec>
