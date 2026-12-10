@@ -219,7 +219,9 @@ html[data-theme='light'] {
   --viz-bars-h: 6.5rem;        /* height of the small illustrative bar charts inside case studies */
   --loop-w: 90rem;             /* design width of the prototype frame played inside case pages (matches FlowLoop BASE_W) */
   --loop-h: 53.75rem;          /* design height of that frame */
-  --viz-min: 46rem;            /* narrowest a chart is drawn before it scrolls sideways */
+  --viz-min: 46rem;
+  --chat-frame-min: 36rem;     /* shortest the companion-only prototype frame gets on a case page */
+  --chat-frame-max: 52rem;     /* tallest it gets */            /* narrowest a chart is drawn before it scrolls sideways */
 
   /* Controls */
   --btn-h: 50px;

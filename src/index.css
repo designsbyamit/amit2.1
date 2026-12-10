@@ -658,6 +658,7 @@ html :is(img, video, picture):not(.thumb *, .ui-shot, .ui-shot *) { filter: gray
 
 /* The live Engaze prototype in the case page: portrait on phones, the full three-column workspace from tablets up. */
 .ez-frame{aspect-ratio:3 / 4}
+.ez-solo{height:max(var(--chat-frame-min),min(var(--chat-frame-max),calc(100dvh - var(--header-h) - var(--space-80))))}
 @media (min-width:1024px){.ez-frame{aspect-ratio:1500 / 820}}
 
 /* Brand logos on the home page: two greyscale versions, one per theme. */

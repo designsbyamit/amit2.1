@@ -570,7 +570,7 @@ export function KindsLive() {
   const [cur, setCur] = useState('')
   const go = (id: string) => { setCur(id); ref.current?.contentWindow?.postMessage({ type: 'engaze:ask', go: id }, window.location.origin) }
   return (
-    <div className="grid lg:grid-cols-[20rem_1fr] gap-8 items-start">
+    <div className="grid lg:grid-cols-[minmax(0,1fr)_26rem] gap-8 lg:gap-16 items-start">
       <ol className="list-none p-0 m-0 flex flex-col" aria-label="Kinds of interaction">
         {KINDS.map(k => (
           <li key={k.id} className="hairline-top">
@@ -582,9 +582,9 @@ export function KindsLive() {
           </li>
         ))}
       </ol>
-      <figure className="m-0 w-full">
-        <div className="rounded-3 overflow-hidden border bg-white ez-frame" style={strong}>
-          <iframe ref={ref} src={`${B}prototypes/engaze/?embed=1`} title="Engaze, interactive prototype" loading="lazy" className="block w-full h-full border-0" />
+      <figure className="m-0 w-full max-w-md mx-auto lg:sticky" style={{ top: 'var(--space-120)' }}>
+        <div className="rounded-3 overflow-hidden border ez-solo" style={strong}>
+          <iframe ref={ref} src={`${B}prototypes/engaze/?embed=1&solo=1`} title="Engaze companion, interactive prototype" loading="lazy" className="block w-full h-full border-0" />
         </div>
         <figcaption className="text-body-sm text-ink-3 mt-3">Pick a kind of question, or type your own. Illustrative data.</figcaption>
       </figure>

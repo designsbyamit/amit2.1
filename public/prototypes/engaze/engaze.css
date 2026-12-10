@@ -413,3 +413,7 @@ html.demo body{pointer-events:none}
 .ghost i{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;background:rgba(106,87,232,.28);transform:scale(0);transition:transform .14s ease}
 .ghost.press i{transform:scale(1)}
 html.leaving body{opacity:0;transition:opacity .45s ease}
+
+/* solo mode (?solo=1): only the companion, filling the frame */
+html.solo .hcm,html.solo .fab,html.solo .mx,html.solo .ez .x-exp,html.solo .ez .x-cls,html.solo .menu [data-a=close]{display:none!important}
+html.solo .ez,html.solo .ez.closed{inset:0;right:0;bottom:0;width:auto;height:100dvh;border-radius:0;box-shadow:none;transform:none;opacity:1;pointer-events:auto}

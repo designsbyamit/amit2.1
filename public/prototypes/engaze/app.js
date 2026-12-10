@@ -3,6 +3,9 @@
 // ?embed=1 reports {type:"engaze:step",step} and listens for {type:"engaze:goto",step} from the case study page.
 (() => {
 const DEMO = new URLSearchParams(location.search).has("demo")
+// ?solo=1: the companion alone, filling the frame, always open (the case page uses it to show one conversation at a time)
+const SOLO = new URLSearchParams(location.search).has("solo")
+if (SOLO) document.documentElement.classList.add("solo")
 const EMBED = DEMO || new URLSearchParams(location.search).has("embed")
 if (EMBED) document.documentElement.classList.add("embed")
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -366,6 +369,7 @@ const toast = t => { const host = S.mode === 'max' ? $('mn') : $ez; const o = ho
 /* ---------- modes: closed, panel over the HCM, maximised ---------- */
 function setMode(m) {
   if (m === 'max' && narrow()) m = 'panel'
+  if (SOLO) m = 'panel'
   S.mode = m; document.body.dataset.mode = m
   const cv = $('cv')
   const host = m === 'max' ? $('mnHost') : $('eb')
