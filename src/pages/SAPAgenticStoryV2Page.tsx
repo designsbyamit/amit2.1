@@ -74,7 +74,7 @@ export default function SAPAgenticStoryV2Page() {
   const loop = T.loopSteps.map(([t, x]) => ({ t, x }))
   return (
     <div className="bg-surface-0 min-h-screen">
-      <CaseHero id={cs.id} crumb="Supplier Order Confirmations" kicker={cs.category} title={cs.title} strap={T.hero.strap} facts={T.hero.facts as [string, string][]} figure={<HeroStage />} filmLabel="Preview the solution" showPrototype={false} />
+      <CaseHero id={cs.id} crumb="Supplier Order Confirmations" kicker={cs.category} title={cs.title} strap={T.hero.strap} facts={T.hero.facts as [string, string][]} tags={cs.tags} figure={<HeroStage />} filmLabel="Preview the solution" showPrototype={false} />
 
       <Section id="context" tone="raised" rail="The story">
         <div className="grid lg:grid-cols-2 gap-x-s80 gap-y-s60 items-center">

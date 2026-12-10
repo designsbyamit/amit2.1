@@ -61,3 +61,11 @@
   .fb__bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
   .fb__btn { justify-content: center; text-align: center; white-space: normal; padding: var(--space-10) var(--space-4); font-size: var(--fs-label, 0.8125rem); line-height: 1.2; }
 }
+
+.case-hero3__chips { display: flex; flex-wrap: wrap; gap: var(--space-10); list-style: none; padding: 0; }
+.case-chip { border: var(--space-1) solid var(--line-2); border-radius: var(--radius-pill); padding: var(--space-8) var(--space-20); font-size: var(--text-sm); line-height: 1.2; color: var(--color-ink-2); background: rgb(var(--ink-rgb) / 0.04); }
+
+/* Network Management: accordion bodies hold wide content (images, loops), so they do not take the reading measure. */
+.accordion .accordion-body:has(.dnm-wide) { max-width: none; }
+.dnm-opts .accordion summary { align-items: center; }
+.dnm-tree:not(:last-child)::before { content: ''; position: absolute; left: var(--space-20); top: var(--space-40); bottom: 0; border-left: var(--space-1) solid var(--line-2); }

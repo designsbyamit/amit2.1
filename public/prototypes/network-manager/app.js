@@ -350,7 +350,7 @@ function tick() {
     A.shown = false; A.passed.push(A.cur); A.cur++; A.pct = 0
     if (A.cur >= CHECKS.length) { A.group = 3; A.running = false; A.cur = -1; render(); return }
     A.group = CHECKS[A.cur].g; render(); actT = setTimeout(tick, 300)
-  }, reduce ? 600 : 2200)
+  }, reduce ? 600 : (new URLSearchParams(location.search).has('demo') ? 1000 : 2200))
 }
 
 /* ---------- modify bandwidth ---------- */
@@ -535,4 +535,64 @@ if (P.get('tour')) { S.view = 'home'; S.tour = 1 }
 if (P.get('flow') === 'activate') { S.view = 'circuits'; S.filter = 'pending'; S.act = { cid: 'C0008580', group: 0, cur: -1, passed: [], pct: 0, cfgOk: false } }
 if (P.get('flow') === 'modify') { S.view = 'circuits'; S.cid = 'C0001320'; S.tab = 'bw' }
 render()
+
+/* ---------- demo mode: ?demo=activate|modify|help plays one flow on its own, with a ghost cursor, and loops ---------- */
+const DEMO = P.get('demo')
+if (DEMO) (async () => {
+  document.body.classList.add('demo')
+  S.wn = false; S.tour = 0
+  const sleep = ms => new Promise(r => setTimeout(r, ms))
+  let paused = false
+  const post = m => { try { parent.postMessage(Object.assign({ type: 'nm:demo', flow: DEMO }, m), '*') } catch (e) {} }
+  addEventListener('message', e => { const d = e.data || {}; if (d.type === 'nm:pause') paused = true; if (d.type === 'nm:play') paused = false })
+  const g = document.createElement('div'); g.className = 'ghost'; g.innerHTML = '<i></i><svg viewBox="0 0 22 22"><path d="M3 2l15 7.5-6.3 1.7L9.6 18z" fill="#0F1115" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>'; document.body.appendChild(g)
+  const gate = async () => { while (paused) await sleep(150) }
+  const find = (sel, txt) => [...document.querySelectorAll(sel)].find(e => !txt || e.textContent.replace(/\s+/g, ' ').includes(txt))
+  const wait = async (sel, txt, ms = 4000) => { const t = Date.now(); let el; while (!(el = find(sel, txt)) && Date.now() - t < ms) await sleep(80); return el }
+  const until = async (fn, ms = 20000) => { const t = Date.now(); while (!fn() && Date.now() - t < ms) { await gate(); await sleep(120) } }
+  const rest = async ms => { const t = Date.now(); while (Date.now() - t < ms) { await gate(); await sleep(100) } }
+  const to = async el => { if (!el) return; const r = el.getBoundingClientRect(); g.style.transform = `translate(${r.left + Math.min(r.width / 2, 70)}px,${r.top + r.height / 2}px)`; await sleep(700) }
+  const click = async (sel, txt, after = 800) => { await gate(); const el = await wait(sel, txt); if (!el) return
+    const r = el.getBoundingClientRect(); if (r.bottom > innerHeight - 8 || r.top < 60) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); await sleep(550) }
+    await to(el); g.classList.add('press'); await sleep(140); const live = find(sel, txt) || el; live.click(); await sleep(after); g.classList.remove('press') }
+  const setv = async (sel, v, ev = 'change', after = 700) => { await gate(); const el = await wait(sel); if (!el) return; await to(el); el.value = v; el.dispatchEvent(new Event(ev, { bubbles: true })); await sleep(after) }
+  const tick = async (sel, after = 700) => { await gate(); const el = await wait(sel); if (!el) return; await to(el); el.checked = true; el.dispatchEvent(new Event('change', { bubbles: true })); await sleep(after) }
+  const type = async (sel, text) => { await gate(); let el = await wait(sel); if (!el) return; await to(el); for (let i = 1; i <= text.length; i++) { el = $(sel); el.value = text.slice(0, i); el.dispatchEvent(new Event('input', { bubbles: true })); await sleep(70) } }
+  const FLOWS = {
+    activate: {
+      start: () => { S.view = 'dash'; S.filter = 'pending'; S.act = null; S.mod = null; S.chat = null; S.banner = '' },
+      steps: [
+        ['Start from the dashboard', 'Service activation sits at the top. The circuits waiting for activation are listed, each with one button.', async () => { await rest(2200); await click('[data-a=activate]', null, 1400) }],
+        ['Configure the router', 'The activation window shows the network path and the details to put into the router.', async () => { await rest(2400); await tick('#rdone', 900); await click('[data-a=runtests]', null, 800) }],
+        ['Every check, in plain words', 'Circuit, device and provider edge checks run one at a time, each with its own result.', async () => { await until(() => S.act && S.act.err, 25000); await rest(1000) }],
+        ['A failure you can recover from', 'The routing check fails once. The panel explains why, and offers a retest, live chat and the help documents.', async () => { await rest(2200); await click('[data-a=retest]', null, 900) }],
+        ['Retest, and the rest pass', 'After the retest the remaining checks run, and the window shows what was confirmed.', async () => { await until(() => S.act && S.act.group === 3, 25000); await rest(1200) }],
+        ['Confirm, and the circuit is live', 'One confirmation activates the circuit. The dashboard shows it active at once.', async () => { await tick('input[name=cf][value=y]', 1500); await click('[data-a=finish]', null, 800); await rest(2600) }],
+      ] },
+    modify: {
+      start: () => { S.view = 'circuits'; S.cid = 'C0001320'; S.tab = 'bw'; S.act = null; S.mod = null; S.confirm = false; S.banner = ''; S.chat = null; S.filter = 'all' },
+      steps: [
+        ['See the circuit running hot', 'Utilisation sits beside the circuit, so the case for a change is visible before anyone opens a form.', async () => { await rest(2800); await click('[data-a=modify]', null, 1300) }],
+        ['Set the new speeds on gauges', 'Port speed and EF real-time CAR show their new value on a gauge, against what the circuit has now.', async () => { const m = S.mod, c = byId(m.cid); const up = SPEEDS.find(x => x > c.port) || c.port; await setv('#mp', String(up), 'change', 1300); const upc = CARS.find(x => x > c.car) || c.car; await setv('#mc', String(upc), 'change', 1500) }],
+        ['Apply now, or schedule', 'A toggle sets the change for a later time, and a warning shows if the new speed is below current use.', async () => { await click('[data-a=sched]', null, 1700); await click('[data-a=sched]', null, 900) }],
+        ['Confirm the order', 'The order is summarised, with its effect, before anything is sent.', async () => { await click('[data-a=submitorder]', null, 1800); await click('[data-a=accept]', null, 900) }],
+        ['The new order, on top', 'The banner gives the order number, and the order is already at the top of the list.', async () => { await rest(3200) }],
+      ] },
+    help: {
+      start: () => { S.view = 'help'; S.helpQ = ''; S.helpRes = ''; S.helpOpen = false; S.act = null; S.mod = null; S.chat = null; S.banner = '' },
+      steps: [
+        ['Help lives inside the tool', 'Quick guides for the common jobs sit on the help home, in the same space as the circuits.', async () => { await rest(2800) }],
+        ['Type a question, see suggestions', 'Suggested questions appear as you type, written the way customers ask them.', async () => { await type('#hq', 'Why did my activation'); await rest(1400) }],
+        ['Pick one, get contextual results', 'The answer opens with the steps, the welcome kit and a short video.', async () => { await click('[data-hq]', null, 2600) }],
+        ['Still stuck? Chat with someone', 'Live chat is one click away, already knows the circuit and offers the likely questions.', async () => { await click('[data-a=chat]', null, 1500); await click('[data-cq]', null, 1800); await rest(1800) }],
+      ] },
+  }
+  const F = FLOWS[DEMO]; if (!F) return
+  post({ ev: 'ready', total: F.steps.length, steps: F.steps.map(s => [s[0], s[1]]) })
+  for (;;) {
+    F.start(); S.demoReset = 1; render(); window.scrollTo(0, 0); g.style.transform = 'translate(700px,420px)'; await sleep(900)
+    for (let i = 0; i < F.steps.length; i++) { await gate(); post({ ev: 'step', i, total: F.steps.length }); await F.steps[i][2]() }
+    await rest(900); document.body.classList.add('leaving'); await sleep(600); document.body.classList.remove('leaving')
+  }
+})()
 })()

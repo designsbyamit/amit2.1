@@ -404,3 +404,16 @@ details.log pre{margin-top:8px;font:12px/1.5 ui-monospace,Menlo,monospace;backgr
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (max-width:900px){.pwel{grid-template-columns:1fr}.pwel img{height:140px}.ptiles{grid-template-columns:1fr 1fr}.wn2{grid-template-columns:1fr}.wn-art{min-height:200px;max-height:220px}}
 @media (max-width:600px){.ptiles{grid-template-columns:1fr}.pt{min-height:0;border-left:0;border-top:1px solid var(--line)}}
+
+/* demo mode: a ghost cursor, and nothing the visitor can break */
+body.demo{cursor:none;user-select:none}
+body.demo .feedback,body.demo .chatpill{pointer-events:none}
+.ghost{position:fixed;left:0;top:0;z-index:300;width:22px;height:22px;pointer-events:none;transform:translate(-100px,-100px);transition:transform .7s cubic-bezier(.65,0,.35,1)}
+.ghost svg{width:22px;height:22px;filter:drop-shadow(0 2px 4px rgba(15,17,21,.35))}
+.ghost i{position:absolute;left:-9px;top:-9px;width:40px;height:40px;border-radius:50%;border:2px solid #0b5fff;opacity:0}
+.ghost.press i{animation:ghostripple .55s ease-out both}
+.ghost.press svg{transform:scale(.88);transition:transform .1s}
+@keyframes ghostripple{0%{opacity:.7;transform:scale(.4)}100%{opacity:0;transform:scale(1.2)}}
+body.demo #app{transition:opacity .5s}
+body.demo.leaving #app{opacity:0}
+@media (prefers-reduced-motion:reduce){.ghost{transition:none}}

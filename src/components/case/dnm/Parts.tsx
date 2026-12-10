@@ -1,4 +1,6 @@
 import { useState, type ReactNode } from 'react'
+import Accordion from '../../ds/Accordion'
+import FlowLoop from '../../agentic/v3/FlowLoop'
 
 /* Network Management (dNetWorX): visual blocks for the deep dive.
    Everything is redrawn from Amit's curated case file, without the client's name or marks. */
@@ -7,13 +9,11 @@ const line1 = { borderColor: 'var(--line-1)' }
 const line2 = { borderColor: 'var(--line-2)' }
 const B = import.meta.env.BASE_URL
 
-/** A quiet button that opens more detail in place. Progressive disclosure for the whole page. */
-export function More({ open, close = 'Show less', children, id }: { open: string; close?: string; children: ReactNode; id: string }) {
-  const [on, setOn] = useState(false)
+/** More detail, opened in place. A real accordion row (native details), so it opens and closes. */
+export function More({ open, children, id }: { open: string; close?: string; children: ReactNode; id: string }) {
   return (
-    <div className="mt-s40">
-      <button type="button" className="btn btn-secondary max-w-full whitespace-normal text-left" style={{ height: "auto", minHeight: "var(--space-40)" }} aria-expanded={on} aria-controls={id} onClick={() => setOn(v => !v)}>{on ? close : open}</button>
-      <div id={id} className="mt-s40" hidden={!on}>{children}</div>
+    <div className="mt-s40" id={id}>
+      <Accordion items={[{ title: open, body: <div className="dnm-wide">{children}</div> }]} />
     </div>
   )
 }
@@ -191,79 +191,103 @@ export function SprintDays({ parts }: { parts: { t: string; days: string }[] }) 
 }
 
 /** Who was in the room, by discipline, without names. */
-export function Team({ groups, note }: { groups: { t: string; n: number }[]; note: string }) {
-  const total = groups.reduce((a, g) => a + g.n, 0)
+export function Team({ groups, note }: { groups: { t: string; n: number; us?: boolean }[]; note: string }) {
   return (
     <div className="rounded-3 border p-6 md:p-8 bg-surface-1" style={line1}>
-      <div className="flex flex-wrap gap-x-10 gap-y-6">
+      <div className="flex flex-wrap gap-x-12 gap-y-6">
         {groups.map(g => (
           <div key={g.t}>
-            <div className="flex gap-1" aria-hidden="true">{Array.from({ length: g.n }).map((_, i) => <span key={i} className={`w-2.5 h-2.5 rounded-full ${g.t === 'Design' ? 'bg-signal' : 'bg-white opacity-50'}`} />)}</div>
+            <div className="flex gap-1.5" aria-hidden="true">{Array.from({ length: g.n }).map((_, i) => <span key={i} className={`w-3 h-3 rounded-full ${g.us ? 'bg-signal' : 'bg-white opacity-50'}`} />)}</div>
             <p className="text-title text-white mt-3">{g.n}</p>
             <p className="text-body-sm text-ink-2">{g.t}</p>
           </div>
         ))}
       </div>
-      <p className="text-body-sm text-ink-3 mt-6 hairline-top pt-4">{total} people across two organisations. {note}</p>
+      <p className="text-body-sm text-ink-3 mt-6 hairline-top pt-4">{note}</p>
     </div>
   )
 }
 
 /** The entry-point options, judged on the same three questions. The kept one is marked. */
-export type Option = { t: string; works: string; not: string; kept?: boolean }
+export type Option = { t: string; works: string; not: string; kept?: boolean; img: string; alt: string }
 export function Options({ items }: { items: Option[] }) {
-  const [open, setOpen] = useState<string | null>(null)
   return (
-    <ul className="list-none p-0 m-0 flex flex-col">
-      {items.map(o => {
-        const on = open === o.t
-        return (
-          <li key={o.t} className="hairline-top">
-            <button type="button" aria-expanded={on} onClick={() => setOpen(on ? null : o.t)} className="w-full text-left py-5 flex items-center gap-4">
-              <span className={`shrink-0 text-label rounded-full px-s20 py-s10 ${o.kept ? 'bg-signal text-signal-on' : 'border text-ink-3'}`} style={o.kept ? undefined : line2}>{o.kept ? 'Kept' : 'Set aside'}</span>
-              <span className={`text-title flex-1 ${o.kept ? 'text-white' : 'text-ink-2'}`}>{o.t}</span>
-              <span className="text-ink-3 text-title" aria-hidden="true">{on ? '−' : '+'}</span>
-            </button>
-            {on && <div className="grid md:grid-cols-2 gap-6 pb-6 md:pl-28">
-              <div><p className="text-label text-ink-3">What works</p><p className="text-body text-ink-2 mt-2">{o.works}</p></div>
-              <div><p className="text-label text-ink-3">{o.kept ? 'Watch out for' : 'Why not'}</p><p className="text-body text-ink-2 mt-2">{o.not}</p></div>
-            </div>}
-          </li>
-        )
-      })}
-    </ul>
-  )
-}
-
-/** The space inside the portal: four areas, and the pages underneath. */
-export function SpaceMap({ areas, tree }: { areas: { t: string; d: string }[]; tree: { t: string; kids?: string[] }[] }) {
-  return (
-    <div className="grid lg:grid-cols-[1.2fr_1fr] gap-6 items-start">
-      <div className="rounded-3 border overflow-hidden" style={line2}>
-        <div className="px-s30 py-s20 bg-surface-2 text-body-sm text-ink-2 flex justify-between"><span className="text-white">Portal header</span><span>Billing · Service · Orders · Product tools</span></div>
-        <div className="grid grid-cols-2 gap-px bg-surface-3">
-          {areas.map(a => (
-            <div key={a.t} className="bg-surface-1 p-5" style={{ minHeight: 'var(--space-120)' }}>
-              <p className="text-title text-white">{a.t}</p>
-              <p className="text-body-sm text-ink-2 mt-2">{a.d}</p>
+    <div className="dnm-opts">
+      <Accordion items={items.map(o => ({
+        title: <span className="flex items-center gap-4 w-full"><span className={`shrink-0 text-label rounded-full px-s20 py-s10 ${o.kept ? 'bg-signal text-signal-on' : 'border text-ink-3'}`} style={o.kept ? undefined : line2}>{o.kept ? 'Kept' : 'Set aside'}</span><span className={`text-title ${o.kept ? 'text-white' : 'text-ink-2'}`}>{o.t}</span></span>,
+        body: (
+          <div className="dnm-wide grid lg:grid-cols-[1.5fr_1fr] gap-8 items-start">
+            <figure className="m-0 rounded-3 overflow-hidden border" style={line2}><img src={o.img} alt={o.alt} loading="lazy" decoding="async" width={1440} height={860} className="ui-shot block w-full h-auto" /></figure>
+            <div className="flex flex-col gap-6">
+              <div><p className="text-label text-signal-ink">What works</p><p className="text-body text-ink-2 mt-2">{o.works}</p></div>
+              <div><p className="text-label text-ink-3">{o.kept ? 'Watch out for' : 'What does not'}</p><p className="text-body text-ink-2 mt-2">{o.not}</p></div>
             </div>
-          ))}
-        </div>
-      </div>
-      <ul className="list-none p-0 m-0 flex flex-col gap-3" aria-label="Pages in the network space">
-        {tree.map(n => (
-          <li key={n.t} className="rounded-3 border p-4" style={line1}>
-            <p className="text-body text-white">{n.t}</p>
-            {n.kids && <ul className="list-none p-0 m-0 mt-2 flex flex-wrap gap-x-4 gap-y-1">{n.kids.map(k => <li key={k} className="text-body-sm text-ink-3">↳ {k}</li>)}</ul>}
-          </li>
-        ))}
-      </ul>
+          </div>
+        ),
+      }))} />
     </div>
   )
 }
 
-/** Before and after, as one move per row, drawn rather than shown. */
-export function Moves({ items }: { items: { t: string; before: string; after: string; draw: 'layout' | 'help' | 'status' }[] }) {
+/** The space inside the portal, drawn: the four areas on a wireframe of the page, and the pages underneath as a sitemap with connectors. */
+const ICONS: Record<string, string> = {
+  'All circuits': 'M4 7h16M4 12h16M4 17h10',
+  'Bandwidth utilisation': 'M4 19V9M10 19V5M16 19v-7M21 19H3',
+  'Orders': 'M6 3h9l3 3v15H6zM9 11h6M9 15h6',
+  'Reports': 'M5 20V10M12 20V4M19 20v-8',
+  'Help and documentation': 'M12 17v.01M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z',
+}
+export function SpaceMap({ areas, tree }: { areas: { t: string; d: string }[]; tree: { t: string; kids?: string[] }[] }) {
+  const [nav, short, data, fn] = areas
+  return (
+    <div className="grid lg:grid-cols-[1.25fr_1fr] gap-8 items-start">
+      <figure className="m-0 min-w-0" aria-label="The four areas of the network space">
+        <div className="rounded-3 border overflow-hidden bg-surface-1 min-w-0" style={line2}>
+          <div className="px-s30 py-s20 bg-surface-2 text-body-sm text-ink-2 flex justify-between gap-4"><span className="text-white">Portal header</span><span className="hidden sm:inline">Billing · Service · Orders · Product tools</span></div>
+          <div className="px-s30 py-s20 border-b flex flex-wrap items-center gap-x-5 gap-y-2" style={line1}>
+            <span className="text-body-sm text-white">Network space</span>
+            {['Dashboard', 'Network products', 'DNM orders', 'Reports', 'Help'].map((t, i) => <span key={t} className={`text-body-sm ${i === 0 ? 'text-white border-b' : 'text-ink-3'}`} style={line2}>{t}</span>)}
+            <span className="ml-auto text-label text-signal-ink">1 · {nav.t}</span>
+          </div>
+          <div className="p-s30 grid sm:grid-cols-[1fr_2fr] gap-4">
+            <div className="rounded-2 border p-s30" style={{ ...line2, borderStyle: 'dashed' }}>
+              <p className="text-label text-signal-ink">2 · {short.t}</p>
+              <div className="mt-3 flex flex-col gap-2" aria-hidden="true">{[70, 55, 80].map(w => <span key={w} className="block h-2.5 rounded-full bg-surface-3" style={{ width: `${w}%` }} />)}</div>
+            </div>
+            <div className="grid gap-4 min-w-0">
+              <div className="rounded-2 border p-s30" style={{ ...line2, borderStyle: 'dashed' }}>
+                <p className="text-label text-signal-ink">3 · {data.t}</p>
+                <div className="mt-3 flex items-end gap-2 h-14" aria-hidden="true">{[40, 70, 50, 90, 60, 35].map((h, i) => <span key={i} className="flex-1 rounded-1 bg-surface-3" style={{ height: `${h}%` }} />)}</div>
+              </div>
+              <div className="rounded-2 border p-s30" style={{ ...line2, borderStyle: 'dashed' }}>
+                <p className="text-label text-signal-ink">4 · {fn.t}</p>
+                <div className="mt-3 flex gap-2" aria-hidden="true">{[0, 1, 2].map(i => <span key={i} className={`h-7 rounded-full ${i === 0 ? 'bg-white' : 'bg-surface-3'}`} style={{ width: 'var(--space-80)' }} />)}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <ol className="list-none p-0 m-0 mt-s30 grid sm:grid-cols-2 gap-x-8">{areas.map((a, i) => <li key={a.t} className="hairline-top py-3 text-body-sm text-ink-2"><b className="text-white font-normal">{i + 1} · {a.t}.</b> {a.d}</li>)}</ol>
+      </figure>
+      <div aria-label="Pages in the network space">
+        <p className="text-label text-ink-3 mb-s30">Pages underneath</p>
+        <ul className="list-none p-0 m-0 flex flex-col">
+          {tree.map(n => (
+            <li key={n.t} className="relative pl-s60 pb-s30 dnm-tree">
+              <span className="absolute left-0 top-0 w-10 h-10 rounded-full border flex items-center justify-center bg-surface-1" style={line2} aria-hidden="true">
+                <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d={ICONS[n.t] ?? 'M5 12h14'} /></svg>
+              </span>
+              <p className="text-body text-white leading-10">{n.t}</p>
+              {n.kids && <ul className="list-none p-0 m-0 mt-2 flex flex-wrap gap-2">{n.kids.map(k => <li key={k} className="text-body-sm text-ink-2 rounded-full border px-s20 py-s10" style={line1}>{k}</li>)}</ul>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  )
+}
+
+/** Before and after. After is a real capture of the prototype; before is drawn from the old tool until the original screens are added. */
+export function Moves({ items }: { items: { t: string; before: string; after: string; draw: 'layout' | 'help' | 'status'; beforeImg?: string; afterImg: string; afterAlt: string }[] }) {
   return (
     <div className="flex flex-col gap-4">
       {items.map(m => (
@@ -271,12 +295,12 @@ export function Moves({ items }: { items: { t: string; before: string; after: st
           <div className="p-6 md:p-8 bg-surface-0">
             <p className="text-label text-ink-3">Before</p>
             <p className="text-body text-ink-2 mt-2">{m.before}</p>
-            <Sketch kind={m.draw} after={false} />
+            {m.beforeImg ? <img src={m.beforeImg} alt="" loading="lazy" decoding="async" className="ui-shot block w-full h-auto mt-6 rounded-2 border" style={line2} /> : <Sketch kind={m.draw} after={false} />}
           </div>
           <div className="p-6 md:p-8 bg-surface-1 border-t md:border-t-0 md:border-l" style={line1}>
             <p className="text-label text-signal-ink">After · {m.t}</p>
             <p className="text-body text-white mt-2">{m.after}</p>
-            <Sketch kind={m.draw} after />
+            <img src={m.afterImg} alt={m.afterAlt} loading="lazy" decoding="async" width={1440} height={860} className="ui-shot block w-full h-auto mt-6 rounded-2 border" style={line2} />
           </div>
         </div>
       ))}
@@ -329,31 +353,24 @@ export function Proto({ path, title }: { path: string; title: string }) {
 }
 
 /** The four use cases, each opening the live prototype at its own starting point. */
-export type UseCase = { id: string; t: string; why: string; steps: string[]; path: string; open: string }
+export type UseCase = { id: string; t: string; why: string; demo: string; open: string; steps: { t: string; x: string }[]; still: string; stillAlt: string }
+/** Each use case plays as a looped capture of the prototype itself, full width, so nothing is hidden inside a section. */
 export function UseCases({ items }: { items: UseCase[] }) {
   const [cur, setCur] = useState(items[0].id)
   const u = items.find(x => x.id === cur) ?? items[0]
   return (
-    <div>
+    <div className="dnm-wide">
       <div role="tablist" aria-label="Use cases" className="flex gap-2 overflow-x-auto pb-2">
         {items.map(x => (
-          <button key={x.id} role="tab" type="button" aria-selected={cur === x.id} aria-controls="uc-panel" onClick={() => setCur(x.id)}
+          <button key={x.id} role="tab" type="button" aria-selected={cur === x.id} onClick={() => setCur(x.id)}
             className={`shrink-0 rounded-full border px-s20 py-s10 text-body-sm transition-colors ${cur === x.id ? 'bg-white text-black' : 'text-ink-2 hover:text-white'}`} style={line2}>{x.t}</button>
         ))}
       </div>
-      <div id="uc-panel" role="tabpanel" className="mt-s40 grid lg:grid-cols-[1fr_2.2fr] gap-8 items-start">
-        <div>
-          <p className="text-body text-ink-2">{u.why}</p>
-          <ol className="list-none p-0 m-0 mt-s30 flex flex-col">
-            {u.steps.map(s => <li key={s} className="hairline-top py-3 text-body-sm text-ink-2">{s}</li>)}
-          </ol>
-          <a className="btn btn-secondary mt-s30 max-w-full whitespace-normal text-left" style={{ height: "auto", minHeight: "var(--space-40)" }} href={`${B}${u.path}`} target="_blank" rel="noreferrer">{u.open}</a>
-        </div>
-        <div className="hidden md:block rounded-3 border overflow-hidden bg-white" style={line2}>
-          <div className="flex items-center gap-2 px-s20 py-s10 bg-surface-2" aria-hidden="true">{[0, 1, 2].map(i => <span key={i} className="w-2.5 h-2.5 rounded-full bg-surface-3" />)}</div>
-          <iframe key={u.id} src={`${B}${u.path}`} title={`Prototype: ${u.t}`} loading="lazy" className="block w-full border-0" style={{ aspectRatio: '16 / 10' }} />
-        </div>
+      <p className="text-body text-ink-2 mt-s30 max-w-measure-xl">{u.why}</p>
+      <div className="mt-s30" role="tabpanel">
+        <FlowLoop key={u.id} ns="nm" fallback={u.steps} src={`${B}prototypes/network-manager/index.html?demo=${u.demo}`} still={u.still} stillAlt={u.stillAlt} stillW={1440} stillH={860} title={`The prototype playing: ${u.t}`} />
       </div>
+      <p className="mt-s30"><a className="link text-body-sm" href={`${B}prototypes/network-manager/?${u.open}`} target="_blank" rel="noreferrer">Open the prototype at this flow</a></p>
     </div>
   )
 }

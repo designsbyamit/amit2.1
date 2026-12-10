@@ -10,7 +10,7 @@ const B = import.meta.env.BASE_URL
 
 /** The hero every case study shares. The words sit on solid ground and the picture sits below them, whole and unmarked
  *  by any text, so neither competes with the other. The first thing a reader sees is the work itself, with no annotations. */
-export default function CaseHero({ id, kicker, title, strap, facts, children, figure, filmLabel = 'Watch the film', showPrototype = true }: {
+export default function CaseHero({ id, kicker, title, strap, facts, children, figure, filmLabel = 'Watch the film', showPrototype = true, tags }: {
   id: string
   crumb?: string
   kicker: string
@@ -23,6 +23,8 @@ export default function CaseHero({ id, kicker, title, strap, facts, children, fi
   figure?: ReactNode
   filmLabel?: string
   showPrototype?: boolean
+  /** Category chips shown above the title in place of the plain kicker line. */
+  tags?: string[]
 }) {
   const [watching, setWatching] = useState(false)
   const film = films[id]
@@ -37,7 +39,9 @@ export default function CaseHero({ id, kicker, title, strap, facts, children, fi
       <div className="container-site">
         <div className={figure ? 'case-hero3__grid' : undefined}>
           <div>
-            <p className="text-overline text-ink-3 case-hero3__kicker">{kicker}</p>
+            {tags?.length
+              ? <ul className="case-hero3__chips case-hero3__kicker" aria-label="Categories">{tags.map(t => <li key={t} className="case-chip">{t}</li>)}</ul>
+              : <p className="text-overline text-ink-3 case-hero3__kicker">{kicker}</p>}
             <h1 className={`${figure ? 'text-display-l' : 'text-display-xl'} case-hero3__title`} style={{ textWrap: 'balance' }}>{title}</h1>
             <div className="case-hero3__row">
               {strap && <p className="text-body-lg text-ink-2 case-hero3__strap">{strap}</p>}

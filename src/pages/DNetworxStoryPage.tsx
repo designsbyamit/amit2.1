@@ -1,13 +1,15 @@
 import CaseHero from '../components/case/CaseHero'
 import { Section, Head, Fig, Metrics, Closing } from '../components/case/Chapter'
-import { Sec, Tag } from '../components/case/engaze/Parts'
+import { Sec } from '../components/case/engaze/Parts'
 import { More, TwoSides, Streams, Persona, Voices, Journey, Matrix, Themes, Timeline, SprintDays, Team, Options, SpaceMap, Moves, UseCases, TLX, Expandable, Approach, type Stage, type Option, type UseCase } from '../components/case/dnm/Parts'
+import HeroStage from '../components/agentic/v3/HeroStage'
 import { caseStudies } from '../data/work'
 
 const cs = caseStudies.find(c => c.id === 'dnetworx')!
 const B = import.meta.env.BASE_URL
 const O = (n: string) => `${B}images/case-studies/${n}`
 const S = (n: string) => `${B}images/short/${n}.webp`
+const P = (n: string) => `${B}images/case-studies/dnm-proto/${n}.webp`
 
 /* Everything below comes from Amit's curated case file and the usability test report in Figma. The client and people are not named. */
 
@@ -33,25 +35,25 @@ const STAGES: Stage[] = [
 ]
 
 const OPTIONS: Option[] = [
-  { t: 'A sticky button on the right edge that opens a panel of functions', works: 'Always visible and lists every function.', not: 'Breaks the portal’s pattern and competes with the buttons of other product tools.' },
-  { t: 'A menu of all product tools below the header', works: 'Visible up front, with links to every tool and a way to request access.', not: 'Breaks the pattern and would clash with the global navigation.' },
-  { t: 'Functions in the welcome banner', works: 'A direct way into the network dashboard and its functions.', not: 'Hard to build, and banner content only shows for a limited time.' },
-  { t: 'A network tools banner with key functions', works: 'Names every function and offers the right calls to action.', not: 'Takes space above the fold and adds to what users must learn.' },
-  { t: 'Recommendations below the welcome banner', works: 'Personal to how each customer uses the portal, with actions up front.', not: 'Needs behavioural analytics, repeats what alerts already do, and only helps frequent users.' },
-  { t: 'A floating info button', works: 'Always visible and points straight to the dashboard.', not: 'A new pattern that competes with other product tools and has no good place on the page.' },
-  { t: 'The redesigned global navigation, with a guided “What’s New”', works: 'Matches what users already expect. Existing users have nothing new to learn, and the guide helps new users find the features.', not: 'The navigation was approved straight away; the “What’s New” guide went through one more review.', kept: true },
+  { t: 'A sticky button on the right edge that opens a panel of functions', works: 'Always visible and lists every function.', not: 'Breaks the portal’s pattern and competes with the buttons of other product tools.' , img: P('opt-1'), alt: 'The portal home with a sticky tab on the right edge that opens a panel of network functions' },
+  { t: 'A menu of all product tools below the header', works: 'Visible up front, with links to every tool and a way to request access.', not: 'Breaks the pattern and would clash with the global navigation.' , img: P('opt-2'), alt: 'The portal home with a bar of all product tools below the header' },
+  { t: 'Functions in the welcome banner', works: 'A direct way into the network dashboard and its functions.', not: 'Hard to build, and banner content only shows for a limited time.' , img: P('opt-3'), alt: 'The welcome banner with network functions added as buttons' },
+  { t: 'A network tools banner with key functions', works: 'Names every function and offers the right calls to action.', not: 'Takes space above the fold and adds to what users must learn.' , img: P('opt-4'), alt: 'A network tools banner under the welcome banner, with four key functions' },
+  { t: 'Recommendations below the welcome banner', works: 'Personal to how each customer uses the portal, with actions up front.', not: 'Needs behavioural analytics, repeats what alerts already do, and only helps frequent users.' , img: P('opt-5'), alt: 'Recommendation cards below the welcome banner, based on the customer’s circuits' },
+  { t: 'A floating info button', works: 'Always visible and points straight to the dashboard.', not: 'A new pattern that competes with other product tools and has no good place on the page.' , img: P('opt-6'), alt: 'The portal home with a floating info button that points to the dashboard' },
+  { t: 'The redesigned global navigation, with a guided “What’s New”', works: 'Matches what users already expect. Existing users have nothing new to learn, and the guide helps new users find the features.', not: 'The navigation was approved straight away; the “What’s New” guide went through one more review.', kept: true , img: P('opt-7'), alt: 'The portal’s global navigation with Dynamic Network Manager and its functions in the mega menu' },
 ]
 
 const USE_CASES: UseCase[] = [
-  { id: 'activate', t: 'Service activation', path: 'prototypes/network-manager/?flow=activate', open: 'Activate circuit C0008580 yourself',
+  { id: 'activate', t: 'Service activation', demo: 'activate', open: 'flow=activate', still: P('act-1'), stillAlt: 'The activation window for a circuit, with the network path and router details',
     why: 'Activation became one guided window: the network path at the top, every check in plain words, a failure you can recover from, and a run you can minimise while you keep working.',
-    steps: ['Network dashboard: service activation, bandwidth, orders and reports', 'All network products and circuits', 'Circuit details overview', 'Configure the router, then run the tests', 'Device and provider edge checks, with retest and live chat when one fails', 'Confirm activation'] },
-  { id: 'bandwidth', t: 'Bandwidth upgrade', path: 'prototypes/network-manager/?flow=modify', open: 'Upgrade the bandwidth on circuit C0001320',
+    steps: [{ t: 'Start from the dashboard', x: 'Service activation sits at the top. The circuits waiting for activation are listed, each with one button.' }, { t: 'Configure the router', x: 'The activation window shows the network path and the details to put into the router.' }, { t: 'Every check, in plain words', x: 'Circuit, device and provider edge checks run one at a time, each with its own result.' }, { t: 'A failure you can recover from', x: 'The routing check fails once. The panel explains why, and offers a retest, live chat and the help documents.' }, { t: 'Retest, and the rest pass', x: 'After the retest the remaining checks run, and the window shows what was confirmed.' }, { t: 'Confirm, and the circuit is live', x: 'One confirmation activates the circuit. The dashboard shows it active at once.' }] },
+  { id: 'bandwidth', t: 'Bandwidth upgrade', demo: 'modify', open: 'flow=modify', still: P('modify-1'), stillAlt: 'Circuit details with bandwidth utilisation and the Modify bandwidth drawer',
     why: 'Utilisation and the change sit side by side: see the circuit running hot, set the new port speed and EF real-time CAR on gauges, schedule it or apply it now, and get an order number at once.',
-    steps: ['Circuit details: bandwidth utilisation', 'Modify bandwidth, with gauges for the new settings', 'Schedule the change for later, or apply it now', 'Confirm the order and its effect on charges', 'Circuit orders, with the new order on top', 'All network orders'] },
-  { id: 'help', t: 'Help, support and chat', path: 'prototypes/network-manager/?view=help', open: 'Search the help centre and start a live chat',
+    steps: [{ t: 'See the circuit running hot', x: 'Bandwidth utilisation sits on the circuit, with the current speed beside it.' }, { t: 'Modify bandwidth', x: 'The drawer shows gauges for the new port speed and EF real-time CAR.' }, { t: 'Apply now or schedule it', x: 'The change can wait for a date and time, or go straight away.' }, { t: 'Confirm the order', x: 'The order and its effect are confirmed in one step.' }, { t: 'The new order, on top', x: 'The circuit’s orders show the new one with its number at once.' }] },
+  { id: 'help', t: 'Help, support and chat', demo: 'help', open: 'view=help', still: P('help'), stillAlt: 'The help and support page of the network space',
     why: 'Help moved inside the tool: suggested questions as you type, quick guides for the common jobs, and live chat that already knows the circuit.',
-    steps: ['Help and support home', 'Suggested questions while typing', 'Quick guides', 'Contextual results', 'Live chat'] },
+    steps: [{ t: 'Help and support, in the space', x: 'Help sits in the same navigation as the work, not in a separate place.' }, { t: 'Suggested questions as you type', x: 'Typing offers the questions people ask most about the task they are on.' }, { t: 'Contextual results', x: 'The answer opens beside the task with the guide that fits.' }, { t: 'Live chat', x: 'When the answer is not enough, chat starts with the circuit already known.' }] },
 ]
 
 const TASKS = [
@@ -67,19 +69,17 @@ const TASKS = [
 export default function DNetworxStoryPage() {
   return (
     <div className="bg-surface-0 min-h-screen">
-      <CaseHero id={cs.id} crumb="Dynamic Network Manager" kicker={cs.category} title={cs.title} strap={cs.tagline} facts={[['Role', cs.role ?? ''], ['Timeline', 'Jan to May'], ['Domain', cs.domain ?? ''], ['Saving, reported by the client', '$5M']]}>
-        <div className="flex flex-wrap gap-2 mt-8">{(cs.tags ?? []).map(t => <Tag key={t}>{t}</Tag>)}</div>
-      </CaseHero>
+      <CaseHero id={cs.id} crumb="Dynamic Network Manager" kicker={cs.category} tags={cs.tags} title={cs.title} strap={cs.tagline} facts={[['Role', cs.role ?? ''], ['Timeline', 'Jan to May'], ['Domain', cs.domain ?? ''], ['Saving, reported by the client', '$5M']]} figure={<HeroStage shots={[P('circuits'), P('dash'), P('modify-1')]} w={1440} h={860} label="Three screens of the network manager: the circuits list, the dashboard and the bandwidth change drawer" />} showPrototype={false} />
 
-      {/* Chapter 1: the brief */}
-      <Section id="brief" rail="The brief">
-        <Head n={1} title="A self-serve tool that customers could not find." intro="One of the world’s largest telecom providers asked us to fix how its enterprise customers manage their own networks. The tool existed. Customers were calling support instead." />
-        <Sec n="01" name="The product" title="dNetWorX lets a business activate sites and change its bandwidth in minutes, with zero downtime."
-          paras={['It lives inside the provider’s enterprise portal, where business and government customers also handle billing, orders and repairs. Every change lands on live infrastructure that has to stay up around the clock.']}>
-          <Metrics cols={4} items={[{ v: '12K', l: 'Log-ons a month, on average' }, { v: '900', l: 'Transactions a month, on average' }, { v: '33%', l: 'Of transactions are port bandwidth changes' }, { v: '39.9%', l: 'Of site activations done in the tool. The rest went through people.' }]} />
+      {/* Chapter 1: the problem */}
+      <Section id="brief" rail="The problem">
+        <Head n={1} title="Customers kept calling support for what they could do themselves." intro="One of the world’s largest telecom providers asked us to fix how its enterprise customers manage their own networks. Self-serve existed, and most of the work still went through people." />
+        <Sec n="01" name="The business" title="Business and government customers, running networks that cannot go down."
+          paras={['The provider’s enterprise portal is where these customers handle billing, orders and repairs. Inside it sat a tool for activating sites and changing bandwidth, and every change lands on live infrastructure that has to stay up around the clock.']}>
+          <Metrics cols={4} items={[{ v: '12K', l: 'Log-ons a month, on average' }, { v: '900', l: 'Transactions a month, on average' }, { v: '33%', l: 'Of transactions are port bandwidth changes' }, { v: '39.9%', l: 'Of site activations done by customers. The rest went through people.' }]} />
         </Sec>
-        <Sec n="02" name="Why version one failed" title="Buried in the portal, limited on its own, and expensive to support."
-          paras={['Its place deep in the portal made it hard to find, and on its own it could do little. Customers who could not find it, or got stuck, called support, so every routine change cost the business money and the customer time.']}>
+        <Sec n="02" name="What each side faced" title="Support calls and cost for the business, lost time and confusion for customers."
+          paras={['The tool sat deep inside the portal and could do little on its own. Customers who could not find it, or got stuck, called support, so every routine change cost the business money and the customer time.']}>
           <TwoSides
             left={{ t: 'What the business faced', items: ['A high volume of support calls, at a heavy cost', 'A steep learning curve and no self-serve path', 'A dated look that hurt quality and trust', 'Poor experience in the two key features: looking glass and bandwidth changes'] }}
             right={{ t: 'What customers faced', items: ['Hard to find the tool at all', 'Slow, time-consuming processes', 'New products added without the support to match', 'Help from operations that did not join up'] }} />
@@ -117,15 +117,15 @@ export default function DNetworxStoryPage() {
             <SprintDays parts={[{ t: 'Explorations', days: 'Days 1 to 3' }, { t: 'Wireframes', days: 'Days 4 to 6' }, { t: 'Review and testing', days: 'Days 7 and 8' }, { t: 'Iterate and drop', days: 'Days 9 and 10' }]} />
           </More>
         </Sec>
-        <Sec n="04" name="The team" title="Nineteen people across our team and the client’s, working as one."
-          paras={['We led design and ran the research, workshops and testing, alongside the client’s own designers, product owners, engineers and leads.']}>
-          <Team groups={[{ t: 'Design', n: 9 }, { t: 'Product', n: 5 }, { t: 'Engineering', n: 2 }, { t: 'Governance and leads', n: 3 }]} note="Our delivery design team of five worked alongside the client’s four designers." />
+        <Sec n="04" name="The team" title="Our designers, working beside the client’s own."
+          paras={['We led design and ran the research, workshops and testing, with the client’s product owners, engineers and leads in the room throughout.']}>
+          <Team groups={[{ t: 'Our delivery design team', n: 5, us: true }, { t: 'The client’s designers', n: 4 }]} note="Our delivery design team of five worked alongside the client’s four designers." />
         </Sec>
       </Section>
 
       {/* Chapter 3: research */}
       <Section id="research" rail="Research">
-        <Head n={3} title="Meet Tim, and the day he has." intro="Before any screen, we needed to know who calls support, what they were trying to do when they called, and where the tool let them down." />
+        <Head n={3} title="Meet Tim, and the day he has." intro="Before any screen, we went to the people who call support: three streams of research, a persona drawn from them, and the team’s storyboard of Tim’s day." />
         <Sec n="05" name="Research" title="Three ways in, each covering what the others could not.">
           <Metrics cols={4} items={[{ v: '8', l: 'Expert users interviewed' }, { v: '3', l: 'Executive working sessions' }, { v: '14', l: 'Usability showstoppers found' }, { v: '32', l: 'Papers referenced' }]} />
           <More id="research-more" open="See what each research stream covered">
@@ -141,13 +141,11 @@ export default function DNetworxStoryPage() {
           <Persona name="Tim, technology director" line="Ten years as a network administrator. Reports to the CIO and is in charge of IT strategy and the systems the business runs on."
             needs={['Simpler network tools that make the job easier', 'Reporting and alarms he can act on', 'Assurance the network works end to end', 'A secure environment that meets standards']}
             pains={['Extremely overworked', 'Little say in technology decisions', 'Knows the technology better than the business side', 'Worried about job security']} />
-          <More id="tim-more" open="See what drives Tim, and his story in four frames" close="Hide Tim’s story">
-            <div className="grid md:grid-cols-2 gap-6">
-              <div><p className="text-label text-ink-3">Motivators</p><p className="text-body text-ink-2 mt-2">Keep technical costs low, with diverse and redundant networks, delivery on time against SLAs, immediate response to problems, and frequent, accurate status updates.</p></div>
-              <div><p className="text-label text-ink-3">Technology priorities</p><p className="text-body text-ink-2 mt-2">A cost-effective solution that justifies the IT budget, scales with the company, flexes with demand, integrates across platforms and runs in the cloud.</p></div>
-            </div>
-            <div className="mt-s40"><Fig src={S('dnm-story')} alt="Storyboard: Tim cannot find where to activate his circuits, depends on technical support, and a site visit is expensive" caption="Tim’s story, as the team storyboarded it." /></div>
-          </More>
+          <div className="grid md:grid-cols-2 gap-6 mt-s40">
+            <div><p className="text-label text-ink-3">Motivators</p><p className="text-body text-ink-2 mt-2">Keep technical costs low, with diverse and redundant networks, delivery on time against SLAs, immediate response to problems, and frequent, accurate status updates.</p></div>
+            <div><p className="text-label text-ink-3">Technology priorities</p><p className="text-body text-ink-2 mt-2">A cost-effective solution that justifies the IT budget, scales with the company, flexes with demand, integrates across platforms and runs in the cloud.</p></div>
+          </div>
+          <div className="mt-s60"><Fig src={S('dnm-story')} alt="Storyboard: Tim cannot find where to activate his circuits, depends on technical support, and a site visit is expensive" caption="Tim’s story, as the team storyboarded it." /></div>
         </Sec>
         <Sec n="07" name="What users told us" title="The same frustration, at every step.">
           <Voices items={[
@@ -213,27 +211,27 @@ export default function DNetworxStoryPage() {
 
       {/* Chapter 6: the design */}
       <Section id="design" raised rail="The design">
-        <Head n={6} title="Four use cases, designed one sprint at a time." intro="Each use case is live below, rebuilt from the final screens with fictional data. Pick one to see the flow, then try it." />
-        <Sec n="14" name="Try the flows" title="Find it, activate a circuit, upgrade its bandwidth, get help.">
+        <Head n={6} title="Use cases, designed one sprint at a time." intro="Each flow below is the working prototype playing on its own, with fictional data. Pick one to watch it, or open the prototype to use it." />
+        <Sec n="14" name="Try the flows" title="Activate a circuit, upgrade its bandwidth, get help.">
           <UseCases items={USE_CASES} />
         </Sec>
         <Sec n="15" name="Before and after" title="Three moves, applied to every screen."
           paras={['Compared screen by screen against the tool that existed, in a detailed comparison document for the client.']}>
           <Moves items={[
-            { t: 'Consistent interface', draw: 'layout', before: 'Dense tables with every field shown at once, and a different layout on each page.', after: 'A list of circuits beside a details panel, tabs for overview, utilisation, orders and reports, and one layout across the space.' },
-            { t: 'Usability', draw: 'help', before: 'Documentation as a long list of links, separate from the task in hand.', after: 'Help and support beside the task: guides, important links and a way to reach a person.' },
-            { t: 'Capability', draw: 'status', before: 'Activation status as raw system output that only a specialist could read.', after: 'Activation shown as a checklist of steps, each one clearly passed, running or still to do, with the system output one click away.' },
+            { t: 'Consistent interface', draw: 'layout', before: 'Dense tables with every field shown at once, and a different layout on each page.', after: 'A list of circuits beside a details panel, tabs for overview, utilisation, orders and reports, and one layout across the space.', afterImg: P('circuits'), afterAlt: 'The circuits list beside a circuit’s overview and tabs' },
+            { t: 'Usability', draw: 'help', before: 'Documentation as a long list of links, separate from the task in hand.', after: 'Help and support beside the task: guides, important links and a way to reach a person.', afterImg: P('help'), afterAlt: 'The help and support page with suggested questions and guides' },
+            { t: 'Capability', draw: 'status', before: 'Activation status as raw system output that only a specialist could read.', after: 'Activation shown as a checklist of steps, each one clearly passed, running or still to do, with the system output one click away.', afterImg: `${B}images/case-studies/dnetworx-film/pr-checks.webp`, afterAlt: 'The activation window showing each check with its own result' },
           ]} />
         </Sec>
       </Section>
 
       {/* Chapter 7: validation */}
       <Section id="validation" rail="Validation">
-        <Head n={7} title="Tested with the people who use it." intro="After the design reviews, we ran a formal summative usability test of the integrated prototype, measured task load and usability, and fixed what users struggled with." />
-        <Sec n="16" name="The test" title="Eight one-to-one sessions, six tasks, two measures."
-          paras={['Each remote session ran for an hour with a moderator, observers and one representative user who matched our target archetypes. Users thought aloud through six tasks, rated each task straight after, and gave summative feedback at the end.']}>
+        <Head n={7} title="Tested with the people who use it." intro="A formal summative usability test of the integrated prototype: real users, real tasks, two measures, and a list of fixes that went back into the design." />
+        <Sec n="16" name="The usability test" title="Eight one-to-one sessions, six tasks, two measures."
+          paras={['The usability testing exercise ran as remote, one-to-one sessions, each with a moderator, observers and one representative user who matched our target archetypes. Users thought aloud through six tasks, rated each task straight after, and gave summative feedback at the end.']}>
           <div className="grid md:grid-cols-3 gap-4">
-            {[['Welcome and introduction', '8 to 10 min', 'Context, thinking aloud, permission to record, questions on their day-to-day use.'], ['Six tasks', '25 to 30 min', 'A scenario for each task, done without help, with questions straight after each one.'], ['Summative feedback', '5 to 10 min', 'A usability scale, what they liked most, what they did not, and anything else.']].map(([t, m, d]) => (
+            {[['Welcome and introduction', 'Part 1', 'Context, thinking aloud, permission to record, questions on their day-to-day use.'], ['Six tasks', 'Part 2', 'A scenario for each task, done without help, with questions straight after each one.'], ['Summative feedback', 'Part 3', 'A usability scale, what they liked most, what they did not, and anything else.']].map(([t, m, d]) => (
               <div key={t} className="rounded-3 border p-6 bg-surface-1" style={{ borderColor: 'var(--line-1)' }}><p className="text-label text-ink-3">{m}</p><p className="text-title text-white mt-2">{t}</p><p className="text-body-sm text-ink-2 mt-2">{d}</p></div>
             ))}
           </div>
