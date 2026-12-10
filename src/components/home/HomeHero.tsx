@@ -55,9 +55,8 @@ export default function HomeHero() {
       <motion.div className="relative container-site grid-site pb-28 md:pb-0" style={{ x: reduced ? 0 : textX, y: reduced ? 0 : textY }}>
         <div className="col-span-4 md:col-start-6 md:col-span-7 flex flex-col gap-7 md:gap-9">
           <Axioms />
-          <motion.div className="flex flex-col gap-4 max-w-measure-xl" initial={{ opacity: 0, y: reduced ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7, duration: 0.8, ease }}>
-            <p className="text-body-lg text-ink">Shaping products, systems, and teams with conviction for the ideas that deserve to exist.</p>
-            <p className="text-body-lg text-ink">Driving Forward Deployed Design initiatives in SAP’s central design team, advancing accelerated AI innovation with customers.</p>
+          <motion.div className="max-w-measure-xl" initial={{ opacity: 0, y: reduced ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7, duration: 0.8, ease }}>
+            <p className="text-body text-ink">Shaping products, systems, and teams with conviction for the ideas that deserve to exist. Currently, I’m driving Forward Deployed Design initiatives in SAP’s central design team, advancing accelerated AI innovation with customers.</p>
           </motion.div>
           <motion.div className="relative flex flex-wrap items-center gap-3" initial={{ opacity: 0, y: reduced ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.85, duration: 0.8, ease }}>
             <Magnetic><Button to="/craft" arrow>Explore Works</Button></Magnetic>
