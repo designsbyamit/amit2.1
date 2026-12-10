@@ -377,3 +377,5 @@ Films to the Agentic standard (his music only); a leadership principles page tha
 - **Names (Amit, 10 Dec):** on the Network Management page Vertex is the main organisation and RCB Bank is its customer (Tim's employer). The comic and prototype use these names; the page copy now says Vertex where it said "the client".
 
 - **Update (Amit, 10 Dec evening):** use ONE name on the Network Management page: Vertex only (RCB Bank removed from page copy; Tim is "technology director at a Vertex customer"). The comic image `short/dnm-story.webp` may still show both names in its panels. Home: `/` (current Home.tsx) stays as is; `/home-v2` not promoted. Airline images and the 61 count are accepted as they are (the 61st is Sign-in).
+
+- **Correction (Amit, 10 Dec, later):** Vertex is the company that built the software (the provider). RCB Bank is one of Vertex's customers, and Tim works at RCB Bank. Page copy says Vertex for the organisation and RCB Bank only for Tim's employer. The earlier "Vertex only" note above was a misreading.

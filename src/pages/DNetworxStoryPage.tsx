@@ -138,7 +138,7 @@ export default function DNetworxStoryPage() {
         </Sec>
         <Sec n="06" name="The person we designed for" title="Tim keeps the network up, and he has no time to spare."
           paras={['A persona drawn from the interviews: the person who answers to the CIO when the network goes down.']}>
-          <Persona name="Tim, technology director at a Vertex customer" line="Ten years as a network administrator. Reports to the CIO and is in charge of IT strategy and the systems the business runs on."
+          <Persona name="Tim, technology director at RCB Bank" line="Ten years as a network administrator at RCB Bank, one of Vertex’s customers. Reports to the CIO and is in charge of IT strategy and the systems the business runs on."
             needs={['Simpler network tools that make the job easier', 'Reporting and alarms he can act on', 'Assurance the network works end to end', 'A secure environment that meets standards']}
             pains={['Extremely overworked', 'Little say in technology decisions', 'Knows the technology better than the business side', 'Worried about job security']} />
           <div className="grid md:grid-cols-2 gap-6 mt-s40">
