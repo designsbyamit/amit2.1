@@ -340,3 +340,7 @@ Films to the Agentic standard (his music only); a leadership principles page tha
 
 - Every card pictogram (hub tiles on Resources and Leadership, `StoryCover` on Perspectives and the stories, `ResourceCover` on the Resources sections) now uses the class `pg-motif` (fixed line weight `--pg-stroke` 3px, `--pg-stroke-fine` 1.5px, `vector-effect: non-scaling-stroke`) and `pg-fig` (fixed size `--pg-size`, 18rem, 14rem on phones), so the line and size no longer change with card width. Hub tiles have one fixed thumbnail height. Perspectives thumbnails are 16/10 like the stories.
 - Unique pictograms per list: new `StoryCover` motifs `path` (the library article) and `lens` (the design-culture story); new `ResourceCover` motifs `mentor`, `portfolio`, `bridge` (Dual Fluency), `critique`, `canvas`, `scale` (usability). The Resources menu marks follow `SECTION_MARKS`, so no two sections share one. The design system reference lists every motif: add new ones there.
+
+## 4aa. Things that keep me grounded, now photos (10 Dec 2026)
+
+- `components/about/HumanSide.tsx` shows Amit's four photos (`public/images/about/grounded-{music,fitness,art,spirit}.webp`, tabla, run, painting, reading his book) in 4/5 tiles; `pos` per tile keeps the face in frame. The drawn pictograms were removed. The Art tile is titled "Art & Photography"; its text is unchanged and no photography image is shown yet (only the painting one). The painting photo looks generated or heavily retouched: Amit to confirm he is happy for it to represent him.
