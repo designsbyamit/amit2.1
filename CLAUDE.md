@@ -379,3 +379,5 @@ Films to the Agentic standard (his music only); a leadership principles page tha
 - **Update (Amit, 10 Dec evening):** use ONE name on the Network Management page: Vertex only (RCB Bank removed from page copy; Tim is "technology director at a Vertex customer"). The comic image `short/dnm-story.webp` may still show both names in its panels. Home: `/` (current Home.tsx) stays as is; `/home-v2` not promoted. Airline images and the 61 count are accepted as they are (the 61st is Sign-in).
 
 - **Correction (Amit, 10 Dec, later):** Vertex is the company that built the software (the provider). RCB Bank is one of Vertex's customers, and Tim works at RCB Bank. Page copy says Vertex for the organisation and RCB Bank only for Tim's employer. The earlier "Vertex only" note above was a misreading.
+
+- **Home decision (Amit, 10 Dec):** the current `/` (Home.tsx) is the launch home. `/home-v2` stays parked (noindex) and is planned for next year. Open item 1 in section 7 is closed.
