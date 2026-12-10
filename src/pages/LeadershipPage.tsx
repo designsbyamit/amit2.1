@@ -27,7 +27,7 @@ function Tiles() {
                 <div className="relative aspect-[16/10] sm:aspect-auto sm:min-h-72 sm:w-[56%] shrink-0 overflow-hidden" style={{ background: t.tone }}>
                   <div className="absolute inset-0 opacity-[0.07]" style={grid} />
                   <span className="absolute left-5 top-4 font-mono text-t-tiny tracking-overline uppercase" style={{ color: 'var(--on-field-accent)' }}>{String(k + 1).padStart(2, '0')} / {String(tiles.length).padStart(2, '0')}</span>
-                  <div className="absolute inset-0 px-[12%] py-[12%] transition-transform duration-500 group-hover:scale-[1.04]">{t.art}</div>
+                  <div className="absolute inset-0 grid place-items-center pg-motif transition-transform duration-500 group-hover:scale-[1.04]"><div className="pg-fig" style={{ aspectRatio: '120 / 70' }}>{t.art}</div></div>
                 </div>
                 <div className="p-7 md:p-8 flex flex-col gap-3 flex-1">
                   <h2 className="text-heading text-ink" style={{ fontWeight: 300 }}>{t.title}</h2>

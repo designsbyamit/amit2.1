@@ -603,11 +603,11 @@ export default function DesignSystemReferencePage() {
         <Spec name="Covers" note="Abstract motifs on a field colour, identical in both modes. They carry no words of their own.">
           <p className="text-label text-ink-3 mb-3">Leadership story covers</p>
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
-            {(['seat', 'team', 'influence', 'hub', 'culture'] as const).map((m, i) => <div key={m}><div className="rounded-3 overflow-hidden"><StoryCover motif={m} tone={(['cobalt', 'teal', 'plum', 'graphite', 'cobalt'] as const)[i]} number={String(i + 1).padStart(2, '0')} /></div><p className="font-mono text-label text-ink-3 mt-2">{m}</p></div>)}
+            {(['seat', 'cocreate', 'team', 'influence', 'hub', 'culture', 'path', 'lens'] as const).map((m, i) => <div key={m}><div className="rounded-3 overflow-hidden"><StoryCover motif={m} tone={(['cobalt', 'teal', 'plum', 'graphite', 'cobalt'] as const)[i]} number={String(i + 1).padStart(2, '0')} /></div><p className="font-mono text-label text-ink-3 mt-2">{m}</p></div>)}
           </div>
           <p className="text-label text-ink-3 mb-3">Resource covers (3:4 sheets)</p>
           <div className="grid grid-cols-3 md:grid-cols-7 gap-4">
-            {(['loop', 'phases', 'conversation', 'books', 'checklist', 'spark', 'network'] as const).map((m, i) => <div key={m}><ResourceCover title={({ loop: 'Loop', phases: 'Phases', conversation: 'Dialogue', books: 'Reading', checklist: 'Checklist', spark: 'Spark', network: 'Network' } as Record<string, string>)[m]} kind="Template" motif={m} tone={(['cobalt', 'teal', 'plum', 'graphite'] as const)[i % 4]} index={i + 1} /><p className="font-mono text-label text-ink-3 mt-2">{m}</p></div>)}
+            {(['loop', 'phases', 'conversation', 'books', 'checklist', 'spark', 'network', 'mentor', 'portfolio', 'bridge', 'critique', 'canvas', 'scale'] as const).map((m, i) => <div key={m}><ResourceCover title={({ loop: 'Loop', phases: 'Phases', conversation: 'Dialogue', books: 'Reading', checklist: 'Checklist', spark: 'Spark', network: 'Network', mentor: 'Mentor', portfolio: 'Portfolio', bridge: 'Bridge', critique: 'Critique', canvas: 'Canvas', scale: 'Scale' } as Record<string, string>)[m]} kind="Template" motif={m} tone={(['cobalt', 'teal', 'plum', 'graphite'] as const)[i % 4]} index={i + 1} /><p className="font-mono text-label text-ink-3 mt-2">{m}</p></div>)}
           </div>
         </Spec>
         <Spec name="Process flow" note="Who does each stage: the agent, people, or both.">

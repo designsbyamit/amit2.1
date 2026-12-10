@@ -10,7 +10,7 @@ export type HubItem = {
   /** A wide card of its own, under the grid. */
   feature?: { label: string; cta: string }
   kind: string
-  motif: 'loop' | 'phases' | 'conversation' | 'books' | 'checklist' | 'spark' | 'network'
+  motif: 'loop' | 'phases' | 'conversation' | 'books' | 'checklist' | 'spark' | 'network' | 'mentor' | 'portfolio' | 'bridge' | 'critique' | 'canvas' | 'scale'
   tone: 'cobalt' | 'teal' | 'plum' | 'graphite'
 }
 export type HubGroup = { name: string; line?: string; items: HubItem[] }
@@ -42,9 +42,9 @@ export const hubSections: HubSection[] = [
     subtitle: 'For the early stage of a design career: get mentored, grow your AI acumen and fix your portfolio.',
     image: '/images/about/grow-focus.webp', imagePosition: '60% 36%', imageAlt: 'Amit speaking to a room of designers during a session',
     groups: [{ name: 'Grow', items: [
-      { title: 'Get Mentored', text: 'Mentoring programmes and guidance: book a session, or work together over weeks.', to: '/mentoring', kind: 'Mentoring', motif: 'conversation', tone: 'cobalt' },
+      { title: 'Get Mentored', text: 'Mentoring programmes and guidance: book a session, or work together over weeks.', to: '/mentoring', kind: 'Mentoring', motif: 'mentor', tone: 'cobalt' },
       { title: 'Grow Your AI Acumen', text: 'Twelve challenges in four connected flows, from framing the problem to running a system of agents. Architecture, problem solving, critical thinking and systems thinking, not only interfaces.', to: '/learn/practice', kind: 'Challenges', motif: 'loop', tone: 'teal' },
-      { title: 'Fix Your Portfolio', text: 'Four stages, one at a time: give it a character, shape each project into a story, show evidence, then review and ship.', to: '/learn/portfolio', kind: 'Guide', motif: 'checklist', tone: 'plum' },
+      { title: 'Fix Your Portfolio', text: 'Four stages, one at a time: give it a character, shape each project into a story, show evidence, then review and ship.', to: '/learn/portfolio', kind: 'Guide', motif: 'portfolio', tone: 'plum' },
     ] }],
   },
   {
@@ -55,9 +55,9 @@ export const hubSections: HubSection[] = [
     image: '/images/about/works-focus.webp', imagePosition: '45% 34%', imageAlt: 'Amit explaining a flow diagram on a screen',
     groups: [{ name: 'Frameworks', items: [
       { title: 'AI-Native Experience Framework', text: 'Five frameworks for designing intelligent, agentic enterprise experiences, each producing a tangible artifact.', to: '/resources/ai-native-patterns', kind: 'Framework', motif: 'spark', tone: 'teal' },
-      { title: 'Dual Fluency', text: 'Become fluent in both the language of design and the language of business: the translation gap, metric mapping and the Dual Fluency Loop.', to: '/resources/dual-fluency', kind: 'Framework', motif: 'loop', tone: 'cobalt' },
-      { title: 'Design Critique', text: 'A framework for giving and getting critique: set the frame, react, reason, then decide what changes.', to: '/resources/design-critique', kind: 'Framework', motif: 'conversation', tone: 'plum' },
-      { title: 'Career Canvas', text: 'Three signals read together to find a career direction: what your work shows, what energises you and where things are heading.', to: '/resources/career-canvas', kind: 'Framework', motif: 'network', tone: 'graphite' },
+      { title: 'Dual Fluency', text: 'Become fluent in both the language of design and the language of business: the translation gap, metric mapping and the Dual Fluency Loop.', to: '/resources/dual-fluency', kind: 'Framework', motif: 'bridge', tone: 'cobalt' },
+      { title: 'Design Critique', text: 'A framework for giving and getting critique: set the frame, react, reason, then decide what changes.', to: '/resources/design-critique', kind: 'Framework', motif: 'critique', tone: 'plum' },
+      { title: 'Career Canvas', text: 'Three signals read together to find a career direction: what your work shows, what energises you and where things are heading.', to: '/resources/career-canvas', kind: 'Framework', motif: 'canvas', tone: 'graphite' },
     ] }],
   },
   {
@@ -71,7 +71,7 @@ export const hubSections: HubSection[] = [
       { title: 'Agent-Agent Interaction (AAI) Toolkit', text: '22 guidelines, 14 reusable interaction patterns with worksheets, and a four-step playbook for designing how agents work with each other. Part of the Agentic Experience playbook.', href: '/aai-toolkit/', kind: 'Toolkit', motif: 'network', tone: 'teal' },
       { title: 'Conversational Design Playbook', text: 'Intent design, prompt and response systems, multi-turn flows, trust and safety.', to: '/resources/conversation-experience', kind: 'Playbook', motif: 'conversation', tone: 'plum' },
       { title: 'Kick-Off Discovery', text: 'A project kick-off worksheet that surfaces context, assumptions, constraints and risks before design work begins.', href: 'https://forms.gle/FHJ1qEvRRsXzmkvu8', kind: 'Worksheet', motif: 'checklist', tone: 'cobalt' },
-      { title: 'Practical Guide for Usability Testing', text: 'Plan, run, score and report a formal usability test with SUS and NASA-TLX, classic or AI-assisted.', to: '/resources/usability-testing', kind: 'Toolkit', motif: 'checklist', tone: 'teal' },
+      { title: 'Practical Guide for Usability Testing', text: 'Plan, run, score and report a formal usability test with SUS and NASA-TLX, classic or AI-assisted.', to: '/resources/usability-testing', kind: 'Toolkit', motif: 'scale', tone: 'teal' },
     ] }],
   },
   {
@@ -96,9 +96,9 @@ export const hubById = Object.fromEntries(hubSections.map(s => [s.id, s])) as Re
 
 /** The menu entries: the five sections. */
 export const hubMenuItems: MenuItem[] = [
-  { label: 'Grow', to: '/resources/grow', kind: 'Mentoring, AI acumen, portfolio', mark: 'grow', tone: 'cobalt' },
-  { label: 'Frameworks', to: '/resources/frameworks', kind: 'Ways of thinking', mark: 'compositional', tone: 'teal' },
-  { label: 'Playbooks and Toolkits', to: '/resources/playbooks', kind: 'Pick up and use', mark: 'toolkit', tone: 'graphite' },
-  { label: 'AI Stack', to: '/resources/ai-stack', kind: 'Skills, tools, references', mark: 'toolkit', tone: 'plum' },
-  { label: 'Design Books', to: '/resources/design-books', kind: 'Thirteen books', mark: 'grow', tone: 'cobalt' },
+  { label: 'Grow', to: '/resources/grow', kind: 'Mentoring, AI acumen, portfolio', mark: SECTION_MARKS.grow, tone: 'cobalt' },
+  { label: 'Frameworks', to: '/resources/frameworks', kind: 'Ways of thinking', mark: SECTION_MARKS.frameworks, tone: 'teal' },
+  { label: 'Playbooks and Toolkits', to: '/resources/playbooks', kind: 'Pick up and use', mark: SECTION_MARKS.playbooks, tone: 'graphite' },
+  { label: 'AI Stack', to: '/resources/ai-stack', kind: 'Skills, tools, references', mark: SECTION_MARKS['ai-stack'], tone: 'plum' },
+  { label: 'Design Books', to: '/resources/design-books', kind: 'Thirteen books', mark: SECTION_MARKS['design-books'], tone: 'cobalt' },
 ]

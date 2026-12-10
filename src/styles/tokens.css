@@ -241,6 +241,10 @@ html[data-theme='light'] {
   --dur-fast: 160ms;
   --dur-base: 280ms;
   --dur-slow: 600ms;
+  --pg-stroke: 3px;
+  --pg-stroke-fine: 1.5px;
+  --pg-size: 18rem;
+  --pg-size-sm: 14rem;
   --dur-loop: 2200ms;
   --dur-grain: 340ms;
   --dur-axiom: 7000ms;

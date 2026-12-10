@@ -28,13 +28,13 @@ export default function ResourcesPage() {
             {hubSections.map((s, k) => (
               <motion.li key={s.id} className={k < 3 ? 'md:col-span-2' : 'md:col-span-3'} initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-5%' }} transition={{ duration: 0.5, delay: k * 0.08 }}>
                 <Link to={s.to} className="group card !p-0 flex flex-col h-full overflow-hidden hover:bg-surface-1 transition-colors">
-                  <div className="relative aspect-[16/11] overflow-hidden" style={{ background: tones[s.id] }}>
+                  <div className="relative h-64 md:h-72 overflow-hidden" style={{ background: tones[s.id] }}>
                     <div className="absolute inset-0 opacity-[0.07]" style={grid} />
                     <span className="absolute left-5 top-4 font-mono text-t-tiny tracking-overline uppercase" style={{ color: 'var(--on-field-accent)' }}>{String(k + 1).padStart(2, '0')} / {String(hubSections.length).padStart(2, '0')}</span>
-                    <div className="absolute inset-0 px-[18%] py-[12%] transition-transform duration-slow group-hover:scale-[1.04]">{art[s.id]}</div>
+                    <div className="absolute inset-0 grid place-items-center pg-motif transition-transform duration-slow group-hover:scale-[1.04]"><div className="pg-fig" style={{ aspectRatio: '120 / 70' }}>{art[s.id]}</div></div>
                   </div>
-                  <div className="p-7 md:p-8 flex flex-col gap-3 flex-1">
-                    <h2 className="text-heading text-ink" style={{ fontWeight: 300 }}>{s.name}</h2>
+                  <div className="p-7 md:p-8 flex flex-col gap-3 flex-1 min-w-0">
+                    <h2 className="text-heading text-ink break-words" style={{ fontWeight: 300 }}>{s.name}</h2>
                     <p className="text-body text-ink-2 max-w-measure-m">{s.line}</p>
                     <p className="text-label text-ink-3 group-hover:text-ink mt-auto pt-4">Open &rarr;</p>
                   </div>

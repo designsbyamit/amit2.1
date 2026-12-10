@@ -712,3 +712,10 @@ html[data-theme='light'] .brand-light { display: block; }
 
 /* Wet-ink headline word: the filter is defined in Axioms.tsx. */
 .ink-word { padding: 0.4em 0.3em; margin: -0.4em -0.3em; cursor: pointer; user-select: none; -webkit-user-select: none; filter: url(#ink-bleed-filter); will-change: filter; }
+
+/* One line weight and one size for every card pictogram on the site, whatever the card width. */
+.pg-motif :is(circle, rect, line, path, polyline, ellipse) { vector-effect: non-scaling-stroke; }
+.pg-motif [stroke] { stroke-width: var(--pg-stroke); }
+.pg-motif line[stroke], .pg-motif [stroke-dasharray] { stroke-width: var(--pg-stroke-fine); }
+.pg-fig { width: var(--pg-size-sm); max-width: 100%; }
+@media (min-width: 768px) { .pg-fig { width: var(--pg-size); } }

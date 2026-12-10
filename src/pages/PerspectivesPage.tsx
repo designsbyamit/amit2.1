@@ -29,7 +29,7 @@ export default function PerspectivesPage() {
   const [topic, setTopic] = useState<Topic | null>(null)
   const items = useMemo<Item[]>(() => [
     ...reflections.map<Item>(r => ({ id: r.id, kind: 'Essays', topic: essayTopic[r.id] ?? 'Craft and practice', when: essayWhen[r.id] ?? '2023-01', tag: r.category, title: r.title, text: r.excerpt, href: r.url, image: r.image, motif: 'influence', tone: 'cobalt', meta: 'Read on Medium' })),
-    ...library.map<Item>(e => ({ id: e.slug, kind: 'Articles', topic: 'AI and the future of design', when: monthNum(e.published), tag: e.category, title: e.title, text: e.summary, to: `/learn/library/${e.slug}`, motif: 'cocreate', tone: 'teal', meta: `${readMinutes(e)} min read` })),
+    ...library.map<Item>(e => ({ id: e.slug, kind: 'Articles', topic: 'AI and the future of design', when: monthNum(e.published), tag: e.category, title: e.title, text: e.summary, to: `/learn/library/${e.slug}`, motif: 'path', tone: 'teal', meta: `${readMinutes(e)} min read` })),
     ...publishedStories.map<Item>(s => ({ id: s.id, kind: 'Stories', topic: storyTopic[s.id] ?? 'Leadership', when: '2026-11', tag: s.principle ?? 'Leadership story', title: s.title, text: s.lesson, to: `/leadership/stories/${storySlug(s)}`, motif: s.motif ?? 'culture', tone: s.tone ?? 'plum', meta: 'Read the story' })),
     ...cases.map<Item>(c => ({ id: c.slug, kind: 'Stories', topic: 'AI and the future of design', when: '2026-11', tag: 'Leadership story', title: c.title, text: c.lesson, to: `/leadership/cases/${c.slug}`, motif: 'culture', tone: 'teal', meta: 'Read the story' })),
   ].map((it, i) => ({ it, i })).sort((a, b) => b.it.when.localeCompare(a.it.when) || a.i - b.i).map(x => x.it), [])
@@ -53,10 +53,10 @@ export default function PerspectivesPage() {
             {shown.map((it, i) => {
               const body = (
                 <>
-                  <div className="relative aspect-[16/9] overflow-hidden" style={{ background: 'var(--field-graphite)' }}>
+                  <div className="relative aspect-[16/10] overflow-hidden" style={{ background: 'var(--field-graphite)' }}>
                     {it.image
                       ? <img src={it.image} alt="" referrerPolicy="no-referrer" loading="lazy" className="w-full h-full object-cover transition-transform duration-slow group-hover:scale-[1.04]" />
-                      : <StoryCover motif={it.motif!} tone={it.tone} ratio="16 / 9" className="!rounded-none h-full transition-transform duration-slow group-hover:scale-[1.03]" />}
+                      : <StoryCover motif={it.motif!} tone={it.tone} ratio="16 / 10" className="!rounded-none h-full transition-transform duration-slow group-hover:scale-[1.03]" />}
                   </div>
                   <div className="p-7 md:p-8 flex flex-col gap-3 flex-1">
                     <div className="flex flex-wrap gap-2"><Tag>{it.kind}</Tag><Tag>{it.topic}</Tag><Tag>{label(it.when)}</Tag></div>

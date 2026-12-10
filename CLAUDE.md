@@ -335,3 +335,8 @@ Films to the Agentic standard (his music only); a leadership principles page tha
 ## 4y. SAP marquee logo (10 Dec 2026)
 
 - `public/images/brands/sap-{dark,light}.webp` are rebuilt from Amit's SAP.svg as a monochrome mark: the flag shape in solid grey with the SAP letters knocked out, no outline or frame (dark theme light grey, light theme mid grey). Ratio unchanged at 2.021 in `HomeBrands.tsx`.
+
+## 4z. One pictogram standard for cards (10 Dec 2026)
+
+- Every card pictogram (hub tiles on Resources and Leadership, `StoryCover` on Perspectives and the stories, `ResourceCover` on the Resources sections) now uses the class `pg-motif` (fixed line weight `--pg-stroke` 3px, `--pg-stroke-fine` 1.5px, `vector-effect: non-scaling-stroke`) and `pg-fig` (fixed size `--pg-size`, 18rem, 14rem on phones), so the line and size no longer change with card width. Hub tiles have one fixed thumbnail height. Perspectives thumbnails are 16/10 like the stories.
+- Unique pictograms per list: new `StoryCover` motifs `path` (the library article) and `lens` (the design-culture story); new `ResourceCover` motifs `mentor`, `portfolio`, `bridge` (Dual Fluency), `critique`, `canvas`, `scale` (usability). The Resources menu marks follow `SECTION_MARKS`, so no two sections share one. The design system reference lists every motif: add new ones there.

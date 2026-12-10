@@ -18,7 +18,7 @@ export interface LeadershipStory {
   principle?: string
   image?: string
   /** Visual on the story card and page */
-  motif?: 'seat' | 'cocreate' | 'team' | 'influence' | 'hub' | 'culture'
+  motif?: 'seat' | 'cocreate' | 'team' | 'influence' | 'hub' | 'culture' | 'path' | 'lens'
   tone?: 'cobalt' | 'teal' | 'plum'
   figures?: StoryFigure[]
 }
@@ -278,7 +278,7 @@ export const stories: LeadershipStory[] = [
   {
     id: 'story-design-culture',
     principle: 'Culture is what you do',
-    motif: 'culture',
+    motif: 'lens',
     figures: [
       { after: 3, kind: 'status', caption: 'The visible work is only a fraction of the real work.' },
       { after: 5, kind: 'disagree', caption: 'Disagreement worked through, never made personal.' },
