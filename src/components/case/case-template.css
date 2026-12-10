@@ -34,7 +34,7 @@
 
 /* Annotated screen: numbered pins on the picture, the same numbers in the list beside it. */
 .annot { display: grid; gap: var(--space-30); align-items: start; }
-@media (min-width: 900px) { .annot { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--space-60); } }
+@media (min-width: 900px) { .annot { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--space-60); } .annot--tall { grid-template-columns: minmax(0, 0.75fr) minmax(0, 1fr); max-width: 60rem; } }
 .annot__shot { position: relative; border: var(--space-1) solid var(--line-1); border-radius: var(--radius-3); overflow: hidden; background: rgb(var(--black-rgb) / 0.04); }
 .annot__shot img { display: block; width: 100%; height: auto; }
 .annot__pin { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; width: var(--space-20); height: var(--space-20); border-radius: 50%; background: var(--signal); color: var(--on-signal); font-size: var(--fs-label, 0.8125rem); line-height: 1; font-weight: 600; border: var(--space-1) solid rgb(var(--white-rgb)); box-shadow: var(--shadow-2); }

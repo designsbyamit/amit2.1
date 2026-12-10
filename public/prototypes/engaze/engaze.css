@@ -404,3 +404,12 @@ html.embed .tp .gs{max-width:340px}
 .gb .bub{background:linear-gradient(160deg,var(--ez-bot-a),var(--ez-bot-b));border-radius:var(--r2) var(--r4) var(--r4) var(--r4);padding:var(--s4) var(--s5);font-size:var(--fs-b);line-height:1.55;color:var(--ez-text);align-self:stretch}
 .gb .av-bot{display:grid}
 .is-mx .car{margin:0;padding-inline:0}
+
+/* demo mode (?demo=1): a ghost cursor over the real controls */
+html.demo,html.demo *{cursor:none!important}
+html.demo body{pointer-events:none}
+.ghost{position:fixed;left:0;top:0;z-index:999;pointer-events:none;transition:transform .6s cubic-bezier(.3,.7,.2,1);transform:translate(70vw,70vh)}
+.ghost svg{width:22px;height:22px;display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
+.ghost i{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;background:rgba(106,87,232,.28);transform:scale(0);transition:transform .14s ease}
+.ghost.press i{transform:scale(1)}
+html.leaving body{opacity:0;transition:opacity .45s ease}

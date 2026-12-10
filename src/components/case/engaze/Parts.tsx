@@ -103,11 +103,11 @@ export function Disconnect({ problems }: { problems: [string, string][] }) {
         </div>
       </div>
       <p className="text-body text-ink-3 mt-4">Everyday questions on one side. The modules that hold the answers on the other.</p>
-      <ol className="grid md:grid-cols-3 gap-4 mt-12 list-none p-0">
+      {problems.length > 0 && <ol className="grid md:grid-cols-3 gap-4 mt-12 list-none p-0">
         {problems.map(([t, d]) => (
           <li key={t} className="card"><p className="text-title text-white">{t}</p><p className="text-body text-ink-2 mt-3">{d}</p></li>
         ))}
-      </ol>
+      </ol>}
     </div>
   )
 }
@@ -432,6 +432,162 @@ export function ProtoFlow() {
           </li>
         ))}
       </ol>
+    </div>
+  )
+}
+
+/** A heading one step below a section: used for the parts inside each of the three layers. */
+export function Sub({ label, title, paras, children }: { label?: string; title: string; paras?: string[]; children?: ReactNode }) {
+  return (
+    <div className="mt-s80 first:mt-0">
+      {label && <p className="text-label text-ink-3">{label}</p>}
+      <h4 className="text-title text-white mt-2 max-w-3xl">{title}</h4>
+      {paras && <div className="flex flex-col gap-3 mt-3 max-w-measure-xl">{paras.map(p => <p key={p} className="text-body text-ink-2">{p}</p>)}</div>}
+      {children && <div className="mt-8">{children}</div>}
+    </div>
+  )
+}
+
+/* How a task turns into a ticket, from the research. */
+const CHAIN: [string, string][] = [
+  ['A task in mind', 'Apply for a day off, check pay, find a policy.'],
+  ['A hunt across modules', 'Each answer lives in a different product, with its own menu and words.'],
+  ['The task is not found', 'The software was built for the people who configure it.'],
+  ['A ticket is filed', 'The question goes to HR, and the employee waits.'],
+]
+export function Chain() {
+  return (
+    <ol className="grid md:grid-cols-4 gap-3 list-none p-0 m-0">
+      {CHAIN.map(([t, d], i) => (
+        <li key={t} className={`rounded-3 border p-5 relative ${i === CHAIN.length - 1 ? 'bg-surface-2' : 'bg-surface-1'}`} style={i === CHAIN.length - 1 ? { borderColor: 'var(--signal-ink)' } : frame}>
+          <p className={`text-label ${i === CHAIN.length - 1 ? 'text-signal-ink' : 'text-ink-3'}`}>Step {i + 1}</p>
+          <p className="text-title text-white mt-2">{t}</p>
+          <p className="text-body-sm text-ink-2 mt-2">{d}</p>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+/* Competition benchmarking: the count, the gap it showed, and how typical suites compare with the stance we took. */
+export function Benchmark({ rows }: { rows: [string, string, string][] }) {
+  return (
+    <div className="grid lg:grid-cols-[18rem_1fr] gap-10 items-start">
+      <div className="card">
+        <p className="text-display-l text-white">45+</p>
+        <p className="text-body text-ink-2 mt-3">Conversational and generative AI products evaluated before the direction was set.</p>
+        <p className="text-body text-white mt-6 hairline-top pt-4">What most of them lacked: a persona defined up front.</p>
+      </div>
+      <div className="overflow-x-auto">
+        <table className="w-full text-left border-collapse min-w-0">
+          <thead><tr className="text-label text-ink-3"><th className="py-3 pr-4 font-normal">Where it shows</th><th className="py-3 pr-4 font-normal">Typical suites</th><th className="py-3 font-normal text-signal-ink">The stance we took</th></tr></thead>
+          <tbody>{rows.map(([k, a, b]) => <tr key={k} className="hairline-top align-top"><td className="py-4 pr-4 text-body text-white">{k}</td><td className="py-4 pr-4 text-body-sm text-ink-2">{a}</td><td className="py-4 text-body-sm text-white">{b}</td></tr>)}</tbody>
+        </table>
+        <p className="text-caption text-ink-3 mt-3">A design hypothesis, drawn from the benchmark.</p>
+      </div>
+    </div>
+  )
+}
+
+/* Three directions, one chosen. */
+const DIRECTIONS: { t: string; d: string; why: string; pick?: boolean }[] = [
+  { t: 'Tidy each module', d: 'Better menus and search inside every product.', why: 'Each product gets easier, and the employee still has to know which one holds the answer.' },
+  { t: 'An assistant in each module', d: 'A chatbot or a summarise button added product by product.', why: 'Nothing is shared between them: not the context, not the trust, not the person.' },
+  { t: 'One companion above them all', d: 'A single conversation that sits over the modules and connects to the systems underneath.', why: 'It starts from the task, so the employee never has to learn how HR is organised.', pick: true },
+]
+export function Directions() {
+  return (
+    <ol className="grid md:grid-cols-3 gap-4 list-none p-0 m-0">
+      {DIRECTIONS.map((x, i) => (
+        <li key={x.t} className={`rounded-3 border p-6 flex flex-col gap-3 ${x.pick ? 'bg-signal text-signal-on' : 'bg-surface-1'}`} style={x.pick ? { borderColor: 'transparent' } : frame}>
+          <p className={`text-label ${x.pick ? 'opacity-70' : 'text-ink-3'}`}>{x.pick ? 'The direction we chose' : `Direction ${i + 1}`}</p>
+          <p className={`text-title ${x.pick ? '' : 'text-white'}`}>{x.t}</p>
+          <p className={`text-body-sm ${x.pick ? 'opacity-90' : 'text-ink-2'}`}>{x.d}</p>
+          <p className={`text-body-sm mt-auto pt-4 hairline-top ${x.pick ? '' : 'text-ink-3'}`}>{x.why}</p>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+/* The content layer, as written on the team's guidelines board. */
+const CONTENT_RULES: [string, string][] = [
+  ['Greet, then offer', 'Say hello and give an overview of what the assistant can do.'],
+  ['Light and short', 'One to three light sentences, and at most three messages in a row.'],
+  ['Informative, but brief', 'Cut every word that does not help the person reach the goal.'],
+  ['Guide with controls', 'Menus, buttons and carousels steer the conversation.'],
+  ['Nudge, don’t burden', 'Invite the next turn without pushing.'],
+  ['Don’t monopolise', 'Ask, and let the person opt in.'],
+]
+export function ContentRules() {
+  return (
+    <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 list-none p-0 m-0">
+      {CONTENT_RULES.map(([t, d]) => <li key={t} className="card"><p className="text-title text-white">{t}</p><p className="text-body-sm text-ink-2 mt-2">{d}</p></li>)}
+    </ul>
+  )
+}
+
+/* The shipped journey, screen by screen, across the full width. */
+const JOURNEY: [string, string, string][] = [
+  ['greeting', 'Greeting and prompts', 'The first screen offers ideas, not a blank box.'],
+  ['todos-ask', 'A question', 'Esha asks for her to-dos.'],
+  ['tasks', 'Informational', 'What is due, with dates and areas.'],
+  ['trainings-ask', 'A follow-up', 'Any new trainings?'],
+  ['trainings', 'Informational, as cards', 'Assigned and recommended learning.'],
+  ['benefits', 'Visualisation', 'Benefits ranked, then explained.'],
+  ['draft-email', 'Generative', 'A leave email to send or discard.'],
+  ['upload', 'Transactional', 'Tickets uploaded, the amount read.'],
+  ['reimbursed', 'Done', 'Claim filed, with a ticket to track.'],
+]
+export function Journey() {
+  return (
+    <figure className="m-0">
+      <ol className="flex gap-4 overflow-x-auto list-none p-0 m-0 pb-4 snap-x" aria-label="The shipped conversation, screen by screen">
+        {JOURNEY.map(([n, t, d], i) => (
+          <li key={n} className="snap-start shrink-0 w-48 md:w-auto md:flex-1 md:min-w-0">
+            <div className="rounded-3 overflow-hidden border" style={strong}><img src={shot(n)} alt={`${t}: ${d}`} loading="lazy" decoding="async" className="ui-shot block w-full h-auto" /></div>
+            <p className="text-label text-ink-3 mt-3">{String(i + 1).padStart(2, '0')}</p>
+            <p className="text-body-sm text-white mt-1">{t}</p>
+            <p className="text-caption text-ink-3 mt-1">{d}</p>
+          </li>
+        ))}
+      </ol>
+      <figcaption className="text-body-sm text-ink-3 mt-2">The module that shipped, in the order an employee meets it.</figcaption>
+    </figure>
+  )
+}
+
+/* One prototype, one question per kind of interaction. Picking a kind asks that question live. */
+const KINDS: { id: string; t: string; ask: string; d: string }[] = [
+  { id: 'balance', t: 'Informational', ask: 'My leave balance', d: 'A short answer from her own data, with the rule that matters next.' },
+  { id: 'ctc', t: 'Visualisation', ask: 'Show my CTC breakup', d: 'Pay, broken down into a view she can read at a glance.' },
+  { id: 'feedback', t: 'Generative', ask: 'Write a feedback for Arjun', d: 'A draft she can shorten, copy or rewrite. The words stay hers.' },
+  { id: 'leave', t: 'Transactional', ask: 'I need a sick leave for today.', d: 'Checks first, then a prepared leave that only happens when she applies it.' },
+  { id: 'tax', t: 'Complex', ask: 'Compare the tax regimes for me', d: 'A comparison with her numbers, and the reasoning shown.' },
+]
+export function KindsLive() {
+  const ref = useRef<HTMLIFrameElement>(null)
+  const [cur, setCur] = useState('')
+  const go = (id: string) => { setCur(id); ref.current?.contentWindow?.postMessage({ type: 'engaze:ask', go: id }, window.location.origin) }
+  return (
+    <div className="grid lg:grid-cols-[20rem_1fr] gap-8 items-start">
+      <ol className="list-none p-0 m-0 flex flex-col" aria-label="Kinds of interaction">
+        {KINDS.map(k => (
+          <li key={k.id} className="hairline-top">
+            <button type="button" onClick={() => go(k.id)} aria-pressed={cur === k.id} className={`w-full text-left py-4 flex flex-col gap-1 transition-colors ${cur === k.id ? 'text-white' : 'text-ink-2 hover:text-white'}`}>
+              <span className={`text-label ${cur === k.id ? 'text-signal-ink' : 'text-ink-3'}`}>{k.t}</span>
+              <span className="text-body block">“{k.ask}”</span>
+              <span className="text-body-sm text-ink-3 block">{k.d}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      <figure className="m-0 w-full">
+        <div className="rounded-3 overflow-hidden border bg-white ez-frame" style={strong}>
+          <iframe ref={ref} src={`${B}prototypes/engaze/?embed=1`} title="Engaze, interactive prototype" loading="lazy" className="block w-full h-full border-0" />
+        </div>
+        <figcaption className="text-body-sm text-ink-3 mt-3">Pick a kind of question, or type your own. Illustrative data.</figcaption>
+      </figure>
     </div>
   )
 }

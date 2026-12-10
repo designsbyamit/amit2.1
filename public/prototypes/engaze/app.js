@@ -2,7 +2,8 @@
 // One conversation is shared by panel and workspace. Illustrative data throughout. Esha is a design archetype from the case study, not a real person.
 // ?embed=1 reports {type:"engaze:step",step} and listens for {type:"engaze:goto",step} from the case study page.
 (() => {
-const EMBED = new URLSearchParams(location.search).has("embed")
+const DEMO = new URLSearchParams(location.search).has("demo")
+const EMBED = DEMO || new URLSearchParams(location.search).has("embed")
 if (EMBED) document.documentElement.classList.add("embed")
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches
 
@@ -504,4 +505,48 @@ boot()
 window.addEventListener('message', e => { const d = e.data; if (d && d.type === 'engaze:goto' && Number.isInteger(d.step)) goto(Math.max(0, Math.min(STEPS.length - 1, d.step))) })
 if (EMBED && parent !== window) parent.postMessage({ type: 'engaze:ready', steps: STEPS }, '*')
 const st = +new URLSearchParams(location.search).get('step'); if (st) goto(st)
+
+/* One kind of question, asked on its own: the case page uses this to show each type of interaction. */
+window.addEventListener('message', e => { const d = e.data; if (d && d.type === 'engaze:ask' && ASK[d.go]) { boot(); setMode('panel'); later(() => ask(ASK[d.go], d.go), 250) } })
+
+/* ---------- demo mode: ?demo=1 plays one working morning on a loop, with a ghost cursor on the real controls ---------- */
+if (DEMO) (async () => {
+  document.documentElement.classList.add('demo')
+  const sleep = ms => new Promise(r => setTimeout(r, ms))
+  let paused = false
+  const send = m => { try { parent.postMessage(Object.assign({ type: 'engaze:demo' }, m), '*') } catch (_) {} }
+  addEventListener('message', e => { const d = e.data || {}; if (d.type === 'engaze:pause') paused = true; if (d.type === 'engaze:play') paused = false })
+  const g = document.createElement('div'); g.className = 'ghost'
+  g.innerHTML = '<i></i><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 2l15 7.5-6.3 1.7L9.6 18z" fill="#14152B" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>'
+  document.body.appendChild(g)
+  const gate = async () => { while (paused) await sleep(150) }
+  const rest = async ms => { const t = Date.now(); while (Date.now() - t < ms) { await gate(); await sleep(100) } }
+  const seen = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden' }
+  const find = (sel, txt) => [...document.querySelectorAll(sel)].filter(seen).filter(e => !txt || e.textContent.includes(txt)).pop()
+  const wait = async (sel, txt, ms = 6000) => { const t = Date.now(); let el; while (!(el = find(sel, txt)) && Date.now() - t < ms) await sleep(80); return el }
+  const to = async el => { if (!el) return; const r = el.getBoundingClientRect(); g.style.transform = `translate(${r.left + Math.min(r.width / 2, 70)}px,${r.top + r.height / 2}px)`; await sleep(650) }
+  const click = async (sel, txt, after = 700) => { await gate(); const el = await wait(sel, txt); if (!el) return; el.scrollIntoView({ block: 'nearest' }); await to(el); g.classList.add('press'); await sleep(140); el.click(); g.classList.remove('press'); await rest(after) }
+  const type = async (go, after) => {
+    await gate(); const q = await wait('#q'); if (!q) return
+    await to(q); q.focus({ preventScroll: true }); q.value = ''
+    for (const ch of ASK[go]) { await gate(); q.value += ch; q.form.classList.add('has'); await sleep(34) }
+    await rest(300); await to(find('.snd')); g.classList.add('press'); await sleep(140); q.value = ''; q.form.classList.remove('has'); g.classList.remove('press'); ask(ASK[go], go); await rest(after)
+  }
+  const STEPS = [
+    ['The HCM home', 'Esha starts on the home page she already uses. Leave, pay, tasks and learning, with Engaze one tap away.', async () => { await rest(2200); await click('#fab', null, 1400) }],
+    ['Informational', 'She asks for her leave balance. A short answer, with where it came from.', async () => { await type('balance', 2600) }],
+    ['Transactional', 'She needs a sick day. Engaze checks the balance, the policy and who to tell, then prepares the leave.', async () => { await type('leave', 4200) }],
+    ['Confirm before acting', 'Nothing happens until she applies it. The balance behind the panel updates, and undo stays open.', async () => { await click('[data-a=apply]', null, 2600) }],
+    ['The workspace', 'She expands Engaze into the full workspace. The same conversation comes with her.', async () => { await click('[data-a=max]', null, 1600) }],
+    ['Visualisation', 'Her pay, broken down, in the shape that makes it easiest to read.', async () => { await type('ctc', 3000) }],
+    ['Generative', 'An out-of-office drafted in her tone, from her calendar. She turns it on.', async () => { await type('ooo', 3400); await click('[data-a=turnon]', null, 2000) }],
+    ['Back to the page', 'Everything she did shows where she works: one day less of sick leave, and the out-of-office on.', async () => { await click('[data-a=min]', null, 900); await click('[data-a=close]', null, 3200) }],
+  ]
+  send({ ev: 'ready', steps: STEPS.map(s => [s[0], s[1]]) })
+  for (;;) {
+    boot(); g.style.transform = 'translate(70vw,70vh)'; await sleep(600)
+    for (let i = 0; i < STEPS.length; i++) { await gate(); send({ ev: 'step', i }); await STEPS[i][2]() }
+    await rest(400); document.documentElement.classList.add('leaving'); await sleep(500); document.documentElement.classList.remove('leaving')
+  }
+})()
 })()

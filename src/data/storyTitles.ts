@@ -21,7 +21,7 @@ export const storyTitles: Record<string, StoryTitle> = {
   engaze: {
     name: 'Engaze',
     headline: 'Bringing AI-powered conversations into the employee experience.',
-    subtext: 'An enterprise conversational HR assistant achieving 90% CSAT in usability testing.',
+    subtext: 'An enterprise conversational HR assistant with 90% positive feedback in usability testing.',
   },
   'sap-signin': {
     name: 'Unified Sign-in',
