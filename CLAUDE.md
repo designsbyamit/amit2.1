@@ -331,3 +331,7 @@ Films to the Agentic standard (his music only); a leadership principles page tha
 ## 4x. Wet-ink headline (10 Dec 2026)
 
 - "Form follows conviction." in `Axioms.tsx` carries the SVG filter `#ink-bleed-filter` (blur, fractal-noise displacement, threshold, crisp original on top) on a 10 s loop (ease in, hold, ease out, rest) at spread 1.2: blur up to about 6.4, displacement up to about 38.4, turbulence frequency drifting slowly. The loop starts after the strike-through opening, rests off screen and in hidden tabs, and writes filter attributes directly (no React renders). A click on the word drops ink: +0.45 intensity decaying over 1.8 s and a new turbulence seed. Keyboard users get a visually hidden "Drop ink on the headline" button. Reduced motion: filter stays at 0, a click gives only a faint 0.15 pulse. The reveal mask on that line comes off after the rise so ink is never clipped. `.ink-word` in `index.css` holds the padding room, cursor and filter.
+
+## 4y. SAP marquee logo (10 Dec 2026)
+
+- `public/images/brands/sap-{dark,light}.webp` are rebuilt from Amit's SAP.svg as a monochrome mark: the flag shape in solid grey with the SAP letters knocked out, no outline or frame (dark theme light grey, light theme mid grey). Ratio unchanged at 2.021 in `HomeBrands.tsx`.
