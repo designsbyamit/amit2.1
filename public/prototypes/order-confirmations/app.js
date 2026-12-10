@@ -423,7 +423,7 @@ if(DEMO){(async()=>{
   let cx=700,cy=500
   const to=async(el,dx=0,dy=0)=>{if(!el)return;const r=el.getBoundingClientRect();cx=r.left+Math.min(r.width/2,60)+dx;cy=r.top+r.height/2+dy;g.style.transform=`translate(${cx}px,${cy}px)`;await sleep(620)}
   const click=async(sel,txt,o={})=>{await gate();const el=await wait(sel,txt);if(!el)return;if(el.getBoundingClientRect().bottom>innerHeight-8||el.getBoundingClientRect().top<70){el.scrollIntoView({block:'center',behavior:'smooth'});await sleep(500)}
-    await to(el);g.classList.add('press');await sleep(130);el.click();await sleep((o.after||650)*K);g.classList.remove('press')}
+    await to(el);g.classList.add('press');await sleep(130);const live=find(sel,txt)||el;live.click();await sleep((o.after||650)*K);g.classList.remove('press')}
   const rest=async(ms)=>{ms*=K;const t=Date.now();while(Date.now()-t<ms){await gate();await sleep(100)}}
   const scrollTo=async(y,ms=900)=>{window.scrollTo({top:y,behavior:'smooth'});await sleep(ms)}
   const STEPS=[

@@ -1,5 +1,4 @@
 import CaseHero from '../components/case/CaseHero'
-import { Link } from 'react-router-dom'
 import { PullQuote, Narrative, Closing } from '../components/case/Chapter'
 import Accordion from '../components/ds/Accordion'
 import { useState } from 'react'
@@ -140,7 +139,7 @@ export default function SAPAgenticStoryV2Page() {
           <SwimlaneV2 cols={S.hitl.cols} lanes={S.hitl.lanes as never} legendA={S.hitl.legendA} legendG={S.hitl.legendG} legendH={S.hitl.legendH} />
         </Figure>
         <div className="mt-s120">
-          <Accordion items={[{ title: <span className="text-title text-white">{T.contractTitle}, in nine parts</span>, body: <div className="pt-s20"><p className="text-body-sm text-ink-3 mb-s40 max-w-measure-xl">{T.contractIntro}</p><ContractV2 /></div> }]} />
+          <Accordion items={[{ title: <span className="text-title text-white">{T.contractTitle}, in nine parts</span>, body: <div className="pt-s20 ct-wide"><p className="text-body-sm text-ink-3 mb-s40 max-w-measure-xl">{T.contractIntro}</p><ContractV2 /></div> }]} />
         </div>
         <Bridge to="journey">{T.bridges.contract}</Bridge>
       </Section>
@@ -187,10 +186,7 @@ export default function SAPAgenticStoryV2Page() {
         </div>
       </Section>
 
-      <Closing id="closing" label={T.closing.label} title={T.closing.title} body={T.closing.body}>
-        <Link to="/craft" className="btn btn-secondary">All case studies</Link>
-        <Link to="/contact" className="btn btn-primary">Talk about agentic AI</Link>
-      </Closing>
+      <Closing id="closing" label={T.closing.label} title={T.closing.title} body={T.closing.body} />
     </div>
   )
 }

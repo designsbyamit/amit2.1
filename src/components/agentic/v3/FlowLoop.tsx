@@ -77,7 +77,11 @@ export default function FlowLoop({ fallback, src = SRC, ns = 'oc', still = STILL
           <p className="text-title text-white mt-s10">{s.t}</p>
           <p className="text-body text-ink-2 mt-s10 max-w-measure-xl">{s.x}</p>
         </div>
-        <button type="button" className="btn btn-secondary" aria-pressed={paused} onClick={() => setPaused(v => !v)}>{paused ? 'Play the loop' : 'Pause the loop'}</button>
+        <button type="button" className="fl-toggle" aria-pressed={paused} aria-label={paused ? 'Play the loop' : 'Pause the loop'} title={paused ? 'Play' : 'Pause'} onClick={() => setPaused(v => !v)}>
+          {paused
+            ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
+            : <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1" fill="currentColor" /><rect x="13.8" y="5" width="4.2" height="14" rx="1" fill="currentColor" /></svg>}
+        </button>
       </figcaption>
     </figure>
   )
