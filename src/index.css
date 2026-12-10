@@ -709,3 +709,6 @@ html[data-theme='light'] .brand-light { display: block; }
   .mic-bars:hover span { animation: none; }
   .magnetic:hover svg { transform: none; }
 }
+
+/* Wet-ink headline word: the filter is defined in Axioms.tsx. */
+.ink-word { padding: 0.4em 0.3em; margin: -0.4em -0.3em; cursor: pointer; user-select: none; -webkit-user-select: none; filter: url(#ink-bleed-filter); will-change: filter; }
