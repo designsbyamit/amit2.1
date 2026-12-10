@@ -10,6 +10,12 @@
 .case-hero3__fig { margin: var(--space-60) 0 0; }
 .case-hero3__cover { border: var(--space-1) solid var(--line-1); border-radius: var(--radius-3); overflow: hidden; background: var(--surface-1); }
 .case-hero3__cover img { display: block; width: 100%; height: auto; max-height: 70svh; object-fit: cover; }
+/* Split hero: the words on the left half, a picture of the work on the right half. */
+.case-hero3__grid { display: grid; gap: var(--space-60); align-items: center; }
+@media (min-width: 960px) { .case-hero3__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-80); } }
+.case-hero3--split .case-hero3__row { flex-direction: column; align-items: flex-start; }
+.case-hero3--split .case-hero3__kicker { margin-top: var(--space-30); }
+.case-hero3__stage { min-width: 0; }
 @media (max-width: 640px) { .case-hero3__kicker { margin-top: var(--space-40); } .case-hero3__fig { margin-top: var(--space-40); } }
 
 /* Anchor rail, stuck to the left edge. A short bar per section; the active label stays, the rest open on hover or focus. */

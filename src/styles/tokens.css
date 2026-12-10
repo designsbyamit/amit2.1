@@ -217,6 +217,8 @@ html[data-theme='light'] {
   --measure-xl: 62ch;          /* longest line for reading */
   --measure: var(--measure-xl);
   --viz-bars-h: 6.5rem;        /* height of the small illustrative bar charts inside case studies */
+  --loop-w: 90rem;             /* design width of the prototype frame played inside case pages (matches FlowLoop BASE_W) */
+  --loop-h: 53.75rem;          /* design height of that frame */
   --viz-min: 46rem;            /* narrowest a chart is drawn before it scrolls sideways */
 
   /* Controls */

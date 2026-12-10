@@ -15,7 +15,7 @@ export interface StoryTitle {
 export const storyTitles: Record<string, StoryTitle> = {
   'sap-agentic': {
     name: 'Supplier Order Confirmations',
-    headline: 'Agentic solutions designed to turn weeks of supplier order confirmations into hours.',
+    headline: 'Agentic solution designed to turn weeks of supplier order confirmations into hours.',
     subtext: 'Agent-assisted processing reduces turnaround time and churn, with humans retaining control.',
   },
   engaze: {

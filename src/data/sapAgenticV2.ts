@@ -21,11 +21,11 @@ export const sapAgenticV2 = {
 
   framing: {
     title: 'Why does order confirmation need to change?',
-    intro: 'Order confirmation is a document-heavy procurement step. A supplier answers a purchase order with a PDF in its own layout, often in German, and someone has to check every price, term, quantity and date against what was ordered. When that check is slow, planning waits. When it misses a difference, the order moves on with the wrong terms. Several roles are involved, so every hand-off adds waiting. The business needed hours.',
+    intro: 'Order confirmation is a document-heavy procurement step. A supplier answers a purchase order with a PDF in its own layout, often in a foreign language, and someone has to check every price, term, quantity and date against what was ordered. When that check is slow, planning waits. When it misses a difference, the order moves on with the wrong terms. Several roles are involved, so every hand-off adds waiting. The business needed hours.',
     asisTitle: 'How it worked before',
     asis: [
       { t: 'Supplier replies', d: 'An email with a PDF, in the supplier’s own layout.' },
-      { t: 'Someone reads it', d: 'Often in German, checked by eye.' },
+      { t: 'Someone reads it', d: 'Often in a foreign language, checked by eye.' },
       { t: 'Compared with the PO', d: 'Line by line, in another system.' },
       { t: 'Risk judged by hand', d: 'Supplier and risk profiles, mapped without structure.' },
       { t: 'Owners chased', d: 'Buyer and goods recipient, by email.' },
@@ -158,7 +158,7 @@ export const sapAgenticV2 = {
     intro: 'An agent is a promise about what it will and will not do. Every screen, role and permission follows from it.',
     rows: [
       ['Job', 'Read each supplier order confirmation, compare it with the purchase order and prepare every decision for a person.'],
-      ['Reads', 'The supplier’s email and PDF, in the supplier’s layout and often in German, and the purchase order in the ERP.'],
+      ['Reads', 'The supplier’s email and PDF, in the supplier’s layout and often in a foreign language, and the purchase order in the ERP.'],
       ['Does', 'Extracts with a confidence score. Finds every difference, rates its severity and explains it in plain language. Routes each to its owner. Drafts the supplier email. Logs everything as the AI Agent.'],
       ['Never', 'Accepts or rejects a deviation, confirms its own extraction, or answers the supplier without the buyer.'],
       ['Hands over to', 'Operations for validation, the buyer for commercial deviations, the goods recipient for quantity and delivery.'],
@@ -224,7 +224,7 @@ export const sapAgenticV2 = {
       ['Payment terms', 'Net 30 → Net 45 days', '+15 days', 'High'],
       ['Additional costs', 'none → €65.00', 'new cost', 'Medium'],
       ['Quantity, line 1002', '2,500 → 2,000', '−500 units', 'Medium'],
-      ['Description, line 1001', 'German term differs', 'no functional difference', 'Low'],
+      ['Description, line 1001', 'Translated term differs', 'no functional difference', 'Low'],
     ] as [string, string, string, 'High' | 'Medium' | 'Low'][],
     orderRisk: 'High',
     note: 'Real deviations from one order in the prototype.',
@@ -251,7 +251,7 @@ export const sapAgenticV2 = {
   },
 
   problem: [
-    { title: 'A supplier replies', body: "Order confirmations arrive by email as PDFs, in the supplier's own layout and often in German: “Tage netto”, “Auftragsbestätigung”." },
+    { title: 'A supplier replies', body: "Order confirmations arrive by email as PDFs, in the supplier's own layout and often in a foreign language: “Tage netto”, “Auftragsbestätigung”." },
     { title: 'Someone has to check it', body: 'Every price, payment term, quantity and delivery date has to be read and compared with the purchase order, line by line.' },
     { title: 'Each difference needs an owner', body: 'Commercial differences belong to the buyer, quantities and dates to the goods recipient, and the supplier has to be told exactly what to fix.' },
   ],
@@ -265,7 +265,7 @@ export const sapAgenticV2 = {
   ],
 
   personas: [
-    { id: 'david', role: 'Procurement Operations', name: 'David Paul', title: 'Procurement Operations Manager', img: `${dir}persona-david-line.svg`, struggle: 'Reads each PDF in the supplier\u2019s own layout, often in German, and checks every figure by hand.', resp: ['Review the extracted data from the order confirmations and make corrections', 'Confirm validated to kick off the discrepancy routing as per the policy'] },
+    { id: 'david', role: 'Procurement Operations', name: 'David Paul', title: 'Procurement Operations Manager', img: `${dir}persona-david-line.svg`, struggle: 'Reads each PDF in the supplier\u2019s own layout, often in a foreign language, and checks every figure by hand.', resp: ['Review the extracted data from the order confirmations and make corrections', 'Confirm validated to kick off the discrepancy routing as per the policy'] },
     { id: 'adrian', role: 'Buyer', name: 'Adrian Smith', title: 'Category Buyer', img: `${dir}persona-adrian-line.svg`, struggle: 'Must weigh cost and logistics impact on each difference, then tell the supplier exactly what to fix.', resp: ['Evaluate and accept/reject deviations based on logistics and cost impact', 'Escalate critical commercial risks to procurement leadership'] },
     { id: 'rajan', role: 'Goods Recipient', name: 'Rajan Nair', title: 'Store Executive', img: `${dir}persona-rajan-line.svg`, struggle: 'Must judge whether quantity and delivery changes work for what the business actually needs.', resp: ['Validate quantity deviations based on actual business requirements', 'Review delivery date changes and assess impact on operations and flag risks'] },
   ],

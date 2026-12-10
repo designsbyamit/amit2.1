@@ -201,5 +201,122 @@ body:has(.actionbar) .coach-min,body:has(.actionbar) .coach{bottom:96px}
 .actionbar>*:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dialog:has(.opts){overflow:visible}
 .split>*{min-width:0}.split td .input{min-width:0}
+
+/* ===== Motion and depth layer =====
+   One easing family, short durations, and every entrance runs once, on navigation only. */
+:root{--ease:cubic-bezier(.22,1,.36,1);--ease-io:cubic-bezier(.65,0,.35,1);--spring:cubic-bezier(.34,1.56,.64,1);
+ --glass:rgba(255,255,255,.72)}
+html{scroll-behavior:smooth}
+body{background:
+ radial-gradient(1100px 560px at 8% -12%,rgba(124,92,255,.13),transparent 62%),
+ radial-gradient(900px 520px at 100% -6%,rgba(255,170,120,.12),transparent 58%),
+ radial-gradient(800px 600px at 60% 110%,rgba(34,199,232,.08),transparent 60%),var(--canvas);background-attachment:fixed}
+.fade{animation:none}
+.top{background:var(--glass);-webkit-backdrop-filter:saturate(1.5) blur(16px);backdrop-filter:saturate(1.5) blur(16px)}
+.head{background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.card{transition:box-shadow .3s var(--ease),transform .3s var(--ease)}
+.pdfpane{background:linear-gradient(160deg,#EDEAF8,#E8E8E4)}
+.pdf{transform-origin:50% 0;box-shadow:0 1px 2px rgba(0,0,0,.06),0 24px 48px -18px rgba(40,30,110,.28)}
+
+/* entrances: run once per navigation, staggered by --i */
+.rise{animation:rise .62s var(--ease) both;animation-delay:calc(var(--i,0)*48ms)}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.992)}to{opacity:1;transform:none}}
+.rowin{animation:rowin .5s var(--ease) both;animation-delay:calc(var(--i,0)*34ms)}
+@keyframes rowin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* press and hover */
+.btn,.ic,.me,.persona,.tabsv button,.ptabs button,.chip{transition:background .18s var(--ease),box-shadow .25s var(--ease),color .18s,transform .16s var(--ease)}
+.btn:active,.ic:active,.persona:active{transform:scale(.97)}
+.btn-p:hover{box-shadow:0 8px 20px -8px rgba(91,63,224,.6),0 1px 2px rgba(67,38,196,.3);transform:translateY(-1px)}
+.btn-p:active{transform:scale(.97)}
+.btn-s:hover{box-shadow:inset 0 0 0 1px var(--ink-3),0 6px 16px -10px rgba(15,17,21,.4)}
+.persona:hover{transform:translateY(-1px)}
+tr td{transition:background .18s}
+.chip.c-p{cursor:pointer}.chip.c-p:hover{background:#E6E0FD;transform:translateY(-1px)}
+
+/* menus, dropdowns, dialogs: from their origin, with a little overshoot */
+.anc>.menu,.opts,.pop,.scrim,.dialog,.toast,.coach{animation:none}
+.anc>.menu{transform-origin:calc(100% - 22px) 0}
+.anc>.menu.in{animation:menuin .26s var(--ease)}
+.opts{transform-origin:50% 0}.opts.in{animation:menuin .2s var(--ease)}
+.pop{transform-origin:100% 0}.pop.in{animation:menuin .24s var(--ease)}
+@keyframes menuin{from{opacity:0;transform:translateY(-6px) scale(.95)}to{opacity:1;transform:none}}
+.scrim{-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);background:rgba(20,16,50,.28)}
+.scrim.in{animation:fi .22s var(--ease)}.scrim.in .dialog{animation:dlg .42s var(--spring)}
+@keyframes dlg{from{opacity:0;transform:translateY(18px) scale(.95)}to{opacity:1;transform:none}}
+.scrim.out{animation:fo .17s var(--ease) both}.scrim.out .dialog{animation:dlo .17s var(--ease) both}
+@keyframes fo{to{opacity:0}}@keyframes dlo{to{opacity:0;transform:translateY(8px) scale(.98)}}
+.dialog{box-shadow:0 40px 90px -24px rgba(40,30,110,.45),0 0 0 1px rgba(15,17,21,.06)}
+.toast.in{animation:toastin .5s var(--spring)}
+.toast.out{animation:toastout .22s var(--ease) both}
+@keyframes toastin{from{opacity:0;transform:translate(-50%,16px) scale(.94)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes toastout{to{opacity:0;transform:translate(-50%,10px) scale(.97)}}
+.coach.in{animation:coachin .5s var(--ease)}
+@keyframes coachin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* sliding indicator under tabs and behind pills */
+.ptabs,.tabsv{position:relative}
+.ptabs button.on:after{display:none}
+.ptabs .ind{position:absolute;bottom:0;height:2px;border-radius:2px;background:var(--primary);pointer-events:none}
+.tabsv .ind{position:absolute;top:0;border-radius:99px;background:var(--ink);pointer-events:none;box-shadow:0 6px 14px -8px rgba(15,17,21,.6)}
+.tabsv button{position:relative;z-index:1}
+.tabsv button.on{background:transparent;color:#fff}
+
+/* decisions */
+.dec button{transition:background .2s var(--ease),color .2s,box-shadow .2s,transform .16s var(--ease)}
+.dec button:active{transform:scale(.95)}
+.dec button.pop{animation:popbtn .42s var(--spring)}
+.dec button.pop svg{animation:tick .5s var(--spring)}
+@keyframes popbtn{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes tick{from{transform:scale(0) rotate(-30deg)}to{transform:none}}
+tr.rowflash td{animation:rflash 1.2s var(--ease)}
+@keyframes rflash{0%{background:var(--primary-t)}100%{background:transparent}}
+
+/* the agent: a quiet sheen on its name, a slow twinkle on its mark */
+.ag-t{background-image:linear-gradient(100deg,#7C5CFF 20%,#22C7E8 45%,#7C5CFF 70%);background-size:220% 100%;animation:sheen 7s linear infinite}
+@keyframes sheen{to{background-position:-220% 0}}
+.spark{animation:twinkle 3.6s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.18) rotate(18deg)}}
+.typing{display:inline-flex;gap:4px;padding:8px 0}
+.typing i{width:6px;height:6px;border-radius:99px;background:var(--ink-4);animation:bob 1s ease-in-out infinite}
+.typing i:nth-child(2){animation-delay:.14s}.typing i:nth-child(3){animation-delay:.28s}
+@keyframes bob{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1;background:var(--primary)}}
+.feed.newmsg{animation:rise .5s var(--ease) both}
+
+/* the agent reading the supplier's document */
+.pdf{overflow:hidden}
+.scan{position:absolute;left:0;right:0;top:-90px;height:90px;pointer-events:none;background:linear-gradient(to bottom,transparent,rgba(124,92,255,.18) 70%,rgba(34,199,232,.38) 98%,transparent);animation:scan 1.7s var(--ease-io) .25s 1 both}
+@keyframes scan{0%{top:-90px;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:100%;opacity:0}}
+.hl.hlin{animation:hlin .9s var(--ease) 1.15s both}
+@keyframes hlin{from{background:transparent;box-shadow:0 0 0 0 rgba(91,63,224,0)}to{background:rgba(91,63,224,.1);box-shadow:0 0 0 1.5px var(--primary)}}
+
+/* progress: the current step breathes */
+.stp{transition:background .4s var(--ease),color .3s}
+.stp.now{background:linear-gradient(110deg,var(--primary) 30%,#7C5CFF 50%,var(--primary) 70%);background-size:220% 100%;animation:sheen 3.6s linear infinite}
+.switch:after{transition:left .22s var(--spring)}
+.switch{transition:background .2s}
+
+/* sign-in: a soft drifting field, like the lit stage behind a product shot */
+.login{position:relative;overflow:hidden}
+.login:before,.login:after{content:'';position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none;animation:drift 18s ease-in-out infinite alternate}
+.login:before{width:520px;height:520px;left:-120px;top:-100px;background:#C9BDFF}
+.login:after{width:460px;height:460px;right:-100px;bottom:-120px;background:#FFD9C2;animation-delay:-9s}
+@keyframes drift{to{transform:translate(70px,50px) scale(1.12)}}
+.login>*{position:relative;z-index:1}
+.login .card{background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+
+/* demo mode: a ghost cursor, and nothing the visitor can break */
+body.demo{cursor:none;user-select:none}
+body.demo .coach,body.demo .coach-min{display:none}
+.ghost{position:fixed;left:0;top:0;z-index:200;width:22px;height:22px;pointer-events:none;transform:translate(-100px,-100px);transition:transform .6s var(--ease-io)}
+.ghost svg{width:22px;height:22px;filter:drop-shadow(0 2px 4px rgba(15,17,21,.35))}
+.ghost i{position:absolute;left:-9px;top:-9px;width:40px;height:40px;border-radius:50%;border:2px solid var(--primary);opacity:0}
+.ghost.press i{animation:ripple .55s var(--ease) both}
+.ghost.press svg{transform:scale(.88);transition:transform .1s}
+@keyframes ripple{from{opacity:.9;transform:scale(.2)}to{opacity:0;transform:scale(1.2)}}
+body.demo.leaving #app{opacity:0;transition:opacity .5s}
+body.demo #app{transition:opacity .5s}
+
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important}html{scroll-behavior:auto}}
 </style></head><body><div id="app"></div>
 <script src="app.js"></script></body></html>

@@ -1,5 +1,6 @@
 /* Supplier Order Assistant, Tervana: an interactive prototype. One order, four people, three gates. */
 const MARK=(s=28)=>`<svg class="logo" width="${s}" height="${s}" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="tv${s}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6B4CF0"/><stop offset="1" stop-color="#3D2AB8"/></linearGradient></defs><rect x="4" y="4" width="92" height="92" rx="26" fill="url(#tv${s})"/><path d="M27 33h46M50 33v38" stroke="#fff" stroke-width="12" stroke-linecap="round"/><circle cx="73" cy="70" r="7" fill="#9EF0DA"/></svg>`
+const DEMO=/[?&]demo=1/.test(location.search),REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches
 const CO='Tervana',APP='Supplier Order Assistant'
 const SP=`<svg class="spark" viewBox="0 0 16 16"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C5CFF"/><stop offset="1" stop-color="#22C7E8"/></linearGradient></defs><path fill="url(#g)" d="M8 0l1.7 5.1L15 7l-5.3 1.9L8 14l-1.7-5.1L1 7l5.3-1.9z"/></svg>`
 const I={bell:`<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 14V9a5 5 0 0110 0v5l1.5 1.5h-13zM8.5 17.5h3"/></svg>`,help:`<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7.5"/><path d="M8 8a2 2 0 113 1.7c-.7.4-1 .8-1 1.6M10 14v.2"/></svg>`,send:`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2L7 9M14 2l-4.5 12-2.5-5-5-2.5z"/></svg>`,search:`<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="#666A74" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>`,check:`<svg viewBox="0 0 10 10" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 5.2l2 2 4-4.4"/></svg>`,x:`<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4l8 8M12 4l-8 8"/></svg>`,xs:`<svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l8 8M12 4l-8 8"/></svg>`,filter:`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 4h11M4.5 8h7M6.5 12h3"/></svg>`,cog:`<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>`,out:`<svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 4H4.5v12H8M12 6l4 4-4 4M16 10H8"/></svg>`,reset:`<svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10a6 6 0 1 0 2-4.5M4 4v3h3"/></svg>`,chev:`<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 4.5l3 3 3-3"/></svg>`,warn:`<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" style="flex:none;margin-top:2px"><path d="M8 2l6.5 11.5h-13zM8 6.5v3.5M8 12v.3"/></svg>`}
@@ -22,11 +23,11 @@ const OPS_OTHERS=[['4994546960','1505900','Orion Tech Ltd.','2,800','08.04.26 10
 const fresh=()=>({user:null,view:'login',tab:null,picked:'ops',conn:{mail:true,erp:true},autonomy:'guided',prefs:{sugg:true,email:true,lang:'English',tz:'Europe/Berlin'},dd:null,
  o:{ver:1,stage:'read',lines:LINES.map(l=>[...l]),ledited:{},fields:Object.fromEntries(FIELDS.map(f=>[f[0],f[2]])),edited:{},editing:false,diffs:DIFFS1(),saved:{buyer:false,gr:false},sent:false,closed:false},
  events:[{d:'8 Apr 2026',t:'14:04',who:'agent',x:'Confirmation 1505899 received by email and read: 10 header fields and 4 lines, 87% average confidence.'},{d:'8 Apr 2026',t:'14:03',who:'sys',x:'Email from Helios Components AG with 2 attachments.'}],
- chat:[],menu:false,bell:false,help:false,filt:false,dialog:null,toast:null,coach:true,flash:null,view2:'All',q:'',fStatus:{'In review':true,'Resolved':true},tone:'Professional'})
+ fx:{},typing:false,chat:[],menu:false,bell:false,help:false,filt:false,dialog:null,toast:null,coach:true,flash:null,view2:'All',q:'',fStatus:{'In review':true,'Resolved':true},tone:'Professional'})
 let S=fresh()
 const now=()=>{const d=new Date();return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}
 const log=(who,x)=>S.events.unshift({d:'Today',t:now(),who,x})
-const toast=(t)=>{S.toast=t;clearTimeout(window._tt);window._tt=setTimeout(()=>{S.toast=null;render()},2800)}
+const toast=(t)=>{S.toast=t;clearTimeout(window._tt);window._tt=setTimeout(()=>{const el=document.querySelector('.toast');if(el)el.classList.add('out');setTimeout(()=>{S.toast=null;render()},220)},2600)}
 const role=()=>S.user,O=()=>S.o
 const decided=(d)=>d.dec==='accept'||d.dec==='reject'
 const allDone=(r)=>O().diffs.filter(d=>d.own===r).every(decided)
@@ -159,8 +160,8 @@ function overview(){
    <div class="card" style="padding:0 20px 12px"><div class="ch" style="padding:16px 0"><div class="t-sec">Documents</div></div><ul class="li"><li><span>Order confirmation, PDF</span><span class="st ok"><i></i>Read</span></li><li><span>Terms and conditions, PDF</span><span class="st ok"><i></i>Read</span></li><li><span>Quality certificate</span><span class="st ok"><i></i>On file</span></li><li><span>Delivery schedule</span><span class="st bad"><i></i>Missing</span></li></ul></div>
   </div>
   <div class="card" style="padding:0 20px 18px"><div class="ch" style="padding:16px 0"><div class="t-sec" style="display:flex;gap:8px;align-items:center">${SP}Ask the agent about this order</div></div>
-   ${S.chat.slice(-6).map(m=>`<div class="feed">${m.me?avatar(role(),'sm'):'<span class="av sm ag">✦</span>'}<div><div class="${m.me?'b':'ag-t'}" style="font-size:13px">${m.me?PEOPLE[role()].n:'Agent'}</div><div style="margin-top:2px">${m.t}</div></div></div>`).join('')}
-   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:${S.chat.length?12:0}px">${SUGG.map(s=>`<button class="chip c-p" style="height:30px;padding:0 12px" data-a="sugg" data-q="${s}">${s}</button>`).join('')}</div>
+   ${S.chat.slice(-6).map((m,mi,arr)=>`<div class="feed ${S.fx.chat&&mi>=arr.length-1?'newmsg':''}">${m.me?avatar(role(),'sm'):'<span class="av sm ag">✦</span>'}<div><div class="${m.me?'b':'ag-t'}" style="font-size:13px">${m.me?PEOPLE[role()].n:'Agent'}</div><div style="margin-top:2px">${m.t}</div></div></div>`).join('')}${S.typing?`<div class="feed newmsg"><span class="av sm ag">✦</span><div><div class="ag-t" style="font-size:13px">Agent</div><div class="typing" aria-label="The agent is answering"><i></i><i></i><i></i></div></div></div>`:''}
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:${S.chat.length||S.typing?12:0}px">${SUGG.map(s=>`<button class="chip c-p" style="height:30px;padding:0 12px" data-a="sugg" data-q="${s}">${s}</button>`).join('')}</div>
    <form data-a="chatform" style="display:flex;gap:8px;margin-top:12px"><input class="input" name="q" placeholder="Ask about price history, terms, stock or delivery" autocomplete="off"><button class="btn btn-p">Ask</button></form></div>
   </div>`}
 
@@ -173,8 +174,8 @@ function differences(){
     let cell
     if(lock&&d.dec)cell=`<span class="st ${d.dec==='accept'?'ok':'bad'}"><i></i>${d.dec==='accept'?'Accepted':'Rejected'}</span><div class="done-by">by ${who}</div>`
     else if(!own)cell=`<span class="st off"><i></i>Open</span><div class="done-by">With ${who}</div>`
-    else cell=`<div class="dec" role="group" aria-label="Decision for ${d.f}"><button class="acc ${d.dec==='accept'?'on':''}" aria-pressed="${d.dec==='accept'}" data-a="dec" data-id="${d.id}" data-v="accept">${d.dec==='accept'?I.check:''}Accept</button><button class="rej ${d.dec==='reject'?'on':''}" aria-pressed="${d.dec==='reject'}" data-a="dec" data-id="${d.id}" data-v="reject">${d.dec==='reject'?I.xs:''}Reject</button></div>${d.sug&&S.prefs.sugg?`<div class="sug ${d.dec&&d.dec!==d.sug?'diff':''}">${d.dec&&d.dec!==d.sug?I.warn:SP} Agent suggests ${d.sug}</div>`:`<div class="sug">Your judgement</div>`}`
-    return `<tr class="${own?'':'other'}"><td style="width:180px;font-weight:${own?500:400}">${d.f}</td><td style="width:200px"><div class="num"><span style="color:var(--ink-3);text-decoration:line-through">${d.po}</span> → <span style="font-weight:${own?600:400}">${d.oc}</span></div><div class="t-small">${d.d}</div></td><td style="width:100px">${chip(d.sev)}</td><td><div style="display:flex;gap:8px;line-height:1.4;color:${own?'var(--ink-2)':'inherit'}">${SP}<span>${d.why}</span></div></td><td style="width:200px">${cell}</td></tr>`}
+    else cell=`<div class="dec" role="group" aria-label="Decision for ${d.f}"><button class="acc ${d.dec==='accept'?'on':''} ${S.fx.dec===d.id+'accept'?'pop':''}" aria-pressed="${d.dec==='accept'}" data-a="dec" data-id="${d.id}" data-v="accept">${d.dec==='accept'?I.check:''}Accept</button><button class="rej ${d.dec==='reject'?'on':''} ${S.fx.dec===d.id+'reject'?'pop':''}" aria-pressed="${d.dec==='reject'}" data-a="dec" data-id="${d.id}" data-v="reject">${d.dec==='reject'?I.xs:''}Reject</button></div>${d.sug&&S.prefs.sugg?`<div class="sug ${d.dec&&d.dec!==d.sug?'diff':''}">${d.dec&&d.dec!==d.sug?I.warn:SP} Agent suggests ${d.sug}</div>`:`<div class="sug">Your judgement</div>`}`
+    return `<tr class="${own?'':'other'} ${S.fx.row===d.id?'rowflash':''}"><td style="width:180px;font-weight:${own?500:400}">${d.f}</td><td style="width:200px"><div class="num"><span style="color:var(--ink-3);text-decoration:line-through">${d.po}</span> → <span style="font-weight:${own?600:400}">${d.oc}</span></div><div class="t-small">${d.d}</div></td><td style="width:100px">${chip(d.sev)}</td><td><div style="display:flex;gap:8px;line-height:1.4;color:${own?'var(--ink-2)':'inherit'}">${SP}<span>${d.why}</span></div></td><td style="width:200px">${cell}</td></tr>`}
   const groups=['Order','Line items'].map(g=>{const ds=o.diffs.filter(d=>d.g===g);return ds.length?`<tr class="grp"><td colspan="5">${g}</td></tr>${ds.map(row).join('')}`:''}).join('')
   const rec=recFor(r),n=(x)=>o.diffs.filter(d=>d.own===x).length,dn=(x)=>o.diffs.filter(d=>d.own===x&&decided(d)).length
   return `<div class="wrap" style="padding-top:24px;padding-bottom:140px"><div class="grid2"><div>
@@ -298,15 +299,57 @@ function next(){const o=O(),r=S.user
  return['That is the whole flow: three gates, three people, one record.',['reset',null,'Start again']]}
 function coach(){if(!S.coach)return `<button class="coach-min btn btn-s" style="box-shadow:var(--e2)" data-a="coach">${I.help} Guide</button>`
  const [t,a]=next()
- return `<div class="coach fade" role="status"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">Guide</span><button style="color:#A7A9B2" data-a="coach" aria-label="Hide guide">${I.x}</button></div><p>${t}</p>${a?`<div style="margin-top:12px"><button class="btn btn-sm" style="background:#fff;color:var(--ink)" data-a="${a[0]}" ${a[0]==='switch'?`data-r="${a[1]}"`:a[0]==='tab'?`data-t="${a[1]}"`:''}>${a[2]}</button></div>`:''}</div>`}
+ return `<div class="coach" role="status" data-k="${encodeURIComponent(t).length}${t.slice(0,12)}"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">Guide</span><button style="color:#A7A9B2" data-a="coach" aria-label="Hide guide">${I.x}</button></div><p>${t}</p>${a?`<div style="margin-top:12px"><button class="btn btn-sm" style="background:#fff;color:var(--ink)" data-a="${a[0]}" ${a[0]==='switch'?`data-r="${a[1]}"`:a[0]==='tab'?`data-t="${a[1]}"`:''}>${a[2]}</button></div>`:''}</div>`}
 
 /* ---------- render and events ---------- */
+let PREV={}
+function closeDlg(fn){const sc=document.querySelector('.scrim');if(sc&&!REDUCED){sc.classList.add('out');setTimeout(fn,170)}else fn()}
+function countUp(el){const m=el.textContent.match(/^([^\d]*)(\d[\d,]*(?:\.\d+)?)(.*)$/);if(!m)return;const dec=(m[2].split('.')[1]||'').length,to=parseFloat(m[2].replace(/,/g,''));const t0=performance.now(),D=900
+  const f=(n)=>dec?n.toFixed(dec):Math.round(n).toLocaleString('en-US')
+  const step=(t)=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=m[1]+f(to*e)+m[3];if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+function postRender(){
+  const app=document.getElementById('app')
+  const cur={view:S.view,tab:S.tab,user:S.user,v2:S.view2,menu:S.menu,bell:S.bell,help:S.help,filt:S.filt,dd:S.dd,dlg:S.dialog,toast:S.toast,ver:S.o.ver}
+  const ck=(app.querySelector('.coach')||{dataset:{}}).dataset.k
+  const enter=cur.view!==PREV.view||cur.tab!==PREV.tab||cur.user!==PREV.user||cur.ver!==PREV.ver
+  const rows=enter||cur.v2!==PREV.v2
+  const opened=(k)=>cur[k]&&cur[k]!==PREV[k]
+  if(!REDUCED){
+    if(enter){
+      const tops=[...app.querySelectorAll('.head .wrap>*,.card,.actionbar,.rail>.card')].filter(c=>c.classList.contains('card')?!c.parentElement.closest('.card'):true)
+      tops.forEach((el,i)=>{el.style.setProperty('--i',Math.min(i,12));el.classList.add('rise')})
+      app.querySelectorAll('.fields .fl').forEach((el,i)=>{el.style.setProperty('--i',Math.min(i+4,16));el.classList.add('rise')})
+      app.querySelectorAll('.stp').forEach((el,i)=>{el.style.setProperty('--i',i+3);el.classList.add('rise')})
+    }
+    if(rows&&(cur.view==='worklist'||cur.tab==='Differences'))app.querySelectorAll('table tr:not(:first-child)').forEach((el,i)=>{el.style.setProperty('--i',Math.min(i,10)+2);el.classList.add('rowin')})
+    if(enter&&cur.tab==='Overview')app.querySelectorAll('.tile .v').forEach(countUp)
+    if(enter&&cur.tab==='Extraction'){const pf=app.querySelector('.pdf');if(pf){const sc=document.createElement('i');sc.className='scan';pf.appendChild(sc)}app.querySelectorAll('.pdf .hl').forEach(h=>h.classList.add('hlin'))}
+    if(opened('menu')||opened('bell')||opened('help'))app.querySelectorAll('.anc>.menu').forEach(m=>m.classList.add('in'))
+    if(opened('dd'))app.querySelectorAll('.opts').forEach(m=>m.classList.add('in'))
+    if(opened('filt'))app.querySelectorAll('.pop').forEach(m=>m.classList.add('in'))
+    if(opened('dlg'))app.querySelectorAll('.scrim').forEach(m=>m.classList.add('in'))
+    if(opened('toast'))app.querySelectorAll('.toast').forEach(m=>m.classList.add('in'))
+    if(ck&&ck!==PREV.ck)app.querySelectorAll('.coach').forEach(m=>m.classList.add('in'))
+  }
+  const IND=window._ind||(window._ind={})
+  ;[['.ptabs','ptabs'],['.tabsv','tabsv']].forEach(([sel,k])=>{const c=app.querySelector(sel);if(!c)return;const on=c.querySelector('button.on');if(!on)return
+    let i=c.querySelector('.ind');if(!i){i=document.createElement('i');i.className='ind';c.prepend(i)}
+    const l=on.offsetLeft,w=on.offsetWidth;i.style.left=l+'px';i.style.width=w+'px';i.style.height=sel==='.tabsv'?on.offsetHeight+'px':''
+    const p=IND[k];if(p&&!REDUCED&&cur.view===PREV.view&&(p.l!==l||p.w!==w))i.animate([{left:p.l+'px',width:p.w+'px'},{left:l+'px',width:w+'px'}],{duration:420,easing:'cubic-bezier(.22,1,.36,1)'})
+    IND[k]={l,w}})
+  PREV={...cur,ck}
+  if(DEMO)window.dispatchEvent(new Event('oc:rendered'))
+}
 function render(){
   const app=document.getElementById('app'),ae=document.activeElement
   const keep=ae&&(ae.name==='q'||ae.dataset.a==='q')?{k:ae.dataset.a==='q'?'search':'chat',pos:ae.selectionStart}:null
+  const sy=window.scrollY
   app.innerHTML=S.view==='login'?login():shell(S.view==='worklist'?worklist():order())
   if(keep){const el=keep.k==='search'?app.querySelector('[data-a=q]'):app.querySelector('input[name=q]');if(el){el.focus();try{el.setSelectionRange(keep.pos,keep.pos)}catch(e){}}}
+  postRender()
+  S.fx={}
 }
+function ask(q){if(S.typing)return;S.chat.push({me:true,t:q});S.typing=true;S.fx={chat:1};render();setTimeout(()=>{S.chat.push({me:false,t:answer(q)});S.typing=false;S.fx={chat:1};render()},DEMO?900:760)}
 function go(view){S.view=view;S.menu=S.bell=S.help=S.filt=false;render();window.scrollTo(0,0)}
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-a]')
@@ -341,26 +384,66 @@ document.addEventListener('click',e=>{
    canceledit:()=>{o.editing=false;render()},
    saveedit:()=>{document.querySelectorAll('[data-f]').forEach(i=>{const k=i.dataset.f;if(i.value!==o.fields[k]){log('ops',`Corrected ${FIELDS.find(f=>f[0]===k)[1].toLowerCase()}: <s style="color:var(--ink-3)">${o.fields[k]}</s> → ${i.value}.`);o.fields[k]=i.value;o.edited[k]=true}});document.querySelectorAll('[data-l]').forEach(i=>{const [r,c]=i.dataset.l.split(':').map(Number),cur=o.lines[r][c];if(i.value!==cur){log('ops',`Corrected line ${o.lines[r][0]} ${['','','description','quantity','unit price','delivery date'][c]}: <s style="color:var(--ink-3)">${cur}</s> → ${i.value}.`);o.lines[r][c]=i.value;o.ledited[r+':'+c]=true}});o.editing=false;toast('Changes saved');render()},
    validate:()=>{S.dialog='validate';render()},
-   'close-d':()=>{S.dialog=null;render()},
-   confirmval:()=>{o.stage='validated';o.editing=false;S.dialog=null;log('ops','Validation confirmed. The reading is now the record.');log('agent','Compared with the PO: 7 differences, high risk. 5 routed to Adrian Smith, 2 to Rajan Nair.');toast('Validated. The agent has compared it with the PO.');render()},
-   dec:()=>{const d=o.diffs.find(x=>x.id===el.dataset.id);d.dec=d.dec===el.dataset.v?null:el.dataset.v;render()},
-   acceptsug:()=>{o.diffs.filter(d=>d.own===S.user&&d.sug).forEach(d=>d.dec=d.sug);toast('Suggestions applied. Check each before saving.');render()},
+   'close-d':()=>closeDlg(()=>{S.dialog=null;render()}),
+   confirmval:()=>closeDlg(()=>{o.stage='validated';o.editing=false;S.dialog=null;log('ops','Validation confirmed. The reading is now the record.');log('agent','Compared with the PO: 7 differences, high risk. 5 routed to Adrian Smith, 2 to Rajan Nair.');toast('Validated. The agent has compared it with the PO.');render()}),
+   dec:()=>{const d=o.diffs.find(x=>x.id===el.dataset.id);d.dec=d.dec===el.dataset.v?null:el.dataset.v;S.fx={dec:d.dec?d.id+d.dec:'',row:d.id};render()},
+   acceptsug:()=>{o.diffs.filter(d=>d.own===S.user&&d.sug).forEach(d=>d.dec=d.sug);S.fx={all:1};toast('Suggestions applied. Check each before saving.');render()},
    savedec:()=>{S.dialog='save';render()},
-   confirmsave:()=>{const r=S.user;o.saved[r]=true;S.dialog=null;const ds=o.diffs.filter(d=>d.own===r),ov=ds.filter(d=>d.sug&&d.dec!==d.sug)
+   confirmsave:()=>closeDlg(()=>{const r=S.user;o.saved[r]=true;S.dialog=null;const ds=o.diffs.filter(d=>d.own===r),ov=ds.filter(d=>d.sug&&d.dec!==d.sug)
      log(r,`${r==='gr'?'Submitted':'Saved'} decisions: ${ds.filter(d=>d.dec==='accept').length} accepted, ${ds.filter(d=>d.dec==='reject').length} rejected.${ov.length?` ${ov.length} differ${ov.length===1?'s':''} from the agent’s suggestion: ${ov.map(d=>d.f.toLowerCase()).join(', ')}.`:''}`)
-     if(o.saved.buyer&&o.saved.gr)log('agent','Every decision is in. Reply to the supplier drafted.');toast(r==='gr'?'Decisions submitted':'Decisions saved');render()},
+     if(o.saved.buyer&&o.saved.gr)log('agent','Every decision is in. Reply to the supplier drafted.');toast(r==='gr'?'Decisions submitted':'Decisions saved');render()}),
    reply:()=>{S.tab='Differences';S.view='order';S.dialog='reply';render()},
-   send:()=>{o.sent=true;S.dialog=null;log('buyer',`Reply sent to Helios Components AG${o.ver===2?' on version 2':''}.`);if(o.ver===1)log('agent','Watching the mailbox for a revised confirmation.');toast('Email sent to the supplier');render()},
+   send:()=>closeDlg(()=>{o.sent=true;S.dialog=null;log('buyer',`Reply sent to Helios Components AG${o.ver===2?' on version 2':''}.`);if(o.ver===1)log('agent','Watching the mailbox for a revised confirmation.');toast('Email sent to the supplier');render()}),
    revise:()=>{o.ver=2;o.sent=false;o.saved={buyer:false,gr:true};o.diffs=DIFFS2();log('agent','Revised confirmation 1505899/2 received and read. 2 differences remain; quantity and delivery now match the PO.');S.flash='row';setTimeout(()=>S.flash=null,1700);toast('Version 2 arrived');S.tab='Overview';render()},
    close:()=>{o.closed=true;log('buyer','Order closed.');log('sys','Confirmation archived with both versions.');toast('Order closed');render()},
    conn:()=>{const k=el.dataset.k;S.conn[k]=!S.conn[k];log('admin',`${k==='mail'?'Mailbox':'ERP system'} ${S.conn[k]?'connected':'disconnected'}.`);render()},
    auto:()=>{S.autonomy=el.dataset.k;toast('Autonomy updated');render()},
-   sugg:()=>{const q=el.dataset.q;S.chat.push({me:true,t:q},{me:false,t:answer(q)});render()},
+   sugg:()=>ask(el.dataset.q),
   }
   if(A[a]){e.preventDefault();A[a]()}
 })
-document.addEventListener('submit',e=>{const f=e.target;if(f.dataset.a==='chatform'){e.preventDefault();const q=f.q.value.trim();if(!q)return;S.chat.push({me:true,t:q},{me:false,t:answer(q)});render()}})
+document.addEventListener('submit',e=>{const f=e.target;if(f.dataset.a==='chatform'){e.preventDefault();const q=f.q.value.trim();if(!q)return;ask(q)}})
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.a==='tone'){S.tone=t.value;render()}if(t.dataset.a==='fst'){S.fStatus[t.dataset.k]=t.checked;render()}})
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset.a==='q'){S.q=t.value;render()}if(t.dataset.f){t.classList.toggle('changed',t.value!==O().fields[t.dataset.f])}if(t.dataset.l){const [r,c]=t.dataset.l.split(':').map(Number);t.classList.toggle('changed',t.value!==O().lines[r][c])}})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.dd){S.dd=null;render();return}if(e.key==='Escape'&&(S.dialog||S.menu||S.bell||S.help||S.filt)){S.dialog=null;S.menu=S.bell=S.help=S.filt=false;render()}})
 render()
+
+/* ---------- demo mode: ?demo=1 plays the whole order on its own, using the real controls ---------- */
+if(DEMO){(async()=>{
+  document.body.classList.add('demo')
+  S.coach=false
+  const sleep=(ms)=>new Promise(r=>setTimeout(r,ms))
+  let paused=false
+  const post=(m)=>{try{parent.postMessage(Object.assign({type:'oc:demo'},m),'*')}catch(e){}}
+  addEventListener('message',e=>{const d=e.data||{};if(d.type==='oc:pause')paused=true;if(d.type==='oc:play')paused=false})
+  const g=document.createElement('div');g.className='ghost';g.innerHTML='<i></i><svg viewBox="0 0 22 22"><path d="M3 2l15 7.5-6.3 1.7L9.6 18z" fill="#0F1115" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>';document.body.appendChild(g)
+  const K=.72,gate=async()=>{while(paused)await sleep(150)}
+  const find=(sel,txt)=>[...document.querySelectorAll(sel)].find(e=>!txt||e.textContent.replace(/\s+/g,' ').includes(txt))
+  const wait=async(sel,txt,ms=3000)=>{const t=Date.now();let el;while(!(el=find(sel,txt))&&Date.now()-t<ms)await sleep(80);return el}
+  let cx=700,cy=500
+  const to=async(el,dx=0,dy=0)=>{if(!el)return;const r=el.getBoundingClientRect();cx=r.left+Math.min(r.width/2,60)+dx;cy=r.top+r.height/2+dy;g.style.transform=`translate(${cx}px,${cy}px)`;await sleep(620)}
+  const click=async(sel,txt,o={})=>{await gate();const el=await wait(sel,txt);if(!el)return;if(el.getBoundingClientRect().bottom>innerHeight-8||el.getBoundingClientRect().top<70){el.scrollIntoView({block:'center',behavior:'smooth'});await sleep(500)}
+    await to(el);g.classList.add('press');await sleep(130);el.click();await sleep((o.after||650)*K);g.classList.remove('press')}
+  const rest=async(ms)=>{ms*=K;const t=Date.now();while(Date.now()-t<ms){await gate();await sleep(100)}}
+  const scrollTo=async(y,ms=900)=>{window.scrollTo({top:y,behavior:'smooth'});await sleep(ms)}
+  const STEPS=[
+   {t:'A confirmation arrives',x:'The supplier’s PDF reaches the mailbox. The agent reads it, and David in operations opens his worklist.',run:async()=>{await rest(1300);await click('[data-a=login]',null,{after:1300});await rest(900);await click('tr.click')}},
+   {t:'The agent shows what it read',x:'Every value has a confidence, set beside the supplier’s own document, so a person can check it against the source.',run:async()=>{await rest(2600);await to(find('.fl','Payment terms')||find('.fields'),0,0);await rest(1300);await to(find('.pdf .hl'),20,0);await rest(1500)}},
+   {t:'Gate one: a person confirms',x:'Operations confirms the reading before anything is compared. Nothing moves on without it.',run:async()=>{await click('[data-a=validate]',null,{after:1100});await rest(1200);await click('[data-a=confirmval]',null,{after:1500})}},
+   {t:'The agent compares with the PO',x:'Seven differences, rated by severity, each routed to the person who owns it. Adrian, the buyer, sees the order at the top of his list.',run:async()=>{await click('.me',null,{after:700});await click('[data-a=switch][data-r=buyer]',null,{after:1500});await rest(600);await click('tr.click',null,{after:1400});await rest(2600)}},
+   {t:'Every flag shows its reasoning',x:'Each difference carries both values, a severity and a plain reason. The agent suggests; the buyer decides.',run:async()=>{await click('[data-a=tab][data-t=Differences]',null,{after:1500});await rest(1000);await click('[data-a=acceptsug]',null,{after:1100});await rest(700)}},
+   {t:'Gate two: the buyer decides',x:'Adrian overrides one suggestion. The agent notes the difference, and he confirms.',run:async()=>{await click('[data-a=dec][data-id=terms][data-v=accept]',null,{after:900});await rest(500);await click('[data-a=savedec]',null,{after:1500});await rest(1400);await click('[data-a=confirmsave]',null,{after:1500})}},
+   {t:'Quantity and delivery go to the store',x:'Rajan sees only what he can judge: the 500 units short, and a delivery six weeks late.',run:async()=>{await click('.me',null,{after:700});await click('[data-a=switch][data-r=gr]',null,{after:1500});await click('tr.click',null,{after:1300});await click('[data-a=tab][data-t=Differences]',null,{after:1500})}},
+   {t:'Gate two, again: the recipient decides',x:'He accepts the shortfall, since stock covers it, and rejects the late delivery.',run:async()=>{await click('[data-a=dec][data-id=qty][data-v=accept]',null,{after:700});await click('[data-a=dec][data-id=date][data-v=reject]',null,{after:900});await click('[data-a=savedec]',null,{after:1400});await rest(900);await click('[data-a=confirmsave]',null,{after:1600})}},
+   {t:'Gate three: the buyer sends the reply',x:'The agent has drafted the reply from every decision. Nothing leaves without the buyer.',run:async()=>{await click('.me',null,{after:700});await click('[data-a=switch][data-r=buyer]',null,{after:1400});await click('tr.click',null,{after:1300});await click('[data-a=tab][data-t=Differences]',null,{after:1300});await click('[data-a=reply]',null,{after:1700});await rest(1800);await click('[data-a=send]',null,{after:1700})}},
+   {t:'The supplier revises. The agent compares again.',x:'Version two arrives. Quantity and delivery now match, so two differences remain.',run:async()=>{await click('[data-a=revise]',null,{after:2200});await rest(2400)}},
+   {t:'One record, from first read to close',x:'Who did what, and when, stays in the activity log, whether it was the agent or a person.',run:async()=>{await click('[data-a=tab][data-t=Activity]',null,{after:1600});await rest(2800)}},
+  ]
+  const reset=()=>{const c=S.coach;S=fresh();S.coach=false;S.picked='ops';render();window.scrollTo(0,0);cx=700;cy=500;g.style.transform=`translate(${cx}px,${cy}px)`}
+  post({ev:'ready',total:STEPS.length,steps:STEPS.map(s=>[s.t,s.x])})
+  for(;;){
+    reset();await sleep(700)
+    for(let i=0;i<STEPS.length;i++){await gate();post({ev:'step',i,total:STEPS.length,t:STEPS[i].t,x:STEPS[i].x});await STEPS[i].run()}
+    await rest(600);document.body.classList.add('leaving');await sleep(550);document.body.classList.remove('leaving')
+  }
+})()}
