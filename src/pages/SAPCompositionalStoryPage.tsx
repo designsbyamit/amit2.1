@@ -1,4 +1,5 @@
 import CaseHero from '../components/case/CaseHero'
+import CoverStage from '../components/case/CoverStage'
 import Experiment from '../components/case/cds/Experiment'
 import { Layer, Integration, Contracts } from '../components/case/cds/Architecture'
 import Boundary from '../components/case/cds/Boundary'
@@ -63,7 +64,7 @@ const screens = [
 export default function SAPCompositionalStoryPage() {
   return (
     <div className="bg-surface-0 min-h-screen">
-      <CaseHero id={cs.id} crumb="Compositional design system" kicker={cs.category} title={cs.title} strap="A compositional design system gives AI a governed design language. Experience Intelligence helps an AI system understand a business situation, diagnose what matters and decide what experience should come to life." facts={facts} />
+      <CaseHero id={cs.id} crumb="Compositional design system" kicker={cs.category} title={cs.title} strap="A compositional design system gives AI a governed design language. Experience Intelligence helps an AI system understand a business situation, diagnose what matters and decide what experience should come to life." facts={facts} figure={<CoverStage id="sap-compositional" alt="A question about attrition answered by a composed experience, over the layers of the design system" />} />
 
       <Section id="story" raised>
         <p className="text-label text-ink-3">The story</p>

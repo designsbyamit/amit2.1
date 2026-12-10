@@ -145,7 +145,7 @@ export default function DNetworxStoryPage() {
             <div><p className="text-label text-ink-3">Motivators</p><p className="text-body text-ink-2 mt-2">Keep technical costs low, with diverse and redundant networks, delivery on time against SLAs, immediate response to problems, and frequent, accurate status updates.</p></div>
             <div><p className="text-label text-ink-3">Technology priorities</p><p className="text-body text-ink-2 mt-2">A cost-effective solution that justifies the IT budget, scales with the company, flexes with demand, integrates across platforms and runs in the cloud.</p></div>
           </div>
-          <div className="mt-s60"><Fig src={S('dnm-story')} alt="Storyboard: Tim cannot find where to activate his circuits, depends on technical support, and a site visit is expensive" caption="Tim’s story, as the team storyboarded it." /></div>
+          <div className="mt-s60 max-w-xl"><Fig src={S('dnm-story')} alt="Storyboard: Tim cannot find where to activate his circuits, depends on technical support, and a site visit is expensive" caption="Tim’s story, as a four-panel comic." /></div>
         </Sec>
         <Sec n="07" name="What users told us" title="The same frustration, at every step.">
           <Voices items={[
@@ -218,9 +218,9 @@ export default function DNetworxStoryPage() {
         <Sec n="15" name="Before and after" title="Three moves, applied to every screen."
           paras={['Compared screen by screen against the tool that existed, in a detailed comparison document for the client.']}>
           <Moves items={[
-            { t: 'Consistent interface', draw: 'layout', before: 'Dense tables with every field shown at once, and a different layout on each page.', after: 'A list of circuits beside a details panel, tabs for overview, utilisation, orders and reports, and one layout across the space.', afterImg: P('circuits'), afterAlt: 'The circuits list beside a circuit’s overview and tabs' },
-            { t: 'Usability', draw: 'help', before: 'Documentation as a long list of links, separate from the task in hand.', after: 'Help and support beside the task: guides, important links and a way to reach a person.', afterImg: P('help'), afterAlt: 'The help and support page with suggested questions and guides' },
-            { t: 'Capability', draw: 'status', before: 'Activation status as raw system output that only a specialist could read.', after: 'Activation shown as a checklist of steps, each one clearly passed, running or still to do, with the system output one click away.', afterImg: `${B}images/case-studies/dnetworx-film/pr-checks.webp`, afterAlt: 'The activation window showing each check with its own result' },
+            { t: 'Consistent interface', beforeImg: P('before-1'), draw: 'layout', before: 'Dense tables with every field shown at once, and a different layout on each page.', after: 'A list of circuits beside a details panel, tabs for overview, utilisation, orders and reports, and one layout across the space.', afterImg: P('circuits'), afterAlt: 'The circuits list beside a circuit’s overview and tabs' },
+            { t: 'Usability', beforeImg: P('before-2'), draw: 'help', before: 'Documentation as a long list of links, separate from the task in hand.', after: 'Help and support beside the task: guides, important links and a way to reach a person.', afterImg: P('help'), afterAlt: 'The help and support page with suggested questions and guides' },
+            { t: 'Capability', beforeImg: P('before-3'), draw: 'status', before: 'Activation status as raw system output that only a specialist could read.', after: 'Activation shown as a checklist of steps, each one clearly passed, running or still to do, with the system output one click away.', afterImg: `${B}images/case-studies/dnetworx-film/pr-checks.webp`, afterAlt: 'The activation window showing each check with its own result' },
           ]} />
         </Sec>
       </Section>

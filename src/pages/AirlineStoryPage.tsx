@@ -1,4 +1,5 @@
 import CaseHero from '../components/case/CaseHero'
+import { PhoneStage } from '../components/case/CoverStage'
 import SectionHeader from '../components/ds/SectionHeader'
 import Distinct from '../components/case/Distinct'
 import { caseStudies } from '../data/work'
@@ -30,7 +31,7 @@ const Stat = ({ v, k }: { v: string; k: string }) => (
 export default function AirlineStoryPage() {
   return (
     <div className="bg-surface-0 min-h-screen">
-      <CaseHero id={cs.id} crumb="Passenger Booking" kicker={cs.category} title={cs.title} strap="A service ecosystem. I led the mobile experience. Together, we took check-in from 9 steps to 2 and booking down to 4 minutes for returning customers." facts={[['Role', cs.role], ['Timeline', 'Jan 2023, almost a year'], ['Team', '8-9 on mobile, 11+ designers in the programme'], ['Domain', cs.domain]]}>
+      <CaseHero id={cs.id} crumb="Passenger Booking" kicker={cs.category} title={cs.title} strap="A service ecosystem. I led the mobile experience. Together, we took check-in from 9 steps to 2 and booking down to 4 minutes for returning customers." facts={[['Role', cs.role], ['Timeline', 'Jan 2023, almost a year'], ['Team', '8-9 on mobile, 11+ designers in the programme'], ['Domain', cs.domain]]} figure={<PhoneStage shots={[`${import.meta.env.BASE_URL}images/hero/airline-p1.webp`, `${import.meta.env.BASE_URL}images/hero/airline-p2.webp`, `${import.meta.env.BASE_URL}images/hero/airline-p3.webp`]} alt="Three screens of the booking app: home, book a flight and the boarding pass" />}>
         <div className="flex flex-wrap gap-2 mt-8">{(cs.tags ?? []).map(t => <span key={t} className="tag">{t}</span>)}</div>
       </CaseHero>
       <div className="container-site pt-14 md:pt-20">

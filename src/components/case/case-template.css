@@ -69,3 +69,16 @@
 .accordion .accordion-body:has(.dnm-wide) { max-width: none; }
 .dnm-opts .accordion summary { align-items: center; }
 .dnm-tree:not(:last-child)::before { content: ''; position: absolute; left: var(--space-20); top: var(--space-40); bottom: 0; border-left: var(--space-1) solid var(--line-2); }
+
+/* Cover composition: soft edges that merge into the page ground. */
+.cvs { position: relative; width: 100%; isolation: isolate; }
+.cvs::before { content: ''; position: absolute; inset: -12% 0; z-index: -1; background: radial-gradient(55% 50% at 50% 50%, rgb(var(--ink-rgb) / 0.14), transparent 72%); }
+.cvs-img { display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(to right, transparent, black 9%, black 91%, transparent), linear-gradient(to bottom, transparent, black 12%, black 88%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, black 9%, black 91%, transparent), linear-gradient(to bottom, transparent, black 12%, black 88%, transparent); mask-composite: intersect; }
+
+/* Three phones, layered. */
+.phs { position: relative; width: 100%; aspect-ratio: 5 / 4; isolation: isolate; }
+.phs::before { content: ''; position: absolute; inset: -14% 0; z-index: -1; background: radial-gradient(60% 55% at 50% 45%, rgb(var(--ink-rgb) / 0.2), transparent 70%), radial-gradient(40% 40% at 80% 92%, rgb(var(--signal-rgb) / 0.26), transparent 72%); }
+.phs-card { position: absolute; display: block; height: auto; border-radius: var(--radius-3); border: var(--space-1) solid var(--line-2); box-shadow: var(--shadow-4); background: var(--surface-0); }
+.phs-c { left: 50%; top: 4%; width: 33%; transform: translateX(-50%); z-index: 3; }
+.phs-l { left: 8%; top: 20%; width: 30%; transform: perspective(1600px) rotateY(18deg) rotateZ(-4deg); z-index: 1; opacity: 0.94; }
+.phs-r { right: 8%; top: 14%; width: 30%; transform: perspective(1600px) rotateY(-18deg) rotateZ(4deg); z-index: 2; }

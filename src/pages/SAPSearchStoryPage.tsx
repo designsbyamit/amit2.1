@@ -1,4 +1,5 @@
 import CaseHero from '../components/case/CaseHero'
+import CoverStage from '../components/case/CoverStage'
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { caseStudies } from '../data/work'
@@ -37,7 +38,7 @@ export default function SAPSearchStoryPage() {
   return (
     <div className="bg-surface-0 min-h-screen">
       {/* Hero */}
-      <CaseHero id={cs.id} crumb="Enterprise Search" kicker={cs.category} title={cs.title} strap={cs.tagline} facts={[['Role', cs.role], ['Timeline', cs.timeline], ['Team', '8 designers, 3 workstreams'], ['Status', 'Validated, prototyped']]} />
+      <CaseHero id={cs.id} crumb="Enterprise Search" kicker={cs.category} title={cs.title} strap={cs.tagline} facts={[['Role', cs.role], ['Timeline', cs.timeline], ['Team', '8 designers, 3 workstreams'], ['Status', 'Validated, prototyped']]} figure={<CoverStage id="sap-search" alt="Search across applications: a query returning results from procurement, travel and contracts, each with an action on the row" />} />
 
 
       {/* 01 · Problem */}

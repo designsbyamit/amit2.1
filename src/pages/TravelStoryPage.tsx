@@ -1,4 +1,5 @@
 import CaseHero from '../components/case/CaseHero'
+import { PhoneStage } from '../components/case/CoverStage'
 import { Suspense, lazy, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
@@ -50,7 +51,7 @@ function Artefact({ src, alt, caption }: { src: string; alt: string; caption: st
 export default function TravelStoryPage() {
   return (
     <article>
-      <CaseHero id="airline-app" crumb="Passenger Booking" kicker={T.kicker} title={T.headline} strap={T.intro} facts={T.glance.slice(0, 4) as [string, string][]} />
+      <CaseHero id="airline-app" crumb="Passenger Booking" kicker={T.kicker} title={T.headline} strap={T.intro} facts={T.glance.slice(0, 4) as [string, string][]} figure={<PhoneStage shots={[`${import.meta.env.BASE_URL}images/hero/airline-p1.webp`, `${import.meta.env.BASE_URL}images/hero/airline-p2.webp`, `${import.meta.env.BASE_URL}images/hero/airline-p3.webp`]} alt="Three screens of the booking app: home, book a flight and the boarding pass" />} />
       <div className="container-site pt-12 md:pt-16">
           <div className="" role="img" aria-label="The redesigned app’s screens, light and dark: sign in, home, search, results, fares, seats, passenger details, add-ons, review and pay, confirmation and boarding pass."><Suspense fallback={<Fallback />}><Collage /></Suspense></div>
       </div>

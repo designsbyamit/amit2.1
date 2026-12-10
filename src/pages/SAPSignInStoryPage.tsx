@@ -1,4 +1,5 @@
 import CaseHero from '../components/case/CaseHero'
+import CoverStage from '../components/case/CoverStage'
 import { caseStudies } from '../data/work'
 import { Section, Head, Fig, ScreenTabs, Numbered, Defs, Grid } from '../components/case/Chapter'
 
@@ -66,7 +67,7 @@ const recovery = [
 export default function SAPSignInStoryPage() {
   return (
     <div className="bg-surface-0 min-h-screen">
-      <CaseHero id={cs.id} crumb="Unified Sign-in" kicker={cs.category} title={cs.title} strap="A product standard for the moment of entry. Three flow types, one anatomy, one way to recover, and a sign out that tells you what happened." facts={facts as [string, string][]} />
+      <CaseHero id={cs.id} crumb="Unified Sign-in" kicker={cs.category} title={cs.title} strap="A product standard for the moment of entry. Three flow types, one anatomy, one way to recover, and a sign out that tells you what happened." facts={facts as [string, string][]} figure={<CoverStage id="sap-signin" alt="Three sign-in screens: enter your email, enter your password, and a welcome back with sign out" />} />
 
 
       <Section id="problem" raised>

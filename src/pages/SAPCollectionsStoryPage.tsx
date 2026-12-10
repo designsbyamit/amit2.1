@@ -1,4 +1,5 @@
 import CaseHero from '../components/case/CaseHero'
+import CoverStage from '../components/case/CoverStage'
 import { useState } from 'react'
 import Button from '../components/ds/Button'
 import { caseStudies } from '../data/work'
@@ -84,7 +85,7 @@ export default function SAPCollectionsStoryPage() {
   const [open, setOpen] = useState(false)
   return (
     <div className="bg-surface-0 min-h-screen">
-      <CaseHero id={cs.id} crumb="Collections" kicker={cs.category} title={cs.title} strap="An assistant for accounts receivable. The agent ranks the work and recommends the next action. A person approves everything that reaches a customer." facts={facts as [string, string][]} />
+      <CaseHero id={cs.id} crumb="Collections" kicker={cs.category} title={cs.title} strap="An assistant for accounts receivable. The agent ranks the work and recommends the next action. A person approves everything that reaches a customer." facts={facts as [string, string][]} figure={<CoverStage id="sap-collections" alt="The collections worklist beside the agent’s recommendation, with a person deciding" />} />
 
 
       <Section id="context" raised>

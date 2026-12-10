@@ -142,7 +142,7 @@ const allPlaybacks: Playback[] = [
     },
     order: ['challenge', 'users', 'decision', 'solution', 'impact'],
     visuals: {
-      users: [{ src: S('dnm-story'), alt: 'Storyboard: Tim, a network engineer, cannot find where to activate his circuits and depends on expensive support', ratio: '2000 / 1995', caption: 'Tim’s story: lost on where to activate his circuits, and dependent on support that is slow and expensive.', narrow: true }],
+      users: [{ src: S('dnm-story'), alt: 'Storyboard: Tim, a network engineer, cannot find where to activate his circuits and depends on expensive support', ratio: '3 / 4', caption: 'Tim’s story: lost on where to activate his circuits, and dependent on support that is slow and expensive.', narrow: true }],
       decision: [{ src: S('dnm-options'), alt: 'Placements explored for the network functions, with an evaluation chart and the recommended plan', ratio: '1280 / 662', caption: 'The placements explored, the evaluation and the recommended plan.' }],
       solution: [{ src: S('dnm-final'), alt: 'The redesigned experience on desktop', ratio: '2000 / 1212', caption: 'The functions live in the navigation people already use.' }],
     },
