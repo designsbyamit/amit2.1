@@ -44,3 +44,4 @@ tools/prototypes/*/node_modules
 # handbook app build output
 tools/axf-app/.next
 tools/axf-app/out
+!public/og/*.jpg
