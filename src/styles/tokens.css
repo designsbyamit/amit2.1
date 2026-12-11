@@ -252,10 +252,7 @@ html[data-theme='light'] {
   --dur-loop: 2200ms;
   --dur-grain: 340ms;
   --dur-axiom: 7000ms;
-  --dur-draft: 1300ms;         /* drafting rule under the home headline */
-  --dur-sweep: 20000ms;        /* one light along the rule per cycle */
-  --ease-draft: cubic-bezier(0.65, 0, 0.35, 1);
-  --draft-rest: 0.78;          /* headline line 2 before the rule passes */
+  --shine-rgb: 255 255 255;    /* specular sheen on the sketched home headline */
 
   /* Layers */
   --z-nav: 50;
