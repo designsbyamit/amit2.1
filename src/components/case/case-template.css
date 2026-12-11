@@ -2,8 +2,7 @@
    Tokens only. The hero is always dark, whatever the theme, because the cover is a UI screen under a scrim. */
 
 .case-hero3 { padding-top: calc(var(--header-h) + var(--space-20)); padding-bottom: var(--space-60); background: rgb(var(--bg-rgb)); }
-.case-hero3__kicker { margin-top: var(--space-60); }
-.case-hero3__title { margin-top: var(--space-20); }
+.case-hero3__title { margin-top: var(--space-60); }
 .case-hero3__row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-30); margin-top: var(--space-30); }
 .case-hero3__strap { max-width: var(--measure-xl, 40rem); margin: 0; }
 .case-hero3__cta { display: flex; flex-wrap: wrap; gap: var(--space-10); }
@@ -14,9 +13,9 @@
 .case-hero3__grid { display: grid; gap: var(--space-60); align-items: center; }
 @media (min-width: 960px) { .case-hero3__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-80); } }
 .case-hero3--split .case-hero3__row { flex-direction: column; align-items: flex-start; }
-.case-hero3--split .case-hero3__kicker { margin-top: var(--space-30); }
+.case-hero3--split .case-hero3__title { margin-top: var(--space-30); }
 .case-hero3__stage { min-width: 0; }
-@media (max-width: 640px) { .case-hero3__kicker { margin-top: var(--space-40); } .case-hero3__fig { margin-top: var(--space-40); } }
+@media (max-width: 640px) { .case-hero3__title { margin-top: var(--space-40); } .case-hero3__fig { margin-top: var(--space-40); } }
 
 /* Anchor rail, stuck to the left edge. A short bar per section; the active label stays, the rest open on hover or focus. */
 .case-rail { position: fixed; left: 0; top: 50%; transform: translateY(-50%); z-index: var(--z-nav); display: none; }
@@ -62,8 +61,6 @@
   .fb__btn { justify-content: center; text-align: center; white-space: normal; padding: var(--space-10) var(--space-4); font-size: var(--fs-label, 0.8125rem); line-height: 1.2; }
 }
 
-.case-hero3__chips { display: flex; flex-wrap: wrap; gap: var(--space-10); list-style: none; padding: 0; }
-.case-chip { border: var(--space-1) solid var(--line-2); border-radius: var(--radius-pill); padding: var(--space-8) var(--space-20); font-size: var(--text-sm); line-height: 1.2; color: var(--color-ink-2); background: rgb(var(--ink-rgb) / 0.04); }
 
 /* Network Management: accordion bodies hold wide content (images, loops), so they do not take the reading measure. */
 .accordion .accordion-body:has(.dnm-wide) { max-width: none; }

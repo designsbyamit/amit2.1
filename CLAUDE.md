@@ -381,3 +381,5 @@ Films to the Agentic standard (his music only); a leadership principles page tha
 - **Correction (Amit, 10 Dec, later):** Vertex is the company that built the software (the provider). RCB Bank is one of Vertex's customers, and Tim works at RCB Bank. Page copy says Vertex for the organisation and RCB Bank only for Tim's employer. The earlier "Vertex only" note above was a misreading.
 
 - **Home decision (Amit, 10 Dec):** the current `/` (Home.tsx) is the launch home. `/home-v2` stays parked (noindex) and is planned for next year. Open item 1 in section 7 is closed.
+
+- **Hero facts row (Amit, 11 Dec):** the category chips and the plain kicker above the title are gone from every case hero. `CaseHero` now builds one facts row for all cases: the page's own facts (Role, Worked with, My impact, Scope and the like), then **Tags** (from `work.ts`, same treatment as the other facts). Any fact labelled Timeline is dropped centrally. Engaze, DNM and the older pages keep their own facts (Domain, Usability testing and so on); only Agentic has the Worked with / My impact / Scope set, so the other cases need those facts from Amit if he wants identical labels.

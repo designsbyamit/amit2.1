@@ -1,6 +1,5 @@
 import CaseHero from '../components/case/CaseHero'
 import Distinct from '../components/case/Distinct'
-import { TagList } from '../components/ds/Tag'
 import ZoomImage from '../components/ui/ZoomImage'
 import { useParams, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
@@ -28,7 +27,6 @@ export default function CaseStudyPage() {
     <article>
       <CaseHero id={cs.id} crumb={cs.shortTitle} kicker={cs.category} title={cs.title} strap={cs.tagline}
         facts={cs.stats ? cs.stats.slice(0, 4).map(st => [st.label, st.value] as [string, string]) : undefined}>
-        {cs.tags && <div className="mt-6"><TagList items={cs.tags.slice(0, 3)} label="Topics" /></div>}
       </CaseHero>
 
       {cs.distinct && <section className="container-site pb-16 md:pb-20"><Distinct title={cs.distinct.title} body={cs.distinct.body} /></section>}
