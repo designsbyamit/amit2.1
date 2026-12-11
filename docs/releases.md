@@ -33,7 +33,15 @@ npm install && npm run build
 
 ## neo-v2-2026-12-11 (the December rebuild, released 11 Dec 2026)
 
-Released on Amit's explicit go-ahead ("Promote staging to neo only", 11 Dec). `main` was given the tree of staging at the commit that carries this note; www stays on the old Framer site. To go back to the previous neo, use the v1 rollback above.
+Released on Amit's explicit go-ahead ("Promote staging to neo only", 11 Dec). `main` was given the tree of staging at the commit that carries this note; www stays on the old Framer site. 
+
+| Item | Value |
+|---|---|
+| Git | `main` at `45a5e16` (tree of staging `02eaa4a`) |
+| Vercel deployment | `dpl_92B54ySt8nvTuesHNDWtQqLawsMg` |
+| Aliased to | `neo.designsbyamit.com` (11 Dec 2026) |
+
+To go back to the previous neo, use the v1 rollback above.
 
 ## Convention
 

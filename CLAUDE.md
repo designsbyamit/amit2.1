@@ -395,3 +395,5 @@ Films to the Agentic standard (his music only); a leadership principles page tha
 - **Network Manager prototype overflow pass (Amit, 11 Dec):** the Circuit Status / Utilization / Order Status legends are now a stacked list (number, label) so long labels never spill; the `.cal` date and card headings do not wrap; `.ovd` shrinks with an ellipsis. Sweep of the three prototypes at 1440, 1024 and 390 found nothing else (order-confirmations keeps its 1180px desktop minimum by design).
 
 - **Resume (Amit, 11 Dec):** `public/downloads/Amit-Kumar-Tiwari-Resume.pdf` is now Amit's own file (AmitT_UXM2026.pdf), unedited. `tools/resume/` (my earlier build, unconfirmed numbers) is no longer the source: do not rebuild the PDF from it.
+
+- **Launch to neo (Amit, 11 Dec 2026):** staging `02eaa4a` released to `main` (`45a5e16`) and live on neo.designsbyamit.com (deployment `dpl_92B54ySt8nvTuesHNDWtQqLawsMg`). www is still the old Framer site. Rollback: `docs/releases.md`. Resume is Amit's own PDF. Still unverified in site copy (About, SEO text): 14 events this year, teams of 6 to 30 designers, 252+ members (his resume says 250+).
