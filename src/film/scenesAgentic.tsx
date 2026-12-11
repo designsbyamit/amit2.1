@@ -26,7 +26,7 @@ export const IMAGES = [...SHOTS.map(shotUrl), ...PEOPLE.map(p => p.img)]
 
 const VENDORS = ['Helios Components AG', 'Baumann Chemie', 'Kestrel Reagents', 'Orchid Solvents', 'Veritas Fine Chem', 'Nordlicht GmbH', 'Altamira Pharma', 'Sable Polymers', 'Tessera Labs', 'Quillon Catalysts', 'Meridian Excipients', 'Brightwater Bio', 'Onyx Packaging', 'Ferro & Vale']
 
-/** Tervana, the fictional buying company: a rounded tile with a cut T and a seed dot. */
+/** Trident, the fictional buying company: a rounded tile with a cut T and a seed dot. */
 export const Star = ({ size = 80, color = C.lime }: { size?: number; color?: string }) => (
   <svg width={size} height={size} viewBox="0 0 100 100" aria-hidden="true"><rect x="4" y="4" width="92" height="92" rx="26" fill={color} /><path d="M27 33h46" stroke="#0E0F12" strokeWidth="12" strokeLinecap="round" /><path d="M50 33v38" stroke="#0E0F12" strokeWidth="12" strokeLinecap="round" /><circle cx="73" cy="70" r="7" fill="#0E0F12" /></svg>
 )
@@ -61,11 +61,11 @@ export function Hook({ t }: { t: number }) {
           {[[1480, 500], [1636, 410], [1636, 590], [1324, 590]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={9} fill={i === 0 ? C.lime : C.cobalt} stroke="none" opacity={clamp(draw * 2 - i * 0.4)} />)}
         </g>
       </svg>
-      <In t={t} a={0.3} o={e - 0.3} style={{ left: 120, top: 150 }}><Label>Tervana Chemicals &amp; Pharma · a story</Label></In>
+      <In t={t} a={0.3} o={e - 0.3} style={{ left: 120, top: 150 }}><Label>Trident Chemicals &amp; Pharma · a story</Label></In>
       <Words t={t} a={0.8} text="Every medicine" size={150} style={{ left: 120, top: 300 }} />
       <Words t={t} a={2.2} text="starts as an email." size={150} weight={300} style={{ left: 120, top: 460 }} accent={['email']} />
       <In t={t} a={4.6} o={e - 0.3} y={16} style={{ left: 120, top: 700, width: 1700 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 22 }}><Star size={52} /><span style={{ fontSize: 38, fontWeight: 300 }}>Tervana buys raw materials from suppliers. That is procurement.</span></div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 22 }}><Star size={52} /><span style={{ fontSize: 38, fontWeight: 300 }}>Trident buys raw materials from suppliers. That is procurement.</span></div>
       </In>
     </Scene>
   )
@@ -87,7 +87,7 @@ export function Setup({ t: t0 }: { t: number }) {
         {pos.map(([x, y], i) => <line key={i} x1={cx} y1={cy} x2={x} y2={y} stroke={C.line} strokeWidth="1.5" opacity={easeOut(seg(t, s + 0.6 + i * 0.06, s + 1.4 + i * 0.06)) * 0.9} />)}
       </svg>
       <div style={{ position: 'absolute', left: cx - 130, top: cy - 90, width: 260, height: 180, borderRadius: 24, background: C.panel, border: `2px solid ${C.lime}`, display: 'grid', placeItems: 'center', boxShadow: `0 0 ${40 + 30 * easeOut(seg(t, s + 10.6, s + 14.6))}px rgba(200,245,90,${0.18 + 0.22 * easeOut(seg(t, s + 10.6, s + 14.6))})`, opacity: easeOut(seg(t, s + 0.3, s + 1)) }}>
-        <div style={{ textAlign: 'center' }}><Star size={46} /><div style={{ fontSize: 34, fontWeight: 400, marginTop: 8 }}>Tervana</div><div style={{ fontFamily: mono, fontSize: 16, color: C.mute, letterSpacing: '0.1em' }}>PROCUREMENT</div></div>
+        <div style={{ textAlign: 'center' }}><Star size={46} /><div style={{ fontSize: 34, fontWeight: 400, marginTop: 8 }}>Trident</div><div style={{ fontFamily: mono, fontSize: 16, color: C.mute, letterSpacing: '0.1em' }}>PROCUREMENT</div></div>
       </div>
       {pos.map(([x, y], i) => {
         const pin = easeOutBack(seg(t, s + 0.6 + i * 0.06, s + 1.3 + i * 0.06))
@@ -218,7 +218,7 @@ export function Problem({ t: t0 }: { t: number }) {
   )
 }
 
-/* ───────────── 4 · NOT ONLY TERVANA ───────────── */
+/* ───────────── 4 · NOT ONLY TRIDENT ───────────── */
 /** Widens the story: forty companies, and two published findings about how procurement still runs. Sources are on screen. */
 export function Beyond({ t }: { t: number }) {
   const [s, e] = FILM.beyond
@@ -227,8 +227,8 @@ export function Beyond({ t }: { t: number }) {
   const manual = (i: number) => (p2 > 0.5 ? i < 21 : p1 > 0.5 ? i < 32 : false)
   return (
     <Scene t={t} s={s} e={e}>
-      <In t={t} a={s + 0.2} o={e - 0.3} style={{ left: 100, top: 70 }}><Label>Chapter 4 · Not only Tervana</Label></In>
-      <Words t={t} a={s + 0.4} text="Tervana is not alone." size={100} style={{ left: 100, top: 150, width: 800 }} />
+      <In t={t} a={s + 0.2} o={e - 0.3} style={{ left: 100, top: 70 }}><Label>Chapter 4 · Not only Trident</Label></In>
+      <Words t={t} a={s + 0.4} text="Trident is not alone." size={100} style={{ left: 100, top: 150, width: 800 }} />
       <In t={t} a={s + 1.5} o={e - 0.3} y={14} style={{ left: 100, top: 440, width: 760 }}><div style={{ fontSize: 32, fontWeight: 300, color: C.mute, lineHeight: 1.3 }}>Anyone who buys receives confirmations in someone else’s layout.</div></In>
       <div style={{ position: 'absolute', left: 980, top: 130, width: 840, display: 'grid', gridTemplateColumns: `repeat(${COLS}, 1fr)`, gap: 14 }}>
         {Array.from({ length: N }, (_, i) => {
@@ -515,7 +515,7 @@ export function Next({ t }: { t: number }) {
         <div style={{ display: 'flex', justifyContent: 'center' }}><Star size={70} /></div>
         <div style={{ fontSize: 88, fontWeight: 200, letterSpacing: '-0.035em', marginTop: 20 }}>Agentic Order Confirmation</div>
         <div style={{ fontSize: 50, fontWeight: 300, color: C.lime, marginTop: 18 }}>Simplifying the complex.</div>
-        <div style={{ fontSize: 24, color: C.dim, marginTop: 40 }}>Tervana is a fictional company. Scenario figures are illustrative.</div>
+        <div style={{ fontSize: 24, color: C.dim, marginTop: 40 }}>Trident is a fictional company. Scenario figures are illustrative.</div>
       </In>
     </Scene>
   )

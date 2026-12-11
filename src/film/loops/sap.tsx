@@ -85,7 +85,7 @@ export function LoopSignIn({ t }: { t: number }) {
 
 /* ───────────── Collections: worklist, Customer 360, an email with attachments (24 s) ───────────── */
 export const COLLECTIONS_LOOP = 20
-/* Collections, drawn in the Lucid design system of the working prototypes (Tervana): Outfit, warm neutrals, one purple, dot chips, sentence case. */
+/* Collections, drawn in the Lucid design system of the working prototypes (Trident): Outfit, warm neutrals, one purple, dot chips, sentence case. */
 const OUTFIT = `@font-face{font-family:'Outfit';src:url(${import.meta.env.BASE_URL}prototypes/order-confirmations/outfit.woff2) format('woff2');font-weight:100 900;font-display:block}`
 const UL = { ...U, bg: '#F6F6F4', canvas: '#F6F6F4', line: '#E3E3DF', line2: '#CDCDC7', ink: '#0F1115', ink2: '#383B44', mute: '#666A74', faint: '#A0A3AB', ok: '#14936F', okBg: '#E3F4EE' }
 const LK = '#4326C4', P_ = '#5B3FE0', P_T = '#F1EEFE', AG = 'linear-gradient(135deg,#7C5CFF,#22C7E8)'
@@ -128,7 +128,7 @@ export function LoopCollections({ t: tt }: { t: number }) {
   const Shell = <>
     <Box x={0} y={0} w={W} h={54} s={{ background: '#fff', borderBottom: `${HL} solid ${UL.line}` }} />
     <Box x={26} y={12} w={30} h={30} s={{ borderRadius: 8, background: 'linear-gradient(135deg,#6B4CF0,#3D2AB8)', color: '#fff', fontSize: 17, fontWeight: 700, ...center }}>T</Box>
-    <Txt x={66} y={12} w={520} h={30} size={19} weight={600}>Tervana<span style={{ display: 'inline-block', width: 1.5, height: 18, background: UL.line2, margin: '0 14px', verticalAlign: -3 }} /><span style={{ fontWeight: 500, color: UL.ink2 }}>Collections Assistant</span></Txt>
+    <Txt x={66} y={12} w={520} h={30} size={19} weight={600}>Trident<span style={{ display: 'inline-block', width: 1.5, height: 18, background: UL.line2, margin: '0 14px', verticalAlign: -3 }} /><span style={{ fontWeight: 500, color: UL.ink2 }}>Collections Assistant</span></Txt>
     <Box x={1388} y={15} w={24} h={24}><Ico n="bell" s={24} c={UL.ink2} /></Box>
     <Box x={1432} y={9} w={36} h={36} s={{ borderRadius: 18, background: P_T, border: `${HL} solid ${P_}` }} />
   </>

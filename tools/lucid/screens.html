@@ -61,7 +61,7 @@ const ICO={bell:`<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
 const P={ops:['DP',''],buyer:['AS','p2'],gr:['RN','p3'],admin:['EH','p4']}
 const MK=`<svg width="26" height="26" viewBox="0 0 100 100"><defs><linearGradient id="tv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6B4CF0"/><stop offset="1" stop-color="#3D2AB8"/></linearGradient></defs><rect x="4" y="4" width="92" height="92" rx="26" fill="url(#tv)"/><path d="M27 33h46M50 33v38" stroke="#fff" stroke-width="12" stroke-linecap="round"/><circle cx="73" cy="70" r="7" fill="#9EF0DA"/></svg>`
 const NM={ops:'David Paul',buyer:'Adrian Smith',gr:'Rajan Nair',admin:'Emma Hudson'}
-const topbar=(who)=>`<div class="top">${MK}<span class="prod" style="font-weight:500">Tervana</span><span style="width:1px;height:18px;background:var(--line-2);margin:0 2px"></span><span class="prod" style="color:var(--ink-2)">Supplier Order Assistant</span><span class="sp"></span><span class="ic">${ICO.bell}</span><span class="ic">${ICO.help}</span><span class="av ${P[who][1]}">${P[who][0]}</span><span style="font-size:13.5px;margin-left:-4px">${NM[who]}</span></div>`
+const topbar=(who)=>`<div class="top">${MK}<span class="prod" style="font-weight:500">Trident</span><span style="width:1px;height:18px;background:var(--line-2);margin:0 2px"></span><span class="prod" style="color:var(--ink-2)">Supplier Order Assistant</span><span class="sp"></span><span class="ic">${ICO.bell}</span><span class="ic">${ICO.help}</span><span class="av ${P[who][1]}">${P[who][0]}</span><span style="font-size:13.5px;margin-left:-4px">${NM[who]}</span></div>`
 const chip=(r)=>`<span class="chip ${{High:'c-high',Medium:'c-med',Low:'c-low'}[r]}"><i></i>${r}</span>`
 const seg=(v)=>`<span class="seg"><span class="${v==='Accept'?'on':''}">Accept</span><span class="${v==='Reject'?'on rej':''}">Reject</span></span>`
 const res=(v)=>v==='In progress'?`<span class="res prog"><i></i>Open</span>`:v==='Accepted'?`<span class="res acc"><i></i>Accepted</span>`:v==='Rejected'?`<span class="res rej"><i></i>Rejected</span>`:v?seg(v):''
@@ -192,9 +192,9 @@ function admin(on){
   <div class="panel" style="position:absolute;left:32px;width:840px;top:128px;overflow:hidden" ${R('a')}><div style="height:48px;display:flex;align-items:center;padding:0 16px;font:400 15px var(--sans)">Connections</div><table><tr><th>Connection</th><th>Last modified by</th><th>Last modified on</th><th>Status</th><th></th></tr>${row('Microsoft Office 365')}${row('ERP system (sandbox)')}</table></div>
   <div class="panel" style="position:absolute;left:32px;width:840px;top:300px;padding:16px;display:flex;align-items:center;justify-content:space-between"><div><div style="font:400 15px var(--sans)">Users and roles</div><div class="muted" style="font-size:13px;margin-top:2px">Add, remove or edit permissions in the identity service.</div></div><span class="btn btn-s btn-sm">Open identity service</span></div></div>`}
 function signin(){return `<div class="panel" style="position:absolute;left:520px;top:220px;width:400px;height:420px;padding:40px" ${R('a')}>
-  <div style="display:flex;align-items:center;gap:10px">${MK.replace(/26/g,'34').replace('rx="34"','rx="26"')}<span style="font:500 18px var(--sans)">Tervana</span></div>
+  <div style="display:flex;align-items:center;gap:10px">${MK.replace(/26/g,'34').replace('rx="34"','rx="26"')}<span style="font:500 18px var(--sans)">Trident</span></div>
   <div class="h1" style="margin-top:26px">Sign in</div>
-  <div class="k" style="margin-top:26px;margin-bottom:8px">Email</div><div class="field">david.paul@tervana.com</div>
+  <div class="k" style="margin-top:26px;margin-bottom:8px">Email</div><div class="field">david.paul@trident.com</div>
   <div class="k" style="margin-top:16px;margin-bottom:8px">Password</div><div class="field" style="letter-spacing:.2em">•••••••••</div>
   <div style="margin-top:10px"><span class="link" style="font-size:13px">Forgot password?</span></div>
   <span class="btn btn-p" style="width:100%;margin-top:24px;height:38px">Continue</span></div>

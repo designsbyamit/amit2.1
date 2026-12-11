@@ -1,10 +1,10 @@
-/* Supplier Order Assistant, Tervana: an interactive prototype. One order, four people, three gates. */
+/* Supplier Order Assistant, Trident: an interactive prototype. One order, four people, three gates. */
 const MARK=(s=28)=>`<svg class="logo" width="${s}" height="${s}" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="tv${s}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6B4CF0"/><stop offset="1" stop-color="#3D2AB8"/></linearGradient></defs><rect x="4" y="4" width="92" height="92" rx="26" fill="url(#tv${s})"/><path d="M27 33h46M50 33v38" stroke="#fff" stroke-width="12" stroke-linecap="round"/><circle cx="73" cy="70" r="7" fill="#9EF0DA"/></svg>`
 const DEMO=/[?&]demo=1/.test(location.search),REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches
-const CO='Tervana',APP='Supplier Order Assistant'
+const CO='Trident',APP='Supplier Order Assistant'
 const SP=`<svg class="spark" viewBox="0 0 16 16"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C5CFF"/><stop offset="1" stop-color="#22C7E8"/></linearGradient></defs><path fill="url(#g)" d="M8 0l1.7 5.1L15 7l-5.3 1.9L8 14l-1.7-5.1L1 7l5.3-1.9z"/></svg>`
 const I={bell:`<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 14V9a5 5 0 0110 0v5l1.5 1.5h-13zM8.5 17.5h3"/></svg>`,help:`<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7.5"/><path d="M8 8a2 2 0 113 1.7c-.7.4-1 .8-1 1.6M10 14v.2"/></svg>`,send:`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2L7 9M14 2l-4.5 12-2.5-5-5-2.5z"/></svg>`,search:`<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="#666A74" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>`,check:`<svg viewBox="0 0 10 10" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 5.2l2 2 4-4.4"/></svg>`,x:`<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4l8 8M12 4l-8 8"/></svg>`,xs:`<svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l8 8M12 4l-8 8"/></svg>`,filter:`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 4h11M4.5 8h7M6.5 12h3"/></svg>`,cog:`<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>`,out:`<svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 4H4.5v12H8M12 6l4 4-4 4M16 10H8"/></svg>`,reset:`<svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10a6 6 0 1 0 2-4.5M4 4v3h3"/></svg>`,chev:`<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 4.5l3 3 3-3"/></svg>`,warn:`<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" style="flex:none;margin-top:2px"><path d="M8 2l6.5 11.5h-13zM8 6.5v3.5M8 12v.3"/></svg>`}
-const PEOPLE={ops:{n:'David Paul',r:'Procurement operations',i:'DP',c:'',mail:'david.paul@tervana.com',does:'Validates what the agent read'},buyer:{n:'Adrian Smith',r:'Buyer',i:'AS',c:'p2',mail:'adrian.smith@tervana.com',does:'Decides prices, terms and costs, and replies'},gr:{n:'Rajan Nair',r:'Goods recipient',i:'RN',c:'p3',mail:'rajan.nair@tervana.com',does:'Decides quantity and delivery'},admin:{n:'Emma Hudson',r:'Administrator',i:'EH',c:'p4',mail:'emma.hudson@tervana.com',does:'Connects systems and sets the agent'}}
+const PEOPLE={ops:{n:'David Paul',r:'Procurement operations',i:'DP',c:'',mail:'david.paul@trident.com',does:'Validates what the agent read'},buyer:{n:'Adrian Smith',r:'Buyer',i:'AS',c:'p2',mail:'adrian.smith@trident.com',does:'Decides prices, terms and costs, and replies'},gr:{n:'Rajan Nair',r:'Goods recipient',i:'RN',c:'p3',mail:'rajan.nair@trident.com',does:'Decides quantity and delivery'},admin:{n:'Emma Hudson',r:'Administrator',i:'EH',c:'p4',mail:'emma.hudson@trident.com',does:'Connects systems and sets the agent'}}
 const FIELDS=[['supplier','Supplier','294730',99],['sname','Supplier name','Helios Components AG',99],['purch','Purchaser','FR0L',97],['terms','Payment terms','GI15: Net 45 days after invoice date',79],['created','Created on','Jan 5, 2026',98],['inco','Incoterms','EXW',99],['total','Total net value','EUR 164,865',92],['items','Number of items','6',99],['delivery','Delivery (header)','Week 13, 2026 (estimated)',62],['costs','Additional costs','EUR 65.00',88]]
 const LINES=[['1001','SKU-8821-B','Steuerungsmodul Rev.B','2,400','25.03','Jun 4, 2026'],['1002','SKU-4410-A','PCBC 40-pin','2,000','22.65','Jun 4, 2026'],['1003','SKU-4411-B','PCBC 40-pin -2','1,800','22.39','Jun 4, 2026'],['1004','SKU-4412-C','Widerstandsnetzwerk 4.7kΩ','1,500','12.80','Jul 14, 2026']]
 const DIFFS1=()=>[
@@ -39,7 +39,7 @@ const stageInfo=()=>{const o=O();if(o.closed)return['Closed','ok'];if(o.ver===2&
 
 /* ---------- shell ---------- */
 const bellMenu=()=>`<div class="menu" style="width:380px;max-height:440px;overflow:auto"><div class="mh"><span class="t-sub">Notifications</span><span class="t-small">${Math.min(7,S.events.length)} latest</span></div>${S.events.slice(0,7).map(e=>`<div class="note">${node(e.who,true)}<div><div style="font-size:13.5px">${e.x}</div><div class="t-small">${e.d}, ${e.t}</div></div></div>`).join('')}</div>`
-const helpMenu=()=>`<div class="menu" style="width:300px" role="menu"><div class="mh"><span class="t-sub">Help</span></div><button data-a="coach" role="menuitem">${I.help}${S.coach?'Hide':'Show'} the guide</button><div class="t-small" style="padding:8px 10px 10px;line-height:1.5">Three gates keep people in charge: operations validates the reading, each owner decides their differences, and the buyer sends the reply.</div></div>`
+const helpMenu=()=>`<div class="menu" style="width:300px" role="menu"><div class="mh"><span class="t-sub">Help</span></div><div class="t-small" style="padding:8px 10px 10px;line-height:1.5">Three gates keep people in charge: operations validates the reading, each owner decides their differences, and the buyer sends the reply.</div></div>`
 /** One dropdown for every choice. id names it, act is what a pick does. */
 const sel=(id,val,opts,act,cls='')=>`<div class="sel ${cls}"><button type="button" data-a="dd" data-id="${id}" aria-haspopup="listbox" aria-expanded="${S.dd===id}">${(opts.find(o=>(o.v??o)===val)||{}).l??val}${I.chev}</button>${S.dd===id?`<div class="opts" role="listbox">${opts.map(o=>{const v=o.v??o,l=o.l??o;return `<button type="button" role="option" aria-selected="${v===val}" data-a="${act}" data-v="${v}"><span>${l}${o.s?`<small>${o.s}</small>`:''}</span>${v===val?I.check:''}</button>`}).join('')}</div>`:''}</div>`
 function shell(inner){
@@ -49,27 +49,23 @@ function shell(inner){
   <span class="anc"><button class="ic" data-a="help" aria-label="Help" aria-haspopup="true" aria-expanded="${S.help}">${I.help}</button>${S.help?helpMenu():''}</span>
   <span class="anc"><button class="me" data-a="menu" aria-label="Your profile" aria-haspopup="true" aria-expanded="${S.menu}">${avatar(role())}<span class="n">${u.n}</span>${I.chev}</button>
   ${S.menu?`<div class="menu" role="menu"><div style="padding:10px 10px 8px;display:flex;gap:10px;align-items:center">${avatar(role())}<div><div class="b">${u.n}</div><div class="t-small">${u.r}</div></div></div><hr>
-   <button data-a="settings">${I.cog}Settings</button><hr><div class="t-lab" style="padding:4px 10px">Switch user (prototype)</div>
+   <button data-a="settings">${I.cog}Settings</button><hr><div class="t-lab" style="padding:4px 10px">Switch user</div>
    ${['ops','buyer','gr','admin'].filter(r=>r!==role()).map(r=>`<button data-a="switch" data-r="${r}">${avatar(r,'sm')}<span>${PEOPLE[r].n}<span class="t-small"> · ${PEOPLE[r].r}</span></span></button>`).join('')}
    <hr><button data-a="reset">${I.reset}Reset the prototype</button><button data-a="signout">${I.out}Sign out</button></div>`:''}</span>
   </div>${inner}${dialog()}${S.toast?`<div class="toast"><span style="width:18px;height:18px;border-radius:99px;background:var(--low);display:grid;place-items:center">${I.check}</span>${S.toast}</div>`:''}${coach()}`}
 
 /* ---------- login ---------- */
 function login(){
-  const p=PEOPLE[S.picked]
-  return `<div class="login"><div class="fade" style="display:grid;grid-template-columns:420px 380px;gap:20px;align-items:start">
-  <div class="card" style="padding:40px">
+  const p=PEOPLE.ops
+  return `<div class="login2 fade"><div class="l2form"><div class="l2in">
    <div class="brand">${MARK(36)}<span class="co" style="font-size:18px">${CO}</span></div>
-   <div class="t-page" style="margin-top:28px">Sign in</div><div class="muted" style="margin-top:4px">to ${APP}</div>
-   <label class="t-lab" style="display:block;margin:26px 0 8px">Email</label><input class="input" value="${p.mail}" readonly>
-   <label class="t-lab" style="display:block;margin:16px 0 8px">Password</label><input class="input" type="password" value="prototype" readonly>
-   <button class="btn btn-p" data-a="login" style="width:100%;margin-top:24px;height:42px">Sign in as ${p.n.split(' ')[0]}</button>
-   <div class="t-small" style="margin-top:14px">A prototype with sample data. Nothing is sent anywhere.</div>
-  </div>
-  <div class="card" style="padding:20px"><div class="t-sub">Choose who you are</div>
-   <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">${['ops','buyer','gr','admin'].map(r=>`<button class="persona ${S.picked===r?'on':''}" data-a="pick" data-r="${r}">${avatar(r)}<span><span class="b" style="display:block">${PEOPLE[r].n}</span><span class="t-small">${PEOPLE[r].r} · ${PEOPLE[r].does}</span></span></button>`).join('')}</div>
-   <div class="t-small" style="margin-top:14px;line-height:1.5">Start as David. The guide at the bottom left suggests each next step. Switch user any time from the profile menu.</div>
-  </div></div></div>${coach()}`}
+   <div class="l2mid"><div class="t-lab" style="letter-spacing:.06em">${APP.toUpperCase()}</div>
+   <div class="l2h">Sign in to your account</div><div class="muted" style="font-size:16px">Enter your credentials to review order confirmations.</div>
+   <label class="t-lab" style="display:block;margin:30px 0 8px">Email address</label><input class="input" value="${p.mail}" readonly>
+   <label class="t-lab" style="display:block;margin:18px 0 8px">Password</label><input class="input" type="password" value="prototype" readonly>
+   <button class="btn btn-p" data-a="login" style="width:100%;margin-top:26px;height:46px;border-radius:99px">Sign in as ${p.n.split(' ')[0]} →</button></div>
+  </div></div>
+  <div class="l2art"><img src="login.webp" alt="A procurement specialist at a desk. The agent reads the order confirmation, the purchase order and past orders, matches price, quantity and delivery, and hands the decision to the person." width="2200" height="1237"></div></div>`}
 
 /* ---------- worklists ---------- */
 function toolbar(views){
@@ -254,7 +250,7 @@ function answer(q){q=q.toLowerCase()
 function emailText(){const o=O(),d=o.diffs,rej=d.filter(x=>x.dec==='reject'),acc=d.filter(x=>x.dec==='accept')
  const nm=(x)=>x.f.replace(/^Line (\d+) · (.*)$/,(m,a,b)=>`${b.toLowerCase()} on line ${a}`).replace(/^([A-Z])/,c=>c.toLowerCase())
  const fr=S.tone==='Friendly'
- return `${fr?'Hi Michael,':'Dear Michael,'}\n\nThank you for the order confirmation for PO 4994546957${o.ver===2?' (version 2)':''}. We have reviewed it against the purchase order.${acc.length?`\n\nWe accept the ${acc.map(nm).join(', ')}.`:''}${rej.length?`\n\nWe cannot accept the ${rej.map(x=>`${nm(x)} (${x.oc}; agreed ${x.po})`).join(', ')}.`:''}\n\nPlease send an updated confirmation. The full list of differences is attached.\n\n${fr?'Thanks,':'Kind regards,'}\nAdrian Smith\nProcurement, Tervana`}
+ return `${fr?'Hi Michael,':'Dear Michael,'}\n\nThank you for the order confirmation for PO 4994546957${o.ver===2?' (version 2)':''}. We have reviewed it against the purchase order.${acc.length?`\n\nWe accept the ${acc.map(nm).join(', ')}.`:''}${rej.length?`\n\nWe cannot accept the ${rej.map(x=>`${nm(x)} (${x.oc}; agreed ${x.po})`).join(', ')}.`:''}\n\nPlease send an updated confirmation. The full list of differences is attached.\n\n${fr?'Thanks,':'Kind regards,'}\nAdrian Smith\nProcurement, Trident`}
 function dialog(){const d=S.dialog,o=O();if(!d)return ''
  if(d==='validate'){const n=Object.keys(o.edited).length+Object.keys(o.ledited).length;return `<div class="scrim"><div class="dialog" role="dialog" aria-modal="true"><div class="dh">Confirm validation?</div><div class="db">${n?`${n} correction${n>1?'s are':' is'} saved and logged for audit.`:'You made no corrections.'} Once confirmed, the reading becomes the record. The agent then compares it with the purchase order and routes each difference to its owner.</div><div class="df"><button class="btn btn-g" data-a="close-d">Cancel</button><button class="btn btn-p" data-a="confirmval">Confirm validation</button></div></div></div>`}
  if(d==='save'){const r=role(),mine=o.diffs.filter(x=>x.own===r),over=mine.filter(x=>x.sug&&x.dec!==x.sug),acc=mine.filter(x=>x.dec==='accept').length,rej=mine.length-acc
@@ -273,33 +269,8 @@ function dialog(){const d=S.dialog,o=O();if(!d)return ''
   <div class="df"><button class="btn btn-g" data-a="close-d">Cancel</button><button class="btn btn-p" data-a="send">${I.send}Send</button></div></div></div>`
  return ''}
 
-/* ---------- guide ---------- */
-function next(){const o=O(),r=S.user
- if(!r)return['Sign in as David, in procurement operations. He checks what the agent read.',null]
- if(r==='admin')return['Emma connects the mailbox and the ERP, and sets how far the agent may act. Next, switch to David.',['switch','ops','Switch to David']]
- if(o.stage==='read'){if(r!=='ops')return['Nothing moves until operations validates the reading. Switch to David.',['switch','ops','Switch to David']]
-  if(S.view==='worklist')return['Open the confirmation from Helios Components AG.',['open',null,'Open it']]
-  if(o.editing)return['Correct values the agent was unsure of, in the header or the line items, then save.',null]
-  return['Check the amber and red values against the supplier’s document. Edit if needed, then confirm validation.',null]}
- if(!o.saved.buyer){if(r!=='buyer')return['Gate 1 is done. Switch to Adrian, the buyer, to decide the commercial differences.',['switch','buyer','Switch to Adrian']]
-  if(S.view==='worklist')return['The order now ranks high risk. Open it.',['open',null,'Open it']]
-  if(S.tab==='Overview')return['The overview shows what the agent found and why. Then decide the differences that are yours.',['tab','Differences','Go to Differences']]
-  return['Accept or reject your five differences. Try accepting one the agent suggests rejecting, then save.',null]}
- if(!o.saved.gr){if(r!=='gr')return['Quantity and delivery were routed to Rajan. Switch to him.',['switch','gr','Switch to Rajan']]
-  if(S.view==='worklist')return['Rajan sees only what he can judge. Open the order.',['open',null,'Open it']]
-  if(S.tab!=='Differences')return['Decide the two differences that are Rajan’s.',['tab','Differences','Go to Differences']]
-  return['Accept or reject quantity and delivery against the store’s stock, then submit. Adrian’s decisions show who made them.',null]}
- if(!o.sent){if(r!=='buyer')return['Every decision is in. Switch back to Adrian to send the reply.',['switch','buyer','Switch to Adrian']]
-  if(S.view==='worklist')return['Open the order. The reply is drafted.',['open',null,'Open it']]
-  return['Gate 3: review the reply the agent drafted from the decisions, then send it.',['reply',null,'Review the reply']]}
- if(o.ver===1)return['The supplier answers. Simulate the revised confirmation.',r==='buyer'?['revise',null,'Simulate the revision']:['switch','buyer','Switch to Adrian']]
- if(!o.closed){if(!o.saved.buyer)return['Version 2 has two differences. Decide them, then save.',S.tab!=='Differences'?['tab','Differences','Go to Differences']:null]
-  if(!o.sent)return['Send the reply on version 2.',['reply',null,'Review the reply']]
-  return['Close the order. Everything stays on the record in Activity.',['close',null,'Close the order']]}
- return['That is the whole flow: three gates, three people, one record.',['reset',null,'Start again']]}
-function coach(){if(!S.coach)return `<button class="coach-min btn btn-s" style="box-shadow:var(--e2)" data-a="coach">${I.help} Guide</button>`
- const [t,a]=next()
- return `<div class="coach" role="status" data-k="${encodeURIComponent(t).length}${t.slice(0,12)}"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">Guide</span><button style="color:#A7A9B2" data-a="coach" aria-label="Hide guide">${I.x}</button></div><p>${t}</p>${a?`<div style="margin-top:12px"><button class="btn btn-sm" style="background:#fff;color:var(--ink)" data-a="${a[0]}" ${a[0]==='switch'?`data-r="${a[1]}"`:a[0]==='tab'?`data-t="${a[1]}"`:''}>${a[2]}</button></div>`:''}</div>`}
+/* The guide was removed: people move through the flow themselves, and switch user from the profile menu. */
+function coach(){return ''}
 
 /* ---------- render and events ---------- */
 let PREV={}
@@ -364,14 +335,13 @@ document.addEventListener('click',e=>{
    setlang:()=>{S.prefs.lang=el.dataset.v;S.dd=null;render()},
    settz:()=>{S.prefs.tz=el.dataset.v;S.dd=null;render()},
    fclear:()=>{Object.keys(S.fStatus).forEach(k=>S.fStatus[k]=true);render()},
-   login:()=>{S.user=S.picked;S.tab=null;S.view2='All';go('worklist')},
+   login:()=>{S.picked='ops';S.user='ops';S.tab=null;S.view2='All';go('worklist')},
    home:()=>go('worklist'),
    open:()=>{S.tab=null;go('order')},
    tab:()=>{S.tab=el.dataset.t;S.view='order';S.menu=false;render();window.scrollTo(0,0)},
    menu:()=>{S.menu=!S.menu;S.bell=S.help=false;render()},
    bell:()=>{S.bell=!S.bell;S.menu=S.help=false;render()},
    help:()=>{S.help=!S.help;S.menu=S.bell=false;render()},
-   coach:()=>{S.coach=!S.coach;S.help=false;render()},
    settings:()=>{S.menu=false;S.dialog='settings';render()},
    pref:()=>{S.prefs[el.dataset.k]=!S.prefs[el.dataset.k];render()},
    filt:()=>{S.filt=!S.filt;render()},

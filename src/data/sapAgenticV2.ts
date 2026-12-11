@@ -8,7 +8,7 @@ export interface AJourney { id: string; label: string; title: string; summary: s
 
 const B = import.meta.env.BASE_URL
 const dir = `${B}images/case-studies/sap-agentic/`
-/** Screens recaptured from the current prototype (Tervana, Supplier Order Assistant). These replace the older exports everywhere the case shows them. */
+/** Screens recaptured from the current prototype (Trident, Supplier Order Assistant). These replace the older exports everywhere the case shows them. */
 export const LUCID_SHOTS = new Set(["admin-connected", "admin-setup", "buyer-activity", "buyer-decided", "buyer-email", "buyer-extraction", "buyer-review", "buyer-revised", "buyer-saved", "buyer-sent", "buyer-share", "buyer-versions", "buyer-worklist", "gr-confirm", "gr-decided", "gr-review", "gr-submit", "gr-worklist", "gr-worklist-2", "ops-confirm", "ops-edit", "ops-editing", "ops-read", "ops-saved", "ops-validate", "ops-validated", "ops-worklist", "signin-ops"])
 export const agenticShot = (id: string) => LUCID_SHOTS.has(id) ? `${B}images/case-studies/sap-agentic-lucid/${id}.webp` : `${dir}${id}.webp`
 
