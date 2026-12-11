@@ -11,6 +11,7 @@ import NdaGate from './components/case/NdaGate'
 import { gatedCases, lockedCases, hiddenCases } from './data/nda'
 import { caseStudies } from './data/work'
 import Footer from './components/layout/Footer'
+import ConsentBanner from './components/layout/ConsentBanner'
 import LicenseNote from './components/ui/LicenseNote'
 import { NextCase } from './components/case/StoryLinks'
 import LeadersKitPage from './pages/LeadersKitPage'
@@ -185,6 +186,7 @@ function Shell() {
       </main>
       {!embed && <LicenseNote />}
       {!embed && <Footer />}
+      <ConsentBanner />
     </div>
   )
 }

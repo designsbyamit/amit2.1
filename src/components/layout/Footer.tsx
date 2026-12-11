@@ -1,5 +1,6 @@
 import { useMatch } from 'react-router-dom'
 import { useContact } from '../contact/ContactProvider'
+import { clarityEnabled, reopenChoice } from '../../lib/clarity'
 
 export default function Footer() {
   const { open } = useContact()
@@ -8,7 +9,10 @@ export default function Footer() {
   return (
     <footer className={story ? 'py-6' : 'hairline-top py-8'}>
       <div className="container-site flex flex-col-reverse gap-6 md:flex-row md:items-center md:justify-between">
-        <p className="text-label text-ink-3">© {new Date().getFullYear()} Amit Kumar Tiwari</p>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+          <p className="text-label text-ink-3">© {new Date().getFullYear()} Amit Kumar Tiwari</p>
+          {clarityEnabled && <button type="button" onClick={reopenChoice} className="text-label text-ink-3 hover:text-ink underline underline-offset-4">Analytics choice</button>}
+        </div>
 
         <div className="flex items-center gap-5">
           <a
