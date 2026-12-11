@@ -677,13 +677,9 @@ html[data-theme='light'] .brand-light { display: block; }
 @media (prefers-reduced-motion: reduce) { .scroll-nudge-line::after { animation: none; transform: translateY(80%); } }
 
 /* Home hero: headline, grain, mic bars, magnet */
-.axiom-slot { display: inline-grid; vertical-align: baseline; }
-.axiom-slot > * { grid-area: 1 / 1; justify-self: start; }
-.ax-l1 { transition: opacity var(--dur-slow) var(--ease-out); }
-.ax-l2 { -webkit-text-stroke: 0 currentColor; transition: -webkit-text-stroke-width var(--dur-slow) var(--ease-out); }
+.ax-l1 { text-wrap: balance; transition: opacity var(--dur-slow) var(--ease-out); }
 @media (hover: hover) {
   .axiom-h1:hover .ax-l1 { opacity: 0.55; }
-  .axiom-h1:hover .ax-l2 { -webkit-text-stroke-width: 0.012em; }
 }
 
 .film-grain { position: absolute; inset: -20%; pointer-events: none; opacity: 0.05; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); animation: grain var(--dur-grain) steps(1) infinite; will-change: transform; }
@@ -711,8 +707,19 @@ html[data-theme='light'] .brand-light { display: block; }
   .magnetic:hover svg { transform: none; }
 }
 
-/* Wet-ink headline word: the filter is defined in Axioms.tsx. */
-.ink-word { padding: 0.4em 0.3em; margin: -0.4em -0.3em; cursor: pointer; user-select: none; -webkit-user-select: none; filter: url(#ink-bleed-filter); will-change: filter; }
+/* Sketched headline line (SketchLine.tsx): the HTML text keeps the layout, the SVG draws on top. */
+.sketch-line { position: relative; display: inline-block; white-space: nowrap; }
+.sketch-src { color: transparent; }
+.sketch-base { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
+.sketch-svg { position: absolute; left: 0; top: 0; pointer-events: none; }
+.sketch-grid line { stroke: rgb(var(--ink-rgb) / 0.06); stroke-width: var(--space-1); vector-effect: non-scaling-stroke; }
+.sketch-guides line { stroke: rgb(var(--ink-rgb) / 0.2); stroke-width: var(--space-1); vector-effect: non-scaling-stroke; }
+.sketch-labels text { fill: rgb(var(--ink-rgb) / 0.42); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: var(--track-overline); }
+.sketch-ticks path { fill: none; stroke: rgb(var(--ink-rgb) / 0.45); stroke-width: var(--space-1); vector-effect: non-scaling-stroke; }
+.sketch-outline text { fill: none; stroke: rgb(var(--ink-rgb) / 0.85); stroke-linejoin: round; }
+.sketch-scribble path { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) { .sketch-line { cursor: pointer; } }
+@media (prefers-reduced-motion: reduce) { .sketch-line { cursor: auto; } }
 
 /* One line weight and one size for every card pictogram on the site, whatever the card width. */
 .pg-motif :is(circle, rect, line, path, polyline, ellipse) { vector-effect: non-scaling-stroke; }

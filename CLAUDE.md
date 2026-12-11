@@ -328,7 +328,7 @@ Films to the Agentic standard (his music only); a leadership principles page tha
 - `components/home/HomeHero.tsx` now has: a strike-through opening ("Form follows function." then "conviction." on first load only), `Axioms.tsx` (the single headline only; Amit rejected the three-axiom cycler on 9 Dec because it dilutes the first line), hover focus pull on the headline, 24fps film grain (`.film-grain`), cursor parallax (photo opposite 10px, text with 5px) with the feather gradient breathing, mic equaliser (`.mic-bars`), magnetic primary button (`Magnetic.tsx`) and a margin note under About Me, plus a scroll nudge. Everything is off or static under reduced motion.
 - New tokens `--dur-loop`, `--dur-grain`, `--dur-axiom` (unused now). For Amit: the margin note wording ("16+ yrs · Systems, Teams & Unlearning") is from his brief.
 
-## 4x. Wet-ink headline (10 Dec 2026)
+## 4x. Wet-ink headline (10 Dec 2026, REPLACED 11 Dec by the drafting rule below)
 
 - "Form follows conviction." in `Axioms.tsx` carries the SVG filter `#ink-bleed-filter` (blur, fractal-noise displacement, threshold, crisp original on top) on a 10 s loop (ease in, hold, ease out, rest) at spread 1.2: blur up to about 6.4, displacement up to about 38.4, turbulence frequency drifting slowly. The loop starts after the strike-through opening, rests off screen and in hidden tabs, and writes filter attributes directly (no React renders). A click on the word drops ink: +0.45 intensity decaying over 1.8 s and a new turbulence seed. Keyboard users get a visually hidden "Drop ink on the headline" button. Reduced motion: filter stays at 0, a click gives only a faint 0.15 pulse. The reveal mask on that line comes off after the rise so ink is never clipped. `.ink-word` in `index.css` holds the padding room, cursor and filter.
 
@@ -395,3 +395,18 @@ Films to the Agentic standard (his music only); a leadership principles page tha
 - **Network Manager prototype overflow pass (Amit, 11 Dec):** the Circuit Status / Utilization / Order Status legends are now a stacked list (number, label) so long labels never spill; the `.cal` date and card headings do not wrap; `.ovd` shrinks with an ellipsis. Sweep of the three prototypes at 1440, 1024 and 390 found nothing else (order-confirmations keeps its 1180px desktop minimum by design).
 
 - **Resume (Amit, 11 Dec):** `public/downloads/Amit-Kumar-Tiwari-Resume.pdf` is now Amit's own file (AmitT_UXM2026.pdf), unedited. `tools/resume/` (my earlier build, unconfirmed numbers) is no longer the source: do not rebuild the PDF from it.
+
+- **Launch to neo (Amit, 11 Dec 2026):** staging `02eaa4a` released to `main` (`45a5e16`) and live on neo.designsbyamit.com (deployment `dpl_92B54ySt8nvTuesHNDWtQqLawsMg`). www is still the old Framer site. Rollback: `docs/releases.md`. Resume is Amit's own PDF. Still unverified in site copy (About, SEO text): 14 events this year, teams of 6 to 30 designers, 252+ members (his resume says 250+).
+
+## 4ac2. Drafting rule replaces the wet-ink headline (11 Dec 2026, REPLACED the same evening by the sketched headline, 4ac3)
+
+- Line 1 now reads "Function is a commodity, today." (Amit, 11 Dec), with `text-wrap: balance` so it breaks as "Function is a / commodity, today." rather than leaving "today." alone.
+- Amit felt the wet-ink filter read as a horror-film effect. `Axioms.tsx` no longer has the SVG filter, the click "drop ink" or its hidden button. After the strike-through opening, a 1px rule draws under "Form follows conviction." (`--dur-draft` 1300ms, `--ease-draft`) with a start tick, a centre mark and an end tick; each word goes from `--draft-rest` (0.78) to full ink as the rule passes under it (`--at` per word). The line then stays locked. A soft light travels along the rule once every `--dur-sweep` (20s), paused off screen; hover brightens the rule and ticks and sends one light along it. No cursor pointer, no click, text selectable. Reduced motion: final state, no light. Styles `.draft-*` in `index.css`.
+
+## 4ac3. Sketched headline (11 Dec 2026, evening)
+
+- Headline is now "Function is now a commodity." / "Form follows conviction." The strike-through opening and the drafting rule are gone.
+- Line 2 is `components/home/SketchLine.tsx`: the HTML text stays for layout (transparent), an SVG on top draws it. Glyph metrics (CAP, X-H, BASE, DESC) are measured from the rendered Butler after `document.fonts.ready` and on resize; per-letter positions come from the DOM. Graph-paper grid rows step from the baseline by half the x-height; guide labels show only where there is room (hidden on phones); four corner ticks.
+- 10.5 s cycle, Amit's brief: 0 to 3.4 s graphite outline per letter left to right (stroke-dashoffset on `<text>`, `#sk-graphite` paper-tooth filter); 3.4 to 6.8 s three scribble passes (hatch, cross-hatch, burnish) clipped to the letters, then a soft-edged fill sweep; 6.8 to 8.2 s diagonal sheen; highlight held on "conviction." until 9.9 s; fades out by 10.5 s and loops. Pauses off screen and in hidden tabs. Click on the line, or the visually hidden "Replay the headline sketch" button, restarts it. Reduced motion: finished, filled line with the grid, no loop.
+- New token `--shine-rgb` (white sheen). The `--dur-draft`, `--dur-sweep`, `--ease-draft`, `--draft-rest` tokens and `.draft-*`, `.axiom-slot`, `.ax-l2` styles were removed.
+- For Amit: the sheen is white, not warm, to keep the black-and-white rule.

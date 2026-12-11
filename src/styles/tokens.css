@@ -252,6 +252,7 @@ html[data-theme='light'] {
   --dur-loop: 2200ms;
   --dur-grain: 340ms;
   --dur-axiom: 7000ms;
+  --shine-rgb: 255 255 255;    /* specular sheen on the sketched home headline */
 
   /* Layers */
   --z-nav: 50;
