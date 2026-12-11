@@ -16,7 +16,6 @@ import AutonomyLadder from '../components/agentic/AutonomyLadder'
 import SupplierNetwork from '../components/agentic/v3/SupplierNetwork'
 import WeekOrder from '../components/agentic/v3/WeekOrder'
 import FlowLoop from '../components/agentic/v3/FlowLoop'
-import HeroStage from '../components/agentic/v3/HeroStage'
 import PatternShots from '../components/agentic/v3/PatternShots'
 
 const cs = caseStudies.find(c => c.id === 'sap-agentic')!
@@ -74,7 +73,7 @@ export default function SAPAgenticStoryV2Page() {
   const loop = T.loopSteps.map(([t, x]) => ({ t, x }))
   return (
     <div className="bg-surface-0 min-h-screen">
-      <CaseHero id={cs.id} crumb="Supplier Order Confirmations" kicker={cs.category} title={cs.title} strap={T.hero.strap} facts={T.hero.facts as [string, string][]} tags={cs.tags} figure={<HeroStage />} filmLabel="Preview the solution" showPrototype={false} />
+      <CaseHero id={cs.id} crumb="Supplier Order Confirmations" kicker={cs.category} title={cs.title} strap={T.hero.strap} facts={T.hero.facts as [string, string][]} tags={cs.tags} figure={<figure className="m-0"><img className="ui-shot block w-full h-auto" src={`${import.meta.env.BASE_URL}images/hero/agentic-hero.webp`} alt="The supplier order assistant sign-in beside the flow that reads, compares and hands each order confirmation to a person to decide" width={2000} height={1263} fetchPriority="high" decoding="async" /></figure>} filmLabel="Preview the solution" showPrototype={false} />
 
       <Section id="context" tone="raised" rail="The story">
         <div className="grid lg:grid-cols-2 gap-x-s80 gap-y-s60 items-center">
