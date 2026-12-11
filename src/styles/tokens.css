@@ -133,6 +133,7 @@ html[data-theme='light'] {
   --field-ink: #0F1013;                   /* text and marks on lime or light surfaces */
   --field-deep: #0E1A33;                  /* deepest cobalt, for drawn marks */
   --on-field-strong-rgb: 255 255 255;
+  --white-rgb: 255 255 255;               /* text on imagery, always white */
   --black-rgb: 0 0 0;                     /* shadows and scrims on imagery */
   --veil-rgb: 10 14 22;                   /* dim layer over a screen mock */
   --note-a: #F4E58A;                      /* sticky notes, same in both modes */
@@ -172,9 +173,17 @@ html[data-theme='light'] {
 
   /* Type */
   --font-sans: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Bodoni 72', 'Bodoni Moda Variable', 'Bodoni Moda', Didot, 'Bodoni MT', Georgia, serif;
+  --font-serif: 'Butler', Georgia, serif;
   --font-hand: 'Caveat Variable', 'Segoe Script', cursive;   /* sticky notes only */
-  --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SFMono-Regular', monospace;
+  --font-mono: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+  /* Voice: the Butler display voice used on the Home and Works pages */
+  --w-voice: 300;
+  --track-voice: -0.02em;
+  --fs-voice-hero: clamp(2.25rem, 4.6vw, 4.5rem);
+  --fs-voice-statement: clamp(2rem, 5vw, 4.75rem);
+  --fs-voice-h2: clamp(2.25rem, 4.4vw, 4rem);
+  --h-statement: 320vh;
 
   /* Space: a 10-point scale. Every gap, padding and margin uses one of these steps.
      2, 4 and 8 are micro steps for icons and hairlines. Nothing else is allowed. */
@@ -197,7 +206,9 @@ html[data-theme='light'] {
   --gutter: var(--space-20);   /* phone side margin */
   --col-gap: var(--space-20);
   --container: 1280px;         /* content width */
-  --header-h: 70px;
+  --nav-h: 70px;               /* the main bar */
+  --crumb-h: 38px;             /* the breadcrumb bar under it, on inner pages */
+  --header-h: 70px;            /* everything that sits below the header uses this; html[data-crumb] adds the breadcrumb bar */
   --section-y: var(--space-60);
   --touch-min: 44px;           /* minimum target size */
   --measure-s: 28ch;
@@ -205,7 +216,12 @@ html[data-theme='light'] {
   --measure-l: 54ch;
   --measure-xl: 62ch;          /* longest line for reading */
   --measure: var(--measure-xl);
-  --viz-min: 46rem;            /* narrowest a chart is drawn before it scrolls sideways */
+  --viz-bars-h: 6.5rem;        /* height of the small illustrative bar charts inside case studies */
+  --loop-w: 90rem;             /* design width of the prototype frame played inside case pages (matches FlowLoop BASE_W) */
+  --loop-h: 53.75rem;          /* design height of that frame */
+  --viz-min: 46rem;
+  --chat-frame-min: 36rem;     /* shortest the companion-only prototype frame gets on a case page */
+  --chat-frame-max: 52rem;     /* tallest it gets */            /* narrowest a chart is drawn before it scrolls sideways */
 
   /* Controls */
   --btn-h: 50px;
@@ -229,6 +245,13 @@ html[data-theme='light'] {
   --dur-fast: 160ms;
   --dur-base: 280ms;
   --dur-slow: 600ms;
+  --pg-stroke: 3px;
+  --pg-stroke-fine: 1.5px;
+  --pg-size: 18rem;
+  --pg-size-sm: 14rem;
+  --dur-loop: 2200ms;
+  --dur-grain: 340ms;
+  --dur-axiom: 7000ms;
 
   /* Layers */
   --z-nav: 50;
@@ -293,8 +316,8 @@ html[data-theme='light'] {
   --track-tighter: -0.04em;
   --track-tightest: -0.05em;
   --track-caption: 0.02em;
-  --track-label: 0.06em;
-  --track-overline: 0.08em;
+  --track-label: 0.01em;
+  --track-overline: 0.01em;
   --track-wide: 0.1em;
 
   /* Fixed sizes used by more than one component */
@@ -357,3 +380,26 @@ html[data-theme='light'] .sg-stage {
   --field-graphite: rgb(var(--surface-1-rgb));
   --veil-rgb: var(--surface-2-rgb);
 }
+
+/* ===== Chroma: black and white everywhere except case studies, articles and frameworks =====
+ * App.tsx sets html[data-chroma] from the route. In "mono" the accent becomes ink, links become ink and photos are greyscale
+ * (see index.css). Case study UIs, covers and thumbnails keep their colour. */
+html[data-chroma='mono'] {
+  --signal-rgb: 237 237 237;
+  --on-signal-rgb: 15 16 19;
+  --signal-ink-rgb: 237 237 237;
+  --link-rgb: 237 237 237;
+  --link-hover-rgb: 255 255 255;
+  --tinge-a: 0;
+  --success-rgb: 237 237 237;
+}
+html[data-chroma='mono'][data-theme='light'] {
+  --signal-rgb: 24 24 27;
+  --on-signal-rgb: 255 255 255;
+  --signal-ink-rgb: 24 24 27;
+  --link-rgb: 24 24 27;
+  --link-hover-rgb: 0 0 0;
+  --success-rgb: 24 24 27;
+}
+
+html[data-crumb] { --header-h: 108px; }  /* --nav-h + --crumb-h */

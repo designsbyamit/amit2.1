@@ -1,7 +1,6 @@
 import { Navigate, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { caseBySlug } from '../data/cases'
-import Breadcrumb from '../components/ds/Breadcrumb'
 import RevealText from '../components/ui/RevealText'
 import NextUp from '../components/case/NextUp'
 import { nextLeadershipCase } from '../data/sequence'
@@ -18,7 +17,6 @@ export default function LeadershipCasePage() {
     <article>
       <header style={{ paddingTop: 'var(--header-h)' }}>
         <div className="container-site pt-10 md:pt-14 pb-10">
-          <div className="mb-10"><Breadcrumb items={[{ label: 'Leadership', to: '/leadership' }, { label: `Case ${c.number}` }]} /></div>
           <p className="text-label text-ink-3 mb-5"><span className="text-signal-ink">Leadership case {c.number}</span></p>
           <h1 className="text-display-l text-ink max-w-[20ch]"><RevealText text={c.title} delay={0.1} /></h1>
           <motion.p className="text-body-lg text-ink-2 max-w-measure-l mt-6" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.25 }}>{c.subtitle}</motion.p>

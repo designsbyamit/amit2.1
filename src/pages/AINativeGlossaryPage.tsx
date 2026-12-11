@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import NextUp from '../components/case/NextUp'
 import { nextResource } from '../data/sequence'
-import Breadcrumb from '../components/ds/Breadcrumb'
 import GrainOverlay from '../components/ui/GrainOverlay'
 import { GLOSSARY } from '../data/aiNativeGlossary'
 
@@ -61,18 +60,11 @@ export default function AINativeGlossaryPage() {
       <section className="relative pb-24 overflow-hidden" style={{ paddingTop: 'calc(var(--header-h) + 3.5rem)' }}>
         <GrainOverlay opacity={0.04} />
         <div className="relative z-10 container-site">
-          <div className="mb-10">
-            <Breadcrumb items={[
-              { label: 'Resources', to: '/resources' },
-              { label: 'AI-Native Frameworks', to: '/resources/ai-native-patterns' },
-              { label: 'Glossary' },
-            ]} />
-          </div>
 
           <div className="grid md:grid-cols-[1fr_2fr] gap-12 md:gap-20 mb-16">
             <div>
               <p className="text-overline text-ink-3 mb-4">Glossary</p>
-              <h1 className="text-heading text-white">Terms for practitioners, not academics.</h1>
+              <h1 className="text-heading text-white">Terms for practitioners.</h1>
             </div>
             <div className="self-end">
               <p className="text-body text-ink-3 mb-6">

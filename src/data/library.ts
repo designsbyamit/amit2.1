@@ -59,7 +59,7 @@ export const library: LibraryEntry[] = [
     answer: {
       title: 'The short answer',
       lines: [
-        'Judgment, not tools. Practise the work, then choose the tools that help you do it.',
+        'Judgment comes first. Practise the work, then choose the tools that help you do it.',
         'Shape the experience around what AI makes possible and what people still need, not only an interface around AI.',
         'Understand how AI products behave and fail, practise on real behaviours, and show your judgment in a small body of work. A week is enough to start.',
       ],
@@ -67,23 +67,23 @@ export const library: LibraryEntry[] = [
     sections: [
       {
         id: 'job', kind: 'points', kicker: '01 · The job', title: 'What an AI designer actually does.',
-        lead: 'Traditional interfaces are deterministic. AI experiences are probabilistic, context sensitive and sometimes wrong. Most of the work is not making screens look intelligent. It is deciding how a system that gives different answers each time should behave, and making that behaviour understandable and safe for people.',
+        lead: 'Traditional interfaces are deterministic. AI experiences are probabilistic, context sensitive and sometimes wrong. Most of the work is deciding how a system that gives different answers each time should behave, and making that behaviour understandable and safe for people.',
         evidence: [
           { text: 'Design skills rank first among skills asked for in AI job listings, and AI jobs in design and make industries are up 147% over two years.', label: 'Autodesk, 2026 AI Jobs Report', url: 'https://adsknews.autodesk.com/en/news/2026-ai-jobs-report/' },
           { text: '52% of Figma users building AI products say design matters more for AI products than for traditional ones, and 95% say at least as much.', label: 'Figma, 2025 AI report', url: 'https://www.figma.com/blog/figma-2025-ai-report-perspectives/' },
         ],
         points: [
-          { t: 'Shape the behaviour', d: 'Decide what the system does, what it should refuse, when it asks and when it acts. This is the product, not decoration on top of it.' },
+          { t: 'Shape the behaviour', d: 'Decide what the system does, what it should refuse, when it asks and when it acts. This is the product itself.' },
           { t: 'Design for uncertainty', d: 'Outputs can be wrong, slow or different from last time. You design how confidence, errors and corrections show up so people are never stranded.' },
-          { t: 'Set the level of trust and control', d: 'Choose where a person approves, where they can undo and where the system can go ahead alone. Trust is built by these decisions, not by tone of voice.' },
-          { t: 'Define what good looks like', d: 'Write down the quality bar and review real outputs against it. In AI products, judging output is part of design, not a step after it.' },
+          { t: 'Set the level of trust and control', d: 'Choose where a person approves, where they can undo and where the system can go ahead alone. Trust is built by these decisions.' },
+          { t: 'Define what good looks like', d: 'Write down the quality bar and review real outputs against it. In AI products, judging output is part of design.' },
           { t: 'Work close to the model', d: 'Write and test prompts, read samples with engineers, and understand data and cost well enough to make realistic choices.' },
           { t: 'Use AI in your own process', d: 'Designing with AI tools and designing AI products are different skills. The strongest candidates can talk about both without mixing them up.' },
         ],
       },
       {
         id: 'learn', kind: 'points', kicker: '02 · Learn', title: 'What to learn, in plain terms.',
-        lead: 'Design for uncertainty: make clear what the AI knows, what it does not, what it did and what the person can do next. Aim for the understanding a good collaborator needs, not an engineer’s depth. If you can explain these to a product manager without notes, you are in good shape.',
+        lead: 'Design for uncertainty: make clear what the AI knows, what it does not, what it did and what the person can do next. Aim for the understanding a good collaborator needs. If you can explain these to a product manager without notes, you are in good shape.',
         evidence: [
           { text: 'Only 32% of Figma users say they can rely on AI output, which is why evaluation is a design skill.', label: 'Figma, 2025 AI report', url: 'https://www.figma.com/blog/figma-2025-ai-report-perspectives/' },
           { text: "Microsoft's 18 human-AI interaction guidelines were tested by 49 design practitioners across 20 AI products.", label: 'Microsoft Research, CHI 2019', url: 'https://www.microsoft.com/en-us/research/publication/guidelines-for-human-ai-interaction/' },
@@ -133,13 +133,13 @@ export const library: LibraryEntry[] = [
         ],
       },
       {
-        id: 'stack', kind: 'stack', kicker: '06 · The tool stack', title: 'A starting point, not a ranking.',
+        id: 'stack', kind: 'stack', kicker: '06 · The tool stack', title: 'A starting point for your own stack.',
         lead: 'A simple starter stack: ChatGPT or Claude, Figma, Google AI Studio, Figma Make or Lovable, and a spreadsheet. Tools change quickly, so check current capabilities, data handling, access and pricing before you use any of them.',
         reviewed: 'November 2026',
         groups: [
           { job: 'Research and framing', why: 'Understand the problem space and sharpen the question before you design.', tools: ['ChatGPT', 'Claude', 'Perplexity'], tip: 'Use the assistant as a thinking partner, then check what it tells you.' },
           { job: 'Model exploration', why: 'See how a model actually behaves with your inputs before you design around it.', tools: ['Google AI Studio', 'Anthropic Console', 'OpenAI Playground'], tip: 'Compare outputs across models and keep the inputs you tried.' },
-          { job: 'Interaction design', why: 'Design the flow, the states and the recovery paths.', tools: ['Figma', 'Google PAIR', 'Microsoft HAX'], tip: 'PAIR and HAX are guidance to design with, not tools to operate.' },
+          { job: 'Interaction design', why: 'Design the flow, the states and the recovery paths.', tools: ['Figma', 'Google PAIR', 'Microsoft HAX'], tip: 'PAIR and HAX are guidance to design with.' },
           { job: 'Prototyping', why: 'Make one key interaction work so you can test how it feels.', tools: ['Figma Make', 'Lovable', 'Replit'], tip: 'One working interaction teaches more than ten static screens.' },
           { job: 'Testing', why: 'Run normal, edge and failure cases and see what changes.', tools: ['A spreadsheet of test scenarios', 'Promptfoo', 'LangSmith'], tip: 'Start with the spreadsheet. Promptfoo and LangSmith add repeatable evaluation.' },
           { job: 'Workflows', why: 'Connect actions and integrations once the experience needs them.', tools: ['n8n'], tip: 'Reach for this only when the design needs actions or integrations.' },

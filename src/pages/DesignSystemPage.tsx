@@ -56,8 +56,8 @@ const types = [
   { cls: 'text-body-editorial text-ink-2', name: 'body-editorial', spec: '17 → 19px · 350 · 1.75 · 68ch', sample: 'Long-form stories and essays. Line length capped at 68 characters.' },
   { cls: 'text-body-sm text-ink-2', name: 'body-sm', spec: '15px · 400 · 1.6', sample: 'Dense copy, table cells, card descriptions.' },
   { cls: 'text-caption text-ink-3', name: 'caption', spec: '13px · 400 · 1.5', sample: 'Image credits and footnotes.' },
-  { cls: 'text-overline text-ink-3', name: 'overline', spec: 'Geist Mono · 12px · +0.08em · caps', sample: 'Section overline' },
-  { cls: 'text-label text-ink-3', name: 'label', spec: 'Geist Mono · 12px · +0.06em · caps', sample: 'Metadata label' },
+  { cls: 'text-overline text-ink-3', name: 'overline', spec: 'Plus Jakarta Sans · 12px · +0.08em · caps', sample: 'Section overline' },
+  { cls: 'text-label text-ink-3', name: 'label', spec: 'Plus Jakarta Sans · 12px · +0.06em · caps', sample: 'Metadata label' },
 ]
 const space = [4, 8, 12, 16, 24, 32, 48, 64, 96, 128]
 const breakpoints = [
@@ -143,7 +143,6 @@ export default function DesignSystemPage() {
     <>
       <section style={{ paddingTop: 'var(--header-h)' }}>
         <div className="container-site relative pt-10 md:pt-14 pb-16">
-          <div className="mb-10"><Breadcrumb items={[{ label: 'Home', to: '/' }, { label: 'Design system' }]} /></div>
           <SectionHeader as="h1" label="Signal · Design system v2" title={<>Premium, minimal, <span className="accent-signal">clear.</span></>}
             intro="The tokens, type, layout, components and rules behind this website, in dark and light. Every page is built from what is on this page, so the experience stays consistent and meets WCAG 2.2 AA."
             action={<div className="flex items-center gap-3"><span className="text-label text-ink-3">Now: {theme}</span><ThemeToggle /></div>} />
@@ -188,7 +187,7 @@ export default function DesignSystemPage() {
       </Block>
 
       {/* 03 Type */}
-      <Block id="type" n="03" title="Geist, light at size." intro="Geist for everything, Geist Mono for labels and data. Weights 200 and 300 are for 20px and larger. Running text is 400 (350 only for long-form at 17px and up).">
+      <Block id="type" n="03" title="Geist, light at size." intro="Geist for everything, Plus Jakarta Sans for labels and data. Weights 200 and 300 are for 20px and larger. Running text is 400 (350 only for long-form at 17px and up).">
         <div>
           {types.map(t => (
             <div key={t.name} className="grid md:grid-cols-[14rem_1fr] gap-2 md:gap-10 py-6 hairline-top items-baseline">
@@ -262,8 +261,8 @@ export default function DesignSystemPage() {
             <p className="text-body text-ink-2">Panel: {tab}</p>
           </Tabs>
         </Spec>
-        <Spec name="Breadcrumb" note="On every page deeper than one level.">
-          <Breadcrumb items={[{ label: 'Resources', to: '/resources' }, { label: 'Dual Fluency' }]} />
+        <Spec name="Breadcrumb" note="One bar under the header on every page except Home: a link back up the tree, and on a section a menu of the pages next to it.">
+          <Breadcrumb items={[{ label: 'Practice', to: '/resources' }, { label: 'Dual Fluency' }]} />
         </Spec>
         <Spec name="Card" note="Static cards have no hover. Link cards lift their border and surface.">
           <div className="grid md:grid-cols-2 gap-4">

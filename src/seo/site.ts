@@ -38,14 +38,22 @@ const T = (s: string) => `${s} · ${SITE.name}`
 const base: RouteMeta[] = [
   { path: '/', title: `${SITE.name} - Design Leader for AI-native enterprise experiences`, description: 'Design Leader at SAP with 16+ years shaping AI-native enterprise experiences: agentic AI, conversational design, AI search and design systems, delivered at scale.', type: 'profile' },
   { path: '/craft', title: T('Selected work'), description: 'Case studies across AI experiences, conversational design, enterprise UX and large-scale design systems. Every project is live in market.' },
-  { path: '/leadership', title: T('Journey'), description: 'The career arc, the philosophy and what I have learned about making design matter inside large organisations, where influence is earned, not assigned.' },
+  { path: '/leadership', title: T('Journey'), description: 'The career arc, the philosophy and what I have learned about making design matter inside large organisations, where influence is earned.' },
   { path: '/leadership/stories', title: T('Experience'), description: 'Moments that shaped how I lead: the conflicts, the first team, the community and the culture work. Each story ends with what I learned.' },
   { path: '/about', title: T('About'), description: 'Amit, a design leader, product thinker and technology enthusiast. 16+ years exploring the sweet spot between people, business and technology: enterprise experiences, AI-native products and design teams.', type: 'profile' },
+  { path: '/leadership/kit', title: T('Leaders Kit'), description: 'Leading Design, a hiring guide and a reading list for people who lead design teams.' },
   { path: '/mentoring', title: T('Mentoring'), description: 'Mentoring for designers who are growing: ways to book a session, templates to prepare with, and what mentees say.' },
   { path: '/community', title: T('Collective'), description: 'The community initiatives, events and collaborations that extend design practice beyond organisational walls.' },
   { path: '/community/design-hub', title: T('Design Hub India'), description: 'Leading Design Hub India: a volunteer driven community of designers across India, with 14 events this year and 252+ members.' },
-  { path: '/reflections', title: T('Reflections'), description: 'Essays and observations on where design, AI and the systems we are building go next.' },
-  { path: '/resources', title: T('Resources'), description: 'Frameworks, templates, reading lists and thinking tools built from years of workshops, mentoring conversations and enterprise design challenges.' },
+  { path: '/perspectives', title: T('Perspectives'), description: 'Essays, articles and stories on design, AI and leading design teams: the questions worth asking out loud.' },
+  { path: '/resources', title: T('Resources'), description: 'Three places to go: Grow, AI Frameworks and Playbooks, built from years of workshops, mentoring conversations and enterprise design challenges.' },
+  { path: '/resources/grow', title: T('Grow'), description: 'Everything that helps you grow as a designer: mentoring, practice challenges, a portfolio guide, writing and AlphaVector.' },
+  { path: '/resources/frameworks', title: T('Frameworks'), description: 'Frameworks for designing with AI and leading design: AI-Native Experience, Dual Fluency, Design Critique and the Career Canvas.' },
+  { path: '/resources/ai-stack', title: T('AI Stack'), description: 'Skills, repositories, plugins, builder tools, books and research hubs for designing and building with AI.' },
+  { path: '/resources/design-books', title: T('Design Books'), description: 'Thirteen books on design, habits, teams and creative work, with a line on why each one is worth reading.' },
+  { path: '/resources/design-critique', title: T('Design Critique'), description: 'A five-step framework for giving and getting design critique, with prompts, anti-patterns and a template.' },
+  { path: '/resources/career-canvas', title: T('Career Canvas'), description: 'Read your strengths, passion and market demand together to find a career direction, with a worksheet.' },
+  { path: '/resources/playbooks', title: T('Playbooks and Toolkits'), description: 'Playbooks and toolkits for agentic, conversational and research-led design: Agentic Experience, AAI Toolkit, Conversational Design, Kick-Off Discovery and Usability Testing.' },
   { path: '/resources/hiring', title: T('How I hire: a hiring playbook for design teams'), description: 'A hiring system for design teams, built from scratch with HR: role definition, employer story, candidate and interviewer journeys, evaluation, candidate care and onboarding, with downloadable worksheets.', type: 'article', noindex: true },
   { path: '/resources/hiring-experience', title: T('Hiring is an experience problem'), description: 'Seven patterns in design hiring and what can be done about each, plus a case study of redefining the experience: on-site assignment, signals defined by role, candidate feedback, with worksheets and tenets.', type: 'article' },
   { path: '/resources/dual-fluency', title: T('Dual fluency'), description: 'A framework for designers working fluently with both people and AI systems.' },
@@ -57,9 +65,8 @@ const base: RouteMeta[] = [
   { path: '/resources/leading-design/elevating-design-quality', title: T('Elevating design quality at the organisation'), description: 'Hold one standard across design teams and keep raising it: quality and consistency, three levels of excellence review with release gates, and a protected future-forward practice, with editable worksheets.', type: 'article' },
   { path: '/resources/leading-design/ai-maturity-for-design-orgs', title: T('AI maturity for design organisations'), description: 'Where a design organisation stands with AI, scored from real work: building capability, a usage charter, a six-month plan and a scorecard that puts quality beside speed, with editable worksheets.', type: 'article' },
   { path: '/resources/conversation-experience', title: T('Conversation experience'), description: 'Principles and patterns for designing conversational experiences that work in enterprise settings.' },
-  { path: '/learn', title: T('Grow'), description: 'For designers who are growing: mentoring, toolkits to practise with, and a guide to presenting your work.', group: '/learn/practice/' },
+  { path: '/resources/usability-testing', title: T('Usability testing kit'), description: 'Formal usability testing with SUS and NASA-TLX: a classic kit and an AI-assisted kit, with templates and scoring sheets.' },
   { path: '/learn/practice', title: T('Design practice'), description: 'Practice challenges and toolkits for designers who want to sharpen their craft.' },
-  { path: '/learn/library', title: T('Library'), description: 'Articles, frameworks and worksheets for designers who are growing, starting with the AI Designer Playbook.' },
   { path: '/learn/portfolio', title: T('Portfolio best practices'), description: 'How to present your design work so a hiring manager understands it in a minute.' },
   { path: '/contact', title: T('Contact'), description: 'Get in touch about design leadership, speaking, mentoring or collaboration.' },
   { path: '/admin', title: T('Portal'), description: 'Private.', noindex: true },
@@ -72,16 +79,16 @@ const extras: RouteMeta[] = [
   { path: '/home-v2', title: base[0].title, description: base[0].description, noindex: true },
   { path: '/home-v3', title: base[0].title, description: base[0].description, noindex: true },
   ...Object.values(films).map(f => ({ path: f.to, title: T(`${f.title}: the film`), description: `A short film about ${f.title}.`, type: 'article' as const })),
-  ...['v1', 'v2', 'v3'].map(v => ({ path: `/craft/sap-agentic/film-${v}`, title: T(`Agentic Order Confirmations: the film (${v})`), description: 'An earlier cut of the film.', noindex: true })),
-  { path: '/labs/order-confirmation', title: T('Prototype: Agentic Order Confirmations'), description: 'A working prototype.', noindex: true },
+  ...['v1', 'v2', 'v3'].map(v => ({ path: `/craft/sap-agentic/film-${v}`, title: T(`Supplier Order Confirmations: the film (${v})`), description: 'An earlier cut of the film.', noindex: true })),
+  { path: '/labs/order-confirmation', title: T('Prototype: Supplier Order Confirmations'), description: 'A working prototype.', noindex: true },
   { path: '/labs/engaze', title: T('Prototype: Engaze'), description: 'A working prototype.', noindex: true },
-  { path: '/labs/ai-search', title: T('Prototype: AI-Powered Search'), description: 'A working prototype.', noindex: true },
+  { path: '/labs/ai-search', title: T('Prototype: Enterprise Search'), description: 'A working prototype.', noindex: true },
 ]
 
 const projects: RouteMeta[] = playbacks.filter(p => !hiddenCases.includes(p.id)).flatMap(p => {
   const cs = caseStudies.find(c => c.id === p.id)
   const locked = lockedCases.includes(p.id)
-  const out: RouteMeta[] = [locked ? { path: `/craft/${p.id}`, title: T(`${cs?.shortTitle ?? p.headline}: access code`), description: 'This case study is shared by access code.', noindex: true } : { path: `/craft/${p.id}`, title: T(p.headline), description: p.dek, image: `/og/${p.id}.jpg`, type: 'article' }]
+  const out: RouteMeta[] = [locked ? { path: `/craft/${p.id}`, title: T(`${cs?.shortTitle ?? p.headline}: access code`), description: 'This case study is shared by access code.', noindex: true } : { path: `/craft/${p.id}`, title: T(p.headline), description: p.dek, image: `/og/${p.id}.jpg`, type: 'article', noindex: !!cs }]
   if (cs && !gatedCases.includes(p.id)) out.push({ path: `/craft/${p.id}/details`, title: T(`${cs.shortTitle}: the detailed case study`), description: cs.tagline, image: `/og/${p.id}.jpg`, type: 'article' })
   if (cs && gatedCases.includes(p.id)) out.push({ path: `/craft/${p.id}/details`, title: T(`${cs.shortTitle}: access code`), description: 'The detailed case study is shared by access code.', noindex: true })
   return out

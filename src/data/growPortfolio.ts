@@ -26,12 +26,12 @@ export const guide: GuideSection[] = [
     lead: 'A portfolio is the one place where you control the whole impression. If it could belong to anyone, it will be remembered as no one. Give it a character: a consistent way of seeing, speaking and choosing that a reader can feel within seconds.',
     points: [
       { t: 'Character is felt before it is read', d: 'Tone, pace, spacing and what is left out say who you are before the first paragraph does.' },
-      { t: 'It is consistent, not decorated', d: 'The same values show up in the words, the layout, the motion and the projects you choose to show.' },
-      { t: 'It makes the work easier to trust', d: 'A reader who understands how you think reads each project as evidence of it, not as an isolated result.' },
+      { t: 'It is consistent', d: 'The same values show up in the words, the layout, the motion and the projects you choose to show.' },
+      { t: 'It makes the work easier to trust', d: 'A reader who understands how you think reads each project as evidence of it.' },
     ],
   },
   {
-    id: 'brand', n: '', kicker: 'CHARACTER AND BRAND', title: 'Personal brand and character are not the same thing.',
+    id: 'brand', n: '', kicker: 'CHARACTER AND BRAND', title: 'Personal brand and character are two different things.',
     lead: 'Personal brand is how you want to be known: a role, a focus, a reputation. Character is how you actually are: what you value, how you speak, what you notice. Brand is the label on the door. Character is the room. Start with character, and let the brand be a short, honest summary of it.',
     pairs: [
       { weak: 'Personal brand: “Design leader focused on AI.”', strong: 'Character: someone who asks who decides what, and when, before asking what to automate.', why: 'The brand tells people where to file you. The character tells them what working with you is like.' },
@@ -69,18 +69,18 @@ export const guide: GuideSection[] = [
     example: {
       label: 'How the Agentic case study opens',
       quote: 'Reading a supplier order confirmation by hand is slow. The aim was to bring it down to hours.',
-      note: 'Problem and stake in two short sentences, before any mention of the solution. The next section is titled “A design problem, not an automation project”, which frames the thinking before the screens.',
+      note: 'Problem and stake in two short sentences, before any mention of the solution. The next section opens by naming the design problem, which frames the thinking before the screens.',
       to: '/craft/sap-agentic',
     },
   },
   {
     id: 'story', n: '', kicker: 'STORYTELLING', title: 'Tell it as a story, with a turn in the middle.',
-    lead: 'A story is not a longer case study. It is the same facts arranged so the reader wants to know what happens next. Anchor it to one tension and let every section move it forward.',
+    lead: 'A story is the same facts as a case study, arranged so the reader wants to know what happens next. Anchor it to one tension and let every section move it forward.',
     points: [
       { t: 'Open with the stake', d: 'Start where something was wrong or at risk, in one or two plain sentences, before you mention any solution.' },
       { t: 'Find the turning point', d: 'Most projects have one moment where the question changed. Find it, name it and give it room. It is the heart of the story.' },
       { t: 'Show the struggle', d: 'The options that failed, the constraint that hurt and the disagreement that mattered make the result believable.' },
-      { t: 'Be specific, not general', d: 'One real detail beats three adjectives. A number, a quote or a single screen can carry a whole section.' },
+      { t: 'Be specific', d: 'One real detail beats three adjectives. A number, a quote or a single screen can carry a whole section.' },
       { t: 'Let the reader see you think', d: 'Write what you noticed, what you chose and why, so the story is also a portrait of your character.' },
       { t: 'End on what changed', d: 'Close with the outcome and a short reflection, then stop. Do not summarise what the reader has just read.' },
     ],
@@ -92,12 +92,12 @@ export const guide: GuideSection[] = [
     },
   },
   {
-    id: 'decisions', n: '03', kicker: 'DECISIONS', title: 'Show the decision, not the deliverable.',
+    id: 'decisions', n: '03', kicker: 'DECISIONS', title: 'Show the decision behind the deliverable.',
     lead: 'Recruiters and design leaders hire judgement. Show a decision the way you would explain it to a colleague: what the options were, how you judged them, what you chose and what that cost.',
     points: [
       { t: 'Name the options you set aside', d: 'A reader trusts a choice more when they can see the alternatives it beat.' },
       { t: 'Say what you judged them against', d: 'Two or three criteria, stated plainly. They show how you think.' },
-      { t: 'Admit the cost', d: 'Every real decision gives something up. Saying so is a sign of seniority, not of weakness.' },
+      { t: 'Admit the cost', d: 'Every real decision gives something up. Saying so is a sign of seniority.' },
     ],
     example: {
       label: 'How the dNetWorX case study tells a decision',
@@ -124,7 +124,7 @@ export const guide: GuideSection[] = [
       { t: 'Annotate your screens', d: 'A caption that says why a screen is the way it is does more than the screen alone.' },
       { t: 'Use one visual per idea', d: 'Cut images that repeat a point. A diagram of the flow is often worth more than ten screens.' },
       { t: 'Keep the length honest', d: 'Long enough to show the thinking, short enough that a stranger can follow it in one sitting.' },
-      { t: 'Keep confidential work confidential', d: 'Anonymise clients and data where needed, in the way the airline project on this site is simply called “Airline App”. Show the thinking, not the secret.' },
+      { t: 'Keep confidential work confidential', d: 'Anonymise clients and data where needed, in the way the airline project on this site is simply called “Airline App”. Show the thinking.' },
     ],
   },
   {

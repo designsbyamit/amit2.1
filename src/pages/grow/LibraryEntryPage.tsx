@@ -135,9 +135,9 @@ export default function LibraryEntryPage() {
   const toc = e.sections.map(s => ({ id: s.id, label: s.title }))
   return (
     <>
-      <PageHeader label={`Library · ${e.series ?? e.format}`} title={e.title}
+      <PageHeader mark="notes" label={`Library · ${e.series ?? e.format}`} title={e.title}
         subtitle={e.summary}
-        breadcrumb={[{ label: 'Grow', to: '/learn' }, { label: 'Library', to: '/learn/library' }, { label: e.series ?? e.format }]} />
+        breadcrumb={[{ label: 'Grow', to: '/resources/grow' }, { label: 'Perspectives', to: '/perspectives' }, { label: e.series ?? e.format }]} />
 
       <div className="container-site hairline-top">
         <div className="grid lg:grid-cols-12 gap-x-12">

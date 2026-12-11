@@ -29,7 +29,7 @@ const WORKS = ['sap-search', 'sap-agentic', 'airline-app'].map(id => {
 })
 
 const SHARE = [
-  { kind: 'Workshop', title: 'Build Dual Fluency', to: '/resources/dual-fluency', visual: <ResourceCover bleed title="Dual Fluency" kind="Playbook" motif="loop" tone="cobalt" index={3} /> },
+  { kind: 'Workshop', title: 'Build Dual Fluency', to: '/resources/dual-fluency', visual: <ResourceCover bleed title="Dual Fluency" kind="Playbook" motif="bridge" tone="cobalt" index={3} /> },
   { kind: 'Resource', title: 'Leading Design', to: '/resources/leading-design', visual: <ResourceCover bleed title="Leading Design" kind="Guide" motif="phases" tone="plum" index={1} /> },
   { kind: 'Initiative', title: 'From AI experiments to a capability', to: '/leadership/cases/ai-experimentation-to-capability', visual: <StoryCover motif="culture" tone="teal" className="!rounded-none w-full h-full" ratio="16 / 10" /> },
 ]

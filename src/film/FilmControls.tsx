@@ -32,7 +32,7 @@ const CSS = `
 .fp-btn:hover{background:rgba(255,255,255,.12)}
 .fp-btn:active{transform:scale(.92)}
 .fp-btn:focus-visible{box-shadow:0 0 0 2px #7D98FF}
-.fp-time{font-family:'Geist Mono Variable','Geist Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.02em;color:rgba(255,255,255,.92);font-variant-numeric:tabular-nums;margin-left:6px;white-space:nowrap}
+.fp-time{font-family:'Plus Jakarta Sans Variable','Plus Jakarta Sans',ui-monospace,monospace;font-size:13px;letter-spacing:.02em;color:rgba(255,255,255,.92);font-variant-numeric:tabular-nums;margin-left:6px;white-space:nowrap}
 .fp-time span{color:rgba(255,255,255,.55)}
 .fp-chap{flex:1;min-width:0;text-align:right;font-size:13px;color:rgba(255,255,255,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:6px}
 .fp-bar{position:relative;height:18px;margin:0 6px 4px;cursor:pointer;touch-action:none}
@@ -46,14 +46,14 @@ const CSS = `
 .fp-bar:focus-visible{outline:none}
 .fp-bar:focus-visible .fp-track{box-shadow:0 0 0 2px #7D98FF;border-radius:3px}
 .fp-tip{position:absolute;bottom:22px;transform:translateX(-50%);padding:5px 9px;border-radius:7px;background:rgba(20,21,24,.92);color:#fff;font-size:12px;white-space:nowrap;pointer-events:none;box-shadow:0 4px 18px rgba(0,0,0,.35)}
-.fp-tip b{font-family:'Geist Mono Variable','Geist Mono',ui-monospace,monospace;font-weight:500;margin-right:6px}
+.fp-tip b{font-family:'Plus Jakarta Sans Variable','Plus Jakarta Sans',ui-monospace,monospace;font-weight:500;margin-right:6px}
 .fp-start{all:unset;position:absolute;inset:0;z-index:5;display:grid;place-items:center;cursor:pointer;background:rgba(10,11,13,.5)}
 .fp-start-in{display:flex;flex-direction:column;align-items:center;gap:14px;color:#fff}
 .fp-big{display:grid;place-items:center;width:clamp(56px,7vw,88px);height:clamp(56px,7vw,88px);border-radius:50%;background:rgba(255,255,255,.95);color:#0F1013;box-shadow:0 10px 40px rgba(0,0,0,.4);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
 .fp-big svg{width:42%;height:42%;margin-left:6%}
 .fp-start:hover .fp-big{transform:scale(1.06)}
 .fp-start:focus-visible .fp-big{box-shadow:0 0 0 3px #7D98FF,0 10px 40px rgba(0,0,0,.4)}
-.fp-cap{font-family:'Geist Mono Variable','Geist Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.fp-cap{font-family:'Plus Jakarta Sans Variable','Plus Jakarta Sans',ui-monospace,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.75)}
 .fp-flash{position:absolute;left:50%;top:50%;z-index:3;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.45);color:#fff;pointer-events:none;animation:fp-flash .6s ease-out forwards}
 .fp-flash svg{width:30px;height:30px}
 @keyframes fp-flash{0%{opacity:1;transform:scale(.85)}100%{opacity:0;transform:scale(1.25)}}

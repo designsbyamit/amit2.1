@@ -20,7 +20,7 @@ export const menteeTestimonials: Testimonial[] = [
   {
     quote: 'My session with Amit was one of the most outcome oriented and meaningful 1:1 conversations I have had in terms of my career outlook and my portfolio, Amit helped me introspect and lay down my goals and methodically took me through a process where he helped me understand how I can improve my work and my presentation skills. Thank you Amit The time you took out means a lot!',
     name: 'Eshwar Venkatesan',
-    role: 'Student, Srishti Manipal Institute of Art, Design and Technology',
+    role: 'Interaction Designer III, Google',
     source: 'ADPList',
     url: ADPLIST,
   },

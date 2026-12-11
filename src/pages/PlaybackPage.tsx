@@ -1,14 +1,10 @@
 import { Fragment, Suspense, lazy, useState } from 'react'
-import { heroClass, heroStyle } from '../data/caseTheme'
-import CaseTags from '../components/ds/CaseTags'
+import CaseHero from '../components/case/CaseHero'
 import { Link, Navigate, useParams } from 'react-router-dom'
-import Mark, { markForCase } from '../components/marks/Marks'
-import Breadcrumb from '../components/ds/Breadcrumb'
 import CaseThumb from '../components/ds/CaseThumb'
 import Stat from '../components/ds/Stat'
 import ShortStoryTag from '../components/playback/ShortStoryTag'
 import ProcessFlow from '../components/playback/ProcessFlow'
-import { TagList } from '../components/ds/Tag'
 import { caseStudies } from '../data/work'
 import { playbackById, type BeatKey, type Visual } from '../data/playbacks'
 import { films } from '../data/films'
@@ -26,7 +22,7 @@ function BeatVisual({ v }: { v: Visual }) {
       {'embed' in v
         ? <Suspense fallback={<div className="rounded-3 bg-surface-2" style={{ aspectRatio: '16 / 7' }} />}><Embed name={v.embed} /></Suspense>
         : <div className="rounded-3 overflow-hidden border" style={{ borderColor: 'var(--line-1)', aspectRatio: v.ratio }}>
-            <img src={v.src} alt={v.alt} loading="lazy" decoding="async" className="w-full h-full object-cover block" />
+            <img src={v.src} alt={v.alt} loading="lazy" decoding="async" className="ui-shot w-full h-full object-cover block" />
           </div>}
       <figcaption className="text-body-sm text-ink-3 mt-3 max-w-2xl">{v.caption}</figcaption>
     </figure>
@@ -53,35 +49,20 @@ export default function PlaybackPage() {
 
   return (
     <article>
-      <header className={heroClass(cs.id)} style={{ paddingTop: 'var(--header-h)', ...heroStyle(cs.id) }}>
-        <div className="container-site pt-10 md:pt-14 pb-12 md:pb-16">
-          <div className="mb-8"><Breadcrumb items={[{ label: 'Works', to: '/craft' }, { label: cs.shortTitle }]} /></div>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 mb-5">
-            {markForCase(cs.id) && <Mark name={markForCase(cs.id)!} size={36} className="text-ink-2" />}
-            <p className="text-label text-ink-3">
-              <span className="text-signal-ink">{cs.number}</span> / <CaseTags category={cs.category} />
-            </p>
-            <span className="md:hidden"><ShortStoryTag compact /></span>
+      <CaseHero id={cs.id} crumb={cs.shortTitle} kicker={cs.category} title={pb.headline} strap={pb.dek} facts={meta.map((v, i) => [['Role', 'Timeline', 'Domain'][i], v as string] as [string, string])}>
+        <div className="mt-6"><ShortStoryTag /></div>
+      </CaseHero>
+      <div className="container-site pt-12 md:pt-16 pb-12 md:pb-16">
+        <CaseThumb id={cs.id} ratio="1800 / 1000" live />
+        <p className="text-body-lg text-ink mt-8 max-w-2xl">{pb.roleNote}</p>
+        {pb.led && (
+          <div className="mt-6 max-w-2xl rounded-3 border px-5 py-4" style={{ borderColor: 'rgb(var(--signal-ink-rgb) / 0.22)', background: 'rgb(var(--signal-ink-rgb) / 0.06)' }}>
+            <p className="text-label text-ink-3">How I led it</p>
+            <p className="text-body text-ink mt-1.5">{pb.led}</p>
           </div>
-          <h1 className="text-ink font-serif" style={{ fontSize: 'var(--fs-page-title)', lineHeight: 1.1, letterSpacing: 'var(--track-title)', textWrap: 'balance' }}>{pb.headline}</h1>
-          <div className="relative md:min-h-40">
-            <p className="text-body-lg text-ink-2 mt-6 max-w-2xl">{pb.dek}</p>
-            <div className="hidden md:block absolute right-[3%] top-[var(--space-20)]"><ShortStoryTag /></div>
-          </div>
-          <div className="mt-10"><CaseThumb id={cs.id} ratio="1800 / 1000" live /></div>
-          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <p className="text-label text-ink-3">{meta.join(' · ')}</p>
-            {cs.tags && <TagList items={cs.tags.slice(0, 3)} label="Topics" />}
-          </div>
-          <p className="text-body-lg text-ink mt-6 max-w-2xl">{pb.roleNote}</p>
-          {pb.led && (
-            <div className="mt-6 max-w-2xl rounded-3 border px-5 py-4" style={{ borderColor: 'rgb(var(--signal-ink-rgb) / 0.22)', background: 'rgb(var(--signal-ink-rgb) / 0.06)' }}>
-              <p className="text-label text-ink-3">How I led it</p>
-              <p className="text-body text-ink mt-1.5">{pb.led}</p>
-            </div>
-          )}
-        </div>
-      </header>
+        )}
+      </div>
+
 
       {order.map((key, i) => {
         const label = pb.labels?.[key] ?? LABELS[key]

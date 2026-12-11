@@ -19,7 +19,7 @@ const partName = { 1: 'Part 1 · Managing the hiring experience', 2: 'Part 2 · 
 
 const css = `
 @font-face{font-family:Geist;src:url(${font('geist/files/geist-latin-wght-normal.woff2')});font-weight:100 900}
-@font-face{font-family:Bodoni;src:url(${font('bodoni-moda/files/bodoni-moda-latin-wght-normal.woff2')});font-weight:400 900}
+@font-face{font-family:Butler;src:url(${'file://' + path.resolve('public/fonts/Butler-400.woff2')});font-weight:400}@font-face{font-family:Butler;src:url(${'file://' + path.resolve('public/fonts/Butler-500.woff2')});font-weight:500 900}
 :root{--ink:#14161B;--ink2:#454A55;--ink3:#6B7180;--line:#C9CDD6;--tint:#F3F4F7;--acc:#2C3FA8;--accbg:#E8EBFA}
 *{box-sizing:border-box}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -27,11 +27,11 @@ body{margin:0;font:400 9.6pt/1.5 Geist,sans-serif;color:var(--ink)}
 .page{padding:0;zoom:.86}
 .head{border-bottom:1.5pt solid var(--ink);padding-bottom:10pt;margin-bottom:14pt}
 .kind{font:500 7.5pt Geist;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:0 0 6pt}
-h1{font:500 25pt/1.08 Bodoni,serif;margin:0 0 6pt;letter-spacing:-.01em;text-wrap:balance}
+h1{font:500 25pt/1.08 Butler,serif;margin:0 0 6pt;letter-spacing:-.01em;text-wrap:balance}
 .sub{margin:0;font-size:11pt;color:var(--ink2);max-width:150mm}
 .use{margin:10pt 0 0;padding:8pt 10pt;background:var(--accbg);border-radius:3pt;font-size:9pt;color:var(--ink)}
 .use b{font-weight:600}
-h2{font:500 14pt/1.2 Bodoni,serif;margin:16pt 0 6pt;break-after:avoid}
+h2{font:500 14pt/1.2 Butler,serif;margin:16pt 0 6pt;break-after:avoid}
 p{margin:0 0 7pt;color:var(--ink2)}
 .boxes{display:grid;gap:8pt;margin:0 0 8pt}
 .box{border:.6pt solid var(--line);border-radius:3pt;padding:8pt 9pt;break-inside:avoid}

@@ -3,9 +3,9 @@
 // Each gated case study has its own code. Only a salted hash is kept here. To change a code, hash the new one (uppercase, no spaces or dashes) as sha256('amit-nda-v1' + code) and replace that case's entry in ACCESS_HASHES.
 // Gated detail pages are left out of the sitemap and the prerendered pages (src/seo/site.ts).
 
-export const gatedCases: string[] = ['sap-search', 'sap-agentic', 'sap-collections', 'sap-signin', 'sap-compositional']
-/** Locked completely: the short version, stories, film and prototype also sit behind the code. Listed last on the Works page. */
-export const lockedCases: string[] = ['sap-search', 'sap-signin', 'sap-collections']
+export const gatedCases: string[] = ['sap-search', 'sap-collections', 'sap-signin', 'airline-app', 'sap-compositional']
+/** Locked completely: the short version, stories, film and prototype also sit behind the code. Every case except Agentic, Engaze and Network Management. Listed after them on the Works page. */
+export const lockedCases: string[] = ['sap-search', 'sap-signin', 'sap-collections', 'airline-app', 'sap-compositional']
 /** Hidden from the site for now: off every list, and its pages redirect to Works. */
 export const hiddenCases: string[] = ['data-ai']
 
@@ -16,6 +16,8 @@ export const ACCESS_HASHES: Record<string, string> = {
   'sap-collections': 'fd3ef9aafde280c06c76b7562a2269df085791c2c69e8b6d2b04fc6d1b8b77cf',
   'sap-signin': 'cd988eb38f17fa83b376b93a46c70dd044e25a2bf04dd3f2073275f35b1001ee',
   'sap-compositional': '9ead915f00c34761bbf8dfbfbb0304a768283d91021707ee7c8d4804632ca942',
+  'airline-app': 'e6f7b55102dd020fd7aba3e49de10c265363ce172af73202c1cb83aa5bdfafd5',
+  'dnetworx': '79494f35b91e1141f859ed29cd6ba9b117745e35cb73ce925b71eff4e4875894',
 }
 
 export const normaliseCode = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]/g, '')

@@ -29,7 +29,7 @@ export const patterns: Pattern[] = [
     problem: 'An open role draws far more applications than anyone can read with care, so screening turns into a filter on keywords and logos, and the process around it becomes slow and impersonal.',
     evidence: 'Open design roles can attract hundreds of applications a day, and no team has time to review thousands thoughtfully, which is why personal feedback is rare.',
     source: { label: 'How many designers does it take to fix the UX job market, UX Collective', url: 'https://uxdesign.cc/how-many-designers-does-it-take-to-fix-the-ux-job-market-3b225543aaa2' },
-    doThis: ['Spend human attention where the signal is richest, and be honest about what the first screen can tell you.', 'Write a short application ask tied to the role, so what arrives is comparable.', 'Set the number of candidates you will take into each stage before you open the role.', 'Make the screen about the signals you defined, not about the brand names on a résumé.'], doc: 'assignment-and-signals-handbook' },
+    doThis: ['Spend human attention where the signal is richest, and be honest about what the first screen can tell you.', 'Write a short application ask tied to the role, so what arrives is comparable.', 'Set the number of candidates you will take into each stage before you open the role.', 'Make the screen about the signals you defined.'], doc: 'assignment-and-signals-handbook' },
   { n: '04', title: 'Silence after the interview',
     problem: 'Candidates give hours and hear nothing. Updates are late, decisions are never sent, and the people who were not selected learn the outcome by absence.',
     evidence: 'Glassdoor found 3.1 per cent of interview reviews in October 2023 mentioned ghosting, up 112 per cent since the pandemic began, and 87 per cent of those reviews described a negative experience overall.',
@@ -73,7 +73,7 @@ export const caseSteps: CaseStep[] = [
     points: ['Sent to every candidate who reached an interview, whatever the outcome.', 'Decided what counts as positive before reading any answers.', 'Shared with HR and interviewers, with one change owned after each round.'], doc: 'candidate-feedback-survey-worksheet' },
 ]
 
-export const results = { big: 'Above 95%', label: 'of candidate responses on the hiring and interview experience were positive', note: 'From the feedback collected after the process. The aim was never the score. It was to find out what the experience felt like to the people in it.' }
+export const results = { big: 'Above 95%', label: 'of candidate responses on the hiring and interview experience were positive', note: 'From the feedback collected after the process. The aim was to find out what the experience felt like to the people in it.' }
 export const resultPoints = [
   { title: 'A process people could describe', text: 'Candidates knew what would happen, what was asked of them and when they would hear back.' },
   { title: 'Interviewers who were ready', text: 'Each owned a signal, used the same questions and scored on evidence.' },
@@ -83,8 +83,8 @@ export const resultPoints = [
 
 export const tenets = [
   { n: '1', title: 'Hiring is a product with three users', text: 'The candidate, the interviewer and the decision-maker all live the process. Design it for all three.' },
-  { n: '2', title: 'Define the role by the work', text: 'Name it for the design problem it owns, not the nearest engineering title.' },
-  { n: '3', title: 'Reuse the process, not the description', text: 'Every role starts from its own outcomes.' },
+  { n: '2', title: 'Define the role by the work', text: 'Name it for the design problem it owns.' },
+  { n: '3', title: 'Reuse the process', text: 'Every role starts from its own outcomes.' },
   { n: '4', title: 'Spend attention where the signal is richest', text: 'Do not hide behind keywords and logos at scale.' },
   { n: '5', title: 'Test what the job will ask', text: 'Give a realistic problem, the people to ask, and the time the work deserves.' },
   { n: '6', title: 'Define the signals before you meet anyone', text: 'Say what good looks like, and how it shows up in the room.' },

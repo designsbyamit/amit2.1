@@ -1,4 +1,3 @@
-import Breadcrumb from '../components/ds/Breadcrumb'
 import SkinnedVideo from '../film/SkinnedVideo'
 import { Section, Head, Numbered, Defs } from '../components/case/Chapter'
 
@@ -24,7 +23,6 @@ export default function DesignHubPage() {
     <div className="bg-surface-0 min-h-screen">
       <header style={{ paddingTop: 'var(--header-h)' }}>
         <div className="container-site relative pt-10 md:pt-14 pb-16 md:pb-24">
-          <Breadcrumb items={[{ label: 'Collective', to: '/community' }, { label: 'Design Hub India' }]} />
           <p className="text-label text-ink-3 mt-10">Community · Leadership</p>
           <h1 className="text-display-xl text-white mt-5 max-w-5xl">Leading Design Hub India</h1>
           <p className="text-body-lg text-ink-2 mt-6 max-w-measure-xl">A community of designers across India, run by volunteers who own their spaces and drive their own initiatives.</p>

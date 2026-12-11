@@ -1,7 +1,7 @@
 // Where each page sends you next. One place for every "next" link on the site, so the label, title, eyebrow and
 // button read the same everywhere, and every title is the item's own title (never a shortened one).
 import { caseStudies } from './work'
-import { lockedCases, hiddenCases } from './nda'
+import { pillars } from './ia'
 import { shortStories } from './shortStories'
 import { publishedStories, storySlug } from './leadership'
 import { cases } from './cases'
@@ -14,12 +14,12 @@ const after = <T,>(list: T[], i: number) => list[(i + 1) % list.length]
 /** Next project, from a case study. */
 export function nextCase(id: string): NextLink | null {
   // Only the open cases chain together; the ones shared by access code are reached from the Works page.
-  const open = caseStudies.filter(c => !lockedCases.includes(c.id) && !hiddenCases.includes(c.id))
+  const open = pillars[0].ids.map(i => caseStudies.find(c => c.id === i)).filter((c): c is NonNullable<typeof c> => !!c)
   const list = open.some(c => c.id === id) ? open : caseStudies
   const i = list.findIndex(c => c.id === id)
   if (i < 0) return null
   const n = after(list, i)
-  return { label: 'Next case study', to: `/craft/${n.id}`, title: n.title, eyebrow: n.category.split(' · ').slice(0, 3).join(' · '), cta: 'Read the short story', alt: { to: `/craft/${n.id}/details`, cta: 'Take a deep dive' } }
+  return { label: 'Next case study', to: `/craft/${n.id}/details`, title: n.title, eyebrow: n.category.split(' · ').slice(0, 3).join(' · '), cta: 'Read the case study' }
 }
 
 export function nextShortStory(slug: string): NextLink | null {
@@ -45,10 +45,13 @@ export function nextLeadershipCase(slug: string): NextLink | null {
 
 /** The order the resources are read in. */
 const resources: { to: string; title: string; kind: string; cta: string }[] = [
-  { to: '/resources/dual-fluency', title: 'Dual Fluency', kind: 'Framework', cta: 'Open the framework' },
-  { to: '/resources/ai-native-patterns', title: 'AI-Native Frameworks', kind: 'Playbook', cta: 'Open the playbook' },
+  { to: '/resources/ai-native-patterns', title: 'AI-Native Experience Framework', kind: 'Framework', cta: 'Open the framework' },
   { to: '/resources/ai-native-patterns/glossary', title: 'AI-native glossary', kind: 'Glossary', cta: 'Open the glossary' },
-  { to: '/resources/conversation-experience', title: 'Conversation Experience: The New Frontier of UX', kind: 'Playbook', cta: 'Open the playbook' },
+  { to: '/resources/dual-fluency', title: 'Dual Fluency', kind: 'Framework', cta: 'Open the framework' },
+  { to: '/resources/design-critique', title: 'Design Critique', kind: 'Framework', cta: 'Open the framework' },
+  { to: '/resources/career-canvas', title: 'Career Canvas', kind: 'Framework', cta: 'Open the framework' },
+  { to: '/resources/conversation-experience', title: 'Conversational Design Playbook', kind: 'Playbook', cta: 'Open the playbook' },
+  { to: '/resources/usability-testing', title: 'Practical Guide for Usability Testing', kind: 'Toolkit', cta: 'Open the toolkit' },
   { to: '/resources/leading-design', title: 'Leading Design', kind: 'Guide', cta: 'Open the guide' },
   { to: '/resources/hiring', title: 'How I hire: a hiring playbook for design teams', kind: 'Playbook', cta: 'Open the playbook' },
   { to: '/resources/hiring-experience', title: 'Hiring is an experience problem', kind: 'Article', cta: 'Read the article' },

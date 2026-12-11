@@ -1,3 +1,4 @@
+import { featuredReflectionIds } from './featured'
 export interface Reflection {
   id: string
   category: string
@@ -7,7 +8,7 @@ export interface Reflection {
   image?: string
 }
 
-export const reflections: Reflection[] = [
+const allReflections: Reflection[] = [
   {
     id: 'vedic-design-series',
     category: 'Ancient Wisdom',
@@ -64,3 +65,6 @@ export const categories = [
   'Future of Design',
   'Leadership',
 ]
+
+/** The reflections shown on the site (see data/featured.ts). */
+export const reflections: Reflection[] = featuredReflectionIds.map(id => allReflections.find(r => r.id === id)).filter((r): r is Reflection => !!r)

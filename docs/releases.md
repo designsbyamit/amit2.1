@@ -1,0 +1,40 @@
+# Releases and rollback
+
+neo.designsbyamit.com is served by the Vercel project `amit-portfolio-production` (team `uxbyamit-8545s-projects`). www is the old Framer site until launch.
+
+## neo-v1-2026-11-30 (the neo version before the December rebuild)
+
+| Item | Value |
+|---|---|
+| Git branch | `archive/neo-v1-2026-11-30` (frozen at `d22d583`; never commit to it) |
+| Commit | `d22d583` on `main` (content from staging `22c385f`, released 30 Nov) |
+| Vercel deployment | `dpl_6KpHVgH8sDGT8j47LwqyAsjBPoFP` |
+| Deployment URL | https://amit-portfolio-production-g5cf47p67-uxbyamit-8545s-projects.vercel.app |
+| Aliased to | `neo.designsbyamit.com` (served at 10 Dec 2026) |
+
+Vercel deployments are immutable, so the URL above keeps serving exactly this version for as long as the deployment exists. Do not delete it.
+
+### Roll back (instant, no rebuild)
+
+Vercel dashboard: project `amit-portfolio-production` > Deployments > the one above > Promote to Production / Instant Rollback.
+
+Or with the CLI:
+
+```bash
+vercel alias set amit-portfolio-production-g5cf47p67-uxbyamit-8545s-projects.vercel.app neo.designsbyamit.com
+```
+
+### Rebuild from source (if the deployment is ever gone)
+
+```bash
+git checkout archive/neo-v1-2026-11-30
+npm install && npm run build
+```
+
+## neo-v2-2026-12-11 (the December rebuild, released 11 Dec 2026)
+
+Released on Amit's explicit go-ahead ("Promote staging to neo only", 11 Dec). `main` was given the tree of staging at the commit that carries this note; www stays on the old Framer site. To go back to the previous neo, use the v1 rollback above.
+
+## Convention
+
+Before each promotion to neo: archive what neo serves now as a branch (`archive/neo-vN-YYYY-MM-DD`; tags cannot be pushed from the Claude Code workspace) and note its deployment id here, add a row here, then promote. Promotion only on Amit's explicit go-ahead.

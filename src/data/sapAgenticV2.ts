@@ -8,7 +8,7 @@ export interface AJourney { id: string; label: string; title: string; summary: s
 
 const B = import.meta.env.BASE_URL
 const dir = `${B}images/case-studies/sap-agentic/`
-/** Screens recaptured from the current prototype (Tervana, Supplier Order Assistant). These replace the older exports everywhere the case shows them. */
+/** Screens recaptured from the current prototype (Trident, Supplier Order Assistant). These replace the older exports everywhere the case shows them. */
 export const LUCID_SHOTS = new Set(["admin-connected", "admin-setup", "buyer-activity", "buyer-decided", "buyer-email", "buyer-extraction", "buyer-review", "buyer-revised", "buyer-saved", "buyer-sent", "buyer-share", "buyer-versions", "buyer-worklist", "gr-confirm", "gr-decided", "gr-review", "gr-submit", "gr-worklist", "gr-worklist-2", "ops-confirm", "ops-edit", "ops-editing", "ops-read", "ops-saved", "ops-validate", "ops-validated", "ops-worklist", "signin-ops"])
 export const agenticShot = (id: string) => LUCID_SHOTS.has(id) ? `${B}images/case-studies/sap-agentic-lucid/${id}.webp` : `${dir}${id}.webp`
 
@@ -21,18 +21,18 @@ export const sapAgenticV2 = {
 
   framing: {
     title: 'Why does order confirmation need to change?',
-    intro: 'Order confirmation is a document-heavy procurement step. A supplier answers a purchase order with a PDF in its own layout, often in German, and someone has to check every price, term, quantity and date against what was ordered. When that check is slow, planning waits. When it misses a difference, the order moves on with the wrong terms. Several roles are involved, so every hand-off adds waiting. The business needed hours, not weeks.',
+    intro: 'Order confirmation is a document-heavy procurement step. A supplier answers a purchase order with a PDF in its own layout, often in a foreign language, and someone has to check every price, term, quantity and date against what was ordered. When that check is slow, planning waits. When it misses a difference, the order moves on with the wrong terms. Several roles are involved, so every hand-off adds waiting. The business needed hours.',
     asisTitle: 'How it worked before',
     asis: [
       { t: 'Supplier replies', d: 'An email with a PDF, in the supplier’s own layout.' },
-      { t: 'Someone reads it', d: 'Often in German, checked by eye.' },
+      { t: 'Someone reads it', d: 'Often in a foreign language, checked by eye.' },
       { t: 'Compared with the PO', d: 'Line by line, in another system.' },
       { t: 'Risk judged by hand', d: 'Supplier and risk profiles, mapped without structure.' },
       { t: 'Owners chased', d: 'Buyer and goods recipient, by email.' },
       { t: 'Supplier told what to fix', d: 'And the cycle repeats.' },
     ],
     nuances: [
-      { k: 'Time', t: 'Weeks, not hours', d: 'One confirmation took weeks to process. The business needed hours.' },
+      { k: 'Time', t: 'Weeks to hours', d: 'One confirmation took weeks to process. The business needed hours.' },
       { k: 'Scattered', t: 'Documents live everywhere', d: 'Emails, PDF attachments, the ERP and other apps, with no single place for an order’s story.' },
       { k: 'Unstructured', t: 'Risk mapped by hand', d: 'Supplier and risk profiles were mapped by hand, with no common structure.' },
     ],
@@ -68,10 +68,10 @@ export const sapAgenticV2 = {
     },
     collaboration: {
       title: 'How should people and agents work together?',
-      intro: 'This is the central idea of the project. It was not a decision to automate a procurement workflow. It was a decision about how work and decisions move between people and an agent.',
+      intro: 'This is the central idea of the project. It was a decision about how work and decisions move between people and an agent.',
       principles: [
-        { t: 'Delegate the work, not the accountability', d: 'The agent reads, compares and prepares. People keep the decisions that need business judgement.' },
-        { t: 'Make risk understandable before asking for trust', d: 'The agent does not just flag something as risky. It shows the differences and their severity, so a person can see why attention is needed.' },
+        { t: 'Delegate the work, keep the accountability', d: 'The agent reads, compares and prepares. People keep the decisions that need business judgement.' },
+        { t: 'Make risk understandable before asking for trust', d: 'The agent shows the differences and their severity, so a person can see why attention is needed.' },
         { t: 'Make every action traceable', d: 'People can see what the agent did, which documents it used and how the work progressed. Logs and audit trails are part of the experience.' },
       ],
     },
@@ -83,11 +83,11 @@ export const sapAgenticV2 = {
       title: 'How do we make risk and decisions understandable?',
       intro: 'This is the part I drove most closely. I proposed judging a supplier response by the differences found in it: what each difference is, how severe it is, and what that adds up to for the order. Product stakeholders reviewed the approach and we refined it together.',
       steps: ['Find the differences between the supplier response and the purchase order.', 'Understand the nature of each difference.', 'Assess how severe it is.', 'Use both to judge the potential risk of the response.', 'Decide whether a person needs to review or step in.'],
-      note: 'This is the design logic I proposed, not a fixed scoring system with set thresholds. The examples are real differences from one order in the prototype.',
+      note: 'This is the design logic I proposed, and its thresholds can be tuned. The examples are real differences from one order in the prototype.',
       scenariosTitle: 'When it is not straightforward',
       scenarios: [
         { t: 'The agent is unsure it read the document right', d: 'Each extraction carries a confidence score and sits beside the supplier PDF. Where it is low or wrong, the operations manager corrects the field, and the correction is logged.', shots: ['ops-editing'] },
-        { t: 'A difference with real consequences', d: 'A payment term extended from net 30 to net 45 days arrives rated High, with a plain-language reason and a note that finance approval is needed. The buyer decides, not the agent.', shots: ['buyer-review'] },
+        { t: 'A difference with real consequences', d: 'A payment term extended from net 30 to net 45 days arrives rated High, with a plain-language reason and a note that finance approval is needed. The buyer makes the decision.', shots: ['buyer-review'] },
       ],
     },
     patterns: {
@@ -98,9 +98,9 @@ export const sapAgenticV2 = {
       title: 'What does this work enable?',
       intro: 'A complete, role-based path from the supplier email to approve and close, designed across three personas and 33 screens. The patterns are meant to carry over to other use cases.',
       rests: ['A working prototype of 33 screens across three roles.', 'Discovery and co-creation with customer stakeholders.', 'Workflows tested against feasibility with product, engineering and AI specialists.'],
-      notClaimed: ['A measured turnaround time. Weeks to hours is the aim of the design, not a reported result.', 'A deployment figure or number of teams using it.', 'Reuse in other use cases. The patterns were designed for reuse.'],
+      notClaimed: ['A measured turnaround time. Weeks to hours is the aim of the design; no result has been reported.', 'A deployment figure or number of teams using it.', 'Reuse in other use cases. The patterns were designed for reuse.'],
       outcomeTitle: 'Designed to take weeks down to hours.',
-      outcome: 'A complete, role-based path from the supplier email to approve and close: an agent definition, a human-agent contract, a risk logic and a shared architecture, designed across three personas and 33 screens. The aim of the design is to bring order confirmation from weeks down to hours. That is the intended improvement, not a measured result.',
+      outcome: 'A complete, role-based path from the supplier email to approve and close: an agent definition, a human-agent contract, a risk logic and a shared architecture, designed across three personas and 33 screens. The aim of the design is to bring order confirmation from weeks down to hours. That is the intended improvement, and it has not been measured.',
     },
     transitions: [
       'Understanding the process meant looking beyond the documents, to the people, decisions and risks involved.',
@@ -158,7 +158,7 @@ export const sapAgenticV2 = {
     intro: 'An agent is a promise about what it will and will not do. Every screen, role and permission follows from it.',
     rows: [
       ['Job', 'Read each supplier order confirmation, compare it with the purchase order and prepare every decision for a person.'],
-      ['Reads', 'The supplier’s email and PDF, in the supplier’s layout and often in German, and the purchase order in the ERP.'],
+      ['Reads', 'The supplier’s email and PDF, in the supplier’s layout and often in a foreign language, and the purchase order in the ERP.'],
       ['Does', 'Extracts with a confidence score. Finds every difference, rates its severity and explains it in plain language. Routes each to its owner. Drafts the supplier email. Logs everything as the AI Agent.'],
       ['Never', 'Accepts or rejects a deviation, confirms its own extraction, or answers the supplier without the buyer.'],
       ['Hands over to', 'Operations for validation, the buyer for commercial deviations, the goods recipient for quantity and delivery.'],
@@ -224,7 +224,7 @@ export const sapAgenticV2 = {
       ['Payment terms', 'Net 30 → Net 45 days', '+15 days', 'High'],
       ['Additional costs', 'none → €65.00', 'new cost', 'Medium'],
       ['Quantity, line 1002', '2,500 → 2,000', '−500 units', 'Medium'],
-      ['Description, line 1001', 'German term differs', 'no functional difference', 'Low'],
+      ['Description, line 1001', 'Translated term differs', 'no functional difference', 'Low'],
     ] as [string, string, string, 'High' | 'Medium' | 'Low'][],
     orderRisk: 'High',
     note: 'Real deviations from one order in the prototype.',
@@ -251,7 +251,7 @@ export const sapAgenticV2 = {
   },
 
   problem: [
-    { title: 'A supplier replies', body: "Order confirmations arrive by email as PDFs, in the supplier's own layout and often in German: “Tage netto”, “Auftragsbestätigung”." },
+    { title: 'A supplier replies', body: "Order confirmations arrive by email as PDFs, in the supplier's own layout and often in a foreign language: “Tage netto”, “Auftragsbestätigung”." },
     { title: 'Someone has to check it', body: 'Every price, payment term, quantity and delivery date has to be read and compared with the purchase order, line by line.' },
     { title: 'Each difference needs an owner', body: 'Commercial differences belong to the buyer, quantities and dates to the goods recipient, and the supplier has to be told exactly what to fix.' },
   ],
@@ -265,7 +265,7 @@ export const sapAgenticV2 = {
   ],
 
   personas: [
-    { id: 'david', role: 'Procurement Operations', name: 'David Paul', title: 'Procurement Operations Manager', img: `${dir}persona-david-line.svg`, struggle: 'Reads each PDF in the supplier\u2019s own layout, often in German, and checks every figure by hand.', resp: ['Review the extracted data from the order confirmations and make corrections', 'Confirm validated to kick off the discrepancy routing as per the policy'] },
+    { id: 'david', role: 'Procurement Operations', name: 'David Paul', title: 'Procurement Operations Manager', img: `${dir}persona-david-line.svg`, struggle: 'Reads each PDF in the supplier\u2019s own layout, often in a foreign language, and checks every figure by hand.', resp: ['Review the extracted data from the order confirmations and make corrections', 'Confirm validated to kick off the discrepancy routing as per the policy'] },
     { id: 'adrian', role: 'Buyer', name: 'Adrian Smith', title: 'Category Buyer', img: `${dir}persona-adrian-line.svg`, struggle: 'Must weigh cost and logistics impact on each difference, then tell the supplier exactly what to fix.', resp: ['Evaluate and accept/reject deviations based on logistics and cost impact', 'Escalate critical commercial risks to procurement leadership'] },
     { id: 'rajan', role: 'Goods Recipient', name: 'Rajan Nair', title: 'Store Executive', img: `${dir}persona-rajan-line.svg`, struggle: 'Must judge whether quantity and delivery changes work for what the business actually needs.', resp: ['Validate quantity deviations based on actual business requirements', 'Review delivery date changes and assess impact on operations and flag risks'] },
   ],

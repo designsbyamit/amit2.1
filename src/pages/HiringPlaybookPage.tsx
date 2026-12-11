@@ -2,7 +2,6 @@ import { motion } from 'framer-motion'
 import { useContact } from '../components/contact/ContactProvider'
 import NextUp from '../components/case/NextUp'
 import { nextResource } from '../data/sequence'
-import Breadcrumb from '../components/ds/Breadcrumb'
 import Button from '../components/ds/Button'
 import ResourceCover from '../components/ds/ResourceCover'
 import { completeHandbook, docHref, firstMonth, hiringDocs, hiringParts, hiringProof } from '../data/hiring'
@@ -48,7 +47,6 @@ export default function HiringPlaybookPage() {
     <>
       <section style={{ paddingTop: 'var(--header-h)' }}>
         <div className="container-site pt-10 md:pt-14 pb-16 md:pb-20">
-          <div className="mb-10"><Breadcrumb items={[{ label: 'Resources', to: '/resources' }, { label: 'How I hire' }]} /></div>
           <div className="grid-site gap-y-10 items-end">
             <div className="col-span-4 md:col-span-8">
               <p className="text-overline text-ink-3 mb-5">Playbook · Hiring design teams</p>

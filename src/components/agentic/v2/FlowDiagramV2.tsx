@@ -11,7 +11,7 @@ const RY = [90, 190, 290]
 const NODES: N[] = [
   { id: 'mail', c: 0, r: 0, kind: 'source', tag: 'Mailbox', t: 'Order confirmation received via email', s: 'Email with a PDF' },
   { id: 'admin', c: 0, r: 2, kind: 'source', tag: 'Administrator', t: 'Connects the mailbox and the ERP', s: 'Once, in set-up' },
-  { id: 'read', c: 1, r: 0, kind: 'agent', tag: 'Agent', t: 'Reads the email and PDF', s: 'Any layout, often German' },
+  { id: 'read', c: 1, r: 0, kind: 'agent', tag: 'Agent', t: 'Reads the email and PDF', s: 'Any layout, often a foreign language' },
   { id: 'extract', c: 1, r: 1, kind: 'agent', tag: 'Agent', t: 'Extracts the data', s: 'Header and line items' },
   { id: 'score', c: 1, r: 2, kind: 'agent', tag: 'Agent', t: 'Scores confidence', s: 'Shown beside the PDF' },
   { id: 'correct', c: 2, r: 0, kind: 'person', tag: 'Operations', t: 'Data corrected if required', s: 'Every change is logged' },

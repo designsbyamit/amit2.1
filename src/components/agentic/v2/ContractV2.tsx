@@ -4,13 +4,13 @@ import type { ReactNode } from 'react'
 function Block({ n, title, sub, children, delay = 0 }: { n: number; title: string; sub: string; children: ReactNode; delay?: number }) {
   const reduce = useReducedMotion()
   return (
-    <motion.section className="p-6 md:p-8 flex flex-col" style={{ background: 'var(--surface-0)' }} initial={reduce ? false : { opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay }}>
-      <header>
+    <motion.section className="ct-row p-6 md:px-8 md:py-6" style={{ background: 'var(--surface-0)' }} initial={reduce ? false : { opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay }}>
+      <header className="ct-head">
         <p className="text-label text-signal-ink">{String(n).padStart(2, '0')}</p>
         <h3 className="v2-item text-white mt-2">{title}</h3>
         <p className="text-body text-ink-3 mt-1">{sub}</p>
       </header>
-      <div className="mt-5 flex-1">{children}</div>
+      <div className="ct-body">{children}</div>
     </motion.section>
   )
 }
@@ -47,7 +47,7 @@ const ROLES: [string, string][] = [
 /** The agent-human contract on one page, in the shortest words that still hold. */
 export default function ContractV2() {
   return (
-    <div className="rounded-3 overflow-hidden border" style={{ borderColor: 'var(--line-2)', background: 'var(--surface-0)', boxShadow: 'var(--shadow-3)' }}>
+    <div className="w-full rounded-3 overflow-hidden border" style={{ borderColor: 'var(--line-2)', background: 'var(--surface-0)', boxShadow: 'var(--shadow-3)' }}>
       <div className="px-6 md:px-8 py-7 md:py-9 grid md:grid-cols-[1fr_auto] gap-6 md:gap-12 items-end">
         <div>
           <p className="text-label text-ink-3">Template</p>
@@ -59,10 +59,10 @@ export default function ContractV2() {
           <dt className="text-label text-ink-3">Team</dt><dd className="text-white">Procurement, supply chain</dd>
         </dl>
       </div>
-      <div className="grid lg:grid-cols-3 gap-px border-t" style={{ background: 'var(--line-1)', borderColor: 'var(--line-1)' }}>
+      <div className="grid grid-cols-1 gap-px border-t" style={{ background: 'var(--line-1)', borderColor: 'var(--line-1)' }}>
         <Block n={1} title="Purpose and scope" sub="Why an agent, and what it covers.">
           <dl>
-            <Field k="Goal" v="Order confirmation in hours, not weeks." />
+            <Field k="Goal" v="Order confirmation in hours." />
             <Field k="Users" v="Operations, buyer, goods recipient." />
             <Field k="In scope" v="Read, compare, rate, route, draft, log." />
             <Field k="Out of scope" v="Deciding. Self-confirming. Answering the supplier." />
@@ -111,7 +111,7 @@ export default function ContractV2() {
           <dl>
             <Field k="Watch" v="Pending validation. Average confidence. Time to confirm." />
             <Field k="Check" v="Operations validates every extraction." />
-            <Field k="Aim" v="Hours, not weeks." />
+            <Field k="Aim" v="Hours." />
           </dl>
         </Block>
         <Block n={9} title="Evolution" sub="How the contract changes." delay={0.12}>

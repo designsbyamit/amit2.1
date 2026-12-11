@@ -1,12 +1,11 @@
-import Breadcrumb from '../components/ds/Breadcrumb'
-import { heroClass, heroStyle } from '../data/caseTheme'
+import CaseHero from '../components/case/CaseHero'
+import CoverStage from '../components/case/CoverStage'
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { caseStudies } from '../data/work'
 import { sapSearch as S } from '../data/sapSearch'
 
 import SectionHeader from '../components/ds/SectionHeader'
-import CaseThumb from '../components/ds/CaseThumb'
 import SearchAnatomy from '../components/case/SearchAnatomy'
 import { Fragmented, Workstreams, OpportunityVenn, CAPABILITIES, PatternAnatomy, PATTERN_ZONES, RowAnatomy, ROW_PARTS } from '../components/case/search/SearchDiagrams'
 import AISummary from '../components/case/search/AISummary'
@@ -39,27 +38,8 @@ export default function SAPSearchStoryPage() {
   return (
     <div className="bg-surface-0 min-h-screen">
       {/* Hero */}
-      <header className={heroClass(cs.id)} style={{ paddingTop: 'var(--header-h)', ...heroStyle(cs.id) }}>
-        <div className="container-site relative pt-10 md:pt-14 pb-16 md:pb-24">
-          <Breadcrumb items={[{ label: 'Works', to: '/craft' }, { label: 'AI-Powered Search' }]} />
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center mt-10">
-            <div className="lg:col-span-5">
-              <p className="text-overline text-ink-3">{cs.category}</p>
-              <h1 className="text-display-l text-white mt-5">{cs.title}</h1>
-              <p className="text-body-lg text-ink-2 mt-6 max-w-measure-xl">{cs.tagline}</p>
-            </div>
-            <figure className="lg:col-span-7 m-0">
-              <div className="rounded-2xl overflow-hidden" style={{ boxShadow: 'var(--shadow-3)' }}><CaseThumb id="sap-search" live flush /></div>
-              <figcaption className="text-caption text-ink-3 mt-3">One sentence to a booked, policy-compliant trip. From the prototype.</figcaption>
-            </figure>
-          </div>
-          <dl className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-14 pt-8 hairline-top">
-            {[['Role', cs.role], ['Timeline', cs.timeline], ['Team', '8 designers, 3 workstreams'], ['Status', 'Validated, prototyped']].map(([k, v]) => (
-              <div key={k}><dt className="text-overline text-ink-3">{k}</dt><dd className="text-title text-white mt-2">{v}</dd></div>
-            ))}
-          </dl>
-        </div>
-      </header>
+      <CaseHero id={cs.id} crumb="Enterprise Search" kicker={cs.category} title={cs.title} strap={cs.tagline} facts={[['Role', cs.role], ['Timeline', cs.timeline], ['Team', '8 designers, 3 workstreams'], ['Status', 'Validated, prototyped']]} figure={<CoverStage id="sap-search" alt="Search across applications: a query returning results from procurement, travel and contracts, each with an action on the row" />} />
+
 
       {/* 01 · Problem */}
       <Section id="problem">
@@ -179,7 +159,7 @@ export default function SAPSearchStoryPage() {
           {ROW_PARTS.map(([t, d], i) => <li key={t} className="py-4 hairline-top flex gap-4"><span className="text-label text-ink-3 w-5 shrink-0">{i + 1}</span><span><span className="text-body text-ink block">{t}</span><span className="text-body-sm text-ink-2">{d}</span></span></li>)}
         </ol>
         <figure className="m-0 mt-12">
-          <img src={`${import.meta.env.BASE_URL}images/case-studies/sap-search/row-actions.webp`} alt="A requisition result with Approve and Reject on the row, and the same row after approval showing Approved" width={2688} height={776} loading="lazy" decoding="async" className="w-full h-auto block rounded-lg bg-white" />
+          <img src={`${import.meta.env.BASE_URL}images/case-studies/sap-search/row-actions.webp`} alt="A requisition result with Approve and Reject on the row, and the same row after approval showing Approved" width={2688} height={776} loading="lazy" decoding="async" className="ui-shot w-full h-auto block rounded-lg bg-white" />
           <figcaption className="text-caption text-ink-3 mt-3">Inline actions change state on the row: Approve and Reject become Approved, without leaving the results.</figcaption>
         </figure>
 
@@ -205,7 +185,7 @@ export default function SAPSearchStoryPage() {
 
       {/* 07 · Experience */}
       <Section id="experience" tone="raised">
-        <SectionHeader label="08 · The experience" title="From the search field to the results page." intro="The component is specified, not sketched: anatomy, spacing, states and behaviour from the first focus to Enter. Built entirely with native enterprise UI components." />
+        <SectionHeader label="08 · The experience" title="From the search field to the results page." intro="The component is fully specified: anatomy, spacing, states and behaviour from the first focus to Enter. Built entirely with native enterprise UI components." />
         <h3 className="text-heading text-ink">The search input</h3>
         <p className="text-body-lg text-ink-2 mt-4 max-w-measure-xl">{S.flows[0].summary}</p>
         <SearchAnatomy />
@@ -250,7 +230,7 @@ export default function SAPSearchStoryPage() {
             <p className="text-overline text-ink-3">What the work shows about the approach</p>
             <ul className="mt-5 space-y-3 list-none p-0 text-body text-ink-2">
               <li>Start by listening, and write the vision from what people said.</li>
-              <li>Split the team by stretches of the journey, not by product, so consistency is designed at the seams.</li>
+              <li>Split the team by stretches of the journey instead of by product, so consistency is designed at the seams.</li>
               <li>Keep the hard questions open: the hand-over to the assistant and result density are still worth asking.</li>
             </ul>
           </div>

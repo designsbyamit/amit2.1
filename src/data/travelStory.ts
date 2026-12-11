@@ -31,7 +31,7 @@ export const travel = {
     understand: {
       label: '02 · The starting point',
       title: 'Before designing the solution, the experience had to be understood.',
-      body: 'The work began with what already existed, not with new screens. A shared understanding of the problem, held by every pod, mattered more at the start than any single idea.',
+      body: 'The work began with what already existed. A shared understanding of the problem, held by every pod, mattered more at the start than any single idea.',
       inputs: [
         ['Research and insights', 'Existing customer research, studied and refined together with the research team.'],
         ['The current app', 'The existing mobile experience, reviewed end to end.'],
@@ -44,7 +44,7 @@ export const travel = {
     },
     diagnose: {
       label: '03 · Diagnosing the experience',
-      title: 'The real challenge was not the number of screens. It was the effort between them.',
+      title: 'The real challenge was the effort between the screens.',
       body: 'Understanding became a diagnosis by asking the same questions of every stage. Where were customers spending effort that added nothing? Which steps could go? Where did one part of the journey fail to hand over to the next? What did a customer need to know and do at that moment, and which interactions could mobile make more natural? The journey maps answered in customers’ own terms, and their pain points became the design priorities.',
       stages: [
         { stage: 'Discovery', pains: ['Frustrated when no single place summarises the trip', 'Conflicting reviews across websites'], priority: 'Bring what a trip needs into one place' },
@@ -56,12 +56,12 @@ export const travel = {
     structure: {
       label: '04 · Breaking down the complexity',
       title: 'Five experience areas. Multiple teams. One shared direction.',
-      body: 'The app was divided into five areas, each owned by a pod in which design, product and engineering worked together. More than 11 designers worked across the pods, each with its own product and engineering partners, in sprints that ran side by side. Ownership made each area fast. The risk was that five fast teams would produce five apps, so the whole journey stayed visible to everyone: the points where one area hands over to the next were treated as shared work, not as any one pod’s edge.',
+      body: 'The app was divided into five areas, each owned by a pod in which design, product and engineering worked together. More than 11 designers worked across the pods, each with its own product and engineering partners, in sprints that ran side by side. Ownership made each area fast. The risk was that five fast teams would produce five apps, so the whole journey stayed visible to everyone: the points where one area hands over to the next were treated as shared work.',
       sprint: { src: img('airline-05'), alt: 'A three-week design sprint across product, design, engineering and client', caption: 'The rhythm of a sprint: discovery and explorations, wireframes and product review, client review, visual design, then iterations to a final drop.' },
     },
     coherence: {
       label: '05 · One coherent experience',
-      title: 'Consistency is not making everything look the same.',
+      title: 'Consistency is felt before it is seen.',
       body: 'A coherent app lets customers move between stages of travel without relearning how it works. That depends on what customers feel more than what they see: one way to navigate between journeys, the same interaction for the same kind of choice, an information hierarchy that puts the next decision first, and expectations that hold from the first search to the boarding pass. It also meant designing for the phone rather than shrinking the web: native iOS conventions, touch where it helps, and device capabilities such as Face ID to sign in.',
       checks: ['Connected journeys', 'Aligned interaction patterns', 'A clear information hierarchy', 'Mobile and iOS behaviours'],
       row: [['home', 'Home'], ['results', 'Booking'], ['seat', 'Ancillaries'], ['pass', 'Check-in'], ['confirmed', 'Manage']] as [string, string][],
@@ -99,7 +99,7 @@ export const travel = {
     idea: {
       label: '08 · The bigger idea',
       title: 'Simplicity at scale is the result of getting complexity right.',
-      body: 'A mobile experience is not a desktop experience made smaller. It is designed around the person, their context, the task in front of them and what the device can do. When many journeys, teams and requirements come together, the work is to make all of that complexity invisible to the customer.',
+      body: 'A mobile experience is designed around the person, their context, the task in front of them and what the device can do. When many journeys, teams and requirements come together, the work is to make all of that complexity invisible to the customer.',
       quote: 'Designing at scale requires seeing the entire experience while caring deeply about the smallest interaction.',
     },
   },

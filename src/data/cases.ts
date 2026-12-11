@@ -37,7 +37,7 @@ export const cases: LeadershipCase[] = [
     number: '01',
     title: 'From AI experimentation to an organisational capability',
     subtitle: 'Building the people, practices and tools to turn an emerging technology into design and business opportunity.',
-    claim: 'Adopting a new tool is not the same as building a capability. A team needs a way to learn, experiment, capture what it knows and apply it, and the leader’s job is to build that, not to arrive with the answers.',
+    claim: 'Adopting a new tool and building a capability are different things. A team needs a way to learn, experiment, capture what it knows and apply it, and the leader’s job is to build that.',
     strip: [
       { label: 'Role', value: 'Design leader guiding a group of fresh interns' },
       { label: 'Year', value: '2024' },
@@ -99,11 +99,11 @@ export const cases: LeadershipCase[] = [
       'I established a structured approach to learning and experimentation through collaborative research, peer learning, a growing knowledge library, and sprint-based roadmaps with OKRs. We progressively turned an ambiguous opportunity into manageable work.',
       'The initiative produced a GenAI learning portal for designers, a design-process toolkit and framework, a tool stack for different stages of the design process, and a repository of potential business use cases initially focused on banking and retail.',
       'We also developed proofs of concept. One example was conversational commerce, with solutions sold to customers including Reliance and Walmart. I worked alongside the designers to refine flows, develop solution approaches, improve designs, present proofs of concept, and review their work as it progressed.',
-      'But the outcome I value most is not limited to the assets we created or the customer opportunities we explored. It is the growth of the people involved.',
+      'But the outcome I value most goes beyond the assets we created and the customer opportunities we explored: the growth of the people involved.',
       'The interns developed their design skills, soft skills, understanding of industry work, and familiarity with emerging technology. AI was an especially exciting area for them to explore. Their feedback also reflected how our working relationship evolved: they came to value me deeply as a leader.',
       'The experience reinforced a principle I carry into leadership: when you enter unfamiliar territory, you don’t need to have every answer. You need the patience to learn, the resilience to keep moving, and the ability to create enough structure for people to learn, contribute and grow together.',
     ],
-    principle: 'Structure for learning, not certainty',
+    principle: 'Structure for learning',
     lesson: 'In unfamiliar territory you don’t need every answer. You need the patience to learn, the resilience to keep moving, and enough structure for people to learn, contribute and grow together.',
   },
 ]

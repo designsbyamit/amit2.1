@@ -4,7 +4,7 @@
 <meta name="description" content="An interactive atlas of 61 design projects from 2011 to 2024: how roles, industries, team scale and capabilities changed, with every finding tagged as fact, calculation, inference or hypothesis.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Geist:wght@200;300;400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
 <script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("theme")==="light"?"light":"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
 <style>:root{
   --bg:#0F1013;--s1:#181A1F;--s2:#22252B;--s3:#2C3038;
@@ -14,7 +14,7 @@
   --c-des:#FFB86B;--c-res:#C79BE8;--c-lead:#4FD1BC;--c-mgr:#C8F55A;--c-p4:#7D98FF;
   --field-teal:#0F3B3A;--field-cobalt:#1B2350;--field-plum:#33203F;
   --shadow:0 24px 48px rgba(0,0,0,.45);
-  --serif:"Bodoni Moda","Bodoni 72",Didot,Georgia,serif;--sans:"Geist",ui-sans-serif,system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace;
+  --serif:"Butler",Georgia,serif;--sans:"Geist",ui-sans-serif,system-ui,sans-serif;--mono:"Plus Jakarta Sans",ui-monospace,monospace;
 }
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
   --bg:#F5F6F7;--s1:#FFFFFF;--s2:#EEF0F2;--s3:#E4E7EB;--ink:#0F1013;--ink2:#3A3E46;--ink3:#4D525C;--faint:#9AA0A9;
@@ -149,8 +149,8 @@ footer{padding:48px 0 64px;margin-top:64px;border-top:1px solid var(--line);colo
 /* ---- type: the same tokens and weights as the rest of the site ---- */
 :root{
   --sans:"Geist Variable","Geist",ui-sans-serif,system-ui,sans-serif;
-  --serif:"Bodoni 72","Bodoni Moda Variable","Bodoni Moda",Didot,"Bodoni MT",Georgia,serif;
-  --mono:"Geist Mono Variable","Geist Mono",ui-monospace,"SFMono-Regular",monospace;
+  --serif:"Butler",Georgia,serif;
+  --mono:"Plus Jakarta Sans Variable","Plus Jakarta Sans",ui-monospace,"Plus Jakarta Sans",monospace;
   --fs-d-l:clamp(2.125rem,4.8vw,4.25rem);--fs-heading:clamp(1.5rem,3vw,2.5rem);--fs-title:clamp(1.25rem,2vw,1.625rem);
   --fs-body-lg:clamp(1.125rem,1.5vw,1.25rem);--fs-body:clamp(1rem,1.3vw,1.0625rem);--fs-figure:clamp(1.5rem,2.5vw,2rem);
   --track-d-l:-.035em;--track-title:-.02em;--track-tight:-.03em;--track-body:-.005em;--track-overline:.08em;--track-label:.06em}
@@ -236,6 +236,7 @@ circle.hit:hover,rect.hit[role=button]:hover{transform:scale(1.35)}
 .access .cta:hover{filter:brightness(1.08)}
 @media (max-width:640px){.flt{grid-template-columns:1fr;gap:6px}.flt .lab{padding-top:0}.ix{padding:18px}.ic{padding:20px}}
 </style>
+<link rel="stylesheet" href="/fonts/butler.css">
 </head><body>
 <div class="top"><div class="wrap"><a href="/">Amit Kumar Tiwari</a><span aria-hidden="true">/</span><a href="/#impact">Scale &amp; Reach</a><span aria-hidden="true">/</span><span>Career atlas</span></div></div>
 <div id="root"></div>

@@ -24,14 +24,14 @@ export const ExperiencePictogram = () => (
   </S>
 )
 
-/** Collective: people around one shared centre. */
+/** Collective: people around one shared centre. Each ring stays centred on its dot and only breathes in size; opposite corners breathe together, the other pair half a beat later. */
 export const CollectivePictogram = () => (
   <S>
     <g {...dash}><path d="M60 35 L24 16 M60 35 L96 16 M60 35 L24 54 M60 35 L96 54" /></g>
-    {[[24, 16], [96, 16], [24, 54], [96, 54]].map(([x, y], i) => (
-      <g key={x + '-' + y}><circle className="pg pg-pulse" style={{ ...d(i * 0.5), transformOrigin: `${x}px ${y}px` }} cx={x} cy={y} r="8" {...ring} /><circle cx={x} cy={y} r="1.8" fill={I} /></g>
+    {[[24, 16, 0], [96, 16, 1], [24, 54, 1], [96, 54, 0]].map(([x, y, half]) => (
+      <g key={x + '-' + y}><circle className="pg pg-breathe" style={half ? { animationDelay: 'calc(var(--dur-loop) * -0.75)' } : undefined} cx={x} cy={y} r="8" {...ring} /><circle cx={x} cy={y} r="1.8" fill={I} /></g>
     ))}
-    <circle className="pg pg-pulse" style={{ transformOrigin: '60px 35px' }} cx="60" cy="35" r="9" {...lime} />
+    <circle className="pg pg-breathe" style={{ animationDelay: 'calc(var(--dur-loop) * -0.375)' }} cx="60" cy="35" r="9" {...lime} />
     <circle cx="60" cy="35" r="3" fill={L} />
   </S>
 )

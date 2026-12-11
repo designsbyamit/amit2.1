@@ -8,7 +8,7 @@ import { seg, easeOut, easeInOut, easeOutBack, lerp, rnd, clamp } from './engine
 const BEAT = 60 / 124
 export const BAR = BEAT * 4
 export const at = (bar: number) => bar * BAR + 0.03 // the supplied track sits on a 124 bpm grid, first beat at 0.03 s
-export const FILM = { hook: [0, at(4)], setup: [at(4), at(8)], people: [at(8), at(12)], problem: [at(12), at(24)], concept: [at(24), at(32)], solution: [at(32), at(45)], impact: [at(45), at(52)], next: [at(52), at(60)] } as const
+export const FILM = { hook: [0, at(4)], setup: [at(4), at(8)], people: [at(8), at(12)], problem: [at(12), at(20)], beyond: [at(20), at(24)], concept: [at(24), at(32)], solution: [at(32), at(45)], impact: [at(45), at(52)], next: [at(52), at(60)] } as const
 
 const B = import.meta.env.BASE_URL
 const dir = `${B}images/case-studies/sap-agentic/`
@@ -26,7 +26,7 @@ export const IMAGES = [...SHOTS.map(shotUrl), ...PEOPLE.map(p => p.img)]
 
 const VENDORS = ['Helios Components AG', 'Baumann Chemie', 'Kestrel Reagents', 'Orchid Solvents', 'Veritas Fine Chem', 'Nordlicht GmbH', 'Altamira Pharma', 'Sable Polymers', 'Tessera Labs', 'Quillon Catalysts', 'Meridian Excipients', 'Brightwater Bio', 'Onyx Packaging', 'Ferro & Vale']
 
-/** Tervana, the fictional buying company: a rounded tile with a cut T and a seed dot. */
+/** Trident, the fictional buying company: a rounded tile with a cut T and a seed dot. */
 export const Star = ({ size = 80, color = C.lime }: { size?: number; color?: string }) => (
   <svg width={size} height={size} viewBox="0 0 100 100" aria-hidden="true"><rect x="4" y="4" width="92" height="92" rx="26" fill={color} /><path d="M27 33h46" stroke="#0E0F12" strokeWidth="12" strokeLinecap="round" /><path d="M50 33v38" stroke="#0E0F12" strokeWidth="12" strokeLinecap="round" /><circle cx="73" cy="70" r="7" fill="#0E0F12" /></svg>
 )
@@ -61,11 +61,11 @@ export function Hook({ t }: { t: number }) {
           {[[1480, 500], [1636, 410], [1636, 590], [1324, 590]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={9} fill={i === 0 ? C.lime : C.cobalt} stroke="none" opacity={clamp(draw * 2 - i * 0.4)} />)}
         </g>
       </svg>
-      <In t={t} a={0.3} o={e - 0.3} style={{ left: 120, top: 150 }}><Label>Tervana Chemicals &amp; Pharma · a story</Label></In>
+      <In t={t} a={0.3} o={e - 0.3} style={{ left: 120, top: 150 }}><Label>Trident Chemicals &amp; Pharma · a story</Label></In>
       <Words t={t} a={0.8} text="Every medicine" size={150} style={{ left: 120, top: 300 }} />
       <Words t={t} a={2.2} text="starts as an email." size={150} weight={300} style={{ left: 120, top: 460 }} accent={['email']} />
       <In t={t} a={4.6} o={e - 0.3} y={16} style={{ left: 120, top: 700, width: 1700 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 22 }}><Star size={52} /><span style={{ fontSize: 38, fontWeight: 300 }}>Tervana buys raw materials from suppliers. That is procurement.</span></div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 22 }}><Star size={52} /><span style={{ fontSize: 38, fontWeight: 300 }}>Trident buys raw materials from suppliers. That is procurement.</span></div>
       </In>
     </Scene>
   )
@@ -82,12 +82,12 @@ export function Setup({ t: t0 }: { t: number }) {
   const flood = t > s + 10.6 ? countTo(t, s + 10.6, s + 14.6, 14, 412) : back
   return (
     <Scene t={t} s={s} e={e}>
-      <In t={t} a={s + 0.2} o={e - 0.3} style={{ left: 100, top: 70 }}><Label>01 · The setup</Label></In>
+      <In t={t} a={s + 0.2} o={e - 0.3} style={{ left: 100, top: 70 }}><Label>Chapter 1 · The request</Label></In>
       <svg width="1920" height="1080" style={{ position: 'absolute', inset: 0 }} aria-hidden="true">
         {pos.map(([x, y], i) => <line key={i} x1={cx} y1={cy} x2={x} y2={y} stroke={C.line} strokeWidth="1.5" opacity={easeOut(seg(t, s + 0.6 + i * 0.06, s + 1.4 + i * 0.06)) * 0.9} />)}
       </svg>
       <div style={{ position: 'absolute', left: cx - 130, top: cy - 90, width: 260, height: 180, borderRadius: 24, background: C.panel, border: `2px solid ${C.lime}`, display: 'grid', placeItems: 'center', boxShadow: `0 0 ${40 + 30 * easeOut(seg(t, s + 10.6, s + 14.6))}px rgba(200,245,90,${0.18 + 0.22 * easeOut(seg(t, s + 10.6, s + 14.6))})`, opacity: easeOut(seg(t, s + 0.3, s + 1)) }}>
-        <div style={{ textAlign: 'center' }}><Star size={46} /><div style={{ fontSize: 34, fontWeight: 400, marginTop: 8 }}>Tervana</div><div style={{ fontFamily: mono, fontSize: 16, color: C.mute, letterSpacing: '0.1em' }}>PROCUREMENT</div></div>
+        <div style={{ textAlign: 'center' }}><Star size={46} /><div style={{ fontSize: 34, fontWeight: 400, marginTop: 8 }}>Trident</div><div style={{ fontFamily: mono, fontSize: 16, color: C.mute, letterSpacing: '0.1em' }}>PROCUREMENT</div></div>
       </div>
       {pos.map(([x, y], i) => {
         const pin = easeOutBack(seg(t, s + 0.6 + i * 0.06, s + 1.3 + i * 0.06))
@@ -118,24 +118,29 @@ export function Setup({ t: t0 }: { t: number }) {
 }
 
 /* ───────────── 2 · THE PEOPLE ───────────── */
-export function People({ t: t0 }: { t: number }) {
-  const [s, e0] = FILM.people
-  const K = 1.5, e = s + (e0 - s) * K, t = s + (t0 - s) * K
+/** Documentary style: one person at a time, a portrait, a name, a role, one line about their day. */
+export function People({ t }: { t: number }) {
+  const [s, e] = FILM.people
+  const INTRO = 1.5, SLOT = (e - s - INTRO) / 3
   return (
     <Scene t={t} s={s} e={e}>
-      <In t={t} a={s + 0.2} o={e - 0.3} style={{ left: 100, top: 70 }}><Label>02 · The people</Label></In>
-      <Words t={t} a={s + 0.4} text="Three people. One decision." size={96} style={{ left: 100, top: 130, width: 1600 }} />
+      <In t={t} a={s + 0.2} o={s + INTRO + 0.2} style={{ left: 120, top: 70 }}><Label>Chapter 2 · The people</Label></In>
+      {t < s + INTRO + 0.4 && <In t={t} a={s + 0.3} o={s + INTRO - 0.55} y={0} style={{ left: 120, top: 420, width: 1600 }}><Words t={t} a={s + 0.3} text="Three people. One decision." size={110} style={{ left: 0, top: 0, width: 1600 }} /></In>}
       {PEOPLE.map((p, i) => {
-        const a = s + 1.6 + i * 1.3
-        const q = easeOut(seg(t, a, a + 0.8))
+        const a = s + INTRO + i * SLOT, z = a + SLOT
+        const inn = easeOut(seg(t, a, a + 0.6)), out = 1 - easeOut(seg(t, z - 0.3, z))
+        if (inn <= 0.001 || out <= 0.001) return null
         return (
-          <div key={p.id} style={{ position: 'absolute', left: 120 + i * 590, top: 340, width: 540, height: 600, borderRadius: 22, background: C.panel, border: `1px solid ${C.line}`, overflow: 'hidden', opacity: q, transform: `translateY(${(1 - q) * 60}px)` }}>
-            <img src={p.img} alt="" style={{ width: '100%', height: 330, objectFit: 'cover', objectPosition: '50% 28%' }} />
-            <div style={{ padding: '22px 28px' }}>
-              <div style={{ fontFamily: mono, fontSize: 18, color: C.lime, letterSpacing: '0.12em' }}>{p.role.toUpperCase()}</div>
-              <div style={{ fontSize: 40, fontWeight: 300, marginTop: 6 }}>{p.name}</div>
-              <div style={{ fontSize: 25, color: C.mute, marginTop: 8, lineHeight: 1.3 }}>{p.line}</div>
+          <div key={p.id} style={{ position: 'absolute', inset: 0, opacity: inn * out }}>
+            <div style={{ position: 'absolute', left: 120, top: 110, width: 700, height: 860, borderRadius: 22, overflow: 'hidden', border: `1px solid ${C.line}`, transform: `translateX(${(1 - inn) * -70}px)` }}>
+              <img src={p.img} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 25%' }} />
             </div>
+            <div style={{ position: 'absolute', left: 920, top: 330, width: 900, transform: `translateX(${(1 - inn) * 60}px)` }}>
+              <div style={{ fontFamily: mono, fontSize: 24, color: C.lime, letterSpacing: '0.14em' }}>{p.role.toUpperCase()}</div>
+              <div style={{ fontSize: 124, fontWeight: 200, letterSpacing: '-0.035em', lineHeight: 1.02, marginTop: 14 }}>{p.name}</div>
+              <div style={{ fontSize: 48, fontWeight: 300, color: C.mute, marginTop: 28, lineHeight: 1.2 }}>{p.line}</div>
+            </div>
+            <div style={{ position: 'absolute', left: 920, bottom: 110, display: 'flex', gap: 10 }}>{[0, 1, 2].map(k => <span key={k} style={{ width: 44, height: 4, borderRadius: 2, background: k === i ? C.lime : C.line }} />)}</div>
           </div>
         )
       })}
@@ -166,13 +171,13 @@ function Doc({ t, a }: { t: number; a: number }) {
 }
 export function Problem({ t: t0 }: { t: number }) {
   const [s, e0] = FILM.problem
-  const K = 0.75, e = s + (e0 - s) * K, t = s + (t0 - s) * K
+  const K = 1, e = s + (e0 - s) * K, t = s + (t0 - s) * K
   const docOut = 1 - easeOut(seg(t, s + 8, s + 8.6))
   const rowIn = (x: number) => easeOut(seg(t, s + x, s + x + 0.6))
   const sev = easeInOut(seg(t, s + 9, s + 12.4))
   return (
     <Scene t={t} s={s} e={e}>
-      <In t={t} a={s + 0.2} o={e - 0.3} style={{ left: 100, top: 20 }}><Label color={C.red}>03 · The problem</Label></In>
+      <In t={t} a={s + 0.2} o={e - 0.3} style={{ left: 100, top: 20 }}><Label color={C.red}>Chapter 3 · The problem</Label></In>
       {docOut > 0.01 && (
         <div style={{ opacity: docOut }}>
           <div style={{ transform: `translateX(${(1 - easeOut(seg(t, s + 0.3, s + 1.2))) * -300}px)` }}><Doc t={t} a={s} /></div>
@@ -213,11 +218,48 @@ export function Problem({ t: t0 }: { t: number }) {
   )
 }
 
+/* ───────────── 4 · NOT ONLY TRIDENT ───────────── */
+/** Widens the story: forty companies, and two published findings about how procurement still runs. Sources are on screen. */
+export function Beyond({ t }: { t: number }) {
+  const [s, e] = FILM.beyond
+  const COLS = 8, N = 40
+  const p1 = easeOut(seg(t, s + 2.6, s + 3.4)), p2 = easeOut(seg(t, s + 5.2, s + 6))
+  const manual = (i: number) => (p2 > 0.5 ? i < 21 : p1 > 0.5 ? i < 32 : false)
+  return (
+    <Scene t={t} s={s} e={e}>
+      <In t={t} a={s + 0.2} o={e - 0.3} style={{ left: 100, top: 70 }}><Label>Chapter 4 · Not only Trident</Label></In>
+      <Words t={t} a={s + 0.4} text="Trident is not alone." size={100} style={{ left: 100, top: 150, width: 800 }} />
+      <In t={t} a={s + 1.5} o={e - 0.3} y={14} style={{ left: 100, top: 440, width: 760 }}><div style={{ fontSize: 32, fontWeight: 300, color: C.mute, lineHeight: 1.3 }}>Anyone who buys receives confirmations in someone else’s layout.</div></In>
+      <div style={{ position: 'absolute', left: 980, top: 130, width: 840, display: 'grid', gridTemplateColumns: `repeat(${COLS}, 1fr)`, gap: 14 }}>
+        {Array.from({ length: N }, (_, i) => {
+          const a = easeOut(seg(t, s + 0.5 + rnd(i * 1.3) * 1.6, s + 1.1 + rnd(i * 1.3) * 1.6))
+          const on = manual(i)
+          return <div key={i} style={{ aspectRatio: '4/3', borderRadius: 10, background: on ? 'rgba(255,200,87,0.22)' : C.panel2, border: `1.5px solid ${on ? C.amber : C.line}`, opacity: a, transform: `scale(${0.8 + 0.2 * a})`, display: 'grid', placeItems: 'center' }}><span style={{ width: 16, height: 11, borderRadius: 2, background: on ? C.amber : C.dim }} /></div>
+        })}
+      </div>
+      {[
+        { a: s + 2.6, o: s + 5.2, big: '8 in 10', line: 'requests for proposals still run on emails and spreadsheets', src: 'Globality survey · 354 procurement professionals', col: C.amber },
+        { a: s + 5.2, o: e - 0.3, big: '53%', line: 'of procurement and supplier management processes are not yet digitised', src: 'Ivalua survey · 850 procurement leaders · 2023', col: C.amber },
+      ].map((x, i) => (
+        <In key={i} t={t} a={x.a} o={x.o} y={22} style={{ left: 100, top: 640, width: 1720 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 56 }}>
+            <div style={{ fontSize: 230, fontWeight: 200, letterSpacing: '-0.05em', lineHeight: 1, color: x.col, whiteSpace: 'nowrap' }}>{x.big}</div>
+            <div>
+              <div style={{ fontSize: 48, fontWeight: 300, lineHeight: 1.15, maxWidth: 940 }}>{x.line}</div>
+              <div style={{ fontFamily: mono, fontSize: 22, color: C.mute, letterSpacing: '0.08em', marginTop: 18 }}>{x.src}</div>
+            </div>
+          </div>
+        </In>
+      ))}
+    </Scene>
+  )
+}
+
 /* ───────────── 4 · THE CONCEPT ───────────── */
 function Head({ t, a, o, n, title, sub }: { t: number; a: number; o: number; n: string; title: string; sub: string }) {
   return (
     <>
-      <In t={t} a={a} o={o} style={{ left: 100, top: 80 }}><Label>04 · The concept · {n}</Label></In>
+      <In t={t} a={a} o={o} style={{ left: 100, top: 80 }}><Label>Chapter 5 · The idea · {n}</Label></In>
       <Words t={t} a={a + 0.2} text={title} size={88} weight={200} style={{ left: 100, top: 190, width: 800 }} />
       <In t={t} a={a + 1.2} o={o} y={14} style={{ left: 100, top: 440, width: 780 }}><div style={{ fontSize: 32, fontWeight: 300, color: C.mute, lineHeight: 1.3 }}>{sub}</div></In>
     </>
@@ -300,7 +342,7 @@ export function Concept({ t: t0 }: { t: number }) {
     <Scene t={t0} s={s} e={e}>
       {t0 < s + QL && (
         <div style={{ position: 'absolute', inset: 0, opacity: 1 - easeOut(seg(t0, s + QL - 0.5, s + QL - 0.1)) }}>
-          <In t={tq} a={s + 0.1} o={s + 6} style={{ left: 100, top: 90 }}><Label>04 · The concept</Label></In>
+          <In t={tq} a={s + 0.1} o={s + 6} style={{ left: 100, top: 90 }}><Label>Chapter 5 · The idea</Label></In>
           <Words t={tq} a={s + 0.2} text="So the question changed." size={110} weight={200} style={{ left: 100, top: 190 }} />
           <In t={tq} a={s + 1.2} o={s + 6} style={{ left: 100, top: 470 }}><div style={{ position: 'relative', display: 'inline-block', fontSize: 62, fontWeight: 300, color: C.dim }}>How do we automate it?<span style={{ position: 'absolute', left: 0, top: '56%', height: 4, width: `${strike * 100}%`, background: C.red }} /></div></In>
           <Words t={tq} a={s + 2.6} text="Who decides what, and when?" size={104} weight={300} style={{ left: 100, top: 590 }} accent={['decides']} />
@@ -354,7 +396,7 @@ export function Solution({ t }: { t: number }) {
     <Scene t={t} s={s} e={e}>
       {diagOut > 0.01 && (
         <div style={{ position: 'absolute', inset: 0, opacity: diagOut }}>
-          <In t={t} a={s + 0.2} o={s + 8.6} style={{ left: 100, top: 70 }}><Label>05 · The solution</Label></In>
+          <In t={t} a={s + 0.2} o={s + 8.6} style={{ left: 100, top: 70 }}><Label>Chapter 6 · The solution</Label></In>
           <Words t={t} a={s + 0.4} text="The agent reads. People decide." size={78} style={{ left: 100, top: 130, width: 1700 }} accent={['reads']} />
           <svg width="1920" height="1080" style={{ position: 'absolute', inset: 0 }} aria-hidden="true">
             {EDGES.map(([x, y], k) => {
@@ -384,7 +426,7 @@ export function Solution({ t }: { t: number }) {
       )}
       {t >= t0 - 0.2 && (
         <div style={{ position: 'absolute', inset: 0, opacity: easeOut(seg(t, t0 - 0.2, t0 + 0.3)) }}>
-          <In t={t} a={t0} o={e - 0.3} style={{ left: 100, top: 70 }}><Label>05 · The solution · what people see</Label></In>
+          <In t={t} a={t0} o={e - 0.3} style={{ left: 100, top: 70 }}><Label>Chapter 6 · The solution · what people see</Label></In>
           <div key={i} style={{ position: 'absolute', left: 100, top: 230, width: 520, opacity: easeOut(ph), transform: `translateY(${(1 - easeOut(ph)) * 20}px)` }}>
             <Tag color={sc.who === 'Agent' ? C.lime : C.mute} style={{ fontSize: 16 }}>{sc.who}</Tag>
             <div style={{ fontSize: 58, fontWeight: 300, letterSpacing: '-0.03em', lineHeight: 1.05, marginTop: 22 }}>{sc.title}</div>
@@ -416,7 +458,7 @@ export function Impact({ t }: { t: number }) {
   const dim = 1 - 0.7 * easeOut(seg(t, s + 7.2, s + 8))
   return (
     <Scene t={t} s={s} e={e}>
-      <In t={t} a={s + 0.2} o={e - 0.3} style={{ left: 100, top: 20 }}><Label>06 · The impact</Label></In>
+      <In t={t} a={s + 0.2} o={e - 0.3} style={{ left: 100, top: 20 }}><Label>Chapter 7 · The impact</Label></In>
       <div style={{ position: 'absolute', left: 100, top: 80, width: 1720, display: 'grid', gridTemplateColumns: 'repeat(35, 1fr)', gap: 8, opacity: 0.8 * dim }}>
         {Array.from({ length: N }, (_, k) => {
           const bad = rnd(k * 1.7 + 9) < 0.34
@@ -454,7 +496,7 @@ export function Next({ t }: { t: number }) {
   return (
     <Scene t={t} s={s} e={e + 2}>
       <div style={{ position: 'absolute', inset: 0, opacity: 1 - card }}>
-        <In t={t} a={s + 0.2} o={s + 9.2} style={{ left: 100, top: 70 }}><Label>07 · What comes next</Label></In>
+        <In t={t} a={s + 0.2} o={s + 9.2} style={{ left: 100, top: 70 }}><Label>Epilogue · What comes next</Label></In>
         <Words t={t} a={s + 0.4} text="Toward the" size={76} weight={200} style={{ left: 100, top: 170 }} />
         <Words t={t} a={s + 1.2} text="autonomous enterprise." size={76} weight={300} style={{ left: 100, top: 260 }} accent={['autonomous']} />
         <In t={t} a={s + 2.4} o={s + 9.2} y={14} style={{ left: 100, top: 440, width: 760 }}><div style={{ fontSize: 32, fontWeight: 300, color: C.mute, lineHeight: 1.3 }}>Earned where confidence is high and risk is low.</div></In>
@@ -473,7 +515,7 @@ export function Next({ t }: { t: number }) {
         <div style={{ display: 'flex', justifyContent: 'center' }}><Star size={70} /></div>
         <div style={{ fontSize: 88, fontWeight: 200, letterSpacing: '-0.035em', marginTop: 20 }}>Agentic Order Confirmation</div>
         <div style={{ fontSize: 50, fontWeight: 300, color: C.lime, marginTop: 18 }}>Simplifying the complex.</div>
-        <div style={{ fontSize: 24, color: C.dim, marginTop: 40 }}>Tervana is a fictional company. Scenario figures are illustrative.</div>
+        <div style={{ fontSize: 24, color: C.dim, marginTop: 40 }}>Trident is a fictional company. Scenario figures are illustrative.</div>
       </In>
     </Scene>
   )

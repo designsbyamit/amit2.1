@@ -7,17 +7,19 @@ const chapters: Chapter[] = [
   { at: 37, label: 'The decision' }, { at: 51, label: 'The product' }, { at: 90, label: 'Start anywhere' },
 ]
 
+import { storyTitles } from '../data/storyTitles'
+
 export default function SearchFilmPage() {
   return (
     <Player
       audioSrc="/audio/search-film-product-marketing.mp3"
       duration={SEARCH_FILM_DURATION}
       length="1 min 42 s"
-      title="AI-Powered Search"
-      subtitle="One global search, in the shell bar of every application. It returns results from all of them, and an action opens the application where the work continues."
+      title={storyTitles['sap-search'].name}
+      subtitle={storyTitles['sap-search'].headline}
       chapters={chapters}
-      backTo="/craft/sap-search"
-      backLabel="← Read the short story"
+      backTo="/craft/sap-search/details"
+      backLabel="← Back to the case study"
       render={t => <><SHook t={t} /><SComplex t={t} /><SPeople t={t} /><SOrg t={t} /><SDecision t={t} /><SProduct t={t} /><SAnywhere t={t} /><SResult t={t} /></>}
     />
   )

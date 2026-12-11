@@ -1,8 +1,7 @@
+import CaseHero from '../components/case/CaseHero'
+import CoverStage from '../components/case/CoverStage'
 import { useState } from 'react'
-import { heroClass, heroStyle } from '../data/caseTheme'
-import Breadcrumb from '../components/ds/Breadcrumb'
 import Button from '../components/ds/Button'
-import CaseThumb from '../components/ds/CaseThumb'
 import { caseStudies } from '../data/work'
 import { Section, Head, Fig, ScreenTabs, Numbered, Defs, Grid, Strip } from '../components/case/Chapter'
 
@@ -33,7 +32,7 @@ const personas = [
 const insights: [string, string][] = [
   ['Collectors think in customers, the system thinks in Company Codes.', 'One worklist row per customer, with Company Codes listed inline and broken down in Customer 360.'],
   ['Priority is ignored when it cannot be explained.', 'Priority shows its drivers on demand and is marked as AI output.'],
-  ['Most time goes into rebuilding context, not deciding.', 'Customer 360 opens with a summary and a Next Best Action grounded in open items.'],
+  ['Most time goes into rebuilding context.', 'Customer 360 opens with a summary and a Next Best Action grounded in open items.'],
   ['Contacting a customer twice damages the relationship.', 'A cooldown state replaces the recommended action until the window ends.'],
   ['Admins fear silent policy errors more than slow setup.', 'Bulk upload, a validation dialog and an explicit activation per group.'],
   ['Many people hold two roles.', 'One launchpad, tiles by role, one sign in.'],
@@ -67,7 +66,7 @@ const options = [
 
 const decisions = [
   { t: 'Totals sit in the table toolbar', d: 'Managers and collectors asked for the size of today’s work at a glance, without a separate dashboard. Totals only add up inside one Segment and one currency.' },
-  { t: 'AI columns are marked, not hidden', d: 'People should know which values are model output. It adds a little visual weight to two column headers.' },
+  { t: 'AI columns are marked', d: 'People should know which values are model output. It adds a little visual weight to two column headers.' },
   { t: 'The recommendation comes before the draft', d: 'People approve the intent before any text is written. It is one extra step for routine follow ups.' },
   { t: 'Cooldown replaces the action', d: 'Contacting a customer again inside the window was a top complaint. A collector who wants to override must open the customer.' },
   { t: 'Policy changes are validated before activation', d: 'Administrators need to know a file is complete before it changes collector behaviour. Activation becomes a two step action.' },
@@ -86,25 +85,8 @@ export default function SAPCollectionsStoryPage() {
   const [open, setOpen] = useState(false)
   return (
     <div className="bg-surface-0 min-h-screen">
-      <header className={heroClass(cs.id)} style={{ paddingTop: 'var(--header-h)', ...heroStyle(cs.id) }}>
-        <div className="container-site relative pt-10 md:pt-14 pb-16 md:pb-24">
-          <Breadcrumb items={[{ label: 'Works', to: '/craft' }, { label: 'Agentic AR Collections' }]} />
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center mt-10">
-            <div className="lg:col-span-5">
-              <p className="text-label text-ink-3">{cs.category}</p>
-              <h1 className="text-display-l text-white mt-5">{cs.title}</h1>
-              <p className="text-body-lg text-ink-2 mt-6 max-w-measure-xl">An assistant for accounts receivable, built inside Fiori. The agent ranks the work and recommends the next action. A person approves everything that reaches a customer.</p>
-            </div>
-            <figure className="lg:col-span-7 m-0">
-              <div className="rounded-2xl overflow-hidden" style={{ boxShadow: 'var(--shadow-3)' }}><CaseThumb id={cs.id} live flush /></div>
-              <figcaption className="text-caption text-ink-3 mt-3">From the worklist to an approved email, with fictional data.</figcaption>
-            </figure>
-          </div>
-          <dl className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-14 pt-8 hairline-top max-w-5xl">
-            {facts.map(([k, v]) => <div key={k}><dt className="text-label text-ink-3">{k}</dt><dd className="v2-item text-white mt-2">{v}</dd></div>)}
-          </dl>
-        </div>
-      </header>
+      <CaseHero id={cs.id} crumb="Collections" kicker={cs.category} title={cs.title} strap="An assistant for accounts receivable. The agent ranks the work and recommends the next action. A person approves everything that reaches a customer." facts={facts as [string, string][]} figure={<CoverStage id="sap-collections" alt="The collections worklist beside the agent’s recommendation, with a person deciding" />} />
+
 
       <Section id="context" raised>
         <p className="text-label text-ink-3">The context</p>
@@ -154,7 +136,7 @@ export default function SAPCollectionsStoryPage() {
         <p className="text-body text-ink-3 mt-6 max-w-measure-xl">Two agent capabilities run in the product: a unified collections agent that validates configuration, runs the steps and keeps state, and an arrears prediction that informs priority and never acts.</p>
       </Section>
 
-      <Section id="fiori" raised>
+      <Section id="fiori" raised rail="Design system">
         <Head n={4} title="Working inside Fiori." intro="This is a Fiori application. Its menu, navigation, filters and worklist patterns are fixed points, and every decision here was made inside them." />
         <p className="text-body-lg text-ink-2 mb-16 max-w-measure-xl">Many of the patterns we designed were hard to build. Customised filters and the navigation menu options are two examples, and each was reshaped to what could be implemented.</p>
         <h3 className="text-heading text-white mb-6">One decision in detail: what is a row?</h3>

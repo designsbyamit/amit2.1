@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom'
 import NextUp from '../components/case/NextUp'
 import { nextResource } from '../data/sequence'
 import { useContact } from '../components/contact/ContactProvider'
-import Breadcrumb from '../components/ds/Breadcrumb'
 import Button from '../components/ds/Button'
 import ResourceCover from '../components/ds/ResourceCover'
 import { bookParts, chapterPath, chapters } from '../data/leadingDesign'
@@ -18,7 +17,6 @@ export default function LeadingDesignPage() {
     <>
       <section style={{ paddingTop: 'var(--header-h)' }}>
         <div className="container-site pt-10 md:pt-14 pb-16 md:pb-20">
-          <div className="mb-10"><Breadcrumb items={[{ label: 'Resources', to: '/resources' }, { label: 'Leading Design' }]} /></div>
           <div className="grid-site gap-y-10 items-end">
             <div className="col-span-4 md:col-span-8">
               <p className="text-overline text-ink-3 mb-5">Guide · Managing design teams</p>

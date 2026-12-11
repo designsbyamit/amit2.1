@@ -28,7 +28,7 @@ export const guide = {
   chapters: {
     problem: {
       label: 'The business problem',
-      title: 'The work started where the time was leaking, not where the AI could go.',
+      title: 'The work started where the time was leaking.',
       body: 'The tempting brief is “let AI read the supplier’s PDF”. So before anything else, one confirmation was mapped end to end. Six hand-offs, three roles, no single record. Reading the PDF was the cheapest step in the chain. The waiting between people was the expensive one, and a difference nobody caught became a wrong order.',
       steps: [
         { t: 'Supplier replies', d: 'A PDF, in its own layout and language.' },
@@ -122,7 +122,7 @@ export const guide = {
     vision: {
       label: 'The vision',
       title: 'The agent’s contract was written before a single screen was drawn.',
-      body: 'What it does, what it never does, and how its autonomy can grow. The never list mattered most, because it is what lets people trust everything else. Autonomy is earned, not granted: it grows only where confidence is high and risk is low, inside policy.',
+      body: 'What it does, what it never does, and how its autonomy can grow. The never list mattered most, because it is what lets people trust everything else. Autonomy is earned: it grows only where confidence is high and risk is low, inside policy.',
       never: ['Accepts or rejects a difference', 'Confirms its own reading', 'Writes to the supplier on its own'],
       ladder: [
         { t: 'Assist', d: 'The agent recommends. People do the work.' },
@@ -133,15 +133,15 @@ export const guide = {
     },
     reasoning: {
       label: 'How it reasons',
-      title: 'Not a parser. Not a recommender. It reasons.',
+      title: 'It reasons through each order.',
       body: 'Parsers have read documents for years, and a recommendation without reasoning is just another score. The real design work was deciding, step by step, where the model judges, where fixed logic is safer, and where a person decides. Here is one order, all the way through.',
       flow: [
-        { who: 'model' as Who, t: 'Read', d: 'Interprets any layout and language. Maps “PREIS” to unit price, reads “voraussichtlich KW 13” as a week, not a date, and gives each field a confidence.' },
+        { who: 'model' as Who, t: 'Read', d: 'Interprets any layout and language. Maps “PREIS” to unit price, reads “voraussichtlich KW 13” as a week, and gives each field a confidence.' },
         { who: 'person' as Who, t: 'Validate', d: 'Operations confirms the reading, starting with the least certain fields.' },
         { who: 'logic' as Who, t: 'Compare', d: 'Every field is matched against the purchase order. The same input always gives the same result.' },
         { who: 'model' as Who, t: 'Weigh', d: 'Decides whether a difference matters: a reworded description is noise, net 30 to net 45 is not. Weighs the field, the size of the change, the supplier’s history and its own uncertainty.' },
         { who: 'model' as Who, t: 'Explain', d: 'Writes the reason in plain words, so the decision takes seconds.' },
-        { who: 'logic' as Who, t: 'Route', d: 'Commercial differences to the buyer, quantity and dates to the goods recipient. Ownership is a rule, not a guess.' },
+        { who: 'logic' as Who, t: 'Route', d: 'Commercial differences to the buyer, quantity and dates to the goods recipient. Ownership is a rule.' },
         { who: 'person' as Who, t: 'Decide', d: 'Each owner accepts or rejects only what is theirs.' },
         { who: 'model' as Who, t: 'Draft', d: 'Writes the reply to the supplier, in the supplier’s language, with every decision attached.' },
         { who: 'person' as Who, t: 'Send', d: 'The buyer reviews and sends. Nothing leaves without a person.' },
@@ -173,7 +173,7 @@ export const guide = {
         { t: 'Buyer', d: 'Starts with the riskiest orders, each difference already explained.' },
         { t: 'Goods recipient', d: 'Sees only quantity and dates, against what the store needs.' },
       ],
-      takeaway: 'Measure an agent by the decisions it frees people for, not by how much it automates.',
+      takeaway: 'Measure an agent by the decisions it frees people for.',
     },
   },
 

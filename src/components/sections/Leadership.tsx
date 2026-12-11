@@ -13,7 +13,7 @@ const pillars = [
   },
   {
     title: 'Strategic Influence',
-    description: 'Shaping product direction, organizational design, and design investment decisions at the executive level, not just delivering artifacts.',
+    description: 'Shaping product direction, organizational design, and design investment decisions at the executive level.',
   },
   {
     title: 'Mentorship',

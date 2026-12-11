@@ -41,11 +41,13 @@ export interface Playback {
   featured: boolean
 }
 
+import { storyTitles } from './storyTitles'
+
 const B = import.meta.env.BASE_URL
 const S = (n: string) => `${B}images/short/${n}.webp`
 const C = (n: string) => `${B}images/case-studies/${n}`
 
-export const playbacks: Playback[] = [
+const allPlaybacks: Playback[] = [
   {
     id: 'sap-agentic',
     headline: 'Supplier order confirmations, where agents do the legwork and humans make the call',
@@ -79,7 +81,7 @@ export const playbacks: Playback[] = [
       { title: 'Human decision-making', text: 'Results are routed to the right stakeholders to approve, escalate or ask for clarification.', by: 'People' },
       { title: 'Communication and closure', text: 'Decisions and actions go back to the relevant parties, and the process is closed.', by: 'Agent + people' },
     ],
-    decision: { heading: 'In autonomous systems, what the agent doesn’t show matters as much as what it does', body: 'The instinct in agentic AI design is to surface everything: every step, every inference, every confidence score. But information overload defeats the purpose of automation. The principle we settled on: show the outcome, surface the reasoning only when it matters, and always preserve the human’s ability to intervene. Trust is designed, not assumed.' },
+    decision: { heading: 'In autonomous systems, what the agent doesn’t show matters as much as what it does', body: 'The instinct in agentic AI design is to surface everything: every step, every inference, every confidence score. But information overload defeats the purpose of automation. The principle we settled on: show the outcome, surface the reasoning only when it matters, and always preserve the human’s ability to intervene. Trust is designed.' },
     featured: true,
   },
   {
@@ -106,7 +108,7 @@ export const playbacks: Playback[] = [
   },
   {
     id: 'airline-app',
-    headline: 'Redesigning the trip, not the booking flow',
+    headline: 'Redesigning the passenger journey',
     dek: 'One connected journey across channels for a carrier serving 30M+ guests a year, with check-in cut from 9 steps to 2.',
     led: 'I led experience strategy across 11+ designers, organised in pods that each owned a journey.',
     roleNote: 'I led experience strategy across 11+ designers, and the whole mobile experience with an 8-9 person team for almost a year.',
@@ -120,10 +122,10 @@ export const playbacks: Playback[] = [
     visuals: {
       challenge: [{ src: C('airline/airline-03.webp'), alt: 'Homepage audit showing 183 issues and a benchmark of 54 competitors', ratio: '871 / 855', caption: 'The homepage audit: 183 issues, benchmarked against 54 competitors.', narrow: true }],
       decision: [{ src: C('airline/airline-04.webp'), alt: 'Modular collaboration model: five journey pods, each with design, product and engineering, surrounded by client stakeholders, legal and marketing', ratio: '2116 / 1098', caption: 'Five journey pods, each with design, product and engineering.' }],
-      solution: [{ src: C('airline/airline-13.webp'), alt: 'Booking flow screens: where to, flight search, dates, passengers, fares, seats and extras', ratio: '2200 / 1530', caption: 'Plan and book: search, dates, passengers, fares, seats and extras.' }],
+      solution: [{ src: C('airline/airline-13.webp'), alt: 'Booking screens: where to, flight search, destinations, seat map and passengers', ratio: '1600 / 889', caption: 'Plan and book: search, destinations, passengers and seats.' }],
     },
     metric: { value: '9 → 2', label: 'Steps to check in' },
-    decision: { heading: 'The booking app was not the product. The passenger journey was.', body: 'When a business wants to grow digital bookings from $2M to $100M, every stakeholder sees a booking flow problem. Reframing it as a service ecosystem problem changed what we built. The pod structure that delivered the work was itself a design decision: when designers own journeys instead of features, they design for coherence rather than correctness.' },
+    decision: { heading: 'The passenger journey was the product.', body: 'When a business wants to grow digital bookings from $2M to $100M, every stakeholder sees a booking flow problem. Reframing it as a service ecosystem problem changed what we built. The pod structure that delivered the work was itself a design decision: when designers own journeys instead of features, they design for coherence rather than correctness.' },
     featured: false,
   },
   {
@@ -140,13 +142,13 @@ export const playbacks: Playback[] = [
     },
     order: ['challenge', 'users', 'decision', 'solution', 'impact'],
     visuals: {
-      users: [{ src: S('dnm-story'), alt: 'Storyboard: Tim, a network engineer, cannot find where to activate his circuits and depends on expensive support', ratio: '2000 / 1995', caption: 'Tim’s story: lost on where to activate his circuits, and dependent on support that is slow and expensive.', narrow: true }],
+      users: [{ src: S('dnm-story'), alt: 'Storyboard: Tim, a network engineer, cannot find where to activate his circuits and depends on expensive support', ratio: '3 / 4', caption: 'Tim’s story: lost on where to activate his circuits, and dependent on support that is slow and expensive.', narrow: true }],
       decision: [{ src: S('dnm-options'), alt: 'Placements explored for the network functions, with an evaluation chart and the recommended plan', ratio: '1280 / 662', caption: 'The placements explored, the evaluation and the recommended plan.' }],
       solution: [{ src: S('dnm-final'), alt: 'The redesigned experience on desktop', ratio: '2000 / 1212', caption: 'The functions live in the navigation people already use.' }],
     },
     metric: { value: '$5M', label: 'Saved, as reported by the client' },
     decision: { heading: 'Seven places the functions could live. One kept.', body: 'New users had to find the network functions without expert users being slowed down. We explored seven placements, from a sticky button to a floating info button, and judged each against the same three questions: is it easy to find, does it stay out of the way of experts, does it match patterns people already use. Six were set aside, mostly for breaking an established pattern. The one kept was the navigation people already knew, redesigned, so existing users had nothing new to learn.' },
-    featured: false,
+    featured: true,
   },
   {
     id: 'sap-search',
@@ -171,7 +173,7 @@ export const playbacks: Playback[] = [
       decision: [{ embed: 'search-summary', caption: 'Try it: open the summary, then select a link icon next to an insight. Sample data.' }],
     },
     decision: { heading: 'An AI answer is only useful if you can check it', body: 'The AI summary is collapsed by default, so the results stay in view. Every insight carries a link to the results that produced it. We explored two ways to show them: a reference panel beside the summary, and pulling the source results to the top of the list.' },
-    featured: true,
+    featured: false,
   },
   {
     id: 'sap-collections',
@@ -200,8 +202,8 @@ export const playbacks: Playback[] = [
   },
   {
     id: 'sap-compositional',
-    headline: 'Giving AI a design language, with a check at every step',
-    dek: 'A point of view on compositional design systems: how AI can create experiences inside a design language the organisation defines.',
+    headline: 'Optimising the experience, so a copilot gets it right',
+    dek: 'How experience optimisation, with a design language and a check at every step, lets a copilot give more accurate, more anticipated results than a sloppy one.',
     roleNote: 'Research and point of view. Status: working hypothesis.',
     beats: {
       challenge: 'Generative interfaces jump from a prompt to arbitrary UI, with nothing to inspect on the way. Most of the confusion comes from collapsing five different things into one AI layer: the LLM, the design language, composition, the reasoning about the experience, and the guardrails.',
@@ -231,7 +233,7 @@ export const playbacks: Playback[] = [
         'Password toggles, “Forgot password”, “Stay signed in” and help links missing in most.',
         'Privacy and terms links missing from most pages.',
       ],
-      challengeNote: 'The hardest part was scope. Every product line had its own identity set up, so the standard had to cover the experience, not the identity plumbing.',
+      challengeNote: 'The hardest part was scope. Every product line had its own identity set up, so the standard covers the experience and leaves the identity plumbing to each product line.',
       users: 'People who move between products and meet a different sign-in each time, and the product teams who build the entry. We interviewed product owners, designers and the identity platform team.',
       solution: 'Three flows (direct, progressive and context first), one card anatomy, and recovery that starts from one link and stays inside the same card. Written so a product team can build from it without asking, and tested in four themes at WCAG 2.1 AA.',
       impact: 'Guidelines ready for implementation, and five interactive prototypes, one per scenario, with recovery and sign out.',
@@ -251,7 +253,7 @@ export const playbacks: Playback[] = [
     dek: 'A governance marketplace that non-technical people could find, trust and use, with 76% adoption.',
     roleNote: 'I led the redesign of the Collibra data-governance experience and defined the NCPI heuristic evaluation framework.',
     beats: {
-      challenge: 'The platform had grown through acquisition and engineering decisions, not design intent. The audit found information overload without hierarchy, no summary layer for executives, inconsistent patterns across modules and missing trust signals for data quality.',
+      challenge: 'The platform had grown through acquisition and engineering decisions. The audit found information overload without hierarchy, no summary layer for executives, inconsistent patterns across modules and missing trust signals for data quality.',
       users: 'Executives and non-technical users who needed to find and trust data assets.',
       solution: 'A structured UX audit with a custom heuristic framework that gave stakeholders a shared vocabulary for quality, a design roadmap, and co-design with product, data and business teams.',
       impact: '76% adoption of the governance marketplace. The scorecard became a reference for how governance health is presented to enterprise clients.',
@@ -263,9 +265,12 @@ export const playbacks: Playback[] = [
       decision: [{ src: S('data-scorecard'), alt: 'A governance dashboard with health signals', ratio: '2000 / 1500', caption: 'Governance health signals, readable at executive level, with drill-down available.' }],
     },
     metric: { value: '76%', label: 'Governance marketplace adoption' },
-    decision: { heading: 'Governance is a trust problem, not an information problem', body: 'Executives did not need more data. They needed confidence signals that let them act. So the scorecard leads with one governance health signal, designed for the chief data officer’s review rather than the data steward’s daily workflow, with the detail one drill-down away.' },
+    decision: { heading: 'Governance is a trust problem', body: 'Executives needed confidence signals that let them act. So the scorecard leads with one governance health signal, designed for the chief data officer’s review rather than the data steward’s daily workflow, with the detail one drill-down away.' },
     featured: false,
   },
 ]
+
+/** Headlines come from storyTitles, so they match every other place a story is named. */
+export const playbacks: Playback[] = allPlaybacks.map(p => (storyTitles[p.id] ? { ...p, headline: storyTitles[p.id].headline } : p))
 
 export const playbackById = (id: string) => playbacks.find(p => p.id === id)

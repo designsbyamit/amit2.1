@@ -1,9 +1,14 @@
-import Breadcrumb from '../components/ds/Breadcrumb'
-import CaseThumb from '../components/ds/CaseThumb'
-import Pipeline from '../components/case/cds/Pipeline'
-import { heroClass, heroStyle } from '../data/caseTheme'
+import CaseHero from '../components/case/CaseHero'
+import CoverStage from '../components/case/CoverStage'
+import Experiment from '../components/case/cds/Experiment'
+import { Layer, Integration, Contracts } from '../components/case/cds/Architecture'
+import Boundary from '../components/case/cds/Boundary'
+import Loop from '../components/case/cds/Loop'
+import Artefacts from '../components/case/cds/Artefacts'
+import Callout from '../components/ds/Callout'
+import { Link } from 'react-router-dom'
 import { caseStudies } from '../data/work'
-import { Section, Head, Fig, ScreenTabs, Numbered, Defs, Grid } from '../components/case/Chapter'
+import { Section, Head, ScreenTabs, Numbered, Defs, Grid, Closing } from '../components/case/Chapter'
 
 const cs = caseStudies.find(c => c.id === 'sap-compositional')!
 const B = import.meta.env.BASE_URL
@@ -16,13 +21,13 @@ const facts: [string, string][] = [
   ['Status', 'Working hypothesis'],
 ]
 
-const theses = [
-  { t: 'A CDS is not a component library AI can use', d: 'It is a structured representation of design knowledge: semantics, relationships, patterns, constraints and composition logic. It lets AI build coherent experiences inside a design space the organisation defines.' },
-  { t: 'AI should not go from prompt to arbitrary UI', d: 'The path is intent, understanding, experience reasoning, composition, validation, then UI. Each step can be inspected.' },
-  { t: 'Designers move from screens to the space around them', d: 'The work becomes defining the language, rules, relationships and boundaries inside which AI can create experiences.' },
+const beliefs = [
+  { t: 'Experience Intelligence is a reasoning layer, separate from the design system.', d: 'It is a reasoning and orchestration capability that can work with different AI systems, tools, data sources and design systems.' },
+  { t: 'Diagnosis is a loop.', d: 'It forms hypotheses, plans what to inspect, checks evidence, revises its understanding and validates whether the proposed direction addresses the problem.' },
+  { t: 'The design system remains an independent capability.', d: 'It provides the design language and the governed composition space. Experience Intelligence decides when and why that design capability should be used.' },
 ]
 
-const parts = [
+const parts: [string, string][] = [
   ['LLM', 'The reasoning engine. It interprets what the person asks and plans. It does not decide how the experience looks.'],
   ['CDS', 'The organisation’s design language and composition space: what components and patterns mean, what they can do, how they relate, and which combinations are valid.'],
   ['Composition', 'The decision about which experience to assemble, given intent, context, the business situation and what the CDS allows.'],
@@ -30,34 +35,20 @@ const parts = [
   ['Guardrails', 'The boundaries: patterns, accessibility, brand, policy, permissions, trust, safety and compliance.'],
 ]
 
-const pipeline = [
-  { t: 'Human intent', d: 'Not "give me a card and a table", but "help me understand why attrition is rising".' },
-  { t: 'Context and understanding', d: 'Role, permissions, history, device and business state, read by the LLM into intent and a plan.' },
-  { t: 'CDS and composition', d: 'The design language is queried, and a composition is chosen from what is valid.' },
-  { t: 'Specification', d: 'The composition is written down as a specification, not as pixels.' },
-  { t: 'Guardrails and validation', d: 'The specification is checked against the boundaries before anything renders.' },
-  { t: 'Rendering and runtime', d: 'A renderer maps the validated specification to real components, connected to live state.' },
-  { t: 'Outcome, evaluation, learning', d: 'The result is judged on the outcome, not only on how it looks, and the learning goes back in.' },
+const measures = [
+  { t: 'Intent fidelity', d: 'Did the system address the underlying decision, or only echo the prompt?' },
+  { t: 'Evidence quality', d: 'Were sources authoritative, relevant, traceable and sufficient?' },
+  { t: 'Diagnostic quality', d: 'Were hypotheses tested, uncertainty represented and alternatives considered?' },
+  { t: 'Outcome quality', d: 'Could users reach a better-supported decision with less unnecessary effort?' },
 ]
 
 const shifts: [string, string][] = [
-  ['Design screens', 'Design experience spaces'],
-  ['Create components', 'Define what components can do'],
-  ['Write guidelines', 'Encode design logic'],
-  ['Create flows', 'Define intent and experience models'],
-  ['Review screens', 'Evaluate generated experiences'],
-  ['Maintain libraries', 'Maintain design intelligence'],
-]
-
-const deliverables = [
-  ['Discover', 'Experience dissection and baseline'],
-  ['Frame', 'Intent and outcome contract'],
-  ['Ground', 'Domain and evidence contract'],
-  ['Diagnose', 'EOM opportunity map'],
-  ['Enable', 'Semantic capability registry'],
-  ['Govern', 'Authority, risk and policy matrix'],
-  ['Orchestrate', 'Decision and composition specification'],
-  ['Prove', 'Assurance and learning contract'],
+  ['Design screens', 'Design experience spaces and decision journeys'],
+  ['Create components', 'Define component semantics and composition rules'],
+  ['Write guidelines', 'Encode design intent, constraints and heuristics'],
+  ['Map workflows', 'Model intent, diagnosis and human-AI orchestration'],
+  ['Review UI', 'Evaluate experience behaviour and outcomes'],
+  ['Maintain libraries', 'Maintain design intelligence and its contracts'],
 ]
 
 const screens = [
@@ -69,72 +60,77 @@ const screens = [
   { id: 'slice', label: 'Vertical slice lab', src: img('vertical-slice'), alt: 'The vertical slice lab', ratio: '1440 / 900', note: 'Eight deliverables assembled into one inspectable flow from prompt to outcome, where every runtime decision traces to evidence, guidance, policy and an owner.' },
 ]
 
+
 export default function SAPCompositionalStoryPage() {
   return (
     <div className="bg-surface-0 min-h-screen">
-      <header className={heroClass(cs.id)} style={{ paddingTop: 'var(--header-h)', ...heroStyle(cs.id) }}>
-        <div className="container-site relative pt-10 md:pt-14 pb-16 md:pb-24">
-          <Breadcrumb items={[{ label: 'Works', to: '/craft' }, { label: 'Compositional design system' }]} />
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center mt-10">
-            <div className="lg:col-span-5">
-              <p className="text-label text-ink-3 ">{cs.category}</p>
-              <h1 className="text-display-l text-white mt-5">{cs.title}</h1>
-              <p className="text-body-lg text-ink-2 mt-6 max-w-measure-xl">A compositional design system gives AI a governed design language for creating experiences. This is the thinking, the model and the working explorations behind it.</p>
-            </div>
-            <figure className="lg:col-span-7 m-0">
-              <div className="rounded-2xl overflow-hidden" style={{ boxShadow: 'var(--shadow-3)' }}><CaseThumb id={cs.id} live flush /></div>
-              <figcaption className="text-caption text-ink-3 mt-3">From a plain-language intent to a governed composition. The model in motion.</figcaption>
-            </figure>
-          </div>
-          <dl className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-14 pt-8 hairline-top max-w-5xl">
-            {facts.map(([k, v]) => <div key={k}><dt className="text-label text-ink-3">{k}</dt><dd className="v2-item text-white mt-2">{v}</dd></div>)}
-          </dl>
+      <CaseHero id={cs.id} crumb="Compositional design system" kicker={cs.category} title={cs.title} strap="A compositional design system gives AI a governed design language. Experience Intelligence helps an AI system understand a business situation, diagnose what matters and decide what experience should come to life." facts={facts} figure={<CoverStage id="sap-compositional" alt="A question about attrition answered by a composed experience, over the layers of the design system" />} />
+
+      <Section id="story" raised>
+        <p className="text-label text-ink-3">The story</p>
+        <h2 className="text-display-l text-white mt-4 max-w-4xl">Knowing the ingredients isn’t knowing what to make.</h2>
+        <div className="mt-8 flex flex-col gap-5 max-w-measure-xl">
+          <p className="text-body-lg text-ink-2">An AI system may have a powerful model, rich business context and a sophisticated design system, and still produce the wrong experience. The missing capability is the ability to diagnose the situation, plan a response, validate the plan and orchestrate an experience around the outcome.</p>
+          <p className="text-body-lg text-ink-2">The story runs in nine chapters: the beliefs behind it, an experiment, the architecture, the boundaries, the diagnostic loop, the artefacts, how to measure it, the designer’s role, and the research it rests on.</p>
         </div>
-      </header>
+      </Section>
 
-      <Section id="thesis" raised>
+      <Section id="thesis">
         <Head n={1} title="Three beliefs that shape everything else." intro="The work starts from a position, and the position is meant to be tested." />
-        <Numbered items={theses} />
+        <Numbered items={beliefs} />
       </Section>
 
-      <Section id="parts">
-        <Head n={2} title="Five things that are easy to blur together." intro="Most confusion about generative interfaces comes from collapsing these into one AI layer. Keeping them apart is the first design decision." />
-        <Defs rows={parts as [string, string][]} />
+      <Section id="experiment" raised>
+        <Head n={2} title="Same request. Different job to be done." intro="Two approaches receive the same user request, data, permissions, model and design system. The difference is whether an experience optimisation layer diagnoses the business situation and validates an experience plan before composition." />
+        <Experiment />
       </Section>
 
-      <Section id="pipeline" raised>
-        <Head n={3} title="From intent to interface, with a check at every step." intro="The LLM understands and plans. The CDS provides the language. Composition decides the experience. Guardrails decide what may be shown." />
-        <Pipeline />
-        <Numbered items={pipeline} cols={3} />
-        <Fig className="mt-16 max-w-3xl" src={img('anatomy')} alt="Anatomy of a CDS" ratio="1440 / 900" caption="Where the CDS fits between intent and UI." />
+      <Section id="architecture">
+        <Head n={3} title="A capability you can integrate into an AI system." intro="Experience Intelligence depends on no single model, agent framework or design system. It is a model-agnostic reasoning and orchestration layer between the application’s intent and context, and its execution, tools and experience renderer." />
+        <Layer />
+        <h3 className="text-heading text-white mt-s120 mb-s40">Two ways to integrate it</h3>
+        <Integration />
+        <h3 className="text-heading text-white mt-s120 mb-s40">Suggested integration contracts</h3>
+        <Contracts />
+        <div className="mt-s80 max-w-measure-xl"><Callout title="Implementation principle">Keep the EOM and IXO contracts independent of any specific LLM. The model can reason, but the host system must enforce permissions, tool execution, policy, schema validation and approval. EOM sits beside the model, the business services, the agent runtime and the CDS, and replaces none of them.</Callout></div>
       </Section>
 
-      <Section id="designer">
-        <Head n={4} title="What designers do differently." intro="The open question is the one worth keeping: what should designers encode, what should AI infer, and what should never be delegated?" />
-        <Grid head={['Today', 'With a CDS']} rows={shifts.map(([a, b]) => [a, b])} />
+      <Section id="boundaries" raised>
+        <Head n={4} title="Two different systems. One composed experience." intro="Experience Intelligence and a compositional design system solve different problems. They connect through explicit contracts, and each keeps its own identity." />
+        <Boundary />
+        <h3 className="text-heading text-white mt-s120">Five things that are easy to blur together</h3>
+        <p className="text-body text-ink-2 mt-3 mb-8 max-w-measure-xl">Most confusion about generative interfaces comes from collapsing these into one AI layer. Keeping them apart is the first design decision.</p>
+        <Defs rows={parts} />
       </Section>
 
-      <Section id="eom" raised>
-        <Head n={5} title="EOM: diagnose first, then orchestrate." intro="Experience optimisation mapping helps a designer turn a business situation into a composition direction. It is a working hypothesis, not a finished method." />
-        <Defs rows={[
-          ['The problem', 'Designers receive business requirements, agent output, data, evidence, permissions and design system options as separate inputs. The hard part is deciding what they should change in the experience.'],
-          ['The questions', 'What outcome matters? What does the system understand? What evidence supports it? What may the agent do, and what stays human? What should lead, and what should be revealed?'],
-          ['The flow', 'Structured intake, semantic scenario, evidence and authority, product judgment, composition contract, exploration, then evaluation and learning.'],
-        ]} />
+      <Section id="loop">
+        <Head n={5} title="Diagnose through an iterative loop." intro="EOM alternates between planning and validation until the system has enough grounded understanding to recommend an experience direction, or knows what it cannot yet establish. EOM is a working hypothesis." />
+        <Loop />
+        <div className="mt-s80 max-w-measure-xl"><Callout title="Exit conditions">Sufficient evidence for a bounded diagnosis, explicit uncertainty with a request for more information, or escalation to a human decision-maker. The loop does not continue indefinitely.</Callout></div>
       </Section>
 
-      <Section id="practice">
-        <Head n={6} title="Eight deliverables that make it practical." intro="A toolkit of templates, one per stage, assembled in a vertical slice lab into a single flow from prompt to outcome." />
-        <Grid head={['Stage', 'Deliverable']} rows={deliverables.map(([a, b]) => [a, b])} />
+      <Section id="artefacts" raised>
+        <Head n={6} title="What the work actually produces." intro="Eight worked examples for one scenario: an HR business partner investigating rising attrition. Each specimen shows the kind of content a team would create, review and pass to the next stage." />
+        <div className="mb-s80 max-w-measure-xl"><Callout title="How to read these examples">The scenario, numbers, teams and findings are fictional. The structures are proposed working templates, and none is a validated production schema. Each can become a document, a structured JSON object, a service contract, a workflow record or a design-system specification.</Callout></div>
+        <Artefacts />
+        <div className="mt-s80 max-w-measure-xl"><Callout title="The shape of the whole">Artefacts 01 to 04 establish and validate the problem. Artefacts 05 and 06 make capabilities and boundaries explicit. Artefact 07 turns the validated direction into a buildable experience. Artefact 08 tests the result and feeds learning back into the system.</Callout></div>
       </Section>
 
-      <Section id="site" raised>
-        <Head n={7} title="The research site." intro="The thinking lives in a 17 page site designed like a publication. These are real pages from it." />
+      <Section id="measure">
+        <Head n={7} title="Measure more than the interface." intro="A fair evaluation tests whether EOM improves the quality of the diagnosis and the user’s ability to reach a sound next step. Visual polish and the number of reasoning steps are weak measures of that." />
+        <Numbered items={measures} cols={2} />
+        <div className="mt-s80 max-w-measure-xl"><Callout title="Experiment design">Hold model, prompt, context, data, permissions and CDS constant. Compare task completion, diagnosis accuracy, evidence use, time, user corrections and decision quality across both paths. Use expert review and realistic user tasks, with outcomes as the measure of success.</Callout></div>
+      </Section>
+
+      <Section id="designer" raised>
+        <Head n={8} title="Design the conditions for better experiences." intro="Designers help shape the intelligence around the experience: what the system should understand, what it should reason about, which boundaries it must respect and how quality should be judged. The open question worth keeping is what designers should encode, what AI should infer, and what should stay a human call." />
+        <Grid head={['From', 'Towards']} rows={shifts.map(([a, b]) => [a, b])} />
+      </Section>
+
+      <Section id="site">
+        <Head n={9} title="The research it rests on." intro="The thinking lives in a 17 page site designed like a publication. These are real pages from it." />
         <ScreenTabs label="Pages of the research site" screens={screens} />
-      </Section>
-
-      <Section id="status">
-        <Head n={8} title="Where it stands." />
+        <h3 className="text-heading text-white mt-s120 mb-s40">Where it stands</h3>
         <Grid head={['Part', 'State']} rows={[
           ['Thesis and conceptual model', 'Written and published on an internal research site'],
           ['EOM and IXO', 'Working hypothesis'],
@@ -142,6 +138,11 @@ export default function SAPCompositionalStoryPage() {
           ['Use in product teams', 'Not reported here'],
         ]} />
       </Section>
+
+      <Closing id="closing" label="The proposition" title="From generating interfaces to engineering better experiences." body="Experience Intelligence and compositional design systems are distinct capabilities. One helps AI determine what should happen and why. The other gives AI a governed design language to bring the experience to life. Together they create a stronger foundation for contextual, useful and trustworthy AI experiences." quote="The goal is to help AI make better experience decisions, then give it the design intelligence to realise them.">
+        <Link to="/craft" className="btn btn-secondary">All case studies</Link>
+        <Link to="/contact" className="btn btn-primary">Talk about experience intelligence</Link>
+      </Closing>
     </div>
   )
 }

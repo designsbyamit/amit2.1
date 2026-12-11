@@ -13,8 +13,8 @@ export default function SignInFilmPage() {
       title="Unified sign-in"
       subtitle="One sign-in standard for 1,500+ apps: the problem, three flows, one card, and the result."
       chapters={chapters}
-      backTo="/craft/sap-signin"
-      backLabel="← Read the short story"
+      backTo="/craft/sap-signin/details"
+      backLabel="← Back to the case study"
       render={t => <><IHook t={t} /><IProblem t={t} /><IApproach t={t} /><IWork t={t} /><IOutcome t={t} /></>}
     />
   )

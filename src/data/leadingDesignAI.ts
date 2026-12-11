@@ -20,7 +20,7 @@ export const chapterFive = {
   ],
 
   reality: {
-    lead: 'A grounded start. Wide use is not the same as real gain.',
+    lead: 'A grounded start. Wide use and real gain are two different things.',
     items: [
       { figure: '78% / 32%', text: 'Figma’s 2025 survey: 78% said AI improves their efficiency, yet only 32% said they could rely on its output.', source: 'Figma 2025 AI report', url: 'https://www.figma.com/blog/figma-2025-ai-report-perspectives/' },
       { figure: '41%', text: 'Figma’s 2026 report: designers taking part in development doubled to 41% in a year, and developers doing design work rose from 44% to 60%. The edges of the role are moving.', source: 'Figma 2026 AI report', url: 'https://www.figma.com/blog/2026-ai-report/' },
@@ -53,7 +53,7 @@ export const chapterFive = {
     gridLead: 'Score from what you can show. Each cell is something observable. If you cannot point to it, score the level below.',
     grid: [
       { lens: 'People and skills', cells: ['A few people try tools on their own', 'Individuals use AI well in their craft and can name where it fails', 'Everyone can use, direct and judge AI output, and new joiners are taught', 'People can explain how AI features behave and fail, to users and partners', 'The team teaches others and shapes how the organisation learns'] },
-      { lens: 'Ways of working', cells: ['No shared practice', 'Personal routines with real gains, not shared', 'One or more written workflows with human checkpoints, used by several people and reviewed monthly', 'AI is built into standards, reviews and handovers across the team', 'Other teams adopt your workflows'] },
+      { lens: 'Ways of working', cells: ['No shared practice', 'Personal routines with real gains that stay personal', 'One or more written workflows with human checkpoints, used by several people and reviewed monthly', 'AI is built into standards, reviews and handovers across the team', 'Other teams adopt your workflows'] },
       { lens: 'Product', cells: ['No AI in what you ship', 'You critique AI features others build', 'You design one AI feature with engineering, including how it explains and fails', 'You help decide behaviour, test with data partners and monitor after launch', 'Your patterns and review method are used across products'] },
       { lens: 'Trust', cells: ['Unwritten, and unofficial use may be happening', 'A one-page rule of safe and unsafe use, and a list of approved tools', 'A charter reviewed with security and legal, a tool register, and disclosure of AI use', 'Controls for AI features: data, human oversight with real authority to say no, and a record of decisions', 'Controls run automatically, are reviewed quarterly and are shared with others'] },
     ],
@@ -77,7 +77,7 @@ export const chapterFive = {
       skills: 'Security, data protection and legal as partners from the start. One or two people who want to go deeper.',
       moves: [
         { lens: 'Trust', title: 'Ask what people already use, without blame', text: 'People often use personal accounts when nothing is approved, and bans without an alternative drive use underground. Find out, then agree an approved route. Ask security which data may never go into a tool.' },
-        { lens: 'Ways of working', title: 'Use AI on one real piece of work', text: 'Pick live work, not a demo. Have a second person check the result and record what went wrong.' },
+        { lens: 'Ways of working', title: 'Use AI on one real piece of work', text: 'Pick live work. Have a second person check the result and record what went wrong.' },
         { lens: 'People and skills', title: 'Start a weekly show-and-tell', text: 'One example a week, good or bad. This is how private habits become shared knowledge.' },
       ] },
     { n: 2, name: 'Practising', line: 'Individuals use AI well inside their craft.',
@@ -103,7 +103,7 @@ export const chapterFive = {
       evidence: 'Shipped AI features with evaluation, user evidence, monitoring after launch and a record of decisions.',
       skills: 'A standing partnership with AI engineers and evaluation specialists, paired with the team where you design AI features, and a design technologist.',
       moves: [
-        { lens: 'Product', title: 'Get a seat at the table on behaviour', text: 'Join decisions about thresholds, prompts, data and what the system may do alone. In some organisations model-risk or data teams own these. Aim for a voice, not control.' },
+        { lens: 'Product', title: 'Get a seat at the table on behaviour', text: 'Join decisions about thresholds, prompts, data and what the system may do alone. In some organisations model-risk or data teams own these. Aim to have a voice.' },
         { lens: 'Ways of working', title: 'Share your patterns and reviews', text: 'Publish explanation and recovery patterns and offer your review method to other teams.' },
         { lens: 'Trust', title: 'Make safety routine', text: 'Checks at each gate, monitoring after launch, an audit trail where your sector needs one, and a way to learn from every incident or near miss.' },
       ] },
@@ -119,16 +119,16 @@ export const chapterFive = {
   ] as Level[],
 
   rules: [
-    'Score the evidence, not the confidence. Where there is no evidence, score the lower number.',
+    'Score what the evidence shows. Where there is no evidence, score the lower number.',
     'Your level is your lowest lens. Do not average it away.',
-    'Level reflects practice, not the tools you are allowed to use. A team limited to one approved tool can still be at level 3.',
+    'Level reflects what the team practises, whatever tools it is allowed to use. A team limited to one approved tool can still be at level 3.',
     'Move up a level only when the evidence has held for a full quarter.',
-    'Levels describe the team’s capability, not anyone’s job grade.',
+    'Levels describe the team’s capability and stay separate from anyone’s job grade.',
   ],
 
   sector: {
-    title: 'Your sector changes the route, not the destination',
-    lead: 'A bank, a ministry and a consumer app can all reach level 4. They get there by different paths, at different speeds, and with different things to prove. Risk also sits in the use, not only the sector: a bank’s mood boards are not its credit-decision screens.',
+    title: 'Your sector changes the route to the same destination',
+    lead: 'A bank, a ministry and a consumer app can all reach level 4. They get there by different paths, at different speeds, and with different things to prove. Risk follows the use as well as the sector: a bank’s mood boards carry far less risk than its credit-decision screens.',
     rule: 'So treat Trust in two ways. It is a lens, and it counts in your lowest score. And controls come before data: where work touches personal, client or regulated data, the controls must exist first, at any level.',
     rows: [
       { name: 'Banking and financial services', worry: 'Security, customer data, fairness and explanations for decisions, and answering to audit.', changes: 'Approved tools only. No customer data in prompts. Everything AI-assisted can be traced. Model risk teams may own the decisions you want to influence.', design: 'Design explanations and ways to appeal a decision. Prototype with synthetic data. Keep an evidence log for reviews.' },
@@ -142,7 +142,7 @@ export const chapterFive = {
 
   // ── 2 · What next? ─────────────────────────────────────────────────────────
   next: {
-    lead: 'Choose your level. You will see three moves, each tagged with the lens it lifts. First find your lowest lens, then do that lens’s move first. Three moves, not thirty.',
+    lead: 'Choose your level. You will see three moves, each tagged with the lens it lifts. First find your lowest lens, then do that lens’s move first. Three moves cover it.',
     skillsTitle: 'Partners around the team',
     skillsLead: 'Design teams rarely have every skill AI needs, and you do not have to hire to fill the gap. Start with the partners who keep you safe, add evaluation by level 3, and add engineering where you design AI features. Never hire to fix a maturity score.',
     roles: [
@@ -164,7 +164,7 @@ export const chapterFive = {
       { name: 'Tools that add AI quietly', text: 'Existing tools gaining AI features. Check what they send, keep and train on, and where the data lives.' },
       { name: 'Models that change under you', text: 'A provider updates a model and behaviour shifts. Re-run your test set when versions change.' },
       { name: 'Rubber-stamping', text: 'A person “in the loop” who has no time, no information or no authority to say no is not oversight. Make it real.' },
-      { name: 'Cost that hides in review', text: 'Seats and usage are visible. Review time is not. Track both, and agree when to stop a workflow that is not paying back.' },
+      { name: 'Cost that hides in review', text: 'Seats and usage show up on a bill. Review time stays hidden. Track both, and agree when to stop a workflow that is not paying back.' },
     ],
   },
 
@@ -172,8 +172,8 @@ export const chapterFive = {
   proof: {
     lead: 'What you measure becomes what the team does. Count how much AI is used and you will get more AI. Measure better work, safer work and more capable people, and you will get those.',
     rules: [
-      { title: 'Quality beside speed', text: 'If time falls and quality falls with it, you have not matured. You have become faster at average work. Always show both.' },
-      { title: 'Evidence moving up', text: 'Re-score each quarter. Progress is a lens moving up on evidence, not a number that feels better.' },
+      { title: 'Quality beside speed', text: 'If time falls and quality falls with it, you have become faster at average work. Always show both.' },
+      { title: 'Evidence moving up', text: 'Re-score each quarter. Progress means a lens moving up on evidence.' },
       { title: 'No surveillance', text: 'Team scorecards never include any one person’s AI use. Individual growth conversations never use team scores.' },
     ],
     groupsLead: 'Four groups give a balanced view. Use no more than six measures in total.',
@@ -185,8 +185,8 @@ export const chapterFive = {
     ],
     peopleTitle: 'Growing people as the team grows',
     people: [
-      'Use the capability matrix with each person: where they are, what is next and which learning track fits. It is for development conversations. Levels describe capability, not grades, and are not a target for everyone.',
-      'People grow when they practise one level above their own on live work, with feedback, not from courses alone.',
+      'Use the capability matrix with each person: where they are, what is next and which learning track fits. It is for development conversations. Levels describe capability. Not everyone needs to reach the top one.',
+      'People grow when they practise one level above their own on live work, with feedback. Courses add to that.',
       'Protect early-career designers’ judgement. If AI takes the routine work, give them tasks to do by hand first and compare, so they learn what good looks like.',
       'Not every designer needs to become an engineer. Aim for a team with a few deeper specialists and many confident practitioners.',
       'Recognise AI capability as one strand of growth, with evidence, beside craft, influence and leadership.',

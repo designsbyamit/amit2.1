@@ -38,7 +38,7 @@ export default function Latest() {
           <Item to={`/leadership/cases/${practice.slug}`} kind="Practice" title={practice.title} text={practice.subtitle} cta="Read the case" delay={0.08}
             visual={<StoryCover motif="culture" tone="teal" className="!rounded-none w-full h-full" ratio="16 / 10" />} />
           <Item to="/resources/dual-fluency" kind="Workshop" title="Build Dual Fluency" text="A Framework, a vocabulary and set of tools for translating design quality into business outcomes." cta="View Toolkit" delay={0}
-            visual={<div className="absolute inset-0"><ResourceCover bleed title="Dual Fluency" kind="Playbook" motif="loop" tone="cobalt" index={3} /></div>} />
+            visual={<div className="absolute inset-0"><ResourceCover bleed title="Dual Fluency" kind="Playbook" motif="bridge" tone="cobalt" index={3} /></div>} />
         </ul>
     </div>
   )

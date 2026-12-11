@@ -1,4 +1,5 @@
-import Breadcrumb from '../components/ds/Breadcrumb'
+import CaseHero from '../components/case/CaseHero'
+import { PhoneStage } from '../components/case/CoverStage'
 import SectionHeader from '../components/ds/SectionHeader'
 import Distinct from '../components/case/Distinct'
 import { caseStudies } from '../data/work'
@@ -17,7 +18,7 @@ function Section({ id, children, tone = 'base' }: { id?: string; children: React
 function Fig({ src, alt, note, className = '' }: { src: string; alt: string; note?: string; className?: string }) {
   return (
     <figure className={className}>
-      <img src={src} alt={alt} loading="lazy" className="w-full rounded-xl border" style={{ borderColor: 'var(--line-2)' }} />
+      <img src={src} alt={alt} loading="lazy" className="ui-shot w-full rounded-xl border" style={{ borderColor: 'var(--line-2)' }} />
       {note && <figcaption className="text-caption text-ink-3 mt-3 max-w-[70ch]">{note}</figcaption>}
     </figure>
   )
@@ -30,25 +31,16 @@ const Stat = ({ v, k }: { v: string; k: string }) => (
 export default function AirlineStoryPage() {
   return (
     <div className="bg-surface-0 min-h-screen">
-      <header style={{ paddingTop: 'var(--header-h)' }}>
-        <div className="container-site relative pt-10 md:pt-14 pb-16 md:pb-24">
-          <Breadcrumb items={[{ label: 'Works', to: '/craft' }, { label: 'Travel Booking' }]} />
-          <p className="text-overline text-ink-3 mt-10">{cs.category}</p>
-          <h1 className="text-display-xl text-white mt-5 max-w-5xl">{cs.title}</h1>
-          <p className="text-body-lg text-ink-2 mt-6 max-w-measure-xl">A service ecosystem, not an app. I led the mobile experience. Together, we took check-in from 9 steps to 2 and booking down to 4 minutes for returning customers.</p>
-          <div className="flex flex-wrap gap-2 mt-8">{(cs.tags ?? []).map(t => <span key={t} className="tag">{t}</span>)}</div>
-          <dl className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12">
-            {S.headline.map(([v, k]) => <Stat key={k} v={v} k={k} />)}
-          </dl>
-          <dl className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-10 pt-8 hairline-top max-w-4xl">
-            {[['Role', cs.role], ['Timeline', 'Jan 2023, almost a year'], ['Team', '8-9 on mobile, 11+ designers in the programme'], ['Domain', cs.domain]].map(([k, v]) => (
-              <div key={k}><dt className="text-overline text-ink-3">{k}</dt><dd className="text-title text-white mt-2">{v}</dd></div>
-            ))}
-          </dl>
-          {cs.distinct && <div className="mt-12"><Distinct title={cs.distinct.title} body={cs.distinct.body} /></div>}
-          <div className="mt-14"><Fig src={S.hero} alt={S.heroAlt} /></div>
-        </div>
-      </header>
+      <CaseHero id={cs.id} crumb="Passenger Booking" kicker={cs.category} title={cs.title} strap="A service ecosystem. I led the mobile experience. Together, we took check-in from 9 steps to 2 and booking down to 4 minutes for returning customers." facts={[['Role', cs.role], ['Timeline', 'Jan 2023, almost a year'], ['Team', '8-9 on mobile, 11+ designers in the programme'], ['Domain', cs.domain]]} figure={<PhoneStage shots={[`${import.meta.env.BASE_URL}images/hero/airline-p1.webp`, `${import.meta.env.BASE_URL}images/hero/airline-p2.webp`, `${import.meta.env.BASE_URL}images/hero/airline-p3.webp`]} alt="Three screens of the booking app: home, book a flight and the boarding pass" />}>
+      </CaseHero>
+      <div className="container-site pt-14 md:pt-20">
+        <dl className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {S.headline.map(([v, k]) => <Stat key={k} v={v} k={k} />)}
+        </dl>
+        {cs.distinct && <div className="mt-12"><Distinct title={cs.distinct.title} body={cs.distinct.body} /></div>}
+        <div className="mt-14"><Fig src={S.hero} alt={S.heroAlt} /></div>
+      </div>
+
 
       <Section id="scale">
         <SectionHeader label={`01 · ${S.scale.label}`} title={S.scale.title} intro={S.scale.intro} />
@@ -82,7 +74,7 @@ export default function AirlineStoryPage() {
         <div className="grid md:grid-cols-3 gap-6 mt-12">
           {S.people.maps.map(m => (
             <a key={m.image} href={m.image} target="_blank" rel="noopener noreferrer" className="block" aria-label={`Open journey map at full size: ${m.note}`}>
-              <img src={m.image} alt={m.alt} loading="lazy" className="w-full rounded-xl border" style={{ borderColor: 'var(--line-2)' }} />
+              <img src={m.image} alt={m.alt} loading="lazy" className="ui-shot w-full rounded-xl border" style={{ borderColor: 'var(--line-2)' }} />
               <span className="text-caption text-ink-3 mt-3 block">Journey map · {m.note}</span>
             </a>
           ))}

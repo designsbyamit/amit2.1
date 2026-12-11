@@ -1,19 +1,19 @@
+import { Link } from 'react-router-dom'
 import { menuWorks, pillars, previousWorkIds } from '../../data/ia'
 import { playbackById } from '../../data/playbacks'
 import ProjectCard from '../playback/ProjectCard'
+import CaseTags from '../ds/CaseTags'
 
-function Group({ title, ids, first, note, locked }: { title: string; ids: string[]; first?: boolean; note?: string; locked?: boolean }) {
+function Group({ title, ids, first }: { title: string; ids: string[]; first?: boolean }) {
   const items = ids.map(id => menuWorks.find(c => c.id === id)).filter((c): c is NonNullable<typeof c> => !!c)
   return (
     <div className={first ? '' : 'mt-16 md:mt-24'}>
-      <h2 className="text-overline text-ink-3">{title}</h2>
-      {note && <p className="text-body text-ink-2 mt-3 max-w-2xl">{note}</p>}
-      <div className="mb-6" />
+      <h2 className="text-overline text-ink-3 mb-6">{title}</h2>
       <ul>
         {items.map(cs => {
           const pb = playbackById(cs.id)
           if (!pb) return null
-          return <li key={cs.id} className="hairline-top list-none"><ProjectCard cs={cs} pb={pb} variant="row" headingLevel="h3" locked={locked} /></li>
+          return <li key={cs.id} className="hairline-top list-none"><ProjectCard cs={cs} pb={pb} variant="row" headingLevel="h3" showNumber={false} /></li>
         })}
       </ul>
       <div className="hairline-top" />
@@ -21,13 +21,35 @@ function Group({ title, ids, first, note, locked }: { title: string; ids: string
   )
 }
 
-/** The selected work in display order, then the case studies shared by access code. */
+/** The rest of the work: a quiet list. Each opens the access-code page. */
+function ByAccessCode({ ids }: { ids: string[] }) {
+  const items = ids.map(id => ({ cs: menuWorks.find(c => c.id === id), pb: playbackById(id) })).filter((x): x is { cs: NonNullable<typeof x.cs>; pb: NonNullable<typeof x.pb> } => !!x.cs && !!x.pb)
+  return (
+    <div className="mt-16 md:mt-24">
+      <h2 className="text-overline text-ink-3">More work, by access code</h2>
+      <p className="text-body text-ink-2 mt-3 mb-6 max-w-2xl">These case studies are shared with an access code. Open one to enter yours, or ask for it.</p>
+      <ul>
+        {items.map(({ cs, pb }) => (
+          <li key={cs.id} className="hairline-top list-none">
+            <Link to={`/craft/${cs.id}`} className="group grid-site gap-y-2 py-6 md:py-7 items-baseline" data-cursor="project">
+              <h3 className="col-span-4 md:col-span-7 text-title text-ink group-hover:underline decoration-1 underline-offset-[0.18em]">{pb.headline}</h3>
+              <p className="col-span-4 md:col-span-5 text-label text-ink-3"><CaseTags category={cs.category} /></p>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <div className="hairline-top" />
+    </div>
+  )
+}
+
+/** Works: the three open case studies, then the rest by access code. */
 export default function WorksBento() {
   return (
     <section className="relative pb-16 md:pb-24" id="work">
       <div className="container-site">
         {pillars.map((p, i) => <Group key={p.name} title={p.name} ids={p.ids} first={i === 0} />)}
-        <Group title="Under NDA" note="Shared by access code. Open one to enter your code, or ask for it." ids={previousWorkIds} locked />
+        <ByAccessCode ids={previousWorkIds} />
       </div>
     </section>
   )

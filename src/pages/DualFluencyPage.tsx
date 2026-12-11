@@ -3,7 +3,6 @@ import { useState } from 'react'
 import NextUp from '../components/case/NextUp'
 import { nextResource } from '../data/sequence'
 import { motion } from 'framer-motion'
-import Breadcrumb from '../components/ds/Breadcrumb'
 import Button from '../components/ds/Button'
 import Tabs from '../components/ds/Tabs'
 import { Tag } from '../components/ds/Tag'
@@ -117,7 +116,7 @@ const KPI_CHAIN = [
 ]
 
 const GLOSSARY = [
-  { term: 'Business Case', simple: 'The argument for why something is worth doing: in numbers.', design: 'The document a designer should be able to write before any project begins. Not a brief. A justification.', example: '"This feature will reduce support contacts by 30%, saving £200K annually."', confusion: 'A business case is not a brief. A brief describes what to make. A business case explains why it\'s worth making.', related: ['ROI', 'KPI', 'OKR'] },
+  { term: 'Business Case', simple: 'The argument for why something is worth doing: in numbers.', design: 'The document a designer should be able to write before any project begins. A justification for the work.', example: '"This feature will reduce support contacts by 30%, saving £200K annually."', confusion: 'A business case is not a brief. A brief describes what to make. A business case explains why it\'s worth making.', related: ['ROI', 'KPI', 'OKR'] },
   { term: 'ROI', simple: 'Return on Investment: what you get back relative to what you put in.', design: 'For design: the measurable business outcome attributable to a design decision, relative to the cost of making it.', example: '"Redesigning the onboarding flow cost £40K and increased activation by 15%: a £200K annual revenue impact."', confusion: 'ROI is not the same as value. Value is broader. ROI is specifically financial return on a specific investment.', related: ['Business Case', 'Conversion Rate', 'CAC'] },
   { term: 'OKR', simple: 'Objectives and Key Results: a goal-setting framework used by most tech companies.', design: 'The system most product teams use to prioritise work. Understanding OKRs tells you exactly what your PM is being measured on, which tells you which design work will get resourced.', example: '"Objective: Grow revenue. KR: Increase trial conversion from 8% to 12% by Q3."', confusion: 'OKRs describe outcomes, not activities. "Redesign the dashboard" is not a KR. "Increase dashboard engagement by 40%" is.', related: ['KPI', 'Business Case', 'Product Strategy'] },
   { term: 'Conversion Rate', simple: 'Percentage of users who take a desired action.', design: 'The metric most directly influenced by design quality at the interaction layer. Signup conversion, checkout conversion, activation conversion, each maps to a specific design decision.', example: '"12% of trial users convert to paid, improving this by 2pp would be worth £1.2M annually at current volume."', confusion: 'Conversion rate measures the right action, not just any action. Define the action precisely before measuring.', related: ['Funnel', 'Activation', 'CAC'] },
@@ -219,7 +218,6 @@ export default function DualFluencyPage() {
       {/* Header */}
       <section style={{ paddingTop: 'var(--header-h)' }}>
         <div className="container-site pt-10 md:pt-14 pb-16 md:pb-20">
-          <div className="mb-10"><Breadcrumb items={[{ label: 'Resources', to: '/resources' }, { label: 'Dual Fluency' }]} /></div>
           <div className="grid-site gap-y-10 items-end">
             <div className="col-span-4 md:col-span-8">
               <p className="text-overline text-ink-3 mb-5">Playbook · Design leadership</p>

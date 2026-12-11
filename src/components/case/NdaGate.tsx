@@ -33,7 +33,7 @@ export default function NdaGate({ id, title, children, whole = false }: { id: st
             <button type="button" className="btn btn-ghost" onClick={() => openContact({ topic: 'other', subject: `Access code request - ${title}`, message: `Hello, could I have the access code for the detailed "${title}" case study?` })}>Ask for the code</button>
           </div>
         </form>
-        <p className="mt-10"><Link to={whole ? '/craft' : `/craft/${id}`} className="link text-body-sm">{whole ? '← All works' : '← Read the short version'}</Link></p>
+        <p className="mt-10"><Link to="/craft" className="link text-body-sm">← All works</Link></p>
       </div>
     </section>
   )

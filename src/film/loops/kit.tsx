@@ -6,7 +6,7 @@ import { seg, easeOut, lerp } from '../engine'
  *  a camera that glides inside it, and a quiet step rail below. With `still` the rail and cursor are left out and
  *  the optional `accent` elements are drawn instead: that is how the static covers are cut from the same scenes. */
 export const F = "'Geist Variable','Geist',system-ui,sans-serif"
-export const M = "'Geist Mono Variable','Geist Mono',ui-monospace,monospace"
+export const M = "'Plus Jakarta Sans Variable','Plus Jakarta Sans',ui-monospace,monospace"
 export const STAGE = { w: 1800, h: 1000 }
 export const W = 1500, H = 760
 export const WIN = { x: 150, y: 76 }
@@ -45,8 +45,8 @@ export const Box = ({ x, y, w, h, s, children }: { x: number; y: number; w?: num
   <div style={{ position: 'absolute', left: x, top: y, width: w, height: h, boxSizing: 'border-box', ...s }}>{children}</div>
 export const one: CSSProperties = { whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }
 export const center: CSSProperties = { display: 'flex', alignItems: 'center', justifyContent: 'center' }
-export const Txt = ({ x, y, w, h, size, color, weight = 400, mono, s, children }: { x: number; y: number; w: number; h?: number; size: number; color?: string; weight?: number; mono?: boolean; s?: CSSProperties; children?: ReactNode }) =>
-  <Box x={x} y={y} w={w} h={h ?? Math.round(size * 1.4)} s={{ fontSize: size, lineHeight: `${h ?? Math.round(size * 1.4)}px`, color, fontWeight: weight, fontFamily: mono ? M : F, letterSpacing: mono ? '.06em' : size >= 30 ? '-.015em' : undefined, ...one, ...s }}>{children}</Box>
+export const Txt = ({ x, y, w, h, size, color, weight = 400, mono, ff, s, children }: { x: number; y: number; w: number; h?: number; size: number; color?: string; weight?: number; mono?: boolean; ff?: string; s?: CSSProperties; children?: ReactNode }) =>
+  <Box x={x} y={y} w={w} h={h ?? Math.round(size * 1.4)} s={{ fontSize: size, lineHeight: `${h ?? Math.round(size * 1.4)}px`, color, fontWeight: weight, fontFamily: ff ?? (mono ? M : F), letterSpacing: mono ? '.06em' : size >= 30 ? '-.015em' : undefined, ...one, ...s }}>{children}</Box>
 
 /** Line icons, drawn on a 24 grid with a round 1.75 stroke. */
 const PATHS: Record<string, string> = {

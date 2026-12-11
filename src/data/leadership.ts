@@ -1,3 +1,4 @@
+import { featuredStoryIds } from './featured'
 import type { PictogramKind } from '../components/ds/StoryPictogram'
 
 /** An animated pictogram shown after paragraph `after` (0-based) of the narrative. */
@@ -17,7 +18,7 @@ export interface LeadershipStory {
   principle?: string
   image?: string
   /** Visual on the story card and page */
-  motif?: 'seat' | 'cocreate' | 'team' | 'influence' | 'hub' | 'culture'
+  motif?: 'seat' | 'cocreate' | 'team' | 'influence' | 'hub' | 'culture' | 'path' | 'lens'
   tone?: 'cobalt' | 'teal' | 'plum'
   figures?: StoryFigure[]
 }
@@ -46,9 +47,9 @@ export const stories: LeadershipStory[] = [
       'A few years ago, I was asked to design a marketplace for DevOps professionals: a place where they could discover plugins and extensions and use them to deploy applications to the cloud.',
       'On the surface, it looked like a fairly straightforward design problem. Underneath, it carried a lot of history.',
       'The idea itself had come from a customer: a central catalog of services that admins could manage, with restricted access for other project members. Customer research had pointed to the same need, and product management had approved it for the plan.',
-      'A couple of months earlier, engineering had explored a solution of their own, and our senior design director had explored one too. The two sides saw it very differently. Engineering felt the design wasn\'t scalable. Design leadership felt the engineering-led solution made for a poor experience. Our first design concept ran into the same scalability question, and it was clear we needed deeper insight, not another round of opinions.',
+      'A couple of months earlier, engineering had explored a solution of their own, and our senior design director had explored one too. The two sides saw it very differently. Engineering felt the design wasn\'t scalable. Design leadership felt the engineering-led solution made for a poor experience. Our first design concept ran into the same scalability question, and it was clear we needed deeper insight.',
       'We were at a turning point. If we couldn\'t find common ground, one solution would simply win over the other, and the product would lose whatever the other side knew.',
-      'For me, this was never only a design challenge. It was a collaboration and change-management challenge.',
+      'For me, this was a collaboration and change-management challenge as much as a design one.',
       'So before designing anything, I did my homework. I sat down with each stakeholder and tried to understand not just what they wanted, but why. What were engineering\'s scalability concerns? What constraints was product working within? What did design believe was missing from the experience?',
       'Those conversations changed how I saw the problem. If we wanted to build something together, everyone first needed to understand everyone else\'s constraints.',
       'When the assignment was formally handed to my team, I presented what I had learned along with the initial ideas, and recommended an idea generation workshop instead of another design review.',
@@ -70,7 +71,7 @@ export const stories: LeadershipStory[] = [
     ],
     nuggets: [
       'A design conflict is often a collaboration problem in disguise.',
-      'Creative confidence is built by a group, not handed to it.',
+      'Creative confidence is built by a group.',
       'Shared context comes before shared solutions.',
       'Pick the criteria together, then prioritise in the open.',
       'Think alone first, then decide together.',
@@ -161,7 +162,7 @@ export const stories: LeadershipStory[] = [
       'So influencing without authority isn\'t about convincing people to believe in design. It\'s about helping them discover its value through their own work. When that happens, you no longer have just a design team advocating for design. You have people across the organisation who believe in it, practise it and help others do the same. To me, that\'s a much more meaningful sign of influence.',
     ],
     learnings: [
-      'Change mindsets, not opinions: help people outside design practise design thinking in their own roles.',
+      'Change mindsets: help people outside design practise design thinking in their own roles.',
       'Make design relevant to problems people already have, involve them, and let them experience the difference themselves.',
       'Lead democratically, and be direct when clarity is missing or a decision is due.',
       'Build trust on five foundations: relationships, psychological safety, fairness, consistency and reliability.',
@@ -183,7 +184,7 @@ export const stories: LeadershipStory[] = [
       { after: 3, kind: 'conflict', caption: 'Two solutions, and no shared way forward yet.' },
       { after: 5, kind: 'understand', caption: 'Before designing anything: understand the why.' },
       { after: 7, kind: 'converge', caption: 'One workshop. Design, engineering and product on the same page.' },
-      { after: 10, kind: 'seat', caption: 'Not a seat you ask for. A seat you earn.' },
+      { after: 10, kind: 'seat', caption: 'A seat you earn.' },
     ],
     tone: 'cobalt',
     year: '',
@@ -199,7 +200,7 @@ export const stories: LeadershipStory[] = [
       'On the surface, it looked like a fairly straightforward design problem. Underneath, it carried a lot of history.',
       'A couple of months earlier, engineering had explored a solution of their own. Our senior design director had explored one too. The two sides saw it very differently. Engineering felt the design wasn\'t scalable. Design leadership felt the engineering-led solution made for a poor experience.',
       'We were at a turning point. If we couldn\'t find common ground, the engineering solution would move forward, and design would effectively lose its seat at the table.',
-      'For me, this was never only a design challenge. It was a collaboration and change-management challenge.',
+      'For me, this was a collaboration and change-management challenge as much as a design one.',
       'So before designing anything, I did my homework. I sat down with each stakeholder and tried to understand not just what they wanted, but why. What were engineering\'s scalability concerns? What constraints was product working within? What did design believe was missing from the experience?',
       'Those conversations changed how I saw the problem. If we wanted to build something together, everyone first needed to understand everyone else\'s constraints.',
       'So I brought design, engineering and product into one workshop. Everyone started with the same context and the same problem. We explored different approaches, looked at what worked across them, and prioritised the ideas by value, effort, time and complexity.',
@@ -223,7 +224,7 @@ export const stories: LeadershipStory[] = [
   },
   {
     id: 'story-sap-community',
-    principle: 'Custodian, not owner',
+    principle: 'Act as custodian',
     motif: 'hub',
     figures: [
       { after: 1, kind: 'custodian', caption: 'A custodian of something that belongs to many people.' },
@@ -268,7 +269,7 @@ export const stories: LeadershipStory[] = [
     ],
     nuggets: [
       'One big event doesn\'t make a community. What happens between events does.',
-      'Building more things is not the same as creating more value.',
+      'Building more things and creating more value are different things.',
       'Belonging first. Learning follows.',
       'A community reveals design maturity, but that shouldn\'t be why it exists.',
     ],
@@ -276,8 +277,8 @@ export const stories: LeadershipStory[] = [
   },
   {
     id: 'story-design-culture',
-    principle: 'Culture is what you do, not what you say',
-    motif: 'culture',
+    principle: 'Culture is what you do',
+    motif: 'lens',
     figures: [
       { after: 3, kind: 'status', caption: 'The visible work is only a fraction of the real work.' },
       { after: 5, kind: 'disagree', caption: 'Disagreement worked through, never made personal.' },
@@ -321,5 +322,5 @@ export const stories: LeadershipStory[] = [
 ]
 
 /** Stories that have been written, in display order. URL slug drops the "story-" prefix. */
-export const publishedStories = stories.filter(s => s.narrative.length > 0)
+export const publishedStories = stories.filter(s => s.narrative.length > 0 && featuredStoryIds.includes(s.id)).sort((a, b) => featuredStoryIds.indexOf(a.id) - featuredStoryIds.indexOf(b.id))
 export const storySlug = (s: LeadershipStory) => s.id.replace(/^story-/, '')

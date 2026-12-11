@@ -1,21 +1,48 @@
-import { Link } from 'react-router-dom'
-import { colleagueTestimonials } from '../../data/testimonials'
+import { useState } from 'react'
+import { SectionLabel, SectionMore } from '../home/HomeLabel'
+import { colleagueTestimonials, clientTestimonials, type Testimonial } from '../../data/testimonials'
 
-/** One voice on the home page, and a way to the rest. */
+/** The opening words of a quote, cut at a word, for the closed card. */
+const WORDS = 26
+const opening = (q: string) => {
+  const w = q.split(/\s+/)
+  return w.length <= WORDS ? q : w.slice(0, WORDS).join(' ').replace(/[,.;:‘’'"-]+$/, '') + '…'
+}
+
+function Card({ t }: { t: Testimonial }) {
+  const [open, setOpen] = useState(false)
+  const long = t.quote.split(/\s+/).length > WORDS
+  return (
+    <figure className="card flex flex-col gap-5">
+      <blockquote className="text-body text-ink-2">&ldquo;{open || !long ? t.quote : opening(t.quote)}&rdquo;</blockquote>
+      <figcaption>
+        <p className="text-body-sm text-ink">{t.name}</p>
+        <p className="text-caption text-ink-3">{t.role}</p>
+      </figcaption>
+      {long && (
+        <button type="button" onClick={() => setOpen(v => !v)} aria-expanded={open} className="text-label text-ink self-start underline underline-offset-4 decoration-[var(--line-control)] hover:decoration-current">
+          {open ? 'Show less' : 'Read the full note'}
+        </button>
+      )}
+    </figure>
+  )
+}
+
+/** What leads and clients say: three short cards, each opens to the full note. */
 export default function HomeTestimonial() {
-  const t = colleagueTestimonials[0]
+  const items = [
+    colleagueTestimonials.find(x => x.name.startsWith('Stepan')),
+    clientTestimonials[0],
+    colleagueTestimonials.find(x => x.name.startsWith('Manjusha')),
+  ].filter((x): x is Testimonial => !!x)
   return (
     <section className="section-y hairline-top" aria-labelledby="home-voices-h">
       <div className="container-site">
-        <h2 id="home-voices-h" className="text-display-l text-ink mb-10 md:mb-14">What my clients and leads say</h2>
-        <figure className="card !p-8 md:!p-12 max-w-4xl">
-          <blockquote className="text-body-lg text-ink-2" style={{ lineHeight: 1.55 }}>&ldquo;{t.quote}&rdquo;</blockquote>
-          <figcaption className="mt-8">
-            <p className="text-body-sm text-ink">{t.name}</p>
-            <p className="text-caption text-ink-3">{t.role}</p>
-          </figcaption>
-        </figure>
-        <div className="mt-8"><Link to="/about#testimonials" className="btn btn-ghost">View all</Link></div>
+        <SectionLabel id="home-voices-h">A little perspective from others</SectionLabel>
+        <div className="grid md:grid-cols-3 gap-6 items-start">
+          {items.map(t => <Card key={t.name} t={t} />)}
+        </div>
+        <SectionMore to="/about#testimonials">View all quotes</SectionMore>
       </div>
     </section>
   )

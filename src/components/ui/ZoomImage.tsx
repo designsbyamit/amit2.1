@@ -37,7 +37,7 @@ export default function ZoomImage({ src, alt, className = '', style }: { src: st
         data-cursor="project"
         data-cursor-label="Enlarge"
       >
-        <img src={src} alt={alt} loading="lazy" decoding="async" className={className} style={style} />
+        <img src={src} alt={alt} loading="lazy" decoding="async" className={`ui-shot ${className ?? ''}`} style={style} />
       </button>
       {createPortal(
         <AnimatePresence>
@@ -64,7 +64,7 @@ export default function ZoomImage({ src, alt, className = '', style }: { src: st
               >
                 Close ✕
               </button>
-              <img src={src} alt={alt} className="max-w-full max-h-full object-contain" />
+              <img src={src} alt={alt} className="ui-shot max-w-full max-h-full object-contain" />
             </motion.div>
           )}
         </AnimatePresence>,

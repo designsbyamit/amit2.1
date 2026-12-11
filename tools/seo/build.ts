@@ -6,7 +6,8 @@ import path from 'node:path'
 import { SITE, routes, abs } from '../../src/seo/site'
 import { playbacks } from '../../src/data/playbacks'
 import { caseStudies } from '../../src/data/work'
-import { timeline } from '../../src/data/career'
+import { stops, SCOPE } from '../../src/data/aboutJourney'
+import { colleagueTestimonials, clientTestimonials } from '../../src/data/testimonials'
 import { hiringParts, hiringDocs, docHref } from '../../src/data/hiring'
 import { patterns, caseSteps, tenets, results, experienceDocs } from '../../src/data/hiringExperience'
 
@@ -53,7 +54,9 @@ function snapshot(r: (typeof routes)[number]) {
     parts.push('<h2>Nine tenets</h2><ol>' + tenets.map(t => `<li><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p></li>`).join('') + '</ol>')
     parts.push('<h2>Worksheets</h2><ul>' + [...hiringDocs, ...experienceDocs].map(d => `<li><a href="${docHref(d.slug)}">${esc(d.title)}</a>: ${esc(d.summary)}</li>`).join('') + '</ul>')
   }
-  if (r.path === '/' || r.path === '/about') parts.push('<h2>Career</h2><ul>' + timeline.map((t: any) => `<li>${esc(t.role)} - ${esc(t.org)} (${esc(t.year)})</li>`).join('') + '</ul>')
+  if (r.path === '/') parts.push('<p>Think independently. Practice continuously. Lead consequentially.</p>', `<p>Design Leader, Core Design, SAP Labs. Bengaluru. ${esc(SCOPE)}</p>`)
+  if (r.path === '/' || r.path === '/about') parts.push('<h2>Career</h2><ol>' + [...stops].reverse().map(t => `<li><h3>${esc(t.role)}, ${esc(t.org)} (${esc(t.when)})</h3><p>${esc(t.intro)}</p><ul>${t.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${t.changed?.length ? `<h4>What changed under me</h4><ul>${t.changed.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</li>`).join('') + '</ol>')
+  if (r.path === '/about') parts.push('<h2>In their words</h2>' + [...colleagueTestimonials, ...clientTestimonials].map(t => `<blockquote><p>${esc(t.quote)}</p><footer>${esc(t.name)}, ${esc(t.role)}</footer></blockquote>`).join(''))
   if (r.path === '/' || r.path === '/craft') parts.push('<h2>Selected work</h2><ul>' + playbacks.map(p => `<li><a href="/craft/${p.id}">${esc(p.headline)}</a></li>`).join('') + '</ul>')
   return `<main>${parts.join('')}</main>`
 }
@@ -80,7 +83,9 @@ function render(r: (typeof routes)[number]) {
     r.noindex ? '' : `<script type="application/ld+json">${ld(r)}</script>`,
   ].filter(Boolean).join('\n    ')
   let html = tpl.replace(/<!--seo:start-->[\s\S]*?<!--seo:end-->/, `<!--seo:start-->\n    ${head}\n    <!--seo:end-->`)
-  html = html.replace(/<div id="root"><\/div>/, `<div id="root">${r.noindex ? '' : snapshot(r)}</div>`)
+  // The root holds the loading splash, so the readable snapshot goes in front of it. The splash covers it on screen; React replaces both on mount.
+  if (!r.noindex) html = html.replace('<div id="root">', `<div id="root">${snapshot(r)}`)
+  if (!r.noindex && !html.includes('<main>')) throw new Error(`seo: no readable snapshot was written for ${r.path}`)
   return html
 }
 
@@ -90,12 +95,13 @@ for (const r of routes) {
   fs.writeFileSync(out, render(r))
 }
 
-const indexable = routes.filter(r => !r.noindex)
+const block = ['/admin', '/api/', '/labs/', '/design-system', '/templates/', '/craft/engaze/film', '/craft/sap-search/film', '/craft/sap-agentic/film', '/prototypes/']
+// A page that robots.txt blocks does not belong in the sitemap.
+const indexable = routes.filter(r => !r.noindex && !block.some(b => r.path === b || r.path.startsWith(b.endsWith('/') ? b : b + '/') ))
 fs.writeFileSync(path.join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map(r => `  <url><loc>${abs(r.path)}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`)
 
 const bots = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended']
-const block = ['/admin', '/api/', '/labs/', '/design-system', '/templates/', '/craft/engaze/film', '/craft/sap-search/film', '/craft/sap-agentic/film', '/prototypes/']
 fs.writeFileSync(path.join(dist, 'robots.txt'),
   `User-agent: *\nAllow: /\n${block.map(b => `Disallow: ${b}`).join('\n')}\n\n${bots.map(b => `User-agent: ${b}\nAllow: /\n${block.map(b2 => `Disallow: ${b2}`).join('\n')}\n`).join('\n')}\nSitemap: ${SITE.url}/sitemap.xml\n`)
 

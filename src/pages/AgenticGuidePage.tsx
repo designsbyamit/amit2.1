@@ -1,7 +1,6 @@
 import { Fragment, createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
-import Breadcrumb from '../components/ds/Breadcrumb'
 import AsIsFlowV2 from '../components/agentic/v2/AsIsFlowV2'
 import FlowPlayerV2 from '../components/agentic/v2/FlowPlayerV2'
 import VideoModal from '../components/ui/VideoModal'
@@ -34,7 +33,7 @@ function Screen({ id, alt }: { id: string; alt: string }) {
   const dir = useContext(DirCtx)
   return (
   <div className="rounded-3 overflow-hidden border bg-white" style={{ borderColor: 'var(--line-1)', boxShadow: 'var(--shadow-2)' }}>
-    <img src={shot(dir, id)} alt={alt} loading="lazy" decoding="async" className="w-full h-auto block" />
+    <img src={shot(dir, id)} alt={alt} loading="lazy" decoding="async" className="ui-shot w-full h-auto block" />
   </div>
   )
 }
@@ -248,7 +247,6 @@ export default function AgenticGuidePage({ variant }: { variant?: 'lucid' } = {}
       {/* ── first screen: the story and its promise, and what it covers ── */}
       <header className="story-hero" style={{ paddingTop: 'var(--header-h)' }}>
         <div className="container-site pt-10 md:pt-14 pb-14 md:pb-20">
-          <div className="mb-8"><Breadcrumb items={[{ label: 'Works', to: '/craft' }, { label: 'Agentic Order Confirmations' }]} /></div>
           <p className="text-label text-ink-3">{G.label}</p>
           <h1 className="font-serif text-ink mt-5 max-w-5xl" style={{ fontSize: 'var(--fs-d-2xl)', lineHeight: 1.02, letterSpacing: 'var(--track-title)', textWrap: 'balance' }}>{G.headline}</h1>
           <p className="text-body-lg text-ink-2 mt-6 max-w-2xl">{G.line}</p>

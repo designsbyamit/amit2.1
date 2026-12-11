@@ -1,7 +1,7 @@
+import CaseHero from '../components/case/CaseHero'
 import { Suspense, lazy, useState, type ElementType } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
-import { heroClass, heroStyle } from '../data/caseTheme'
 import VideoModal from '../components/ui/VideoModal'
 import { Spectrum } from '../components/story/Spectrum'
 import { caseStudies } from '../data/work'
@@ -45,7 +45,7 @@ function Visual({ v }: { v: StoryVisual }) {
     ? <Suspense fallback={<Fallback />}><Embed name={v.name} /></Suspense>
     : v.kind === 'diagram'
       ? <Suspense fallback={<Fallback />}><Diagram name={v.name} /></Suspense>
-      : <div className="rounded-3 overflow-hidden border" style={{ borderColor: 'var(--line-1)' }}><img src={v.src} alt={v.alt} loading="lazy" decoding="async" className="w-full h-auto block" /></div>
+      : <div className="ui-shot rounded-3 overflow-hidden border" style={{ borderColor: 'var(--line-1)' }}><img src={v.src} alt={v.alt} loading="lazy" decoding="async" className="w-full h-auto block" /></div>
   return (
     <figure>
       {body}
@@ -63,7 +63,6 @@ export default function StoryPage() {
   const cs = caseStudies.find(c => c.id === id)
   const st = id ? storyById(id) : undefined
   const [watching, setWatching] = useState(false)
-  const reduce = useReducedMotion()
   if (!cs || !st) return <Navigate to="/craft" replace />
 
   const film = films[cs.id]
@@ -90,18 +89,14 @@ export default function StoryPage() {
   return (
     <article className="story-v">
       {/* ── first screen: the headline, one line, one still ── */}
-      <header className={heroClass(cs.id)} style={{ paddingTop: 'var(--header-h)', ...heroStyle(cs.id) }}>
-        <div className="container-site pt-12 md:pt-20 pb-14 md:pb-20">
-          <Words as="h1" text={st.headline} className="font-serif font-light text-ink max-w-5xl"
-            style={{ fontSize: 'var(--fs-page-title)', lineHeight: 1.06, letterSpacing: 'var(--track-title)', textWrap: 'balance' }} />
-          <motion.p className="text-body-lg text-ink-2 mt-6 md:mt-8 max-w-2xl" initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.5 }}>{st.line}</motion.p>
-          <div className="mt-10 md:mt-14">
+      <CaseHero id={cs.id} crumb={cs.shortTitle} kicker={cs.category} title={st.headline} strap={st.line} />
+      <div className="container-site pt-12 md:pt-16">
+          <div>
             {st.still.diagram
               ? <div role="img" aria-label={st.still.alt}><Suspense fallback={<Fallback />}><Diagram name={st.still.diagram} /></Suspense></div>
-              : <div className="rounded-3 overflow-hidden border" style={{ borderColor: 'var(--line-1)', aspectRatio: '1600 / 900' }}><img src={st.still.src} alt={st.still.alt} decoding="async" className="w-full h-full object-cover block" /></div>}
+              : <div className="ui-shot rounded-3 overflow-hidden border" style={{ borderColor: 'var(--line-1)', aspectRatio: '1600 / 900' }}><img src={st.still.src} alt={st.still.alt} decoding="async" className="w-full h-full object-cover block" /></div>}
           </div>
-        </div>
-      </header>
+      </div>
 
       {st.beats.map(beat)}
 

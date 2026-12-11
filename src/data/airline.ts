@@ -5,7 +5,7 @@ export const airline = {
   title: 'Airline app: the mobile experience for a carrier serving 30M+ guests a year',
   kicker: 'Service design · OmniChannel · B2C',
   hero: I('airline-hero'),
-  heroAlt: 'The redesigned airline app on two phones',
+  heroAlt: 'Screens from the redesigned airline app, from sign-in to booking confirmation',
   headline: [
     ['9 → 2', 'steps to check in'],
     ['+16%', 'more bookings'],
@@ -22,7 +22,7 @@ export const airline = {
       ['176,000+', 'flights in 2023'],
       ['100+', 'destinations on four continents'],
     ] as [string, string][],
-    note: 'Public figures for scale, not outcomes of this project.',
+    note: 'Public figures, shown for scale.',
     directions: [
       ['Effortlessly simple and delightful', 'Every task in as few steps as it can be.'],
       ['Innovation at its core', 'Use new capability where it earns its place.'],
@@ -39,7 +39,7 @@ export const airline = {
     failures: [
       ['Navigation and discoverability', 'No consistent model for moving between journeys. Every section had to be relearned.'],
       ['Fragmented experience', 'Booking, manage, check-in and add-ons each had their own logic and visual language.'],
-      ['Poor information architecture', 'Content was organised by team, not by what a traveller is trying to do.'],
+      ['Poor information architecture', 'Content was organised by team structure.'],
       ['Hidden add-ons', 'Extras sat so deep in the booking flow that most people never found them.'],
       ['Brand inconsistency', 'The web and the app did not feel like the same airline.'],
       ['Accessibility', 'Little consideration for one of the region’s busiest carriers.'],
@@ -48,9 +48,9 @@ export const airline = {
 
   reframe: {
     label: '03 · The reframe',
-    title: 'A service architecture problem, not a UI problem.',
+    title: 'A service architecture problem.',
     body: [
-      'The friction that mattered most was physical before it was digital. So research started in airport lounges, not in analytics.',
+      'The friction that mattered most was physical before it was digital. So research started in airport lounges.',
       'We designed journeys instead of features. Stakeholders stopped asking for screens and started asking for journeys.',
     ],
     process: { image: I('airline-02'), alt: 'Four stages: users’ needs and business goals, design solution, testing and validation, insights-based optimisation', note: 'Four stages: needs and business goals, design solution, testing and validation (qualitative, quantitative, C-R-I-S-P), then optimisation from the insights.' },
@@ -66,7 +66,7 @@ export const airline = {
       { image: I('airline-08'), alt: 'Journey map: pre-trip, pre-flight, in-flight', note: 'Day before to in-flight' },
       { image: I('airline-09'), alt: 'Journey map: post-flight, on trip, post trip', note: 'Landing to post-trip' },
     ] as { image: string; alt: string; note: string }[],
-    workshop: { image: I('airline-12'), alt: 'Co-creation workshop with sticky notes and the empathise and insights method cards', note: 'Co-creation with stakeholders: personas, how-might-we questions and a feasibility matrix.' },
+    workshop: { image: I('airline-12'), alt: 'A co-creation workshop wall covered in sticky notes grouped by traveller persona', note: 'Co-creation with stakeholders: personas and how-might-we questions on one wall.' },
   },
 
   lead: {
@@ -86,8 +86,8 @@ export const airline = {
     label: '06 · The experience',
     title: 'Five journeys, redesigned.',
     intro: 'The same content, in the right place, at the right moment. No new features.',
-    booking: { image: I('airline-13'), alt: 'Booking flow screens: where to, flight search, dates, passengers, fares, seats and extras', note: 'Plan and book: search, dates, passengers, fares, extras and seats.', points: ['Booking time down 9%', 'Multi-city flight selection in 3 minutes', 'Booking in 7 minutes with the eWallet'] },
-    manage: { image: I('airline-14'), alt: 'Manage and check-in screens: trips, passenger check-in, travel documents and boarding pass', note: 'Manage and check in: trips, passengers, documents and the boarding pass.', points: ['Check-in in 2 steps, down from 9', 'Claiming miles in 1 step', 'eVisa application in 3 steps'] },
+    booking: { image: I('airline-13'), alt: 'Booking screens: where to, flight search, destinations, seat map and passengers', note: 'Plan and book: search, destinations, passengers and seats.', points: ['Booking time down 9%', 'Multi-city flight selection in 3 minutes', 'Booking in 7 minutes with the eWallet'] },
+    manage: { image: I('airline-14'), alt: 'Boarding pass, add-ons and booking confirmation screens', note: 'Manage and check in: the boarding pass, add-ons and the confirmation.', points: ['Check-in in 2 steps, down from 9', 'Claiming miles in 1 step', 'eVisa application in 3 steps'] },
     ancillaries: 'Add-ons were brought into the journey at the moments they matter, and choosing a seat took 30% less effort.',
     lifestyle: { image: I('airline-15'), alt: 'The app in use', note: 'The app in use.' },
   },
@@ -110,7 +110,7 @@ export const airline = {
     leadership: 'The pod model became the standard framework for large-scale design programmes at Accenture ME.',
     today: {
       title: 'Where the app stands today',
-      note: 'Public figures about the airline and its app, for scale. Not attributed to this project.',
+      note: 'Public figures about the airline and its app, shown for scale only.',
       stats: [
         ['4.7', 'App Store rating from 60K ratings'],
         ['5M+', 'Google Play downloads'],

@@ -60,7 +60,7 @@ const Community = () => (
 const items: { n: string; art: ReactNode; tone: string; title: string; text: string; wide?: boolean }[] = [
   { n: '01', art: <Suite />, tone: 'var(--field-cobalt)', title: 'Connected experiences', text: 'Making complex product ecosystems feel like one coherent experience.' },
   { n: '02', art: <AINative />, tone: 'var(--field-plum)', title: 'AI-native experiences', text: 'Exploring what happens when technology moves beyond responding to people and starts thinking, anticipating and acting.' },
-  { n: '03', art: <Craft />, tone: 'var(--field-teal)', title: 'Design excellence', text: 'Making quality, consistency and customer empathy part of how organisations work, not just how individual designers think.' },
+  { n: '03', art: <Craft />, tone: 'var(--field-teal)', title: 'Design excellence', text: 'Making quality, consistency and customer empathy part of how organisations work as well as how individual designers think.' },
   { n: '04', art: <Talent />, tone: 'var(--field-graphite)', wide: true, title: 'Growing people', text: 'Helping designers find their voice, strengthen their craft and expand their influence.' },
   { n: '05', art: <Community />, tone: 'var(--field-cobalt)', wide: true, title: 'Building communities', text: 'Bringing people together to share ideas, challenge perspectives and move the design community forward.' },
 ]
