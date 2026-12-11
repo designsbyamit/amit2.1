@@ -31,6 +31,10 @@ git checkout archive/neo-v1-2026-11-30
 npm install && npm run build
 ```
 
+## neo-v2-2026-12-11 (the December rebuild, released 11 Dec 2026)
+
+Released on Amit's explicit go-ahead ("Promote staging to neo only", 11 Dec). `main` was given the tree of staging at the commit that carries this note; www stays on the old Framer site. To go back to the previous neo, use the v1 rollback above.
+
 ## Convention
 
 Before each promotion to neo: archive what neo serves now as a branch (`archive/neo-vN-YYYY-MM-DD`; tags cannot be pushed from the Claude Code workspace) and note its deployment id here, add a row here, then promote. Promotion only on Amit's explicit go-ahead.
