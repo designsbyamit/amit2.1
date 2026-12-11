@@ -2,7 +2,6 @@ import CaseHero from '../components/case/CaseHero'
 import { Section, Head, Fig, Metrics, Closing } from '../components/case/Chapter'
 import { Sec } from '../components/case/engaze/Parts'
 import { More, TwoSides, Streams, Persona, Voices, Journey, Matrix, Themes, Timeline, SprintDays, Team, Options, SpaceMap, Moves, UseCases, TLX, Expandable, Approach, type Stage, type Option, type UseCase } from '../components/case/dnm/Parts'
-import HeroStage from '../components/agentic/v3/HeroStage'
 import { caseStudies } from '../data/work'
 
 const cs = caseStudies.find(c => c.id === 'dnetworx')!
@@ -69,7 +68,7 @@ const TASKS = [
 export default function DNetworxStoryPage() {
   return (
     <div className="bg-surface-0 min-h-screen">
-      <CaseHero id={cs.id} crumb="Dynamic Network Manager" kicker={cs.category} tags={cs.tags} title={cs.title} strap={cs.tagline} facts={[['Role', cs.role ?? ''], ['Timeline', 'Jan to May'], ['Domain', cs.domain ?? ''], ['Saving, reported by the client', '$5M']]} figure={<HeroStage shots={[P('circuits'), P('dash'), P('modify-1')]} w={1440} h={860} label="Three screens of the network manager: the circuits list, the dashboard and the bandwidth change drawer" />} showPrototype={false} />
+      <CaseHero id={cs.id} crumb="Dynamic Network Manager" kicker={cs.category} tags={cs.tags} title={cs.title} strap={cs.tagline} facts={[['Role', cs.role ?? ''], ['Timeline', 'Jan to May'], ['Domain', cs.domain ?? ''], ['Saving, reported by the client', '$5M']]} figure={<figure className="m-0"><img className="ui-shot block w-full h-auto" src={`${B}images/case-studies/dnm-hero.webp`} alt="The Dynamic Network Manager portal with its What's New welcome, an orders chart and a bandwidth utilisation chart" width={2400} height={1641} fetchPriority="high" decoding="async" /></figure>} showPrototype={false} />
 
       {/* Chapter 1: the problem */}
       <Section id="brief" rail="The problem">
