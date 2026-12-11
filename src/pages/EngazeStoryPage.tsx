@@ -57,7 +57,7 @@ export default function EngazeStoryPage() {
     <div className="bg-surface-0 min-h-screen">
       <CaseHero id={cs.id} crumb="Engaze" kicker={cs.category} title={cs.title} strap={cs.tagline} showPrototype={false}
         facts={[['Role', cs.role ?? ''], ['Timeline', cs.timeline ?? ''], ['Domain', cs.domain ?? ''], ['Usability testing', '90% positive feedback']]}
-        figure={<figure className="m-0 rounded-3 overflow-hidden border" style={{ borderColor: 'var(--line-2)' }}><img className="ui-shot block w-full h-auto" src={O('engaze-11.png')} alt="The Engaze companion open beside the workplace portal on a tablet" width={2716} height={2044} fetchPriority="high" decoding="async" /></figure>} />
+        figure={<figure className="m-0"><img className="ui-shot block w-full h-auto" src={O('engaze-hero.webp')} alt="The Engaze companion with its prompt cards and a greeting" width={1750} height={1332} fetchPriority="high" decoding="async" /></figure>} />
 
       {/* Chapter 1 · The problem */}
       <Section id="problem" rail="The problem">
