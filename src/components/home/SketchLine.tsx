@@ -5,7 +5,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
  * 1. a graphite outline, letter by letter from left to right,
  * 2. hand-scribbled hatching, cross-hatching and burnishing clipped to the letters, settling into a clean fill,
  * 3. a diagonal sheen across the line and a held highlight on "conviction.", then a quiet loop.
- * The grid and the CAP / X-H / BASE / DESC guides are measured from the rendered Butler glyphs.
+ * The grid and the cap, x-height, baseline and descender guides are measured from the rendered Butler glyphs.
  * The HTML text underneath keeps the layout; the visible line is the SVG.
  */
 
@@ -192,8 +192,10 @@ export default function SketchLine({ reduced }: { reduced: boolean }) {
     for (let y = g.base + u; y <= bot; y += u) rows.push(y)
     const cols: number[] = []
     for (let x = x0; x <= x1; x += u) cols.push(x)
-    const guides: [string, number][] = [['CAP', g.base - g.cap], ['X-H', g.base - g.xh], ['BASE', g.base], ['DESC', g.base + g.desc]]
-    const labels = x1 - g.textEnd > g.size * 0.75
+    // Each guide is labelled by its height above the baseline, in x-heights: 0, x, 1.4x, -0.4x.
+    const unit = (h: number) => { const r = Math.round((h / g.xh) * 10) / 10; return r === 0 ? '0' : r === 1 ? 'x' : `${r}x` }
+    const guides: [string, number][] = [[unit(g.cap), g.base - g.cap], ['x', g.base - g.xh], ['0', g.base], [unit(-g.desc), g.base + g.desc]]
+    const labels = x1 - g.textEnd > g.size * 0.6
     const tk = g.size * 0.14
     const conv = g.chars.slice(CONVICTION_FROM)
     const cx0 = conv[0].x, cx1 = conv[conv.length - 1].x + conv[conv.length - 1].w
@@ -231,11 +233,11 @@ export default function SketchLine({ reduced }: { reduced: boolean }) {
           {cols.map(x => <line key={`c${x}`} x1={x} x2={x} y1={top} y2={bot} />)}
         </g>
         <g className="sketch-guides">
-          {guides.map(([k, y]) => <line key={k} x1={x0} x2={x1} y1={y} y2={y} />)}
+          {guides.map(([, y], i) => <line key={i} x1={x0} x2={x1} y1={y} y2={y} />)}
         </g>
         {labels && (
           <g className="sketch-labels">
-            {guides.map(([k, y]) => <text key={k} x={x1 - tk * 1.6} y={y - g.size * 0.035} textAnchor="end">{k}</text>)}
+            {guides.map(([k, y], i) => <text key={i} x={x1 - tk * 1.6} y={y - g.size * 0.035} textAnchor="end">{k}</text>)}
           </g>
         )}
         <g className="sketch-ticks">
