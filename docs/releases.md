@@ -1,6 +1,6 @@
 # Releases and rollback
 
-neo.designsbyamit.com is served by the Vercel project `amit-portfolio-production` (team `uxbyamit-8545s-projects`). www is the old Framer site until launch.
+neo.designsbyamit.com is served by the Vercel project `amit-portfolio-production` (team `uxbyamit-8545s-projects`). www.designsbyamit.com is attached to the same project, so it serves the same production deployment as neo (from 11 Dec 2026 evening).
 
 ## neo-v1-2026-11-30 (the neo version before the December rebuild)
 
@@ -42,6 +42,17 @@ Released on Amit's explicit go-ahead ("Promote staging to neo only", 11 Dec). `m
 | Aliased to | `neo.designsbyamit.com` (11 Dec 2026) |
 
 To go back to the previous neo, use the v1 rollback above.
+
+## v3-2026-12-11 (www goes live, 11 Dec 2026 evening)
+
+Released on Amit's explicit go-ahead ("make that live on www", 11 Dec). Brings the sketched home headline ("Function is now a commodity." / "Form follows conviction.") to production. www.designsbyamit.com and neo.designsbyamit.com both serve it.
+
+| Item | Value |
+|---|---|
+| Previous production | `dpl_92B54ySt8nvTuesHNDWtQqLawsMg` (main `45a5e16`), archived as branch `archive/neo-v2-2026-12-11` |
+| Git | `main` given the tree of staging `e5a1fdd` |
+
+Roll back: Vercel dashboard > `amit-portfolio-production` > Deployments > `dpl_92B54ySt8nvTuesHNDWtQqLawsMg` > Instant Rollback (moves www and neo together).
 
 ## Convention
 
