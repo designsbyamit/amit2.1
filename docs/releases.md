@@ -54,6 +54,16 @@ Released on Amit's explicit go-ahead ("make that live on www", 11 Dec). Brings t
 
 Roll back: Vercel dashboard > `amit-portfolio-production` > Deployments > `dpl_92B54ySt8nvTuesHNDWtQqLawsMg` > Instant Rollback (moves www and neo together).
 
+## v4-2026-12-11 (guide labels in x-heights, 11 Dec 2026, night)
+
+Released on Amit's go-ahead ("push it to www now", 11 Dec). Guide labels on the sketched headline are measured x-heights (1.5x, x, 0, -0.6x); also carries the AI Stack tabs change from the parallel session.
+
+| Item | Value |
+|---|---|
+| Previous production | `dpl_9eUP68kd21vf19HPkRwXv9Sr8oer` (main `6b814da`), archived as branch `archive/www-v1-2026-12-11` |
+
+Roll back: Instant Rollback to `dpl_9eUP68kd21vf19HPkRwXv9Sr8oer` (www and neo together).
+
 ## Convention
 
 Before each promotion to neo: archive what neo serves now as a branch (`archive/neo-vN-YYYY-MM-DD`; tags cannot be pushed from the Claude Code workspace) and note its deployment id here, add a row here, then promote. Promotion only on Amit's explicit go-ahead.
