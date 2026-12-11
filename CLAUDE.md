@@ -400,4 +400,5 @@ Films to the Agentic standard (his music only); a leadership principles page tha
 
 ## 4ac2. Drafting rule replaces the wet-ink headline (11 Dec 2026)
 
+- Line 1 now reads "Function is a commodity, today." (Amit, 11 Dec), with `text-wrap: balance` so it breaks as "Function is a / commodity, today." rather than leaving "today." alone.
 - Amit felt the wet-ink filter read as a horror-film effect. `Axioms.tsx` no longer has the SVG filter, the click "drop ink" or its hidden button. After the strike-through opening, a 1px rule draws under "Form follows conviction." (`--dur-draft` 1300ms, `--ease-draft`) with a start tick, a centre mark and an end tick; each word goes from `--draft-rest` (0.78) to full ink as the rule passes under it (`--at` per word). The line then stays locked. A soft light travels along the rule once every `--dur-sweep` (20s), paused off screen; hover brightens the rule and ticks and sends one light along it. No cursor pointer, no click, text selectable. Reduced motion: final state, no light. Styles `.draft-*` in `index.css`.

@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 
 const ease = [0.16, 1, 0.3, 1] as const
 
-const AXIOM = ['Function is a commodity.', 'Form follows conviction.']
+const AXIOM = ['Function is a commodity, today.', 'Form follows conviction.']
 
 /** On first load only: "Form follows function." is struck through and "conviction." takes its place. */
 function ConvictionSlot({ phase }: { phase: 0 | 1 | 2 }) {

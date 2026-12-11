@@ -679,7 +679,7 @@ html[data-theme='light'] .brand-light { display: block; }
 /* Home hero: headline, grain, mic bars, magnet */
 .axiom-slot { display: inline-grid; vertical-align: baseline; }
 .axiom-slot > * { grid-area: 1 / 1; justify-self: start; }
-.ax-l1 { transition: opacity var(--dur-slow) var(--ease-out); }
+.ax-l1 { text-wrap: balance; transition: opacity var(--dur-slow) var(--ease-out); }
 .ax-l2 { -webkit-text-stroke: 0 currentColor; transition: -webkit-text-stroke-width var(--dur-slow) var(--ease-out); }
 @media (hover: hover) {
   .axiom-h1:hover .ax-l1 { opacity: 0.55; }
