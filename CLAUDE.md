@@ -328,7 +328,7 @@ Films to the Agentic standard (his music only); a leadership principles page tha
 - `components/home/HomeHero.tsx` now has: a strike-through opening ("Form follows function." then "conviction." on first load only), `Axioms.tsx` (the single headline only; Amit rejected the three-axiom cycler on 9 Dec because it dilutes the first line), hover focus pull on the headline, 24fps film grain (`.film-grain`), cursor parallax (photo opposite 10px, text with 5px) with the feather gradient breathing, mic equaliser (`.mic-bars`), magnetic primary button (`Magnetic.tsx`) and a margin note under About Me, plus a scroll nudge. Everything is off or static under reduced motion.
 - New tokens `--dur-loop`, `--dur-grain`, `--dur-axiom` (unused now). For Amit: the margin note wording ("16+ yrs · Systems, Teams & Unlearning") is from his brief.
 
-## 4x. Wet-ink headline (10 Dec 2026)
+## 4x. Wet-ink headline (10 Dec 2026, REPLACED 11 Dec by the drafting rule below)
 
 - "Form follows conviction." in `Axioms.tsx` carries the SVG filter `#ink-bleed-filter` (blur, fractal-noise displacement, threshold, crisp original on top) on a 10 s loop (ease in, hold, ease out, rest) at spread 1.2: blur up to about 6.4, displacement up to about 38.4, turbulence frequency drifting slowly. The loop starts after the strike-through opening, rests off screen and in hidden tabs, and writes filter attributes directly (no React renders). A click on the word drops ink: +0.45 intensity decaying over 1.8 s and a new turbulence seed. Keyboard users get a visually hidden "Drop ink on the headline" button. Reduced motion: filter stays at 0, a click gives only a faint 0.15 pulse. The reveal mask on that line comes off after the rise so ink is never clipped. `.ink-word` in `index.css` holds the padding room, cursor and filter.
 
@@ -397,3 +397,7 @@ Films to the Agentic standard (his music only); a leadership principles page tha
 - **Resume (Amit, 11 Dec):** `public/downloads/Amit-Kumar-Tiwari-Resume.pdf` is now Amit's own file (AmitT_UXM2026.pdf), unedited. `tools/resume/` (my earlier build, unconfirmed numbers) is no longer the source: do not rebuild the PDF from it.
 
 - **Launch to neo (Amit, 11 Dec 2026):** staging `02eaa4a` released to `main` (`45a5e16`) and live on neo.designsbyamit.com (deployment `dpl_92B54ySt8nvTuesHNDWtQqLawsMg`). www is still the old Framer site. Rollback: `docs/releases.md`. Resume is Amit's own PDF. Still unverified in site copy (About, SEO text): 14 events this year, teams of 6 to 30 designers, 252+ members (his resume says 250+).
+
+## 4ac2. Drafting rule replaces the wet-ink headline (11 Dec 2026)
+
+- Amit felt the wet-ink filter read as a horror-film effect. `Axioms.tsx` no longer has the SVG filter, the click "drop ink" or its hidden button. After the strike-through opening, a 1px rule draws under "Form follows conviction." (`--dur-draft` 1300ms, `--ease-draft`) with a start tick, a centre mark and an end tick; each word goes from `--draft-rest` (0.78) to full ink as the rule passes under it (`--at` per word). The line then stays locked. A soft light travels along the rule once every `--dur-sweep` (20s), paused off screen; hover brightens the rule and ticks and sends one light along it. No cursor pointer, no click, text selectable. Reduced motion: final state, no light. Styles `.draft-*` in `index.css`.

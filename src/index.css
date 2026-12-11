@@ -711,8 +711,33 @@ html[data-theme='light'] .brand-light { display: block; }
   .magnetic:hover svg { transform: none; }
 }
 
-/* Wet-ink headline word: the filter is defined in Axioms.tsx. */
-.ink-word { padding: 0.4em 0.3em; margin: -0.4em -0.3em; cursor: pointer; user-select: none; -webkit-user-select: none; filter: url(#ink-bleed-filter); will-change: filter; }
+/* Drafting rule under "Form follows conviction." (Axioms.tsx). Transforms and opacity only, so nothing reflows. */
+.draft-line { position: relative; display: inline-block; }
+.draft-word { opacity: var(--draft-rest); transition: opacity var(--dur-slow) var(--ease-out); transition-delay: calc(var(--dur-draft) * var(--at, 0)); }
+.is-drafted .draft-word { opacity: 1; }
+.draft-rule { position: absolute; left: 0; right: 0; bottom: -0.2em; height: 0.24em; pointer-events: none; }
+.draft-rule-line { position: absolute; left: 0; right: 0; top: 50%; height: var(--space-1); overflow: hidden; background: rgb(var(--ink-rgb) / 0.35); transform: scaleX(0); transform-origin: left center; transition: transform var(--dur-draft) var(--ease-draft), background-color var(--dur-slow) var(--ease-out); }
+.is-drafted .draft-rule-line { transform: scaleX(1); }
+.draft-tick { position: absolute; top: 0; bottom: 0; width: var(--space-1); background: rgb(var(--ink-rgb) / 0.25); opacity: 0; transform: scaleY(0); transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out), background-color var(--dur-slow) var(--ease-out); }
+.draft-tick-start { left: 0; }
+.draft-tick-mid { left: 50%; top: 30%; bottom: 30%; transition-delay: calc(var(--dur-draft) * 0.5); }
+.draft-tick-end { right: 0; transition-delay: calc(var(--dur-draft) * 0.92); }
+.is-drafted .draft-tick { opacity: 1; transform: scaleY(1); }
+/* A soft light travels along the rule now and then; once more on hover. */
+.draft-glint { position: absolute; top: 0; bottom: 0; left: 0; width: 12%; background: linear-gradient(90deg, rgb(var(--ink-rgb) / 0) 0%, rgb(var(--ink-rgb) / 0.95) 50%, rgb(var(--ink-rgb) / 0) 100%); transform: translateX(-100%); }
+.is-drafted .draft-glint:not(.draft-glint-hover) { animation: draft-glint var(--dur-sweep) var(--ease-draft) infinite; }
+.is-paused .draft-glint { animation-play-state: paused; }
+@keyframes draft-glint { 0%, 90% { transform: translateX(-100%); } 100% { transform: translateX(840%); } }
+@keyframes draft-glint-once { from { transform: translateX(-100%); } to { transform: translateX(840%); } }
+@media (hover: hover) {
+  .draft-line.is-drafted:hover .draft-rule-line { background: rgb(var(--ink-rgb) / 0.6); }
+  .draft-line.is-drafted:hover .draft-tick { background: rgb(var(--ink-rgb) / 0.5); }
+  .draft-line.is-drafted:hover .draft-glint-hover { animation: draft-glint-once var(--dur-draft) var(--ease-draft) both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .draft-word, .draft-rule-line, .draft-tick { transition: none; }
+  .draft-glint { display: none; }
+}
 
 /* One line weight and one size for every card pictogram on the site, whatever the card width. */
 .pg-motif :is(circle, rect, line, path, polyline, ellipse) { vector-effect: non-scaling-stroke; }
