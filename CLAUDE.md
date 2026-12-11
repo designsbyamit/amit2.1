@@ -391,3 +391,5 @@ Films to the Agentic standard (his music only); a leadership principles page tha
 - On phones (under 900px) the sign-in shows only the form: the picture is hidden (Amit, 11 Dec).
 
 - **Sign-in right pane is live HTML (Amit, 11 Dec):** the raster `login.webp` was removed. `flowScene()` in `order-confirmations/app.js` draws the Frame_3 flow (three inputs, Agentic Procurement, three checks, Human's decision) as real text and SVG wires, tilted with CSS 3D (`.fx*` in index.html), pulses along the wires, bars filling, Accept button glow; static under reduced motion; sharp at any size. Caption wording is mine.
+
+- **Network Manager prototype overflow pass (Amit, 11 Dec):** the Circuit Status / Utilization / Order Status legends are now a stacked list (number, label) so long labels never spill; the `.cal` date and card headings do not wrap; `.ovd` shrinks with an ellipsis. Sweep of the three prototypes at 1440, 1024 and 390 found nothing else (order-confirmations keeps its 1180px desktop minimum by design).
