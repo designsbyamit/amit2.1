@@ -72,6 +72,33 @@ function shell(inner){
   </div>${inner}${dialog()}${S.toast?`<div class="toast"><span style="width:18px;height:18px;border-radius:99px;background:var(--low);display:grid;place-items:center">${I.check}</span>${S.toast}</div>`:''}${coach()}`}
 
 /* ---------- login ---------- */
+
+const FX_DOC=`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M7 3.5h6.5L18 8v12.5H7z"/></svg>`
+const FX_OK=`<svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#E6E6EA"/><path d="M7.5 13.4l3.6 3.6 7.4-7.6" fill="none" stroke="#14121C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+const FX_WARN=`<svg width="28" height="28" viewBox="0 0 28 28"><path d="M14 3.5l11.5 20h-23z" fill="#F1F0F4" stroke="#F1F0F4" stroke-width="3" stroke-linejoin="round"/><path d="M14 11v6" stroke="#14121C" stroke-width="2.4" stroke-linecap="round"/><circle cx="14" cy="20.4" r="1.4" fill="#14121C"/></svg>`
+const FX_STAR=`<svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"><path d="M26 6c2.4 13.6 6.4 17.6 20 20-13.6 2.4-17.6 6.4-20 20-2.4-13.6-6.4-17.6-20-20 13.6-2.4 17.6-6.4 20-20z"/><path d="M48 36c1.2 6.2 3 8 9 9-6 1-7.8 2.8-9 9-1.2-6.2-3-8-9-9 6-1 7.8-2.8 9-9z"/></svg>`
+function flowScene(){
+ const inp=(y,t,k,d)=>`<div class="fx-c fx-in" style="left:62px;top:${y}px;--d:${d}s"><i class="fx-ic">${FX_DOC}</i><div><b>${t}</b><em>${k}</em></div></div>`
+ const chk=(y,t,st,ok,d)=>`<div class="fx-c fx-ck${ok?'':' warn'}" style="left:801px;top:${y}px;--d:${d}s"><b>${t}</b><div class="fx-row">${ok?FX_OK:FX_WARN}<span>${st}</span><u><s></s></u></div></div>`
+ return `<div class="fx" aria-hidden="true"><div class="fx-bloom"></div><div class="fx-stage"><div class="fx-world">
+  <svg class="fx-wires" viewBox="0 0 1452 817" width="1452" height="817" fill="none">
+   <g class="base"><path d="M391 274.6H420C433 274.6 439.5 281 439.5 294V415"/><path d="M391 415H479"/><path d="M391 557H420C433 557 439.5 550.5 439.5 537.5V415"/>
+   <path d="M702.6 415H763"/><path d="M763 415V278.5C763 255 769.5 243.4 782.5 243.4H802"/><path d="M763 415V561C763 580.5 769.5 590.3 782.5 590.3H802"/>
+   <path d="M1084.5 243.4H1096C1104 243.4 1108 250.5 1108 265V568.8C1108 583 1101 590.3 1086.7 590.3"/><path d="M1084.5 416.8H1169"/></g>
+   <g class="pulse"><path pathLength="100" style="--t:0s" d="M391 274.6H420C433 274.6 439.5 281 439.5 294V415H479"/><path pathLength="100" style="--t:.18s" d="M391 415H479"/><path pathLength="100" style="--t:.36s" d="M391 557H420C433 557 439.5 550.5 439.5 537.5V415H479"/>
+   <path pathLength="100" style="--t:1.5s" d="M702.6 415H763V278.5C763 255 769.5 243.4 782.5 243.4H802"/><path pathLength="100" style="--t:1.65s" d="M702.6 415H802"/><path pathLength="100" style="--t:1.8s" d="M702.6 415H763V561C763 580.5 769.5 590.3 782.5 590.3H802"/>
+   <path pathLength="100" style="--t:3s" d="M1084.5 243.4H1096C1104 243.4 1108 250.5 1108 265V416.8H1169"/><path pathLength="100" style="--t:3.15s" d="M1084.5 416.8H1169"/><path pathLength="100" style="--t:3.3s" d="M1086.7 590.3C1101 590.3 1108 583 1108 568.8V416.8H1169"/></g>
+   <g class="nodes"><circle cx="439.5" cy="415" r="17"/><circle cx="763" cy="415" r="17"/><circle cx="1108" cy="416.8" r="17"/><circle class="d" cx="439.5" cy="415" r="4.5"/><circle class="d" cx="763" cy="415" r="4.5"/><circle class="d" cx="1108" cy="416.8" r="4.5"/></g>
+  </svg>
+  ${inp(221,'Order confirmation','PDF',.1)}${inp(362,'Purchase order','DOC',.2)}${inp(503,'Past orders','XLS',.3)}
+  <div class="fx-c fx-ag" style="left:479px;top:244px;--d:.45s"><div class="fx-halo"></div><div class="fx-star">${FX_STAR}</div><b>Agentic<br>Procurement</b><em>Parsing, comparing and<br>assessing risk</em></div>
+  ${chk(183,'Price and terms','Matched',1,.6)}${chk(355,'Quantity and dates','Matched',1,.7)}${chk(528,'Delivery and logistics','Needs review',0,.8)}
+  <div class="fx-c fx-dc" style="left:1169px;top:289px;--d:.95s"><i class="fx-av"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg></i><b>Human’s decision</b><span class="fx-acc">Accept</span><span class="fx-rej">Reject</span></div>
+ </div></div></div>`
+}
+function fitScene(){const el=document.querySelector('.l2art .fx-stage');if(!el)return;const a=el.parentElement.getBoundingClientRect();const s=Math.min(a.width/1480,a.height/900);el.style.setProperty('--s',s.toFixed(4))}
+addEventListener('resize',()=>fitScene())
+
 function login(){
   const p=PEOPLE.ops
   return `<div class="login2"><div class="l2form"><div class="l2top">${LOGO(34)}</div>
@@ -83,8 +110,7 @@ function login(){
     <label class="l2l r5" for="pw">Password</label><input id="pw" class="l2i r5" type="password" value="prototype" readonly>
     <button type="button" class="l2b r6" data-a="login"><span>Sign in as ${p.n.split(' ')[0]}</span><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
    </form></div>
-  <div class="l2art"><img src="login.webp" alt="A procurement specialist at a desk while the agent reads the order confirmation, the purchase order and past orders" width="2200" height="1237">
-   <div class="l2shade"></div>
+  <div class="l2art">${flowScene()}<div class="l2shade"></div>
    <div class="l2cap"><div class="l2q">Every confirmation, read and compared before you open it.</div>
     <div class="l2steps"><span><b>1</b>Read</span><i></i><span><b>2</b>Compare</span><i></i><span><b>3</b>Decide</span></div></div></div></div>`}
 
@@ -336,7 +362,7 @@ function render(){
   const app=document.getElementById('app'),ae=document.activeElement
   const keep=ae&&(ae.name==='q'||ae.dataset.a==='q')?{k:ae.dataset.a==='q'?'search':'chat',pos:ae.selectionStart}:null
   const sy=window.scrollY
-  app.innerHTML=S.view==='login'?login():shell(S.view==='worklist'?worklist():order())
+  app.innerHTML=S.view==='login'?login():shell(S.view==='worklist'?worklist():order());if(S.view==='login')fitScene()
   if(keep){const el=keep.k==='search'?app.querySelector('[data-a=q]'):app.querySelector('input[name=q]');if(el){el.focus();try{el.setSelectionRange(keep.pos,keep.pos)}catch(e){}}}
   postRender()
   S.fx={}
