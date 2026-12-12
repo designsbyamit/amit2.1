@@ -11,7 +11,7 @@ const B = import.meta.env.BASE_URL
 
 /** The hero every case study shares. The words sit on solid ground and the picture sits below them, whole and unmarked
  *  by any text, so neither competes with the other. The first thing a reader sees is the work itself, with no annotations. */
-export default function CaseHero({ id, title, strap, facts, children, figure, filmLabel = 'Watch the film', showPrototype = true, tags }: {
+export default function CaseHero({ id, title, strap, facts, children, figure, filmLabel = 'Watch the film', showPrototype = true, tags, wide = false }: {
   id: string
   crumb?: string
   kicker?: string
@@ -24,6 +24,8 @@ export default function CaseHero({ id, title, strap, facts, children, figure, fi
   figure?: ReactNode
   filmLabel?: string
   showPrototype?: boolean
+  /** Give the picture about 70% of the width, running to the right edge of the screen. */
+  wide?: boolean
   /** Tags for the facts row. Defaults to the case's own tags in the work table. */
   tags?: string[]
 }) {
@@ -39,7 +41,7 @@ export default function CaseHero({ id, title, strap, facts, children, figure, fi
   const tagList = tags ?? caseStudies.find(c => c.id === id)?.tags ?? []
   const rows = [...(facts ?? []).filter(([k]) => k.toLowerCase() !== 'timeline'), ...(tagList.length ? [['Tags', tagList.join(', ')] as [string, string]] : [])].filter(([, v]) => !!v)
   return (
-    <header className={`case-hero3${figure ? ' case-hero3--split' : ''}`}>
+    <header className={`case-hero3${figure ? ' case-hero3--split' : ''}${figure && wide ? ' case-hero3--wide' : ''}`}>
       <div className="container-site">
         <div className={figure ? 'case-hero3__grid' : undefined}>
           <div>
