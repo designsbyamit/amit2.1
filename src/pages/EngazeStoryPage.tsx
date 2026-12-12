@@ -55,9 +55,9 @@ const WORK_PINS = [
 export default function EngazeStoryPage() {
   return (
     <div className="bg-surface-0 min-h-screen">
-      <CaseHero id={cs.id} crumb="Engaze" kicker={cs.category} title={cs.title} strap={cs.tagline} showPrototype={false}
+      <CaseHero id={cs.id} crumb="Engaze" kicker={cs.category} title={cs.title} strap={cs.tagline} showPrototype={false} wide
         facts={[['Role', cs.role ?? ''], ['Timeline', cs.timeline ?? ''], ['Domain', cs.domain ?? ''], ['Usability testing', '90% positive feedback']]}
-        figure={<figure className="m-0"><img className="ui-shot block w-full h-auto" src={O('engaze-hero.webp')} alt="The Engaze companion with its prompt cards and a greeting" width={1750} height={1332} fetchPriority="high" decoding="async" /></figure>} />
+        figure={<figure className="m-0"><img className="ui-shot block w-full h-auto" src={O('engaze-hero.webp')} alt="The Engaze companion with its prompt cards and a greeting" width={2000} height={1652} fetchPriority="high" decoding="async" /></figure>} />
 
       {/* Chapter 1 · The problem */}
       <Section id="problem" rail="The problem">

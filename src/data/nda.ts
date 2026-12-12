@@ -16,7 +16,7 @@ export const ACCESS_HASHES: Record<string, string> = {
   'sap-collections': 'fd3ef9aafde280c06c76b7562a2269df085791c2c69e8b6d2b04fc6d1b8b77cf',
   'sap-signin': 'cd988eb38f17fa83b376b93a46c70dd044e25a2bf04dd3f2073275f35b1001ee',
   'sap-compositional': '9ead915f00c34761bbf8dfbfbb0304a768283d91021707ee7c8d4804632ca942',
-  'airline-app': 'e6f7b55102dd020fd7aba3e49de10c265363ce172af73202c1cb83aa5bdfafd5',
+  'airline-app': 'b3283fca22376180bb4da231196cebeaa497d743848e7c7c77322e2b4fb3c264',
   'dnetworx': '79494f35b91e1141f859ed29cd6ba9b117745e35cb73ce925b71eff4e4875894',
 }
 

@@ -15,6 +15,12 @@
 .case-hero3--split .case-hero3__row { flex-direction: column; align-items: flex-start; }
 .case-hero3--split .case-hero3__title { margin-top: var(--space-30); }
 .case-hero3__stage { min-width: 0; }
+/* Wide split: the picture takes about 70% of the width and runs out to the right edge of the screen. */
+@media (min-width: 960px) {
+  .case-hero3--wide .case-hero3__grid { grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); gap: var(--space-40); }
+  .case-hero3--wide .case-hero3__stage { margin-right: calc(-1 * ((100vw - min(100vw, var(--container) + 2 * var(--gutter))) / 2 + var(--gutter) - var(--space-10))); }
+  .case-hero3--wide .case-hero3__title { font-size: var(--fs-d-l); }
+}
 @media (max-width: 640px) { .case-hero3__title { margin-top: var(--space-40); } .case-hero3__fig { margin-top: var(--space-40); } }
 
 /* Anchor rail, stuck to the left edge. A short bar per section; the active label stays, the rest open on hover or focus. */

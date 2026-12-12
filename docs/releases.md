@@ -64,6 +64,16 @@ Released on Amit's go-ahead ("push it to www now", 11 Dec). Guide labels on the 
 
 Roll back: Instant Rollback to `dpl_9eUP68kd21vf19HPkRwXv9Sr8oer` (www and neo together).
 
+## v5-2026-12-11 (About hero line, 11 Dec 2026, night)
+
+Released on Amit's go-ahead ("use this and publish on www too", 11 Dec). About hero now reads "Design, like life, is nonlinear, beautiful, and consequential."
+
+| Item | Value |
+|---|---|
+| Previous production | `dpl_CfFagzv7osnkcdxjemqh11qbq6gD` (main `47f1769`), archived as branch `archive/www-v2-2026-12-11` |
+
+Roll back: Instant Rollback to `dpl_CfFagzv7osnkcdxjemqh11qbq6gD` (www and neo together).
+
 ## Convention
 
 Before each promotion to neo: archive what neo serves now as a branch (`archive/neo-vN-YYYY-MM-DD`; tags cannot be pushed from the Claude Code workspace) and note its deployment id here, add a row here, then promote. Promotion only on Amit's explicit go-ahead.
