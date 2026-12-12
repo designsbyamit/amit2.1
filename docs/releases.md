@@ -74,6 +74,17 @@ Released on Amit's go-ahead ("use this and publish on www too", 11 Dec). About h
 
 Roll back: Instant Rollback to `dpl_CfFagzv7osnkcdxjemqh11qbq6gD` (www and neo together).
 
+## v6-2026-12-12 (hero images, wide hero, Clarity code, 12 Dec 2026)
+
+Released on Amit's go-ahead ("push to www", 12 Dec). New hero images for Agentic, Network Manager and Engaze with the wide split hero (picture about 70%); Microsoft Clarity behind a consent banner (off until `VITE_CLARITY_ID` is set in Vercel); updated Passenger Booking access code.
+
+| Item | Value |
+|---|---|
+| Previous production | `dpl_Guyp8FiwD7SypPrdWq2khtG3ikwJ` (main `02d0fc2`), archived as branch `archive/www-v5-2026-12-11` |
+| Git | `main` `dca08d6` holds the tree of staging `bed12bd` |
+
+Roll back: Instant Rollback to `dpl_Guyp8FiwD7SypPrdWq2khtG3ikwJ` (www and neo together).
+
 ## Convention
 
 Before each promotion to neo: archive what neo serves now as a branch (`archive/neo-vN-YYYY-MM-DD`; tags cannot be pushed from the Claude Code workspace) and note its deployment id here, add a row here, then promote. Promotion only on Amit's explicit go-ahead.
