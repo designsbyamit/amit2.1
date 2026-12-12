@@ -25,7 +25,7 @@ export default function ConsentBanner() {
   return (
     <div role="region" aria-label="Analytics choice" style={{ zIndex: 'var(--z-overlay)' }}
       className="fixed bottom-4 left-4 right-4 md:right-auto md:max-w-md rounded-3 border border-[color:var(--line-2)] bg-surface-1 p-5 shadow-2">
-      <p className="text-body-sm text-ink-2">Can I see how this site is used? Microsoft Clarity records clicks and scrolling to show me which pages work. It does not capture what you type, and it only starts if you agree.</p>
+      <p className="text-body-sm text-ink-2">May I measure how this site is used? Basic usage analytics, such as clicks and scrolling, show me which pages help visitors. What you type is never captured, and nothing starts unless you agree.</p>
       <div className="mt-4 flex flex-wrap gap-3">
         <button type="button" className="btn btn-primary" onClick={() => choose('granted')}>Yes, that's fine</button>
         <button type="button" className="btn btn-secondary" onClick={() => choose('denied')}>No thanks</button>
