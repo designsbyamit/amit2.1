@@ -85,6 +85,17 @@ Released on Amit's go-ahead ("push to www", 12 Dec). New hero images for Agentic
 
 Roll back: Instant Rollback to `dpl_Guyp8FiwD7SypPrdWq2khtG3ikwJ` (www and neo together).
 
+## v7-2026-12-13 (Microsoft Clarity live, 13 Dec 2026)
+
+Released on Amit's go-ahead ("release the Clarity change to www", 13 Dec). Clarity project id set in code (`src/lib/clarity.ts`); it loads only after the visitor clicks Yes on the analytics banner.
+
+| Item | Value |
+|---|---|
+| Previous production | `dpl_FyNLKYs8taPg2DTkcJPz5ErFZs6S` (main `dca08d6`), archived as branch `archive/www-v6-2026-12-12` |
+| Git | `main` `d471417` holds the tree of staging `7584354` |
+
+Roll back: Instant Rollback to `dpl_FyNLKYs8taPg2DTkcJPz5ErFZs6S` (www and neo together).
+
 ## Convention
 
 Before each promotion to neo: archive what neo serves now as a branch (`archive/neo-vN-YYYY-MM-DD`; tags cannot be pushed from the Claude Code workspace) and note its deployment id here, add a row here, then promote. Promotion only on Amit's explicit go-ahead.
