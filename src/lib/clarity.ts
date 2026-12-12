@@ -1,5 +1,5 @@
-/** Microsoft Clarity, loaded only after the visitor agrees. Set VITE_CLARITY_ID (Vercel, production project only) to switch it on. */
-const ID = (import.meta.env.VITE_CLARITY_ID as string | undefined)?.trim() || ''
+/** Microsoft Clarity, loaded only after the visitor agrees. The project id is public (it appears in the page source). VITE_CLARITY_ID overrides it, and an empty value there is not an off switch: remove the default below to turn Clarity off. */
+const ID = (import.meta.env.VITE_CLARITY_ID as string | undefined)?.trim() || 'zrzxb92e3w'
 const KEY = 'consent.analytics'
 
 export const clarityEnabled = ID.length > 0
