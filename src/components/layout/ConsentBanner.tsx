@@ -25,7 +25,7 @@ export default function ConsentBanner() {
   return (
     <div role="region" aria-label="Analytics choice" style={{ zIndex: 'var(--z-overlay)' }}
       className="fixed bottom-4 left-4 right-4 md:right-auto md:max-w-md rounded-3 border border-[color:var(--line-2)] bg-surface-1 p-5 shadow-2">
-      <p className="text-body-sm text-ink-2">Allow cookies for basic analytics to improve performance? No personal data is collected.</p>
+      <p className="text-body-sm text-ink-2">Allow cookies for basic analytics to improve performance?</p>
       <div className="mt-4 flex flex-wrap gap-3">
         <button type="button" className="btn btn-primary" onClick={() => choose('granted')}>Yes, that's fine</button>
         <button type="button" className="btn btn-secondary" onClick={() => choose('denied')}>No thanks</button>
