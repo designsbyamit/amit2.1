@@ -410,3 +410,11 @@ Films to the Agentic standard (his music only); a leadership principles page tha
 - 10.5 s cycle, Amit's brief: 0 to 3.4 s graphite outline per letter left to right (stroke-dashoffset on `<text>`, `#sk-graphite` paper-tooth filter); 3.4 to 6.8 s three scribble passes (hatch, cross-hatch, burnish) clipped to the letters, then a soft-edged fill sweep; 6.8 to 8.2 s diagonal sheen; highlight held on "conviction." until 9.9 s; fades out by 10.5 s and loops. Pauses off screen and in hidden tabs. Click on the line, or the visually hidden "Replay the headline sketch" button, restarts it. Reduced motion: finished, filled line with the grid, no loop.
 - New token `--shine-rgb` (white sheen). The `--dur-draft`, `--dur-sweep`, `--ease-draft`, `--draft-rest` tokens and `.draft-*`, `.axiom-slot`, `.ax-l2` styles were removed.
 - For Amit: the sheen is white, not warm, to keep the black-and-white rule.
+
+## 4ac4. Essays on the site (13 Dec 2026)
+
+- **`/perspectives/beyond-the-interface`** (`src/pages/articles/BeyondInterfacePage.tsx`): Amit's essay "Beyond the interface: what designers need to work on now", written with his amitseditor skill. Layout follows the leadership story page (Butler title, `text-body-editorial` column, `PullQuote`, practice card, sources).
+- **Essay list** is `src/data/essays.ts` (`siteEssays`): Perspectives (first card, kind Essays), SEO routes (`essayRoutes` in `seo/site.ts`) and the breadcrumb (`/perspectives/<slug>` → Perspectives / page h1) read it. A new essay needs an entry there, a page and a route in `App.tsx`.
+- **Figures** live in `src/components/illustrations/beyond/` (`figures.ts` SVG markup, `ArticleFigure.tsx`, `beyond.css`): fine-line drawings in the site palette (ink, `--signal-ink` accent, so lime on dark and deep green on light), Lucide icons (ISC, credited in `figures.ts`), lines draw in on view, static under reduced motion. Figures 1 and 6 have a phone version; the others scroll sideways on phones at a legible size.
+- New `StoryCover` motif `beyond` (listed on the design system reference).
+- For Amit: the essay is in his voice (his review). Two sources were cited from memory, not re-checked online: Mark, Gudith and Klocke (CHI 2008) and Strathern (1997).

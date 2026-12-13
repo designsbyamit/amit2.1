@@ -1,6 +1,6 @@
 import type { FieldTone } from './MediaFrame'
 
-export type StoryMotif = 'seat' | 'cocreate' | 'team' | 'influence' | 'hub' | 'culture' | 'path' | 'lens'
+export type StoryMotif = 'seat' | 'cocreate' | 'team' | 'influence' | 'hub' | 'culture' | 'path' | 'lens' | 'beyond'
 
 const L = '#C8F55A'
 const I = '#ECEDEF'
@@ -49,6 +49,14 @@ function Motif({ motif }: { motif: StoryMotif }) {
         <rect x="30" y="18" width="104" height="72" rx="8" fill="none" stroke={I} strokeWidth="1.5" opacity="0.55" />
         <rect x="64" y="38" width="106" height="68" rx="8" fill="none" stroke={I} strokeWidth="1.5" />
         <circle cx="150" cy="58" r="9" fill={L} />
+      </svg>
+    case 'beyond': // a small screen at the edge of a loop of behaviour; the one moment that needs a person is the signal
+      return <svg viewBox="0 0 200 120" className="w-full h-full pg-motif" aria-hidden="true">
+        <circle cx="122" cy="60" r="38" fill="none" stroke={I} strokeWidth="1.5" />
+        {[[122, 22], [158, 48], [144, 91], [86, 70]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="5" fill="none" stroke={I} strokeWidth="1.5" />)}
+        <rect x="26" y="74" width="34" height="24" rx="4" fill="none" stroke={L} strokeWidth="1.5" />
+        <line x1="62" y1="86" x2="92" y2="86" stroke={L} strokeWidth="1.5" strokeDasharray="3 4" />
+        <circle cx="100" cy="86" r="8" fill={L} />
       </svg>
     case 'culture': // layers building up from the inside
       return <svg viewBox="0 0 200 120" className="w-full h-full pg-motif" aria-hidden="true">

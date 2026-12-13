@@ -7,6 +7,7 @@ import { gatedCases, lockedCases, hiddenCases } from '../data/nda'
 import { caseStudies } from '../data/work'
 import { publishedStories, storySlug } from '../data/leadership'
 import { library } from '../data/library'
+import { siteEssays } from '../data/essays'
 import { films } from '../data/films'
 
 export const SITE = {
@@ -104,7 +105,9 @@ const stories: RouteMeta[] = publishedStories.map(s => ({
 
 const libraryRoutes: RouteMeta[] = library.map(e => ({ path: `/learn/library/${e.slug}`, title: T(e.title), description: e.summary, type: 'article' as const }))
 
-export const routes: RouteMeta[] = [...base, ...extras, ...projects, ...shortStoryRoutes, ...stories, ...libraryRoutes]
+const essayRoutes: RouteMeta[] = siteEssays.map(e => ({ path: `/perspectives/${e.slug}`, title: T(e.title), description: e.summary, type: 'article' as const }))
+
+export const routes: RouteMeta[] = [...base, ...extras, ...projects, ...shortStoryRoutes, ...stories, ...libraryRoutes, ...essayRoutes]
 const byPath = new Map(routes.map(r => [r.path, r]))
 const groups = [...routes.map(r => r.group).filter((g): g is string => !!g), '/leadership/cases/']
 
