@@ -96,6 +96,27 @@ Released on Amit's go-ahead ("release the Clarity change to www", 13 Dec). Clari
 
 Roll back: Instant Rollback to `dpl_FyNLKYs8taPg2DTkcJPz5ErFZs6S` (www and neo together).
 
+## v8-2026-12-13 (analytics banner wording, 13 Dec 2026)
+
+Released on Amit's go-ahead ("push it to www", 13 Dec). The analytics banner is one question: "Allow cookies for basic analytics to improve performance?"
+
+| Item | Value |
+|---|---|
+| Previous production | `dpl_9541FZ7sPF6RVgyiEbNVroMRWg6f` (main `d471417`), archived as branch `archive/www-v7-2026-12-13` |
+| Git | `main` `5f8087c` holds the tree of staging `de2343e` |
+
+Roll back: Instant Rollback to `dpl_9541FZ7sPF6RVgyiEbNVroMRWg6f` (www and neo together).
+
 ## Convention
 
 Before each promotion to neo: archive what neo serves now as a branch (`archive/neo-vN-YYYY-MM-DD`; tags cannot be pushed from the Claude Code workspace) and note its deployment id here, add a row here, then promote. Promotion only on Amit's explicit go-ahead.
+
+## v9-2026-12-13 (essay "Beyond the interface" in Perspectives, 13 Dec 2026)
+
+Released on Amit's go-ahead ("push it to www", 13 Dec). Adds the essay at `/perspectives/beyond-the-interface`, its card at the top of Perspectives, its breadcrumb and SEO entry.
+
+| Item | Value |
+|---|---|
+| Previous production | `dpl_4j8g2egWXQKrJJ6sjWPCKtvJgzLD` (main `5f8087c`), archived as branch `archive/www-v8-2026-12-13` |
+
+Roll back: Instant Rollback to `dpl_4j8g2egWXQKrJJ6sjWPCKtvJgzLD` (www and neo together).

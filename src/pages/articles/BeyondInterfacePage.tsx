@@ -1,0 +1,122 @@
+import { useState } from 'react'
+import { motion } from 'framer-motion'
+import RevealText from '../../components/ui/RevealText'
+import StoryCover from '../../components/ds/StoryCover'
+import Button from '../../components/ds/Button'
+import { PullQuote } from '../../components/case/Chapter'
+import ArticleFigure from '../../components/illustrations/beyond/ArticleFigure'
+import { copyText } from '../../hooks/useLocalState'
+import { findEssay } from '../../data/essays'
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+
+/** Essay: "Beyond the interface". Written with the amitseditor skill; figures in components/illustrations/beyond. */
+export default function BeyondInterfacePage() {
+  const e = findEssay('beyond-the-interface')!
+  const [y, m] = e.when.split('-')
+  const [copied, setCopied] = useState(false)
+  return (
+    <article>
+      <header style={{ paddingTop: 'var(--header-h)' }}>
+        <div className="container-site pt-10 md:pt-14 pb-12">
+          <div className="grid-site gap-y-10 items-end">
+            <div className="col-span-4 md:col-span-7">
+              <p className="text-label text-ink-3 mb-5"><span className="text-signal-ink">Essay</span> / {e.topic}</p>
+              <h1 className="text-display-l text-ink"><RevealText text={e.title} delay={0.1} /></h1>
+              <motion.p className="text-body-lg text-ink-2 mt-6 max-w-measure-xl" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.35 }}>
+                Software is starting to notice, coordinate, decide and act. The screen is becoming the place where people check, steer and sign off, and the most important parts of the experience now happen where nobody is looking.
+              </motion.p>
+              <p className="text-label text-ink-3 mt-6">{e.minutes} min read · {MONTHS[Number(m) - 1]} {y}</p>
+            </div>
+            <motion.div className="col-span-4 md:col-span-5" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2 }}>
+              <StoryCover motif="beyond" tone="graphite" ratio="4 / 3" />
+            </motion.div>
+          </div>
+        </div>
+      </header>
+
+      <div className="container-site pb-24 md:pb-32">
+        <div className="grid-site">
+          <div className="col-span-4 md:col-span-8 md:col-start-3">
+            <div className="flex flex-col gap-6 hairline-top pt-12">
+            <p className="text-body-editorial text-ink-2">Imagine a new hire. On the Sunday before they start, they open an onboarding portal that is genuinely excellent. They sign the contract, upload their documents, choose a laptop and read the policies in twenty minutes. Every step ends in a green tick. By every interface measure we know, it is a success.</p>
+            <p className="text-body-editorial text-ink-2">On Monday morning, they arrive to no laptop, no system access and a manager on leave. IT did receive the request. It was released only after HR closed the file, HR closed the file only after the background check cleared, and nobody told IT to watch for either.</p>
+            <p className="text-body-editorial text-ink-2">Nobody designed that part. Or rather, it was designed by accident, through a chain of defaults, queues and spreadsheets. No screen in the portal could have prevented it, because the failure happened between systems owned by different teams. The new hire does not experience the portal and the first day as two products. They experience one promise, and it was broken on the morning it mattered most.</p>
+            <ArticleFigure id="V01" />
+            <p className="text-body-editorial text-ink-2">For most of the last two decades, designers could reasonably treat the interface as the place where the experience lived. Work happened on screens, so better screens meant better work. That assumption is quietly expiring.</p>
+            <p className="text-body-editorial text-ink-2">Look at what knowledge work already feels like. Microsoft's telemetry suggests the average Microsoft 365 user is interrupted roughly every two minutes during core working hours, about 275 times a day. A 2022 study in <em>Harvard Business Review</em> followed 137 people across three Fortune 500 companies and found they switched between applications and websites nearly 1,200 times a day, losing close to four hours a week just reorienting themselves. The friction is rarely inside any single screen. It lives between them.</p>
+            <p className="text-body-editorial text-ink-2">Now add software that acts. Gartner expects at least 15% of day-to-day work decisions to be made autonomously by agentic AI by 2028, up from zero in 2024. When the product starts doing things, a growing share of the experience happens while nobody is looking at a screen at all.</p>
+            <p className="text-body-editorial text-ink-2">So here is the question worth our attention: when software behaves on someone's behalf, who is designing the behaviour?</p>
+            <h2 className="text-heading text-ink pt-s60">Five decisions a product now makes without us</h2>
+            <p className="text-body-editorial text-ink-2">Five capabilities sit underneath that question. None of them is new as an idea. What is new is that each has become a decision a product makes many times a day, at scale, with no designer in the room. Each also has an uncomfortable edge that the enthusiastic version of the story tends to skip.</p>
+            <h3 className="text-title text-ink pt-s40"><span className="text-signal-ink mr-3">01</span>Intelligence: the discipline of timing</h3>
+            <p className="text-body-editorial text-ink-2">A useful product does not wait for every instruction. It recognises signals in a situation and surfaces something relevant. Before a meeting, it might gather the latest decisions, the unresolved questions and the documents that matter.</p>
+            <p className="text-body-editorial text-ink-2">Here is the uncomfortable edge. Every proactive suggestion is also an interruption. In a day that already breaks into two-minute fragments, a helpful card arriving at the wrong moment is simply interruption number 276. Research by Gloria Mark and colleagues found that people who are interrupted tend to compensate by working faster, and pay for it in stress, frustration and time pressure. Intelligence that ignores timing adds to that bill.</p>
+            <ArticleFigure id="V02" />
+            <p className="text-body-editorial text-ink-2">So the design question has two halves. What would genuinely help this person move forward? And when should that help appear, if at all?</p>
+            <p className="text-body-editorial text-ink-2">The second half is where the craft lives. We value good colleagues as much for what they hold back as for what they bring. Designing a proactive product means designing restraint: thresholds, quiet moments, and a level of confidence below which the system keeps its idea to itself.</p>
+            <h3 className="text-title text-ink pt-s40"><span className="text-signal-ink mr-3">02</span>Orchestration: the hand-off is the product</h3>
+            <p className="text-body-editorial text-ink-2">Good timing assumes the product can see what happens next. Most work, though, does not stay inside one product.</p>
+            <p className="text-body-editorial text-ink-2">People rarely experience work as one task in one application. A customer issue can travel through support, billing, operations and a product team. An employee's first week touches HR, IT, facilities and a manager. Each of those teams may own a well-designed tool, and the person still carries the journey between them, remembering who promised what and chasing whatever has stalled.</p>
+            <ArticleFigure id="V03" />
+            <p className="text-body-editorial text-ink-2">Most journey maps quietly stop at the edge of the product that commissioned them. The pain sits in the seams: the refund that waits for a billing approval, the laptop that arrives after the start date. The same HBR study found that a single supply-chain transaction at one company involved around 350 switches across 22 applications and websites. Orchestration means the product takes on the coordination people currently do in their heads and inboxes.</p>
+            <p className="text-body-editorial text-ink-2">The design question is a subtraction: what should this person no longer have to coordinate manually? Answering it honestly usually means drawing a map that crosses organisational lines, which is exactly where enterprise software has historically been weakest. It also means designing what happens when a hand-off fails, because some of them will.</p>
+            <h3 className="text-title text-ink pt-s40"><span className="text-signal-ink mr-3">03</span>Context: same words, different situation</h3>
+            <p className="text-body-editorial text-ink-2">Carrying a journey well still depends on knowing whose journey it is, and what it means to them right now.</p>
+            <p className="text-body-editorial text-ink-2">Picture an expense policy open on three screens. A new employee wants to know what they can claim. A team manager wants to know what needs approval today. A finance controller wants to know whether last quarter's exceptions were justified.</p>
+            <p className="text-body-editorial text-ink-2">The words on the page are identical. What they mean is different in each case.</p>
+            <ArticleFigure id="V04" />
+            <p className="text-body-editorial text-ink-2">Context is how a product responds to that difference. Treated as personalisation, it produces a greeting with someone's name and a rearranged dashboard. Treated as situation, it produces something far more useful: the right information, guidance and choices, available at the point where they matter. Role is only the starting point. The same controller needs different help on an ordinary Tuesday and on the last day of the quarter.</p>
+            <p className="text-body-editorial text-ink-2">The design question: what does this person need to know or do, given their role and circumstances? In practice, that asks designers to understand a domain well enough to know what a controller worries about at quarter-end. No amount of model capability substitutes for that understanding.</p>
+            <h3 className="text-title text-ink pt-s40"><span className="text-signal-ink mr-3">04</span>Trust and control: keep people competent</h3>
+            <p className="text-body-editorial text-ink-2">Once a product understands a situation well enough to act in it, a harder question arrives: how much should it do without asking?</p>
+            <p className="text-body-editorial text-ink-2">When a product begins to recommend, prepare and act, people need to see what is happening. They should be able to understand why an action was taken, review the decisions that matter, correct mistakes and step in when needed.</p>
+            <p className="text-body-editorial text-ink-2">The tempting goal is invisibility: automation so smooth that nobody notices it. Human factors research warned against this four decades ago. In 1983, the cognitive psychologist Lisanne Bainbridge described what she called the ironies of automation. Automate the routine work, and people are left with the rare, abnormal situations the system cannot handle, at precisely the moment their skills have faded from lack of practice. The more reliable the automation, the less prepared its operators are for the day it fails.</p>
+            <p className="text-body-editorial text-ink-2">That is the real risk of invisible agents. People end up supervising decisions they no longer understand, in work they no longer practise.</p>
+            <p className="text-body-editorial text-ink-2">So trust has to be designed as a relationship with clear terms. Some actions a system can take alone. Some it should take and then explain. Some it should propose and leave to a person. Two things draw the dividing lines: how much is at stake, and how easily the action can be undone.</p>
+            <ArticleFigure id="V05" />
+            <p className="text-body-editorial text-ink-2">The design question: what should the system do on its own, what should it explain, and where must a person stay in control? A good answer keeps people informed enough to intervene, and practised enough to intervene well.</p>
+            <h3 className="text-title text-ink pt-s40"><span className="text-signal-ink mr-3">05</span>Outcomes: what changed in someone's world</h3>
+            <p className="text-body-editorial text-ink-2">Even a trustworthy system can be busy in the wrong direction. Which brings us to the only measure that settles the argument.</p>
+            <p className="text-body-editorial text-ink-2">A completed form is an interaction. A resolved customer problem is an outcome. A submitted expense claim is an interaction. A correctly reimbursed employee is an outcome.</p>
+            <p className="text-body-editorial text-ink-2">Interface metrics are seductive because they are close at hand: completion rates, time on task, clicks saved. They are also easy to improve without improving anything that matters. The anthropologist Marilyn Strathern put Goodhart's law memorably: when a measure becomes a target, it ceases to be a good measure. The onboarding portal at the start of this piece would have passed every usability test we know how to run.</p>
+            <p className="text-body-editorial text-ink-2">This is also where much of today's AI ambition will be won or lost. Gartner predicts that over 40% of agentic AI projects will be cancelled by the end of 2027, citing escalating costs, unclear business value and inadequate risk controls.</p>
+            <p className="text-body-editorial text-ink-2">Read the last two reasons again. Unclear value is an outcomes problem. Inadequate risk control is a trust and control problem. Both are design problems long before they become engineering ones.</p>
+            <p className="text-body-editorial text-ink-2">The design question: what should be better in this person's world when the experience is over?</p>
+            <h2 className="text-heading text-ink pt-s60">The material has changed</h2>
+            <p className="text-body-editorial text-ink-2">Put the five side by side and they stop looking like a list of skills. They describe a single thing.</p>
+            <p className="text-body-editorial text-ink-2">Intelligence decides when to act. Context decides what this moment means. Orchestration decides who does what next. Trust decides how far the system goes before it asks. Outcomes decide what counts as done.</p>
+            <p className="text-body-editorial text-ink-2">Together, these decisions amount to the product's judgement.</p>
+            <PullQuote>Someone is already designing your product's judgement. The only question is whether it is a designer.</PullQuote>
+            <p className="text-body-editorial text-ink-2">If designers do not shape those decisions, they get made anyway: by model defaults, by whoever wrote the system prompt, by integration constraints nobody chose on purpose. That is how our new hire's first day went wrong. No single person made a bad decision. The behaviour was simply undesigned.</p>
+            <ArticleFigure id="V06" />
+            <p className="text-body-editorial text-ink-2">This is the shift that matters now. For years our primary material was the screen and the sequence of screens. Increasingly it is behaviour over time: a loop of noticing, interpreting, coordinating, explaining and delivering.</p>
+            <p className="text-body-editorial text-ink-2">The interface does not vanish from that loop. It concentrates. It appears at the moments that need a person: to give consent, to correct, to understand, to take over. Those moments are fewer, and every one of them carries more weight.</p>
+            <p className="text-body-editorial text-ink-2">That runs against the fashionable story that AI makes the interface irrelevant. Consider the screen that asks a manager to approve a payment the system prepared. It needs more care than the form it replaced. It has to explain a decision the person did not make, in the few seconds they will give it, clearly enough for them to disagree.</p>
+            <h2 className="text-heading text-ink pt-s60">What the work looks like on Monday</h2>
+            <p className="text-body-editorial text-ink-2">If behaviour is the material, the artefacts change too. Alongside flows and wireframes, design teams need a few documents most of them do not produce yet.</p>
+            <p className="text-body-editorial text-ink-2"><strong>Decision specifications.</strong> For every action the product can take: what triggers it, what it needs to know, whether it acts, explains or asks, and how it is undone.</p>
+            <p className="text-body-editorial text-ink-2"><strong>Hand-off maps</strong> that cross team boundaries, with the failure path drawn as carefully as the happy one.</p>
+            <p className="text-body-editorial text-ink-2"><strong>Context models</strong> that describe situations, such as a first week or a quarter-end close, alongside the usual personas.</p>
+            <p className="text-body-editorial text-ink-2"><strong>Outcome definitions</strong> agreed before the first screen is drawn, with a way to observe them after launch.</p>
+            <p className="text-body-editorial text-ink-2">Design reviews change shape as well. Instead of walking through screens, walk through a day in the life of the system: what it noticed, what it decided, what it said, and what it got wrong. Prototype with realistic data, because behaviour only becomes visible when the situation is real. A clean demo tells you very little about a Tuesday afternoon in a messy organisation.</p>
+            <p className="text-body-editorial text-ink-2">None of this makes execution effortless. Real situations rarely fit patterns, and the edge cases are where agentic products earn or lose trust. The craft has moved, and it has become more demanding.</p>
+            <p className="text-body-editorial text-ink-2">There is a quieter implication for designers themselves. Bainbridge's irony applies to us too. If tools generate our screens and we stop practising the details, we will be least prepared for the moments that need the most skill. For a profession that grew up caring about the details, that is an uncomfortable thought.</p>
+            <p className="text-body-editorial text-ink-2">The remedy is deliberate practice on the hard parts. Practice builds taste, taste builds judgement, and judgement is exactly what these products now need from the people who design them.</p>
+            <aside className="card flex flex-col gap-5 mt-s40" aria-labelledby="try-this"><h3 id="try-this" className="text-title text-ink">Try this on one flow you own</h3><p className="text-body-sm text-ink-3">Take an hour and answer the five questions for a single journey you are responsible for. Write the answers down; the gaps are your roadmap.</p><ol className="flex flex-col gap-4"><li className="flex gap-5"><span className="text-label text-signal-ink pt-1 flex-none">01</span><p className="text-body text-ink-2"><strong className="text-ink font-normal">Outcome.</strong> What should be better in this person's world when it is over? How would you know?</p></li><li className="flex gap-5"><span className="text-label text-signal-ink pt-1 flex-none">02</span><p className="text-body text-ink-2"><strong className="text-ink font-normal">Orchestration.</strong> List every hand-off the person currently chases. Which could the product carry?</p></li><li className="flex gap-5"><span className="text-label text-signal-ink pt-1 flex-none">03</span><p className="text-body text-ink-2"><strong className="text-ink font-normal">Context.</strong> Name two situations (not personas) in which the same screen should behave differently.</p></li><li className="flex gap-5"><span className="text-label text-signal-ink pt-1 flex-none">04</span><p className="text-body text-ink-2"><strong className="text-ink font-normal">Intelligence.</strong> What is one thing worth offering before it is asked for, and what is the right moment?</p></li><li className="flex gap-5"><span className="text-label text-signal-ink pt-1 flex-none">05</span><p className="text-body text-ink-2"><strong className="text-ink font-normal">Trust and control.</strong> Place each automated action on the stakes and reversibility grid. Which ones need a person?</p></li></ol></aside>
+            <h2 className="text-heading text-ink pt-s60">Back to the first day</h2>
+            <p className="text-body-editorial text-ink-2">Return to the new hire waiting in reception on Monday morning. The best version of that experience might involve less interface than the one we started with. The contract is signed, the checks clear, the laptop is configured, access is granted, the manager's cover is arranged. The new hire might remember almost none of it, except perhaps one message on Friday afternoon: who will meet them, what the first day holds, and a question about when they would like to collect their laptop.</p>
+            <p className="text-body-editorial text-ink-2">That single moment of interface would carry the whole relationship. It is where intelligence, context, orchestration, trust and outcome all become visible at once, and where a new employee quietly decides what kind of organisation they have joined.</p>
+            <p className="font-serif text-heading text-ink pt-s40">The interface was where we could see our work. The work is now everything the interface no longer shows.</p>
+            <section className="hairline-top pt-s40 mt-s60" aria-labelledby="sources"><h2 id="sources" className="text-overline text-ink-3 mb-6">Sources and further reading</h2><ol className="flex flex-col gap-3 list-decimal pl-5 text-body-sm text-ink-3"><li>Microsoft WorkLab, <a target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-ink" href="https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday">Breaking down the infinite workday<span className="sr-only"> (opens in a new tab)</span></a>, Work Trend Index Special Report, June 2025.</li><li>Rohan Narayana Murty, Sandeep Dadlani and Rajath B. Das, <a target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-ink" href="https://hbr.org/2022/08/how-much-time-and-energy-do-we-waste-toggling-between-applications">How much time and energy do we waste toggling between applications?<span className="sr-only"> (opens in a new tab)</span></a>, Harvard Business Review, August 2022.</li><li>Gartner, <a target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-ink" href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027">Gartner predicts over 40% of agentic AI projects will be canceled by end of 2027<span className="sr-only"> (opens in a new tab)</span></a>, press release, 25 June 2025.</li><li>Lisanne Bainbridge, <a target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-ink" href="https://doi.org/10.1016/0005-1098(83)90046-8">Ironies of automation<span className="sr-only"> (opens in a new tab)</span></a>, Automatica 19(6), 775 to 779, 1983.</li><li>Gloria Mark, Daniela Gudith and Ulrich Klocke, The cost of interrupted work: more speed and stress, Proceedings of CHI 2008, ACM.</li><li>Marilyn Strathern, Improving ratings: audit in the British university system, European Review 5(3), 1997 (the source of the popular phrasing of Goodhart's law).</li></ol></section>
+            </div>
+            <div className="mt-s60 flex flex-wrap gap-3">
+              <Button variant="secondary" onClick={async () => { setCopied(await copyText(window.location.href)); setTimeout(() => setCopied(false), 1800) }}>{copied ? 'Link copied' : 'Copy link'}</Button>
+              <Button to="/perspectives" variant="secondary" arrow>All perspectives</Button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  )
+}

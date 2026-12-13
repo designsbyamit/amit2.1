@@ -1,0 +1,44 @@
+/* Figures for the essay "Beyond the interface": fine-line drawings in the site palette.
+   Ink lines on the page ground, signal (lime on dark, deep green on light) for the one thing to notice. */
+
+.bi-fig svg { display: block; width: 100%; height: auto; overflow: visible; color: rgb(var(--ink-rgb)); }
+.bi-mob { display: none !important; }
+@media (max-width: 639px) {
+  .bi-mob { display: block !important; }
+  .bi-desk { display: none !important; }
+  .bi-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .bi-scroll svg { min-width: 560px; }
+}
+
+.bi-ink { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.bi-ico .bi-ink { stroke-width: var(--sw, 1.5); }
+.bi-hair { fill: none; stroke: rgb(var(--ink-3-rgb)); stroke-width: 0.75; }
+.bi-rule { stroke: var(--line-2); stroke-width: 1; }
+.bi-dash { stroke-dasharray: 4 5; }
+.bi-fill-ink { fill: currentColor; stroke: none; }
+.bi-fill-bg { fill: var(--bg); }
+.bi-fill-panel { fill: rgb(var(--surface-1-rgb)); }
+.bi-accent, .bi-accent-line { stroke: var(--signal-ink); }
+.bi-fill-accent { fill: var(--signal-ink); stroke: none; }
+
+.bi-label { font-family: var(--font-sans); font-size: 16px; font-weight: 400; fill: currentColor; }
+.bi-label-sm { font-family: var(--font-sans); font-size: 14px; font-weight: 300; fill: rgb(var(--ink-3-rgb)); }
+.bi-label-strong { font-family: var(--font-sans); font-size: 17px; font-weight: 500; fill: currentColor; }
+.bi-label-serif { font-family: var(--font-serif); font-size: 26px; font-weight: 300; fill: currentColor; }
+.bi-label-accent { fill: var(--signal-ink); }
+
+/* Motion: lines draw in when the figure enters the view; labels follow. Off under reduced motion. */
+.bi-anim .bi-draw { stroke-dasharray: var(--len, 2000); stroke-dashoffset: var(--len, 2000); }
+.bi-anim.bi-in .bi-draw { stroke-dashoffset: 0; transition: stroke-dashoffset 1.3s cubic-bezier(.2, .7, .2, 1) calc(var(--d, 0) * 1ms); }
+.bi-anim .bi-fade { opacity: 0; }
+.bi-anim.bi-in .bi-fade { opacity: 1; transition: opacity .7s ease calc(var(--d, 0) * 1ms); }
+.bi-anim .bi-wipe { clip-path: inset(0 100% 0 0); }
+.bi-anim.bi-in .bi-wipe { clip-path: inset(0 0 0 0); transition: clip-path 1.8s linear calc(var(--d, 0) * 1ms); }
+.bi-anim .bi-dot { opacity: 0; }
+.bi-anim.bi-in .bi-dot { opacity: 1; transition: opacity .6s ease 3s; }
+@keyframes bi-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+.bi-anim.bi-in .bi-pulse { animation: bi-pulse 2.6s ease-in-out 3.4s infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .bi-dot { display: none; }
+  .bi-pulse { animation: none !important; }
+}

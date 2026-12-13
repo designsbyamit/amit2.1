@@ -9,10 +9,11 @@ import { reflections } from '../data/reflections'
 import { library, readMinutes } from '../data/library'
 import { publishedStories, storySlug } from '../data/leadership'
 import { cases } from '../data/cases'
+import { siteEssays } from '../data/essays'
 
 type Kind = 'Essays' | 'Articles' | 'Stories'
 type Topic = 'AI and the future of design' | 'Leadership' | 'Community and culture' | 'Craft and practice'
-type Item = { id: string; kind: Kind; topic: Topic; when: string; tag: string; title: string; text: string; to?: string; href?: string; image?: string; motif?: Parameters<typeof StoryCover>[0]['motif']; tone?: 'cobalt' | 'teal' | 'plum'; meta?: string }
+type Item = { id: string; kind: Kind; topic: Topic; when: string; tag: string; title: string; text: string; to?: string; href?: string; image?: string; motif?: Parameters<typeof StoryCover>[0]['motif']; tone?: 'cobalt' | 'teal' | 'plum' | 'graphite'; meta?: string }
 
 const TOPICS: Topic[] = ['AI and the future of design', 'Leadership', 'Community and culture', 'Craft and practice']
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -28,6 +29,7 @@ const monthNum = (s: string) => { const [m, y] = s.split(' '); return `${y}-${St
 export default function PerspectivesPage() {
   const [topic, setTopic] = useState<Topic | null>(null)
   const items = useMemo<Item[]>(() => [
+    ...siteEssays.map<Item>(e => ({ id: e.slug, kind: 'Essays', topic: e.topic, when: e.when, tag: 'Essay', title: e.title, text: e.summary, to: `/perspectives/${e.slug}`, motif: 'beyond', tone: 'graphite', meta: `${e.minutes} min read` })),
     ...reflections.map<Item>(r => ({ id: r.id, kind: 'Essays', topic: essayTopic[r.id] ?? 'Craft and practice', when: essayWhen[r.id] ?? '2023-01', tag: r.category, title: r.title, text: r.excerpt, href: r.url, image: r.image, motif: 'influence', tone: 'cobalt', meta: 'Read on Medium' })),
     ...library.map<Item>(e => ({ id: e.slug, kind: 'Articles', topic: 'AI and the future of design', when: monthNum(e.published), tag: e.category, title: e.title, text: e.summary, to: `/learn/library/${e.slug}`, motif: 'path', tone: 'teal', meta: `${readMinutes(e)} min read` })),
     ...publishedStories.map<Item>(s => ({ id: s.id, kind: 'Stories', topic: storyTopic[s.id] ?? 'Leadership', when: '2026-11', tag: s.principle ?? 'Leadership story', title: s.title, text: s.lesson, to: `/leadership/stories/${storySlug(s)}`, motif: s.motif ?? 'culture', tone: s.tone ?? 'plum', meta: 'Read the story' })),

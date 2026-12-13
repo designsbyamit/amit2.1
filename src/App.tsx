@@ -37,6 +37,7 @@ const PracticePage = lazy(() => import('./pages/grow/PracticePage'))
 const ChallengePage = lazy(() => import('./pages/grow/ChallengePage'))
 const PortfolioGuidePage = lazy(() => import('./pages/grow/PortfolioPage'))
 const LibraryEntryPage = lazy(() => import('./pages/grow/LibraryEntryPage'))
+const BeyondInterfacePage = lazy(() => import('./pages/articles/BeyondInterfacePage'))
 const PerspectivesPage = lazy(() => import('./pages/PerspectivesPage'))
 const ShortStoryPage = lazy(() => import('./pages/ShortStoryPage'))
 const DesignHubPage = lazy(() => import('./pages/DesignHubPage'))
@@ -240,6 +241,7 @@ function AnimatedRoutes() {
         <Route path="/community" element={<PageTransition><CommunityPage /></PageTransition>} />
         <Route path="/reflections" element={<Navigate to="/perspectives" replace />} />
         <Route path="/perspectives" element={<PageTransition><PerspectivesPage /></PageTransition>} />
+        <Route path="/perspectives/beyond-the-interface" element={<PageTransition><BeyondInterfacePage /></PageTransition>} />
         <Route path="/about" element={<PageTransition><AboutPage /></PageTransition>} />
         <Route path="/resources" element={<PageTransition><ResourcesPage /></PageTransition>} />
         <Route path="/resources/grow" element={<PageTransition><ResourceSectionPage section="grow" /></PageTransition>} />

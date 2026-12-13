@@ -603,7 +603,7 @@ export default function DesignSystemReferencePage() {
         <Spec name="Covers" note="Abstract motifs on a field colour, identical in both modes. They carry no words of their own.">
           <p className="text-label text-ink-3 mb-3">Leadership story covers</p>
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
-            {(['seat', 'cocreate', 'team', 'influence', 'hub', 'culture', 'path', 'lens'] as const).map((m, i) => <div key={m}><div className="rounded-3 overflow-hidden"><StoryCover motif={m} tone={(['cobalt', 'teal', 'plum', 'graphite', 'cobalt'] as const)[i]} number={String(i + 1).padStart(2, '0')} /></div><p className="font-mono text-label text-ink-3 mt-2">{m}</p></div>)}
+            {(['seat', 'cocreate', 'team', 'influence', 'hub', 'culture', 'path', 'lens', 'beyond'] as const).map((m, i) => <div key={m}><div className="rounded-3 overflow-hidden"><StoryCover motif={m} tone={(['cobalt', 'teal', 'plum', 'graphite', 'cobalt'] as const)[i]} number={String(i + 1).padStart(2, '0')} /></div><p className="font-mono text-label text-ink-3 mt-2">{m}</p></div>)}
           </div>
           <p className="text-label text-ink-3 mb-3">Resource covers (3:4 sheets)</p>
           <div className="grid grid-cols-3 md:grid-cols-7 gap-4">

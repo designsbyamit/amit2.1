@@ -54,6 +54,7 @@ export function trailFor(path: string): Crumb[] | null {
   if ((m = p.match(/^\/resources\/[^/]+$/))) return [RES, LEAF]
   if (p === '/mentoring') return [RES, GROW, { label: 'Get mentored' }]
   if (p === '/perspectives') return [{ label: 'Perspectives' }]
+  if (/^\/perspectives\/[^/]+$/.test(p)) return [PERSP, LEAF]
   if (p === '/learn/practice') return [RES, GROW, { label: 'Grow Your AI Acumen' }]
   if (/^\/learn\/practice\/[^/]+\/[^/]+$/.test(p)) return [RES, GROW, { label: 'Grow Your AI Acumen', to: '/learn/practice' }, LEAF]
   if (p === '/learn/portfolio') return [RES, GROW, { label: 'Fix Your Portfolio' }]
