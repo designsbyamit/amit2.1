@@ -110,3 +110,13 @@ Roll back: Instant Rollback to `dpl_9541FZ7sPF6RVgyiEbNVroMRWg6f` (www and neo t
 ## Convention
 
 Before each promotion to neo: archive what neo serves now as a branch (`archive/neo-vN-YYYY-MM-DD`; tags cannot be pushed from the Claude Code workspace) and note its deployment id here, add a row here, then promote. Promotion only on Amit's explicit go-ahead.
+
+## v9-2026-12-13 (essay "Beyond the interface" in Perspectives, 13 Dec 2026)
+
+Released on Amit's go-ahead ("push it to www", 13 Dec). Adds the essay at `/perspectives/beyond-the-interface`, its card at the top of Perspectives, its breadcrumb and SEO entry.
+
+| Item | Value |
+|---|---|
+| Previous production | `dpl_4j8g2egWXQKrJJ6sjWPCKtvJgzLD` (main `5f8087c`), archived as branch `archive/www-v8-2026-12-13` |
+
+Roll back: Instant Rollback to `dpl_4j8g2egWXQKrJJ6sjWPCKtvJgzLD` (www and neo together).
