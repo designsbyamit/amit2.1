@@ -8,7 +8,7 @@
     "output": "The business context and users, sorted from the challenge",
     "how": [
       "Create a project folder and install the skills (Experience Kit, AI skills).",
-      "Save a screenshot of each challenge card in the folder, for example challenge-1.png, and add any files that came with it. The two example screenshots below show what to save.",
+      "Save a screenshot of each challenge card in the folder, for example challenge-1.png, and add any files that came with it. The three example screenshots below show what to save.",
       "Run the skill. It copies your inputs to axf-work/00-inputs and transcribes each screenshot word for word.",
       "Check the context and users it found. Add what it missed."
     ],
