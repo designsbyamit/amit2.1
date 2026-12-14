@@ -3,8 +3,6 @@ import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTran
 import Button from '../ds/Button'
 import Axioms from './Axioms'
 import Magnetic from './Magnetic'
-import AnatomyBackdrop from '../illustrations/anatomy/AnatomyBackdrop'
-import { anatomyOn } from '../../lib/anatomyGate'
 
 const ease = [0.16, 1, 0.3, 1] as const
 const FEATHER = 'linear-gradient(270deg, var(--bg) 0%, rgb(var(--bg-rgb) / 0.97) 14%, rgb(var(--bg-rgb) / 0.92) 28%, rgb(var(--bg-rgb) / 0.8) 40%, rgb(var(--bg-rgb) / 0.58) 52%, rgb(var(--bg-rgb) / 0.34) 64%, rgb(var(--bg-rgb) / 0.14) 78%, rgb(var(--bg-rgb) / 0.04) 90%, rgb(var(--bg-rgb) / 0) 100%)'
@@ -48,8 +46,6 @@ export default function HomeHero() {
         <div className="absolute inset-0" style={{ background: 'linear-gradient(0deg, var(--bg) 0%, rgb(var(--bg-rgb) / 0.85) 14%, rgb(var(--bg-rgb) / 0.5) 28%, rgb(var(--bg-rgb) / 0.18) 44%, rgb(var(--bg-rgb) / 0) 60%)' }} />
         <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgb(var(--bg-rgb) / 0.5) 0%, rgb(var(--bg-rgb) / 0.2) 14%, rgb(var(--bg-rgb) / 0) 30%)' }} />
       </div>
-
-      {anatomyOn() && <div className="hidden md:block"><AnatomyBackdrop /></div>}
 
       {/* A quiet nod to the microphone in the photograph. */}
       <div className="mic-bars hidden md:flex absolute z-10" style={{ left: 'var(--space-30)', bottom: 'var(--space-30)' }} aria-hidden="true">
