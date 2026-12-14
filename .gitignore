@@ -45,3 +45,6 @@ tools/prototypes/*/node_modules
 tools/axf-app/.next
 tools/axf-app/out
 !public/og/*.jpg
+
+# AXF handbook data is source, keep it tracked
+!tools/axf-app/lib/axf/data/*.json

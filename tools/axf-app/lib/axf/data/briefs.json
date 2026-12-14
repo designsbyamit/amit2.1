@@ -1,0 +1,156 @@
+{
+ "urban": {
+  "name": "Urban trees brief",
+  "lines": [
+   [
+    "Street trees (680,000+) are maintained reactively, triggered by citizen reports or near-failure conditions",
+    "s"
+   ],
+   [
+    "Field workers are dispatched without travel optimisation",
+    "s"
+   ],
+   [
+    "Physical site visits are required to verify completion before invoices can be approved",
+    "s"
+   ],
+   [
+    "No centralised, consistent process for creating work requests across asset classes",
+    "s"
+   ],
+   [
+    "Work orders are created inconsistently with incomplete data, leading to poor assignment quality",
+    "s"
+   ],
+   [
+    "A 70-vehicle waste fleet with cameras scans every street every 100 m; the feed goes unused",
+    "g"
+   ],
+   [
+    "Cameras classify defects and score severity",
+    "i"
+   ],
+   [
+    "Auto-create work orders pre-populated with defect type, severity, GPS, skills and images",
+    "i"
+   ],
+   [
+    "Before and after image comparison triggers completion and the invoice",
+    "i"
+   ],
+   [
+    "Faces and number plates must be removed before data leaves the camera system",
+    "g"
+   ],
+   [
+    "Coverage depends on waste collection fleet routes",
+    "g"
+   ],
+   [
+    "Integration required: camera platform, integration layer, asset management, field service",
+    "g"
+   ],
+   [
+    "The end-to-end cycle must complete without manual triage",
+    "g"
+   ],
+   [
+    "A human review step may be required before work-order creation for AI-flagged defects",
+    "g"
+   ],
+   [
+    "Shift from reactive to proactive maintenance across 680,000+ trees",
+    "o"
+   ],
+   [
+    "20 to 35% less field worker time lost to avoidable travel",
+    "o"
+   ],
+   [
+    "No physical site verification for invoice approval",
+    "o"
+   ],
+   [
+    "Less public liability from undetected safety risks",
+    "o"
+   ]
+  ]
+ },
+ "rca": {
+  "name": "8D quality brief",
+  "lines": [
+   [
+    "8D problem-solving is handled manually through meetings and the audit system",
+    "s"
+   ],
+   [
+    "Searching for similar past issues requires manual effort",
+    "s"
+   ],
+   [
+    "Suppliers submit 8D reports as PDFs in inconsistent formats, evaluated by hand",
+    "s"
+   ],
+   [
+    "Corrective action effectiveness is not tracked systematically",
+    "s"
+   ],
+   [
+    "Some plants follow only 4D; the process must be standardised before AI is added",
+    "g"
+   ],
+   [
+    "The formalised 8D process must be digitised before the AI layer is added",
+    "g"
+   ],
+   [
+    "Requires 6 months of historical issues, root causes and corrective actions from all four plants",
+    "g"
+   ],
+   [
+    "Supplier 8D and quality records are required as input data",
+    "g"
+   ],
+   [
+    "Human approval is mandatory at each D-step; no full automation",
+    "g"
+   ],
+   [
+    "NDA approval is required for data sharing",
+    "g"
+   ],
+   [
+    "Find similar past cases with vector search",
+    "i"
+   ],
+   [
+    "Generate a fishbone diagram and 5-Why with a proposed root cause",
+    "i"
+   ],
+   [
+    "Map supplier 8D PDFs into the standard 8D format",
+    "i"
+   ],
+   [
+    "Significantly less time for 8D problem-solving across all plants",
+    "o"
+   ],
+   [
+    "Consistent root cause identification and corrective action management",
+    "o"
+   ],
+   [
+    "Standardised handling of supplier 8D submissions in all formats",
+    "o"
+   ],
+   [
+    "Systematic tracking of corrective action effectiveness",
+    "o"
+   ]
+  ]
+ },
+ "own": {
+  "name": "Your own brief",
+  "lines": []
+ }
+}

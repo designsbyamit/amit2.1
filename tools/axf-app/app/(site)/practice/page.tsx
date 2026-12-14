@@ -13,7 +13,7 @@ export default function PracticePage() {
       <PageIntro
         eyebrow="Practice"
         title="From a problem statement to a validated solution."
-        lead={`Three sections, eight chapters, ${steps.length} steps, from the challenge snapshot to a validated prototype. Each chapter has one AI skill for Claude Code or Codex that builds its deliverable.`}
+        lead={`Three sections, eight chapters, ${steps.length} steps, from the challenge screenshots to a validated prototype. Each chapter has one AI skill for Claude Code or Codex that builds its deliverable.`}
       />
 
       <div className="grid gap-4 md:grid-cols-3">

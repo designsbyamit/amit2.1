@@ -1,0 +1,54 @@
+[
+ {
+  "id": "mine",
+  "name": "Mine the real evidence",
+  "conf": "Grounded in real data",
+  "what": "The work already leaves traces: tickets, emails, chat, logs, process events, records, call transcripts, past decks. AI reads them in hours.",
+  "how": [
+   "Anonymise, and get approval for the data you use.",
+   "Ask AI for roles, steps, waits, rework, failures and quotes, with counts and sources.",
+   "Spot-check a tenth by hand; drop anything you cannot trace."
+  ],
+  "guard": "The data shows what happened, not why. Pair it with synthetic or real conversations.",
+  "prompt": "Here is anonymised evidence from [source]. Extract the roles involved, the steps of the work, where time is lost, where errors or rework happen, and where judgment is needed. For every finding give how often it appears and two quoted examples with their source. Then say what this data cannot tell us."
+ },
+ {
+  "id": "synthetic",
+  "name": "Interview synthetic users",
+  "conf": "Synthetic, grounded in real data",
+  "what": "A persona agent built only from real material (role descriptions, real quotes, records). Interview it, or walk it through a prototype, when real people are out of reach.",
+  "how": [
+   "Ground it in real artefacts and tell it to say \"I don't know\" when the material is silent.",
+   "Make two or three, including a sceptic, and ask about the last time it happened.",
+   "Record answers as hypotheses, not facts."
+  ],
+  "guard": "Synthetic users mirror the data you give them and tend to agree. Use them to sharpen questions, never as proof.",
+  "prompt": "You are a [role] at a [type of organisation]. Base every answer only on the material below. When the material does not cover a question, say \"I don't know\" instead of guessing. Be candid and critical, not agreeable. Material: [paste]. I will interview you about the last time you [did the task]."
+ },
+ {
+  "id": "simulate",
+  "name": "Stress-test with simulation",
+  "conf": "Synthetic, extrapolated from real patterns",
+  "what": "Generate realistic cases from real distributions to find what the data rarely shows: peak volumes, rare combinations, messy inputs, other languages.",
+  "how": [
+   "Summarise the real distributions first: volumes, types, rates.",
+   "Generate cases with a share of edge and messy inputs, each marked synthetic.",
+   "Run your flow, prototype or agent against them and note where it breaks."
+  ],
+  "guard": "Keep the link to the real pattern each case extrapolates; never report simulated numbers as measured.",
+  "prompt": "From these real distributions [paste summary], generate 30 realistic but synthetic cases for [scenario], with 20% edge cases and 10% messy inputs. Mark each case as synthetic and name the real pattern it extrapolates."
+ },
+ {
+  "id": "confirm",
+  "name": "Confirm with real people",
+  "conf": "Confirmed by people",
+  "what": "The smallest real check that changes your confidence: three short sessions, a shadowing hour, an async video walkthrough, or a review with a domain expert.",
+  "how": [
+   "Pick the findings that would most change the design.",
+   "Ask about real recent events, and show the thing, not a description.",
+   "Update each finding's confidence level."
+  ],
+  "guard": "Anything consequential (autonomy, approvals, safety) is confirmed by people before launch.",
+  "prompt": "Here are our findings, each marked synthetic or grounded in real data: [paste]. Write the smallest real-user check that would confirm or reject the three findings that most change the design: who to ask, five questions, and what answer would change our mind."
+ }
+]
