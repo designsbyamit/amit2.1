@@ -186,7 +186,7 @@ export default function SketchLine({ reduced }: { reduced: boolean }) {
     const pad = g.size * 0.16
     const top = g.base - g.cap - pad, bot = g.base + g.desc + pad
     const x0 = 0, x1 = g.colW
-    const u = g.xh / 2
+    const u = g.xh // one square per x-height, so every guide and note has a full block to sit in
     const rows: number[] = []
     for (let y = g.base; y >= top; y -= u) rows.push(y)
     for (let y = g.base + u; y <= bot; y += u) rows.push(y)
@@ -235,7 +235,7 @@ export default function SketchLine({ reduced }: { reduced: boolean }) {
           </linearGradient>
         </defs>
 
-        {/* Graph-paper artboard: rows step from the baseline by half the x-height. */}
+        {/* Graph-paper artboard: rows step from the baseline by one x-height. */}
         <g className="sketch-grid" mask="url(#sk-grid-mask)">
           {rows.map(y => <line key={`r${y}`} x1={x0} x2={x1} y1={y} y2={y} />)}
           {cols.map(x => <line key={`c${x}`} x1={x} x2={x} y1={top} y2={bot} />)}
