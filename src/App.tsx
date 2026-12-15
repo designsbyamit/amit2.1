@@ -1,10 +1,12 @@
 import CaseRail from './components/case/CaseRail'
 import CaseFeedback from './components/case/CaseFeedback'
 import { BrowserRouter, Routes, Route, useLocation, useNavigate, useParams, Navigate } from 'react-router-dom'
-import { Suspense, lazy, useEffect, type ReactNode } from 'react'
+import { Suspense, lazy, useEffect, useRef, createContext, useContext, type ReactNode } from 'react'
 import LogoLoader from './components/ui/LogoLoader'
 import useRouteSeo from './seo/useRouteSeo'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence } from 'framer-motion'
+import { PageTransition as PageTransitionBase, TransitionOverlay } from './components/ui/PageTransitions'
+import { kindFor, transitionState, type TransitionKind } from './lib/transitions'
 import Nav from './components/layout/Nav'
 import SiteCrumb from './components/layout/SiteCrumb'
 import NdaGate from './components/case/NdaGate'
@@ -94,17 +96,12 @@ function usePrefetchRoutes() {
   }, [])
 }
 
+const TransitionKindContext = createContext<TransitionKind>('fade')
+
+/** Each route wraps its page in this; the kind (bend, cover, sweep, fade) is decided per navigation in AnimatedRoutes. */
 function PageTransition({ children }: { children: React.ReactNode }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -10 }}
-      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-    >
-      {children}
-    </motion.div>
-  )
+  const kind = useContext(TransitionKindContext)
+  return <PageTransitionBase kind={kind}>{children}</PageTransitionBase>
 }
 
 /** Old links looked like /#/craft. Send them to the clean URL. */
@@ -195,9 +192,18 @@ function Shell() {
 function AnimatedRoutes() {
   const location = useLocation()
   useRouteSeo()
+  // Which transition plays is decided once per navigation, from the page we leave and the page we reach.
+  const seen = useRef({ path: location.pathname, from: location.pathname, kind: 'fade' as TransitionKind })
+  if (seen.current.path !== location.pathname) {
+    seen.current = { path: location.pathname, from: seen.current.path, kind: kindFor(seen.current.path, location.pathname) }
+    transitionState.deferScroll = !location.hash
+  }
+  const kind = seen.current.kind
   return (
+    <TransitionKindContext.Provider value={kind}>
+    <TransitionOverlay kind={kind} stamp={location.pathname} />
     <Suspense fallback={<LogoLoader />}>
-    <AnimatePresence mode="wait">
+    <AnimatePresence mode="wait" custom={kind} onExitComplete={() => { if (transitionState.deferScroll) { transitionState.deferScroll = false; window.scrollTo(0, 0) } }}>
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<PageTransition><Home /></PageTransition>} />
         <Route path="/home-classic" element={<HomeClassic />} />
@@ -270,6 +276,7 @@ function AnimatedRoutes() {
       </Routes>
     </AnimatePresence>
     </Suspense>
+    </TransitionKindContext.Provider>
   )
 }
 
