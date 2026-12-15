@@ -120,3 +120,15 @@ Released on Amit's go-ahead ("push it to www", 13 Dec). Adds the essay at `/pers
 | Previous production | `dpl_4j8g2egWXQKrJJ6sjWPCKtvJgzLD` (main `5f8087c`), archived as branch `archive/www-v8-2026-12-13` |
 
 Roll back: Instant Rollback to `dpl_4j8g2egWXQKrJJ6sjWPCKtvJgzLD` (www and neo together).
+
+## v10-2026-12-15 (AXF session deck and kit examples, 15 Dec 2026)
+
+Session deck at `/axf/deck/` rebuilt from the supplied code in the site's colours and fonts; kit button opens it (Figma Sites link removed); three new fictional example challenge cards on the kit.
+
+| Item | Value |
+|---|---|
+| Release commit | `d7ea75b` on main (staging `febdbad`) |
+| Production deployment | `dpl_54nRoZEZLkbLn55MgX99pzA1zRf8` |
+| Previous production | `dpl_8dcGfhFJp1S7jHCuicVCpoLHs4L3` is a preview; roll back to `dpl_4j8g2egWXQKrJJ6sjWPCKtvJgzLD`'s successor as listed in Vercel (the deployment live before this release), main `d8dbb33`, archived as branch `archive/www-v9-2026-12-14` |
+
+Roll back: Instant Rollback to the deployment that was live before `dpl_54nRoZEZLkbLn55MgX99pzA1zRf8` (www and neo together).
