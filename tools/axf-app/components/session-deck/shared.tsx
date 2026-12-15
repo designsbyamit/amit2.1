@@ -15,6 +15,19 @@ export const DeckNavContext = createContext<{ prev: () => void; next: () => void
 // Light or dark deck, provided by the deck so the footer can carry the switch
 export const DeckThemeContext = createContext<{ dark: boolean; toggle: () => void }>({ dark: false, toggle: () => {} });
 
+const CC_URL = "https://creativecommons.org/licenses/by/4.0/";
+
+// The two standard marks for CC BY, drawn as paths (same drawing as the site's licence note)
+function CcIcons() {
+  return (
+    <svg viewBox="0 0 136 64" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
+      <g strokeWidth="3.4"><circle cx="32" cy="32" r="28.5" /><circle cx="104" cy="32" r="28.5" /></g>
+      <g strokeWidth="4.6" strokeLinecap="round"><path d="M28.6 25.6A9.8 9.8 0 1 0 28.6 38.4" /><path d="M46.6 25.6A9.8 9.8 0 1 0 46.6 38.4" transform="translate(-4 0)" /></g>
+      <g fill="currentColor" stroke="none"><circle cx="104" cy="17.5" r="4.4" /><path d="M95.5 24.5h17v15h-4.4v11.5h-8.2V39.5h-4.4z" /></g>
+    </svg>
+  );
+}
+
 export function Footer({ slideNum, total }: { slideNum: number; total: number }) {
   const nav = useContext(DeckNavContext);
   const theme = useContext(DeckThemeContext);
@@ -22,12 +35,18 @@ export function Footer({ slideNum, total }: { slideNum: number; total: number })
   const themeLabel = theme.dark ? "Switch to light mode" : "Switch to dark mode";
   return (
     <div className="slide-footer">
-      <span className="slide-footer-start">
+      <span className="slide-footer-start" data-deck-interactive onClick={(e) => e.stopPropagation()}>
+        <a className="lic-icons" href={CC_URL} target="_blank" rel="license noopener noreferrer" aria-label="Creative Commons Attribution 4.0"><CcIcons /></a>
+        <a className="lic-site" href="https://www.designsbyamit.com" target="_blank" rel="noopener noreferrer">designsbyamit.com</a>
+        <span className="lic-long">
+          Content is licensed under a <a href={CC_URL} target="_blank" rel="license noopener noreferrer" style={{ textDecoration: "underline", textUnderlineOffset: "0.2em" }}>Creative Commons Attribution 4.0 International license</a>.
+        </span>
+        <a className="lic-short" href={CC_URL} target="_blank" rel="license noopener noreferrer">CC BY 4.0</a>
+      </span>
+      <span className="slide-footer-end">
         <span className="slide-footer-nav" data-deck-interactive onClick={(e) => e.stopPropagation()}>
           <ui5-button design="Transparent" icon={theme.dark ? "light-mode" : "dark-mode"} tooltip={themeLabel} accessibleName={themeLabel} onClick={stop(theme.toggle)} />
         </span>
-      </span>
-      <span className="slide-footer-end">
         <span>{slideNum} / {total}</span>
         <span className="slide-footer-nav" data-deck-interactive onClick={(e) => e.stopPropagation()}>
           <ui5-button design="Transparent" icon="navigation-left-arrow" tooltip="Previous slide" accessibleName="Previous slide" disabled={slideNum <= 1} onClick={stop(nav.prev)} />

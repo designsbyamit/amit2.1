@@ -51,7 +51,7 @@ export default function SessionDeck() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement).closest("a, button, dialog, input, textarea, select, [data-deck-interactive]")) return;
+      if ((e.target as Element | null)?.closest?.("a, button, dialog, input, textarea, select, [data-deck-interactive]")) return;
       if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { e.preventDefault(); advance(); }
       if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); retreat(); }
       if (e.key === "Home") { setCurrentSlide(0); setStep(0); }
