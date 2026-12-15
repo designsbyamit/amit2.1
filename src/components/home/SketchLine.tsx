@@ -209,6 +209,14 @@ export default function SketchLine({ reduced }: { reduced: boolean }) {
             <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.2 0 0 0 0.1" result="tooth" />
             <feComposite in="d" in2="tooth" operator="in" />
           </filter>
+          <linearGradient id="sk-grid-fade" gradientUnits="userSpaceOnUse" x1={x0} x2={x1} y1="0" y2="0">
+            <stop offset="0" stopColor="white" stopOpacity="1" />
+            <stop offset="0.55" stopColor="white" stopOpacity="0.75" />
+            <stop offset="1" stopColor="white" stopOpacity="0.12" />
+          </linearGradient>
+          <mask id="sk-grid-mask" maskUnits="userSpaceOnUse" x={x0} y={top} width={x1 - x0} height={bot - top}>
+            <rect x={x0} y={top} width={x1 - x0} height={bot - top} fill="url(#sk-grid-fade)" />
+          </mask>
           <clipPath id="sk-clip-all">{glyphs()}</clipPath>
           <clipPath id="sk-clip-conv">{glyphs(CONVICTION_FROM)}</clipPath>
           <linearGradient id="sk-fill-edge" x1="0" x2="1" y1="0" y2="0">
@@ -228,7 +236,7 @@ export default function SketchLine({ reduced }: { reduced: boolean }) {
         </defs>
 
         {/* Graph-paper artboard: rows step from the baseline by half the x-height. */}
-        <g className="sketch-grid">
+        <g className="sketch-grid" mask="url(#sk-grid-mask)">
           {rows.map(y => <line key={`r${y}`} x1={x0} x2={x1} y1={y} y2={y} />)}
           {cols.map(x => <line key={`c${x}`} x1={x} x2={x} y1={top} y2={bot} />)}
         </g>
