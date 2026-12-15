@@ -1,0 +1,146 @@
+{
+  "platforms": [
+    {
+      "id": "codex",
+      "label": "Codex",
+      "folder": "codex",
+      "lead": "Eight chapter skills for Codex. Each one builds its chapter's deliverable from what the previous chapter produced, and stops for you at every decision.",
+      "install": "# Codex\nunzip axf-skills-pack.zip\ncp -r axf-skills-pack/codex/* ~/.codex/skills/\n\n# Then call a skill by name, for example:\n# use axf-challenge on brief.md"
+    },
+    {
+      "id": "claude-code",
+      "label": "Claude Code",
+      "folder": "claude-code",
+      "lead": "The same eight chapter skills for Claude Code. Each one builds its chapter's deliverable from what the previous chapter produced, and stops for you at every decision.",
+      "install": "# Claude Code\nunzip axf-skills-pack.zip\ncp -r axf-skills-pack/claude-code/* ~/.claude/skills/\n\n# Then call a skill by name, for example:\n# /axf-challenge brief.md"
+    },
+    {
+      "id": "figjam",
+      "label": "FigJam",
+      "folder": "figjam",
+      "lead": "Five skills that draw the shape and build artefacts as FigJam boards through the Figma MCP server: information architecture, agent flows, human-agent swim lanes, user flows and screen flows.",
+      "install": "# FigJam skills run inside Claude Code or Codex with the Figma MCP server connected\nunzip axf-skills-pack.zip\ncp -r axf-skills-pack/figjam/* ~/.claude/skills/   # Claude Code\ncp -r axf-skills-pack/figjam/* ~/.codex/skills/    # Codex\n\n# Then point a skill at the files the chapter skills wrote, for example:\n# /axf-figjam-swimlane swimlanes.md --board \"MSIL spare parts\""
+    }
+  ],
+  "core": [
+    {
+      "chapter": "1. Read the challenge",
+      "name": "axf-challenge",
+      "builds": "Visual brief",
+      "reads": "Screenshots of the challenge, or the brief",
+      "writes": "brief.md",
+      "steps": ["Extract the business context, problems and users", "Keep the proposed solution apart as a hypothesis", "List what the challenge does not say, with one probing question each"],
+      "gate": "Confirm the problems and the probes worth pursuing"
+    },
+    {
+      "chapter": "2. Research the space",
+      "name": "axf-research",
+      "builds": "Research, personas, key journey, opportunity areas",
+      "reads": "brief.md",
+      "writes": "research.md, personas.md, journey.md",
+      "steps": ["Answer the probes from public sources, with citations", "Build personas from evidence only", "Map the key persona's journey and mark AI opportunity areas"],
+      "gate": "Pick the key persona and the opportunity areas to carry forward"
+    },
+    {
+      "chapter": "3. Plan the AI solution",
+      "name": "axf-solution-plan",
+      "builds": "AI solution landscape and recommendation",
+      "reads": "journey.md",
+      "writes": "solution.md",
+      "steps": ["For each opportunity choose rules, prediction, generation or an agent", "Set the autonomy level per action", "State what stays with people"],
+      "gate": "Approve the recommended shape"
+    },
+    {
+      "chapter": "4. Map the human-agent flow",
+      "name": "axf-swimlane",
+      "builds": "Human-agent swim lanes and handoffs",
+      "reads": "solution.md",
+      "writes": "swimlanes.md",
+      "steps": ["Lay out one lane per role and per agent", "Mark every handoff and approval", "Note multi-agent delegation and coordination"],
+      "gate": "Confirm who owns each consequential decision"
+    },
+    {
+      "chapter": "5. Write the agent narrative",
+      "name": "axf-narrative",
+      "builds": "Agent narrative across eight stages",
+      "reads": "swimlanes.md",
+      "writes": "narrative.md",
+      "steps": ["Write the outcome anchor in one sentence", "Narrate the happy path across the eight stages", "Catalogue failures and map each to a surface and recovery"],
+      "gate": "Review the failure-to-UI mapping"
+    },
+    {
+      "chapter": "6. Structure the experience",
+      "name": "axf-structure",
+      "builds": "Information architecture and user flows",
+      "reads": "narrative.md",
+      "writes": "ia.md, flows.md",
+      "steps": ["Group objects and pages into an information architecture", "Write the user flow for each key task", "Place the agent on the right surface at every step"],
+      "gate": "Approve the IA and the flows to prototype"
+    },
+    {
+      "chapter": "7. Build the prototype",
+      "name": "axf-prototype",
+      "builds": "Blueprint and a working prototype",
+      "reads": "ia.md, flows.md",
+      "writes": "blueprint.md and the prototype",
+      "steps": ["Pick a page layout per screen", "Apply the AI elements and AgentUX patterns", "Wire the flows on synthetic data"],
+      "gate": "Walk the golden path before testing"
+    },
+    {
+      "chapter": "8. Validate and test",
+      "name": "axf-validate",
+      "builds": "Guardrails, quality, hypotheses and test",
+      "reads": "The prototype and blueprint.md",
+      "writes": "validation.md",
+      "steps": ["Run the twelve guardrails", "Score the prototype against the experience bar", "Write hypotheses and a quick test plan"],
+      "gate": "Decide what to fix before people see it"
+    }
+  ],
+  "figjam": [
+    {
+      "chapter": "6. Structure the experience",
+      "name": "axf-figjam-ia",
+      "builds": "Information architecture board",
+      "reads": "ia.md",
+      "writes": "A FigJam board: objects, pages and navigation as a tree",
+      "steps": ["Create one section per top-level area", "Draw pages as stickies linked by connectors", "Tag where the agent appears on each page"],
+      "gate": "Review the tree before flows are drawn"
+    },
+    {
+      "chapter": "3. Plan the AI solution",
+      "name": "axf-figjam-agent-flow",
+      "builds": "Agent flow board",
+      "reads": "solution.md",
+      "writes": "A FigJam flowchart of the agent's plan, tools and decision points",
+      "steps": ["Draw each agent step as a shape", "Attach the tools and data each step uses", "Mark approvals and confidence thresholds as diamonds"],
+      "gate": "Confirm every consequential step has an approval"
+    },
+    {
+      "chapter": "4. Map the human-agent flow",
+      "name": "axf-figjam-swimlane",
+      "builds": "Human-agent swim lane board",
+      "reads": "swimlanes.md",
+      "writes": "A FigJam board with one lane per role and per agent",
+      "steps": ["Create a lane per human role and per agent", "Place each activity in its owner's lane", "Draw handoffs across lanes and label what context moves"],
+      "gate": "Check that no handoff loses context"
+    },
+    {
+      "chapter": "6. Structure the experience",
+      "name": "axf-figjam-user-flow",
+      "builds": "User flow board",
+      "reads": "flows.md",
+      "writes": "A FigJam flow per key task, happy path and failure branches",
+      "steps": ["Draw the happy path left to right", "Branch each failure to its recovery", "Label the surface: conversation, tasks or space"],
+      "gate": "Pick the flows to prototype"
+    },
+    {
+      "chapter": "7. Build the prototype",
+      "name": "axf-figjam-screen-flow",
+      "builds": "Screen flow and interfaces",
+      "reads": "flows.md, blueprint.md",
+      "writes": "A FigJam screen flow linked to Figma frames built from the Web UI Kit",
+      "steps": ["Lay out one frame per screen in flow order", "Build each frame from Web UI Kit and Joule kit components", "Connect frames with the triggering action"],
+      "gate": "Walk the screen flow before building in code"
+    }
+  ]
+}

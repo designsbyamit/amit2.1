@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { chapterHref, chapters, getChapter, getSection, phaseTone, stepsIn } from '@/lib/axf'
 import { Eyebrow } from '@/components/axf/ui'
 import { StepCard } from '@/components/axf/step-card'
+import { SnapshotExamples } from '@/components/axf/snapshot-examples'
 import { cn } from '@/lib/utils'
 
 export function generateStaticParams() {
@@ -52,7 +53,10 @@ export default async function ChapterPage({ params }: { params: Promise<{ sectio
 
       <div className="flex flex-col gap-4">
         {list.map((s) => (
-          <StepCard key={s.id} step={s} section={chapter.section} />
+          <div key={s.id} className="flex flex-col gap-4">
+            <StepCard step={s} section={chapter.section} />
+            {s.id === '1.1' && <SnapshotExamples />}
+          </div>
         ))}
       </div>
 

@@ -1,0 +1,119 @@
+[
+ {
+  "n": 1,
+  "id": "challenge",
+  "ph": "frame",
+  "name": "Read the challenge",
+  "sum": "Feed screenshots of the challenge to a skill and get back a visual brief: the business context, the problems, the users, what the challenge already proposes, and what it does not say but should be probed.",
+  "outcome": "A visual brief of the challenge",
+  "del": [
+   "Business context",
+   "Business problems",
+   "Users",
+   "Proposed solution, kept apart",
+   "Insights to probe"
+  ],
+  "skill": "axf-challenge"
+ },
+ {
+  "n": 2,
+  "id": "research",
+  "ph": "frame",
+  "name": "Research the space",
+  "sum": "Ask the questions the challenge raises about the organisation and its business, answer them from public sources, then build personas and the key persona's journey with its opportunity areas.",
+  "outcome": "Personas and one key journey with its AI opportunity areas",
+  "del": [
+   "Questions and answers with sources",
+   "Personas",
+   "Key journey",
+   "Opportunity areas"
+  ],
+  "skill": "axf-research"
+ },
+ {
+  "n": 3,
+  "id": "solution",
+  "ph": "shape",
+  "name": "Plan the AI solution",
+  "sum": "For each opportunity, decide whether AI should solve it and in what form, at what level of autonomy, and what stays with people.",
+  "outcome": "The AI solution landscape and a recommended shape",
+  "del": [
+   "AI solution landscape",
+   "Recommendation and agents"
+  ],
+  "skill": "axf-solution-plan"
+ },
+ {
+  "n": 4,
+  "id": "flow",
+  "ph": "shape",
+  "name": "Map the human-agent flow",
+  "sum": "Lay the whole flow out as swim lanes across people, agents and systems, with every decision, approval and handoff. Human-agent collaboration first; multi-agent when the plan needs it.",
+  "outcome": "A swim-lane view of the whole flow",
+  "del": [
+   "Swim lanes",
+   "Handoffs",
+   "Multi-agent notes"
+  ],
+  "skill": "axf-swimlane"
+ },
+ {
+  "n": 5,
+  "id": "narrative",
+  "ph": "shape",
+  "name": "Write the agent narrative",
+  "sum": "Take the main agent through the eight stages, from defining the goal to complete: what happens, what the person sees and does, the patterns, the trust signals, and how each failure recovers.",
+  "outcome": "A narrative map for each agent",
+  "del": [
+   "Outcome anchor",
+   "Narrative map",
+   "Failures and recovery"
+  ],
+  "skill": "axf-narrative"
+ },
+ {
+  "n": 6,
+  "id": "structure",
+  "ph": "realise",
+  "name": "Structure the experience",
+  "sum": "Turn the handoffs and decisions into an information architecture and user flows for each role.",
+  "outcome": "Information architecture and user flows",
+  "del": [
+   "Objects",
+   "Screens and navigation",
+   "User flows"
+  ],
+  "skill": "axf-structure"
+ },
+ {
+  "n": 7,
+  "id": "prototype",
+  "ph": "realise",
+  "name": "Build the prototype",
+  "sum": "Define the building blocks (page layouts, UI elements, AI interaction patterns, multimodal input and output) and build a working prototype on the AI design system.",
+  "outcome": "A working prototype and its blueprint",
+  "del": [
+   "Page layouts",
+   "UI elements",
+   "AI interaction patterns",
+   "Multimodal input and output",
+   "Working prototype"
+  ],
+  "skill": "axf-prototype"
+ },
+ {
+  "n": 8,
+  "id": "validate",
+  "ph": "realise",
+  "name": "Validate and test",
+  "sum": "Check the agent against the guardrails and guidelines, evaluate the experience, turn outcomes into hypotheses, and run a quick test with people.",
+  "outcome": "A validation report and test results",
+  "del": [
+   "Guardrails check",
+   "Quality evaluation",
+   "Hypotheses",
+   "Quick test"
+  ],
+  "skill": "axf-validate"
+ }
+]

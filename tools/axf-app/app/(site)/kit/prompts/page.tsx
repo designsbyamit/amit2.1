@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { chapterHref, chapters, phaseTone, stepAnchor, stepsIn } from '@/lib/axf'
 import { PageIntro } from '@/components/axf/ui'
 import { PromptBlock } from '@/components/axf/copy-button'
+import { SnapshotExamples } from '@/components/axf/snapshot-examples'
 import { cn } from '@/lib/utils'
 
 export const metadata: Metadata = { title: 'Prompts' }
@@ -33,6 +34,7 @@ export default function PromptsPage() {
                   {s.id} {s.name}
                 </Link>
                 <PromptBlock prompt={s.prompt!} />
+                {s.id === '1.1' && <SnapshotExamples />}
               </div>
             ))}
           </section>

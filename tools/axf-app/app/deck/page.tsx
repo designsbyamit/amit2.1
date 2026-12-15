@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
-import { DeckPlayer } from '@/components/deck/deck-player'
+import { DeckLoader } from '@/components/session-deck/deck-loader'
+import './deck.css'
 
 export const metadata: Metadata = {
-  title: 'Presentation deck',
-  description: 'The end-to-end agentic experience process as a presentation deck, with speaker notes.',
+  title: 'Session deck',
+  description: 'Designing Agentic Experiences: the session deck, from the seven sutras to the design process.',
 }
 
 export default function DeckPage() {
-  return <DeckPlayer />
+  return <DeckLoader />
 }

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "functional",
+  "name": "Functional",
+  "ask": "Does it work?",
+  "d": "Does the job correctly and reliably on real data, and fails safely.",
+  "c": [
+   "Does the job correctly on real data, not only demo data",
+   "Fails without losing work, and always offers a way out",
+   "Fast enough for the moment it is used in"
+  ]
+ },
+ {
+  "id": "viable",
+  "name": "Viable",
+  "ask": "Is it worth it?",
+  "d": "Moves a business outcome at a sustainable cost, on the platform you have.",
+  "c": [
+   "Moves the outcome metric against a recorded baseline",
+   "Cost per run is sustainable at real volume",
+   "Buildable and maintainable on the platform and data you have"
+  ]
+ },
+ {
+  "id": "usable",
+  "name": "Usable",
+  "ask": "Is it easy?",
+  "d": "Fits the work people already do, with fewer steps and no re-explaining.",
+  "c": [
+   "Lives inside the existing workflow; nobody re-explains context",
+   "Fewer steps than today for the most common case",
+   "Accessible: keyboard, screen reader and contrast (WCAG 2.2 AA)"
+  ]
+ },
+ {
+  "id": "desirable",
+  "name": "Desirable",
+  "ask": "Will they love it?",
+  "d": "Earns the right amount of trust, and feels calm, consistent and crafted.",
+  "c": [
+   "People see why, and trust it the right amount",
+   "Calm and consistent, built from the design system",
+   "Crafted: clear hierarchy, considered type, spacing and motion"
+  ]
+ }
+]

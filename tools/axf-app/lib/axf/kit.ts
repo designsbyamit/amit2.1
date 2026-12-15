@@ -1,6 +1,6 @@
 export type KitLink = { href: string; label: string; children?: KitLink[]; blurb?: string }
 
-export const sessionDeckUrl = 'https://agenticdesign.figma.site'
+export const sessionDeckUrl = '/axf/deck/'
 
 export const kitNav: KitLink[] = [
   { href: '/kit/tools', label: 'Tools', blurb: 'Research studio, shape studio in FigJam, the experience bar and the reframe studio.' },
