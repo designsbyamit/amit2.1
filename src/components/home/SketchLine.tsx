@@ -214,7 +214,7 @@ export default function SketchLine({ reduced }: { reduced: boolean }) {
           </filter>
           <radialGradient id="sk-grid-fade" cx="0.42" cy="0.55" r="0.55" gradientTransform="translate(0.42 0.55) scale(0.9 1) translate(-0.42 -0.55)">
             <stop offset="0" stopColor="white" stopOpacity="1" />
-            <stop offset="0.35" stopColor="white" stopOpacity="0.85" />
+            <stop offset="0.35" stopColor="white" stopOpacity="0.8" />
             <stop offset="0.7" stopColor="white" stopOpacity="0.28" />
             <stop offset="1" stopColor="white" stopOpacity="0" />
           </radialGradient>

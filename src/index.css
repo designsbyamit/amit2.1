@@ -712,7 +712,7 @@ html[data-theme='light'] .brand-light { display: block; }
 .sketch-src { color: transparent; }
 .sketch-base { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
 .sketch-svg { position: absolute; left: 0; top: 0; pointer-events: none; }
-.sketch-grid line { stroke: rgb(var(--ink-rgb) / 0.5); stroke-width: var(--space-1); vector-effect: non-scaling-stroke; }
+.sketch-grid line { stroke: rgb(var(--ink-rgb) / 0.2); stroke-width: var(--space-1); vector-effect: non-scaling-stroke; }
 .sketch-guides line { stroke: rgb(var(--ink-rgb) / 0.2); stroke-width: var(--space-1); vector-effect: non-scaling-stroke; }
 .sketch-labels text { fill: rgb(var(--ink-rgb) / 0.42); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: var(--track-overline); }
 .sketch-ticks path { fill: none; stroke: rgb(var(--ink-rgb) / 0.45); stroke-width: var(--space-1); vector-effect: non-scaling-stroke; }
