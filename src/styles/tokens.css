@@ -252,24 +252,18 @@ html[data-theme='light'] {
   --dur-loop: 2200ms;
   --dur-grain: 340ms;
   --dur-axiom: 7000ms;
-  /* Page transitions: bend (main menu pages), cover (About), sweep (inside one section) */
-  --ease-cover: cubic-bezier(0.76, 0, 0.24, 1);
-  --dur-bend: 950ms;
-  --dur-bend-out: 320ms;
-  --bend-shift: 40vh;
-  --bend-tilt: 7deg;
-  --bend-persp: 1800px;
-  --bend-lead: 120ms;
-  --bend-step-img: 70ms;
-  --bend-step-text: 55ms;
-  --radius-bend: 36px;
-  --dur-cover-rise: 640ms;
-  --dur-cover-hold: 300ms;
-  --dur-cover-lift: 780ms;
+  /* Page transitions: calm whole-page dissolve between menu sections, a veil with the mark into About, a soft sweep inside a section */
+  --ease-cover: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-bend: 1100ms;
+  --dur-bend-out: 520ms;
+  --bend-shift: 1.75rem;
+  --dur-cover-rise: 520ms;
+  --dur-cover-hold: 700ms;
+  --dur-cover-lift: 900ms;
   --dur-sweep: 1000ms;
   --dur-sweep-out: 260ms;
   --dur-sweep-in: 520ms;
-  --rise-y: 1.25rem;
   --shine-rgb: 255 255 255;    /* specular sheen on the sketched home headline */
 
   /* Layers */

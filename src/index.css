@@ -729,7 +729,7 @@ html[data-theme='light'] .brand-light { display: block; }
 @media (min-width: 768px) { .pg-fig { width: var(--pg-size); } }
 
 /* Page transitions (see components/ui/PageTransitions.tsx). Both overlays rest off screen. */
-.pt-cover { position: fixed; inset: 0; z-index: var(--z-transition); pointer-events: none; display: flex; align-items: center; justify-content: center; background: rgb(var(--surface-1-rgb)); translate: 0 100%; border-top-left-radius: var(--radius-bend); border-top-right-radius: var(--radius-bend); will-change: translate; }
+.pt-cover { position: fixed; inset: 0; z-index: var(--z-transition); pointer-events: none; display: flex; align-items: center; justify-content: center; background: rgb(var(--bg-rgb)); opacity: 0; }
 .pt-cover-mark { width: var(--size-logo); height: var(--size-logo); opacity: 0; }
 .pt-sweep { position: fixed; inset: 0 auto 0 0; width: 140vw; z-index: var(--z-transition); pointer-events: none; translate: -100% 0; background: linear-gradient(90deg, transparent 0%, rgb(var(--black-rgb) / 0.38) 30%, rgb(var(--black-rgb) / 0.62) 50%, rgb(var(--black-rgb) / 0.38) 70%, transparent 100%); will-change: translate; }
 @media (prefers-reduced-motion: reduce) { .pt-cover, .pt-sweep { display: none; } }

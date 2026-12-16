@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { motion, useReducedMotion, type Variants } from 'framer-motion'
 import raw from '../../assets/logo-loader.svg?raw'
 import { tokenMs, tokenStr, transitionState, type TransitionKind } from '../../lib/transitions'
@@ -9,25 +9,26 @@ const prefersReduced = () => typeof window !== 'undefined' && window.matchMedia(
 /** Page wrapper. The kind arrives from AnimatePresence `custom`, so the leaving and the arriving page agree on which transition plays. */
 const variants: Variants = {
   initial: (kind: TransitionKind) => {
-    if (kind === 'bend') return { opacity: 0, y: tokenStr('--bend-shift', '40vh'), rotateX: tokenStr('--bend-tilt', '7deg'), transformPerspective: parseFloat(tokenStr('--bend-persp', '1800px')) }
+    // Menu to menu: the whole page arrives as one piece, a little below its resting place.
+    if (kind === 'bend') return { opacity: 0, y: tokenStr('--bend-shift', '1.75rem') }
     if (kind === 'cover' || kind === 'sweep') return { opacity: 0 }
     return { opacity: 0, y: 20 }
   },
   animate: (kind: TransitionKind) => {
-    const ease = [0.16, 1, 0.3, 1] as const
+    const ease = [0.22, 1, 0.36, 1] as const
     if (kind === 'bend') {
-      const d = sec('--dur-bend', 950)
-      return { opacity: 1, y: 0, rotateX: 0, transition: { duration: d, ease, opacity: { duration: d * 0.35, ease: 'linear' } } }
+      const d = sec('--dur-bend', 1100)
+      return { opacity: 1, y: 0, transition: { duration: d, ease, opacity: { duration: d * 0.7, ease: 'easeOut' } } }
     }
-    // The cover hides the swap, so the page is simply there when the cover lifts.
+    // The veil hides the swap, so the page is simply there when the veil lifts.
     if (kind === 'cover') return { opacity: 1, transition: { duration: 0 } }
     if (kind === 'sweep') return { opacity: 1, transition: { duration: sec('--dur-sweep-in', 520), ease: 'easeOut' } }
-    return { opacity: 1, y: 0, transition: { duration: 0.45, ease } }
+    return { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.16, 1, 0.3, 1] as const } }
   },
   exit: (kind: TransitionKind) => {
-    if (kind === 'bend') return { opacity: 0, scale: 0.97, y: '-3vh', transition: { duration: sec('--dur-bend-out', 320), ease: [0.4, 0, 1, 1] as const } }
-    // Stay visible until the cover fully covers the screen, then vanish at once.
-    if (kind === 'cover') return { opacity: 0, transition: { duration: 0, delay: sec('--dur-cover-rise', 640) } }
+    if (kind === 'bend') return { opacity: 0, y: '-0.75rem', transition: { duration: sec('--dur-bend-out', 520), ease: [0.4, 0, 0.6, 1] as const } }
+    // Stay visible until the veil fully covers the screen, then vanish at once.
+    if (kind === 'cover') return { opacity: 0, transition: { duration: 0, delay: sec('--dur-cover-rise', 520) } }
     if (kind === 'sweep') return { opacity: 0, transition: { duration: sec('--dur-sweep-out', 260), ease: 'easeIn' } }
     return { opacity: 0, y: -10, transition: { duration: 0.3, ease: [0.16, 1, 0.3, 1] as const } }
   },
@@ -39,76 +40,15 @@ const reducedVariants: Variants = {
   exit: { opacity: 0, transition: { duration: 0.1 } },
 }
 
-/** Images and text of the arriving page come in one after another. Uses WAAPI on `transform` (images) and the individual
- *  `translate` property (text), so it never fights the wrapper's own motion. Reverts to the page's own styles when done. */
-function choreograph(root: HTMLElement, leadMs: number) {
-  const vh = window.innerHeight
-  const media = Array.from(root.querySelectorAll<HTMLElement>('img, video, canvas, picture, [data-pt-media]'))
-  const text = Array.from(root.querySelectorAll<HTMLElement>('h1, h2, h3, p, [data-pt-text]'))
-  const inView = (el: HTMLElement) => {
-    const r = el.getBoundingClientRect()
-    return r.bottom > 0 && r.top < vh * 1.05 && r.width > 0 && r.height > 0
-  }
-  const m = media.filter(inView).slice(0, 10)
-  const t = text.filter(inView).slice(0, 14)
-  if (m.length + t.length < 2) return false
-  const ease = tokenStr('--ease-out', 'cubic-bezier(0.16, 1, 0.3, 1)')
-  const dur = tokenMs('--dur-bend', 950)
-  const stepImg = tokenMs('--bend-step-img', 70)
-  const stepText = tokenMs('--bend-step-text', 55)
-  const rise = tokenStr('--rise-y', '1.25rem')
-  const persp = tokenStr('--bend-persp', '1800px')
-  m.forEach((el, i) => {
-    el.animate(
-      [
-        { opacity: 0, transform: `perspective(${persp}) rotateX(12deg) translateY(6vh) scale(1.1)`, transformOrigin: '50% 100%' },
-        { opacity: 1, transform: 'perspective(0) rotateX(0deg) translateY(0) scale(1)', transformOrigin: '50% 100%' },
-      ],
-      { duration: dur * 0.9, delay: leadMs + i * stepImg, easing: ease, fill: 'backwards' },
-    )
-  })
-  t.forEach((el, i) => {
-    el.animate(
-      [{ opacity: 0, translate: `0 ${rise}` }, { opacity: 1, translate: '0 0' }],
-      { duration: dur * 0.7, delay: leadMs + 120 + i * stepText, easing: ease, fill: 'backwards' },
-    )
-  })
-  return true
-}
-
 export function PageTransition({ kind, children }: { kind: TransitionKind; children: ReactNode }) {
   const reduced = useReducedMotion()
-  const ref = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    if (reduced || (kind !== 'bend' && kind !== 'cover')) return
-    const root = ref.current
-    if (!root) return
-    // Cover: start once the cover begins to lift. Bend: right away.
-    const lead = kind === 'cover'
-      ? tokenMs('--dur-cover-rise', 640) + tokenMs('--dur-cover-hold', 300) - 120
-      : tokenMs('--bend-lead', 120)
-    let tries = 0
-    let timer = 0
-    const run = () => {
-      if (choreograph(root, kind === 'cover' ? 0 : lead)) return
-      if (++tries < 12) timer = window.setTimeout(run, 90)
-    }
-    // For cover, the page content is already mounted under the cover; wait for the lift.
-    const startAt = kind === 'cover' ? Math.max(0, lead - tokenMs('--dur-cover-rise', 640)) : 0
-    timer = window.setTimeout(run, startAt)
-    return () => window.clearTimeout(timer)
-  }, [kind, reduced])
-
   return (
     <motion.div
-      ref={ref}
       custom={kind}
       variants={reduced ? reducedVariants : variants}
       initial="initial"
       animate="animate"
       exit="exit"
-      style={kind === 'bend' && !reduced ? { transformOrigin: '50% 0%' } : undefined}
     >
       {children}
     </motion.div>
@@ -127,27 +67,28 @@ export function TransitionOverlay({ kind, stamp }: { kind: TransitionKind; stamp
     if (prefersReduced()) return
     const ease = tokenStr('--ease-cover', 'cubic-bezier(0.76, 0, 0.24, 1)')
     if (kind === 'cover' && coverRef.current) {
-      const rise = tokenMs('--dur-cover-rise', 640)
-      const hold = tokenMs('--dur-cover-hold', 300)
-      const lift = tokenMs('--dur-cover-lift', 780)
+      const rise = tokenMs('--dur-cover-rise', 520)
+      const hold = tokenMs('--dur-cover-hold', 700)
+      const lift = tokenMs('--dur-cover-lift', 900)
       const total = rise + hold + lift
+      const calm = tokenStr('--ease-calm', 'ease-out')
       const a = coverRef.current.animate(
         [
-          { translate: '0 100%', offset: 0, easing: ease },
-          { translate: '0 0', offset: rise / total },
-          { translate: '0 0', offset: (rise + hold) / total, easing: ease },
-          { translate: '0 -100%', offset: 1 },
+          { opacity: 0, offset: 0, easing: ease },
+          { opacity: 1, offset: rise / total },
+          { opacity: 1, offset: (rise + hold) / total, easing: ease },
+          { opacity: 0, offset: 1 },
         ],
         { duration: total, fill: 'both' },
       )
       markRef.current?.animate(
         [
-          { opacity: 0, scale: 0.8, offset: 0 },
-          { opacity: 0, scale: 0.8, offset: (rise * 0.55) / total },
-          { opacity: 1, scale: 1, offset: (rise + hold * 0.4) / total, easing: tokenStr('--ease-out', 'ease-out') },
+          { opacity: 0, scale: 0.92, offset: 0 },
+          { opacity: 0, scale: 0.92, offset: (rise * 0.6) / total },
+          { opacity: 1, scale: 1, offset: (rise + hold * 0.45) / total, easing: calm },
           { opacity: 1, scale: 1, offset: (rise + hold) / total },
-          { opacity: 0, scale: 1.04, offset: (rise + hold + lift * 0.35) / total },
-          { opacity: 0, scale: 1.04, offset: 1 },
+          { opacity: 0, scale: 1.02, offset: (rise + hold + lift * 0.4) / total },
+          { opacity: 0, scale: 1.02, offset: 1 },
         ],
         { duration: total, fill: 'both' },
       )
