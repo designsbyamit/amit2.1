@@ -512,6 +512,13 @@ p { margin: 0; }
 .reasons { display: grid; gap: 8px; }
 .rs { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: start; font-size: 15px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); cursor: pointer; }
 .cz { font: 400 11px var(--f-mono); color: var(--ink-3); font-style: normal; text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
+.ck { display: grid; grid-template-columns: 120px minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px; padding-block: 40px; border-top: 1px solid var(--line); align-items: start; }
+.ck .n { font: 500 13px var(--f-mono); letter-spacing: .04em; color: var(--ink-3); }
+.ck h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 12px; }
+.ck .desc { color: var(--ink-2); font-size: 17px; margin: 0; }
+.ck .ex { margin-top: 18px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 6px; font-size: 15px; color: var(--ink-2); }
+.ck .ex b { display: block; font: 500 12px var(--f-mono); letter-spacing: .04em; color: var(--ink-3); margin-bottom: 4px; }
+@media (max-width: 900px) { .ck { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-block: 32px; } }
 .plain-ul { padding-left: 18px; display: grid; gap: 4px; font-size: 15px; color: var(--ink-2); }
 .ba { display: grid; gap: 4px; }
 .bacols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
@@ -638,6 +645,17 @@ p { margin: 0; }
       </div>
       <div id="cs-tests" hidden><div class="ev" id="ev"></div></div>
       <div id="cs-matrix" hidden><div id="evMatrix"></div></div>
+    </section>
+
+    <section class="view" id="v-checklist" hidden>
+      <div class="sec-head">
+        <div>
+          <p class="mono" style="color:var(--ink-3)">Part 4 &middot; Checklist</p>
+          <h2>Designing for agents: eight checks</h2>
+        </div>
+        <p>More and more, the first visitor to a product is an AI agent acting for a person. It can't see your layout, colours or pictures, and clear labels on buttons are only the surface. Run one flow of your product through these eight checks to see if it is ready for both users: the person and their agent. The hotel examples are fictional.</p>
+      </div>
+      <div id="ckRows"></div>
     </section>
 
     <section class="view" id="v-about" hidden>
@@ -1957,6 +1975,10 @@ AAI.solutions = [
       return '<path d="M20 124h160M20 124V20" class="w"/><rect x="36" y="80" width="22" height="44" class="wf"/><rect x="72" y="56" width="22" height="68" class="wf"/><rect x="108" y="32" width="22" height="92" class="wf"/><rect x="144" y="64" width="22" height="60" class="wf"/>' +
         '<path d="M26 48H176" class="l dash"/><text class="t" x="28" y="42">TARGET</text>' + sp(119, 20, 8, 'lf');
     },
+    'tk-checklist': function () {
+      var r = function (y, k) { return '<rect x="24" y="' + y + '" width="22" height="22" rx="4" class="' + k + '"/><path d="M58 ' + (y + 11) + 'h110" class="wd"/>'; };
+      return r(14, 'l') + r(48, 'w') + r(82, 'w') + r(116, 'w') + '<path d="M29 25l5 5 9-10" class="l"/><path d="M29 59l5 5 9-10" class="w"/><path d="M29 93l5 5 9-10" class="w"/>' + sp(178, 25, 8, 'lf');
+    },
     'tk-evidence': function () {
       return '<circle cx="82" cy="70" r="40" class="w"/><path d="M110 100l36 34" class="w"/><path d="M62 70l14 14 26-30" class="l"/><circle cx="160" cy="30" r="14" class="wd"/><circle cx="168" cy="82" r="8" class="wd"/>';
     }
@@ -2800,8 +2822,25 @@ window.AAIPB = function (env) {
   var PARTS = [
     { art: 'tk-guidelines', ph: 'intro', n: '01', label: 'Guidelines', go: 'guidelines', title: 'Guidelines', tags: ['rules', '22 guidelines', 'four moments'], text: 'Twenty-two rules for designing a whole agent-to-agent experience: identity, authority, data, commitments, failure and follow-through. Each has an example from the SPF and RTC case in both scenarios.', cta: 'Read the guidelines' },
     { art: 'tk-patterns', ph: 'collab', n: '02', label: 'Patterns', go: 'patterns', title: 'Patterns and worksheets', tags: ['flows', pats.length + ' patterns', 'solutions'], text: 'Reusable flows that come up again and again, such as finding offers, first contact and sign-off. Each maps the steps between your agent, the other agent and a person, with a worksheet. Combine them into solutions.', cta: 'Browse the patterns' },
-    { art: 'tk-playbook', ph: 'recover', n: '03', label: 'Playbook', go: 'playbook/describe', title: 'Playbook', tags: ['context', 'assess', 'analyse', 'resolve'], text: 'Share the context and map your agents. Assess what you have, or plan what you will build. See the gaps and why they exist, then fix them with examples, worksheets and a brief the next step can use.', cta: 'Start the playbook' }
+    { art: 'tk-playbook', ph: 'recover', n: '03', label: 'Playbook', go: 'playbook/describe', title: 'Playbook', tags: ['context', 'assess', 'analyse', 'resolve'], text: 'Share the context and map your agents. Assess what you have, or plan what you will build. See the gaps and why they exist, then fix them with examples, worksheets and a brief the next step can use.', cta: 'Start the playbook' },
+    { art: 'tk-checklist', ph: 'evolve', n: '04', label: 'Checklist', go: 'checklist', title: 'Designing for agents checklist', tags: ['8 checks', 'actions', 'safety', 'trust'], text: 'Eight checks that make a product usable by AI agents acting for people: clear actions, shared meaning, who it acts for, rules up front, results it can use, safety, handoffs and trust. Each comes with questions for your team and an example.', cta: 'Open the checklist' }
   ];
+  var CHECKS = [
+    ['What it can do', 'Spell out every action. A button is not an action.', ['Is every action named by what it does?', 'Does each action say what it needs, what it returns and its limits?', 'Can an agent find the full list of actions without clicking around?'], 'Change booking. Needs new dates. Limit up to \u20b99,000. Returns the new booking.'],
+    ['Shared meaning', 'One word, one meaning, everywhere.', ['Do key words like paid, booked or customer mean the same thing on every screen and in every system?', 'Are units, currencies and time zones written out?', 'Is there one place that defines your terms?'], 'Paid means money received. Booked means room held and confirmed.'],
+    ['Who it acts for', 'Know whose agent it is, and how far it may go.', ['Does the product know which person the agent acts for?', 'Are permissions specific, like can book but cannot cancel?', 'Are there spend or volume limits the person set?'], 'Acting for Priya. Can book. Cannot cancel. Spend limit \u20b910,000.'],
+    ['Rules up front', 'State the rules before it acts, not after it fails.', ['Are policies, deadlines and approval steps readable before the action?', 'Are fees and penalties stated with amounts?', 'Does the agent know which steps need a human approval?'], 'Free cancellation until 22 Dec, 6 PM. After that, a \u20b91,500 fee.'],
+    ['Results it can use', 'Every outcome and error says what happens next.', ['Does every action return a clear result?', 'Does every error say what failed and how to recover?', 'Can the agent tell a temporary failure from a final one?'], 'Card declined. Try another card, or pay at the hotel.'],
+    ['Safety', 'Make mistakes cheap.', ['Do risky or costly steps ask for confirmation?', 'Can actions be undone, and for how long?', 'Does sending the same request twice do the work only once?'], 'Same request received twice. Booked once. Charged once.'],
+    ['Handoffs', 'Know when to stop and bring the person in.', ['Is it clear which changes need the person, like a price rise or a new policy?', 'Does the handoff carry enough context for the person to decide fast?', 'Can the person hand the task back to the agent?'], 'Price went up by \u20b92,000. Asking Priya before booking.'],
+    ['Trust', 'Keep a record and show the person.', ['Is every agent action logged with what, why and for whom?', 'Can the person see what their agent did, in plain words?', 'Is there an undo or a way to report a wrong action?'], 'Moved your booking to 24 Dec. You saved \u20b9600. Undo.']
+  ];
+  function renderChecklist() {
+    $('ckRows').innerHTML = CHECKS.map(function (c, i) {
+      return '<article class="ck"><span class="n">Check ' + (i + 1) + ' of 8</span><div><h3>' + esc(c[0]) + '</h3><p class="desc">' + esc(c[1]) + '</p></div>' +
+        '<div><ul class="plain-ul">' + c[2].map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul><p class="ex"><b>Example</b>' + esc(c[3]) + '</p></div></article>';
+    }).join('');
+  }
   function renderParts() {
     $('tkRows').innerHTML = PARTS.map(function (p) {
       return '<article class="row"><button class="tile cover" data-phase="' + p.ph + '" type="button" data-route="' + p.go + '" aria-label="Go to ' + esc(p.title) + '"><span class="cover-top"><span>Part</span><span>' + p.n + '</span></span><span class="cover-art">' + AAIArt.svg(p.art) + '</span><span class="cover-title">' + esc(p.label) + '</span></button>' +
@@ -3243,7 +3282,7 @@ window.AAIPB = function (env) {
   });
 
   /* menu and routing */
-  var VIEWS = ['home', 'guidelines', 'patterns', 'playbook', 'cases', 'about'];
+  var VIEWS = ['home', 'guidelines', 'patterns', 'playbook', 'checklist', 'cases', 'about'];
   function cnt(list, ph) { return list.filter(function (i) { return i.phase === ph; }).length; }
   function menu() {
     return [
@@ -3251,6 +3290,7 @@ window.AAIPB = function (env) {
       { id: 'guidelines', label: 'Guidelines', route: 'guidelines', sub: [['All guidelines', 'guidelines/all', String(items.length), 'Everything in one list']].concat(phases.map(function (p) { return [p.name, 'guidelines/' + p.id, String(cnt(items, p.id)), p.when]; })) },
       { id: 'patterns', label: 'Patterns', route: 'patterns', sub: [['All patterns', 'patterns/all', String(pats.length), 'Flows with worksheets'], ['Solutions', 'patterns/solutions', String(sols.length), 'Patterns combined end to end']].concat(phases.map(function (p) { return [p.name, 'patterns/' + p.id, String(cnt(pats, p.id)), p.when]; })) },
       { id: 'playbook', label: 'Playbook', route: 'playbook', sub: STEPS.map(function (k, i) { return [(i + 1) + '. ' + STEPNAME[k], 'playbook/' + k, '', ['Share the context and map your agents', 'Rate an existing system or plan a new one', 'See the gaps and why they exist', 'Fix them, with examples and a brief'][i]]; }) },
+      { id: 'checklist', label: 'Checklist', route: 'checklist' },
       { id: 'cases', label: 'Cases', route: 'cases', sub: [['Case study', 'cases/study', '2', 'SPF and RTC, on a map'], ['Stress tests', 'cases/tests', String(stress.length), 'Eight scenarios'], ['Coverage matrix', 'cases/matrix', '', 'Guidelines against scenarios']] },
       { id: 'about', label: 'About', route: 'about' }
     ];
@@ -3334,6 +3374,8 @@ window.AAIPB = function (env) {
       state.pbStep = STEPS.indexOf(r.a) > -1 ? r.a : 'describe';
       renderPb();
       crumb.push(STEPNAME[state.pbStep]);
+    } else if (v === 'checklist') {
+      renderChecklist();
     } else if (v === 'cases') {
       state.cstab = ['study', 'tests', 'matrix'].indexOf(r.a) > -1 ? r.a : 'study';
       if (state.cstab === 'tests' && r.b && stOf(r.b)) state.ev = r.b;
