@@ -51,7 +51,6 @@ const base: RouteMeta[] = [
   { path: '/resources/grow', title: T('Grow'), description: 'Everything that helps you grow as a designer: mentoring, practice challenges, a portfolio guide, writing and AlphaVector.' },
   { path: '/resources/frameworks', title: T('Frameworks'), description: 'Frameworks for designing with AI and leading design: AI-Native Experience, Dual Fluency, Design Critique and the Career Canvas.' },
   { path: '/resources/ai-stack', title: T('AI Stack'), description: 'Skills, repositories, plugins, builder tools, books and research hubs for designing and building with AI.' },
-  { path: '/resources/agent-ready-checklist', title: T('Designing for agents: the 8 part checklist'), description: 'Eight checks that make a product usable by AI agents acting for people: clear actions, shared meaning, permissions, rules, results, safety, handoffs and trust.' },
   { path: '/resources/design-books', title: T('Design Books'), description: 'Thirteen books on design, habits, teams and creative work, with a line on why each one is worth reading.' },
   { path: '/resources/design-critique', title: T('Design Critique'), description: 'A five-step framework for giving and getting design critique, with prompts, anti-patterns and a template.' },
   { path: '/resources/career-canvas', title: T('Career Canvas'), description: 'Read your strengths, passion and market demand together to find a career direction, with a worksheet.' },
