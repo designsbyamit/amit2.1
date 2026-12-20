@@ -8,6 +8,7 @@ import { caseStudies } from '../data/work'
 import { storyById, type Beat, type StoryVisual } from '../data/stories'
 import { films } from '../data/films'
 import { prototypeUrl } from '../data/prototypes'
+import { casePath } from '../data/caseSlugs'
 
 const Embed = lazy(() => import('../components/playback/Embeds'))
 const Diagram = lazy(() => import('../components/story/StoryVisuals'))
@@ -115,7 +116,7 @@ export default function StoryPage() {
           <div className="col-span-4 md:col-span-12 flex flex-wrap items-center gap-3 pt-4">
             {film && <button type="button" onClick={() => setWatching(true)} className="btn btn-secondary">Watch the film</button>}
             {prototypeUrl(cs.id) && <a href={prototypeUrl(cs.id)!} target="_blank" rel="noopener" className="btn btn-secondary">Try the prototype</a>}
-            <Link to={`/craft/${cs.id}/details`} className="btn btn-primary">Read the full case <Arrow /></Link>
+            <Link to={casePath(cs.id, '/details')} className="btn btn-primary">Read the full case <Arrow /></Link>
           </div>
         </div>
       </section>

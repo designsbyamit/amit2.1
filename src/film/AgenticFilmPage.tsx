@@ -16,7 +16,7 @@ export default function AgenticFilmPage() {
       title="Agentic Order Confirmation"
       subtitle="A short documentary on autonomous order confirmations: Trident’s story, and why it matters to every company that buys from suppliers."
       chapters={chapters}
-      backTo="/craft/sap-agentic/details"
+      backTo="/craft/agentic/details"
       backLabel="← Back to the case study"
       duration={116}
       render={t => <><Hook t={t} /><Setup t={t} /><People t={t} /><Problem t={t} /><Beyond t={t} /><Concept t={t} /><Solution t={t} /><Impact t={t} /><Next t={t} /><Frame t={t} /></>}

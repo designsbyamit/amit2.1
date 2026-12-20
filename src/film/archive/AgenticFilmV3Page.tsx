@@ -16,7 +16,7 @@ export default function AgenticFilmV3Page() {
       title="Agentic Order Confirmation · v3 story + concepts (archived)"
       subtitle="One order that took weeks, the question that changed, the four decisions that followed, and the same order through the new flow."
       chapters={chapters}
-      backTo="/craft/sap-agentic"
+      backTo="/craft/agentic/details"
       backLabel="← Read the case study"
       duration={126}
       render={t => <><Hook t={t} /><Problem t={t} /><Question t={t} /><Concept t={t} /><Architecture t={t} /><Flow t={t} /><Autonomy t={t} /><Close t={t} /><Frame t={t} /></>}

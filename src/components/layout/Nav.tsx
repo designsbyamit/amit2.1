@@ -7,6 +7,7 @@ import CaseThumb from '../ds/CaseThumb'
 import Logo from './Logo'
 import NameRoles from './RoleRotator'
 import ThemeToggle from '../ds/ThemeToggle'
+import { casePath } from '../../data/caseSlugs'
 
 /** Static pages served outside the React app (for example the handbook at /axf/). */
 const isStatic = (to: string) => /^\/(axf|aai-toolkit)(\/|$)/.test(to)
@@ -59,7 +60,7 @@ function MobileNav({ pathname }: { pathname: string }) {
   const allBtn = (label: string, to: string) => <li key="all"><Link to={to} className="btn btn-secondary w-full justify-center">{label}{arrowSvg}</Link></li>
 
   const content: Record<MenuKey, React.ReactNode> = {
-    Works: <>{selectedWorks.map((cs, i) => row(cs.id, <CaseThumb id={cs.id} compact />, cs.shortTitle, String(i + 1).padStart(2, '0'), `/craft/${cs.id}`))}{allBtn('All work', '/craft')}</>,
+    Works: <>{selectedWorks.map((cs, i) => row(cs.id, <CaseThumb id={cs.id} compact />, cs.shortTitle, String(i + 1).padStart(2, '0'), casePath(cs.id)))}{allBtn('All work', '/craft')}</>,
     Leadership: <>{leadershipItems.map(x => row(x.label, <MenuCover mark={x.mark!} tone={x.tone!} size={30} />, x.label, x.kind, x.to))}{allBtn('All leadership', '/leadership')}</>,
     Resources: <>{resourceItems.map(x => row(x.label, <MenuCover mark={x.mark!} tone={x.tone!} size={30} />, x.label, x.kind, x.to))}{allBtn('All resources', '/resources')}</>,
   }
@@ -178,7 +179,7 @@ export default function Nav() {
 
   const panels: Record<MenuKey, React.ReactNode> = {
     Works: panel('Selected work in enterprise AI', [
-      ...selectedWorks.map((cs, i) => ({ key: cs.id, to: `/craft/${cs.id}/details`, cover: <CaseThumb id={cs.id} compact />, kicker: `${String(i + 1).padStart(2, '0')} / ${cs.category.split(' · ').slice(0, 2).join(' · ')}`, title: cs.title })),
+      ...selectedWorks.map((cs, i) => ({ key: cs.id, to: casePath(cs.id, '/details'), cover: <CaseThumb id={cs.id} compact />, kicker: `${String(i + 1).padStart(2, '0')} / ${cs.category.split(' · ').slice(0, 2).join(' · ')}`, title: cs.title })),
       allTile('all', '/craft', 'portfolio', `All / ${menuWorks.length} works`, 'See all work'),
     ]),
     Leadership: panel('My journey leading design', [

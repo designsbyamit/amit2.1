@@ -14,7 +14,7 @@ export default function AgenticFilmV1Page() {
       title="Agentic Order Confirmation · v1 (archived)"
       subtitle="A two-minute film. NorthStar Chemicals & Pharma sends one RFQ to 14 suppliers. What happens when the answers come back?"
       chapters={chapters}
-      backTo="/craft/sap-agentic"
+      backTo="/craft/agentic/details"
       backLabel="← Read the case study"
       render={t => <><Hook t={t} /><Setup t={t} /><Problem t={t} /><Process t={t} /><Architecture t={t} /><Peak t={t} /><Denouement t={t} /></>}
     />

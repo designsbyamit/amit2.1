@@ -35,7 +35,7 @@ export default function SAPAgenticStoryPage() {
           <p className="text-overline text-ink-3 mt-10">{cs.category}</p>
           <h1 className="text-display-xl text-white mt-5 max-w-5xl lg:max-w-[62%]">{cs.title}</h1>
           <p className="text-body-lg text-ink-2 mt-6 max-w-measure-xl">{cs.tagline}</p>
-          <div className="mt-8"><Button to="/craft/sap-agentic/film" arrow>Watch the 2-minute film</Button></div>
+          <div className="mt-8"><Button to="/craft/agentic/film" arrow>Watch the 2-minute film</Button></div>
           <div className="flex flex-wrap gap-2 mt-8">
             <span className="tag">{S.kicker}</span>
             {S.pillars.map(p => <span key={p} className="tag">{p}</span>)}

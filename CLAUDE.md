@@ -418,3 +418,7 @@ Films to the Agentic standard (his music only); a leadership principles page tha
 - **Figures** live in `src/components/illustrations/beyond/` (`figures.ts` SVG markup, `ArticleFigure.tsx`, `beyond.css`): fine-line drawings in the site palette (ink, `--signal-ink` accent, so lime on dark and deep green on light), Lucide icons (ISC, credited in `figures.ts`), lines draw in on view, static under reduced motion. Figures 1 and 6 have a phone version; the others scroll sideways on phones at a legible size.
 - New `StoryCover` motif `beyond` (listed on the design system reference).
 - For Amit: the essay is in his voice (his review). Two sources were cited from memory, not re-checked online: Mark, Gudith and Klocke (CHI 2008) and Strathern (1997).
+
+## 4ac5. Case study URL slugs (21 Dec 2026)
+
+- Amit: the agentic case must not say "sap" in its address. `src/data/caseSlugs.ts` maps a case id to its URL slug (`sap-agentic` → `agentic`). Always link cases with `casePath(id, rest)`, and read `:id` route params with `caseIdFromSlug()`. Old `/craft/sap-agentic/*` links redirect (`vercel.json` 308 plus `RenamedCase` in `App.tsx`). Asset folders and data ids keep `sap-agentic`.

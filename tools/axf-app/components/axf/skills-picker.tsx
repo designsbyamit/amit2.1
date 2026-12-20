@@ -37,7 +37,7 @@ export function SkillsPicker() {
           </div>
         </div>
         <a
-          href="/downloads/axf-skills-pack.zip"
+          href="/axf/downloads/axf-skills-pack.zip"
           download
           className="btn btn-primary"
         >

@@ -10,6 +10,7 @@ import NavCards from './NavCards'
 import { track, release } from './lumen'
 import { atlasRoles } from '../../data/atlasSummary'
 import { ROLE_CSS } from '../illustrations/signal/signalLater'
+import { casePath } from '../../data/caseSlugs'
 
 /** One still frame of the light, drawn once. */
 function Light({ state, pill }: { state: SceneState; pill?: RefObject<HTMLAnchorElement | null> }) {
@@ -81,7 +82,7 @@ export default function SignalStill() {
         <ul className="relative mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
           {WORKS.map((wk, i) => (
             <li key={wk.id}>
-              <Link to={`/craft/${wk.id}`} className="group block rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4" style={{ outlineColor: 'var(--on-field-accent)' }}>
+              <Link to={casePath(wk.id)} className="group block rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4" style={{ outlineColor: 'var(--on-field-accent)' }}>
                 <div className="rounded-2xl overflow-hidden border" style={{ borderColor: 'rgb(var(--signal-rgb) / 0.32)' }}><CaseThumb id={wk.id} flush /></div>
                 <p className="mt-4 text-overline text-on-field-muted">0{i + 1} / 03 &nbsp; {wk.title}</p>
                 <p className="mt-2 font-serif text-title text-on-field-strong group-hover:text-on-field-accent">{wk.line}</p>

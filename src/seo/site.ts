@@ -9,6 +9,7 @@ import { publishedStories, storySlug } from '../data/leadership'
 import { library } from '../data/library'
 import { siteEssays } from '../data/essays'
 import { films } from '../data/films'
+import { casePath } from '../data/caseSlugs'
 
 export const SITE = {
   /** Production is www; the staging branch (neo) is a beta that points at itself and is kept out of search. */
@@ -80,7 +81,7 @@ const extras: RouteMeta[] = [
   { path: '/home-v2', title: base[0].title, description: base[0].description, noindex: true },
   { path: '/home-v3', title: base[0].title, description: base[0].description, noindex: true },
   ...Object.values(films).map(f => ({ path: f.to, title: T(`${f.title}: the film`), description: `A short film about ${f.title}.`, type: 'article' as const })),
-  ...['v1', 'v2', 'v3'].map(v => ({ path: `/craft/sap-agentic/film-${v}`, title: T(`Supplier Order Confirmations: the film (${v})`), description: 'An earlier cut of the film.', noindex: true })),
+  ...['v1', 'v2', 'v3'].map(v => ({ path: `/craft/agentic/film-${v}`, title: T(`Supplier Order Confirmations: the film (${v})`), description: 'An earlier cut of the film.', noindex: true })),
   { path: '/labs/order-confirmation', title: T('Prototype: Supplier Order Confirmations'), description: 'A working prototype.', noindex: true },
   { path: '/labs/engaze', title: T('Prototype: Engaze'), description: 'A working prototype.', noindex: true },
   { path: '/labs/ai-search', title: T('Prototype: Enterprise Search'), description: 'A working prototype.', noindex: true },
@@ -89,9 +90,9 @@ const extras: RouteMeta[] = [
 const projects: RouteMeta[] = playbacks.filter(p => !hiddenCases.includes(p.id)).flatMap(p => {
   const cs = caseStudies.find(c => c.id === p.id)
   const locked = lockedCases.includes(p.id)
-  const out: RouteMeta[] = [locked ? { path: `/craft/${p.id}`, title: T(`${cs?.shortTitle ?? p.headline}: access code`), description: 'This case study is shared by access code.', noindex: true } : { path: `/craft/${p.id}`, title: T(p.headline), description: p.dek, image: `/og/${p.id}.jpg`, type: 'article', noindex: !!cs }]
-  if (cs && !gatedCases.includes(p.id)) out.push({ path: `/craft/${p.id}/details`, title: T(`${cs.shortTitle}: the detailed case study`), description: cs.tagline, image: `/og/${p.id}.jpg`, type: 'article' })
-  if (cs && gatedCases.includes(p.id)) out.push({ path: `/craft/${p.id}/details`, title: T(`${cs.shortTitle}: access code`), description: 'The detailed case study is shared by access code.', noindex: true })
+  const out: RouteMeta[] = [locked ? { path: casePath(p.id), title: T(`${cs?.shortTitle ?? p.headline}: access code`), description: 'This case study is shared by access code.', noindex: true } : { path: casePath(p.id), title: T(p.headline), description: p.dek, image: `/og/${p.id}.jpg`, type: 'article', noindex: !!cs }]
+  if (cs && !gatedCases.includes(p.id)) out.push({ path: casePath(p.id, '/details'), title: T(`${cs.shortTitle}: the detailed case study`), description: cs.tagline, image: `/og/${p.id}.jpg`, type: 'article' })
+  if (cs && gatedCases.includes(p.id)) out.push({ path: casePath(p.id, '/details'), title: T(`${cs.shortTitle}: access code`), description: 'The detailed case study is shared by access code.', noindex: true })
   return out
 })
 

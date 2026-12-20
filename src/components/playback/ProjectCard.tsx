@@ -3,6 +3,7 @@ import CaseTags from '../ds/CaseTags'
 import CaseThumb from '../ds/CaseThumb'
 import type { CaseStudy } from '../../data/work'
 import type { Playback } from '../../data/playbacks'
+import { casePath } from '../../data/caseSlugs'
 
 const Arrow = () => (
   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -24,7 +25,7 @@ export default function ProjectCard({ cs, pb, variant = 'tile', headingLevel = '
   const row = variant === 'row'
   return (
     <Link
-      to={`/craft/${cs.id}`}
+      to={casePath(cs.id)}
       className={`group ${row ? 'grid-site gap-y-6 py-10 md:py-14' : 'block h-full'}`}
       data-cursor="project"
     >

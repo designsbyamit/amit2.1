@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { selectedWorks, leadershipItems, resourceItems, kitItems } from '../../data/ia'
 import { hubById } from '../../data/resourceHub'
 import { storyTitles } from '../../data/storyTitles'
+import { casePath, caseIdFromSlug } from '../../data/caseSlugs'
 
 /** One bar under the header on every inner page: where you are, a link back up the tree, and (on a section crumb)
  *  a menu of the pages next to this one. All routes are described here, in one place. */
@@ -11,7 +12,7 @@ type Sib = { label: string; to: string }
 type Crumb = { label: string; to?: string; sibs?: Sib[]; leaf?: boolean }
 
 const sibs = (xs: { label: string; to: string }[]): Sib[] => xs.filter(x => x.to).map(x => ({ label: x.label, to: x.to }))
-const WORKS: Crumb = { label: 'Works', to: '/craft', sibs: selectedWorks.map(c => ({ label: storyTitles[c.id]?.name ?? c.shortTitle ?? c.title, to: `/craft/${c.id}/details` })) }
+const WORKS: Crumb = { label: 'Works', to: '/craft', sibs: selectedWorks.map(c => ({ label: storyTitles[c.id]?.name ?? c.shortTitle ?? c.title, to: casePath(c.id, '/details') })) }
 const LEAD: Crumb = { label: 'Leadership', to: '/leadership', sibs: sibs(leadershipItems) }
 const RES: Crumb = { label: 'Resources', to: '/resources', sibs: sibs(resourceItems) }
 const KIT: Crumb = { label: 'Leaders Kit', to: '/leadership/kit', sibs: sibs(kitItems) }
@@ -19,7 +20,7 @@ const GROW: Crumb = { label: 'Grow', to: '/resources/grow', sibs: hubById.grow.g
 const AIF: Crumb = { label: 'Frameworks', to: '/resources/frameworks', sibs: hubById.frameworks.groups.flatMap(g => g.items).filter(x => x.to).map(x => ({ label: x.title, to: x.to! })) }
 const PLAY: Crumb = { label: 'Playbooks and Toolkits', to: '/resources/playbooks' }
 const PERSP: Crumb = { label: 'Perspectives', to: '/perspectives' }
-const name = (id: string) => storyTitles[id]?.name ?? selectedWorks.find(c => c.id === id)?.shortTitle
+const name = (slug: string) => { const id = caseIdFromSlug(slug); return storyTitles[id]?.name ?? selectedWorks.find(c => c.id === id)?.shortTitle }
 const LEAF: Crumb = { label: '', leaf: true }
 
 /** The trail for a path, or null where the bar is not shown. Where a page's own name is not known here the last crumb is read from its h1. */

@@ -10,6 +10,7 @@ import { stops, SCOPE } from '../../src/data/aboutJourney'
 import { colleagueTestimonials, clientTestimonials } from '../../src/data/testimonials'
 import { hiringParts, hiringDocs, docHref } from '../../src/data/hiring'
 import { patterns, caseSteps, tenets, results, experienceDocs } from '../../src/data/hiringExperience'
+import { casePath } from '../../src/data/caseSlugs'
 
 const dist = path.resolve('dist')
 const tpl = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
@@ -39,8 +40,8 @@ function ld(r: (typeof routes)[number]) {
 
 function snapshot(r: (typeof routes)[number]) {
   const parts = [`<h1>${esc(r.title.split(' · ')[0])}</h1>`, `<p>${esc(r.description)}</p>`]
-  const pb = playbacks.find(p => r.path === `/craft/${p.id}`)
-  const cs = caseStudies.find(c => r.path === `/craft/${c.id}/details`)
+  const pb = playbacks.find(p => r.path === casePath(p.id))
+  const cs = caseStudies.find(c => r.path === casePath(c.id, '/details'))
   if (pb) for (const [k, v] of Object.entries(pb.beats)) parts.push(`<h2>${esc(k)}</h2><p>${esc(String(v))}</p>`)
   if (cs) parts.push(`<h2>Challenge</h2><p>${esc(cs.challenge)}</p><h2>Approach</h2><p>${esc(String(cs.approach))}</p><h2>Outcome</h2><p>${esc(cs.outcome)}</p>`)
   if (r.path === '/resources/hiring') {
@@ -57,7 +58,7 @@ function snapshot(r: (typeof routes)[number]) {
   if (r.path === '/') parts.push('<p>Think independently. Practice continuously. Lead consequentially.</p>', `<p>Design Leader, Core Design, SAP Labs. Bengaluru. ${esc(SCOPE)}</p>`)
   if (r.path === '/' || r.path === '/about') parts.push('<h2>Career</h2><ol>' + [...stops].reverse().map(t => `<li><h3>${esc(t.role)}, ${esc(t.org)} (${esc(t.when)})</h3><p>${esc(t.intro)}</p><ul>${t.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${t.changed?.length ? `<h4>What changed under me</h4><ul>${t.changed.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</li>`).join('') + '</ol>')
   if (r.path === '/about') parts.push('<h2>In their words</h2>' + [...colleagueTestimonials, ...clientTestimonials].map(t => `<blockquote><p>${esc(t.quote)}</p><footer>${esc(t.name)}, ${esc(t.role)}</footer></blockquote>`).join(''))
-  if (r.path === '/' || r.path === '/craft') parts.push('<h2>Selected work</h2><ul>' + playbacks.map(p => `<li><a href="/craft/${p.id}">${esc(p.headline)}</a></li>`).join('') + '</ul>')
+  if (r.path === '/' || r.path === '/craft') parts.push('<h2>Selected work</h2><ul>' + playbacks.map(p => `<li><a href="${casePath(p.id)}">${esc(p.headline)}</a></li>`).join('') + '</ul>')
   return `<main>${parts.join('')}</main>`
 }
 
@@ -95,7 +96,7 @@ for (const r of routes) {
   fs.writeFileSync(out, render(r))
 }
 
-const block = ['/admin', '/api/', '/labs/', '/design-system', '/templates/', '/craft/engaze/film', '/craft/sap-search/film', '/craft/sap-agentic/film', '/prototypes/']
+const block = ['/admin', '/api/', '/labs/', '/design-system', '/templates/', '/craft/engaze/film', '/craft/sap-search/film', '/craft/agentic/film', '/prototypes/']
 // A page that robots.txt blocks does not belong in the sitemap.
 const indexable = routes.filter(r => !r.noindex && !block.some(b => r.path === b || r.path.startsWith(b.endsWith('/') ? b : b + '/') ))
 fs.writeFileSync(path.join(dist, 'sitemap.xml'),
@@ -106,7 +107,7 @@ fs.writeFileSync(path.join(dist, 'robots.txt'),
   `User-agent: *\nAllow: /\n${block.map(b => `Disallow: ${b}`).join('\n')}\n\n${bots.map(b => `User-agent: ${b}\nAllow: /\n${block.map(b2 => `Disallow: ${b2}`).join('\n')}\n`).join('\n')}\nSitemap: ${SITE.url}/sitemap.xml\n`)
 
 const expFull = '\n\n## Hiring is an experience problem\n' + patterns.map(p => `- ${p.title}: ${p.problem}`).join('\n') + `\n\nResult: ${results.big} ${results.label}.`
-const projLines = playbacks.map(p => `- [${p.headline}](${abs('/craft/' + p.id)}): ${p.dek}`)
+const projLines = playbacks.map(p => `- [${p.headline}](${abs(casePath(p.id))}): ${p.dek}`)
 fs.writeFileSync(path.join(dist, 'llms.txt'),
   `# ${SITE.name}\n\n> ${routes[0].description}\n\n## Work\n${projLines.join('\n')}\n\n## More\n${indexable.filter(r => !r.path.startsWith('/craft/')).map(r => `- [${r.title.split(' · ')[0]}](${abs(r.path)}): ${r.description}`).join('\n')}\n`)
 fs.writeFileSync(path.join(dist, 'llms-full.txt'),

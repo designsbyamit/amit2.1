@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { caseStudies } from '../../data/work'
 import SectionLabel from '../ui/SectionLabel'
 import GrainOverlay from '../ui/GrainOverlay'
+import { casePath } from '../../data/caseSlugs'
 
 export default function StrategicWork() {
   const [active, setActive] = useState<string | null>(null)
@@ -83,7 +84,7 @@ export default function StrategicWork() {
                         </div>
                       </div>
                       <Link
-                        to={`/craft/${cs.id}`}
+                        to={casePath(cs.id)}
                         onClick={e => e.stopPropagation()}
                         className="text-label text-ink-3 hover:text-white transition-colors inline-flex items-center gap-2"
                       >

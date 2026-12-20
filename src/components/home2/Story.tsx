@@ -8,6 +8,7 @@ import StoryCover from '../ds/StoryCover'
 import Button from '../ds/Button'
 import { gsap, ScrollTrigger } from './scene'
 import { computeLayout, INDUSTRIES, N_ATLAS, N_TEAM, N_HUB, type Layout } from './layout'
+import { casePath } from '../../data/caseSlugs'
 
 /* ───────────────────────── copy, exactly as written ───────────────────────── */
 
@@ -183,7 +184,7 @@ export default function Story() {
 
         {/* ── 03 the work, in frames ── */}
         {WORKS.map((x, i) => (
-          <Link key={x.id} to={`/craft/${x.id}`} aria-label={`Open ${x.title}`} className="st-frame group absolute left-0 top-0 overflow-hidden rounded-3 bg-surface-1 shadow-4"
+          <Link key={x.id} to={casePath(x.id)} aria-label={`Open ${x.title}`} className="st-frame group absolute left-0 top-0 overflow-hidden rounded-3 bg-surface-1 shadow-4"
             style={{ width: L.bigW, height: L.bigH }} tabIndex={-1}>
             <img src={`${import.meta.env.BASE_URL}images/covers/${x.id}-1600.webp`} alt="" decoding="async" className="st-img absolute inset-0 w-full h-full object-cover" />
             <span className="st-outline absolute inset-0 rounded-3 border-2 border-signal" aria-hidden="true" />
@@ -213,7 +214,7 @@ export default function Story() {
               <div key={x.id} className="st-beat st-case absolute inset-x-0 bottom-0" data-k={`case${i}`}>
                 <p className="text-label text-ink-3"><span className="text-signal-ink">{String(i + 1).padStart(2, '0')}</span> / 03 · {x.kind} · {x.title}</p>
                 <p className="font-serif text-ink font-light mt-3" style={{ fontSize: 'var(--fs-heading)', lineHeight: 1.12, textWrap: 'balance' }}><Words text={x.line} /></p>
-                <Link to={`/craft/${x.id}`} className="st-cta mt-4 inline-flex items-center gap-2 text-label text-ink-2 hover:text-signal-ink">Open the case <Arrow /></Link>
+                <Link to={casePath(x.id)} className="st-cta mt-4 inline-flex items-center gap-2 text-label text-ink-2 hover:text-signal-ink">Open the case <Arrow /></Link>
               </div>
             ))}
             <Beat k="atlas"><Link to="/career-atlas/" className="st-cta mt-4 inline-flex items-center gap-2 text-label text-ink-2 hover:text-signal-ink" reloadDocument>Open the career atlas <Arrow /></Link></Beat>
