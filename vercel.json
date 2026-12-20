@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/craft/sap-agentic", "destination": "/craft/agentic/details", "permanent": true },
+    { "source": "/craft/sap-agentic/:path*", "destination": "/craft/agentic/:path*", "permanent": true }
+  ]
+}
