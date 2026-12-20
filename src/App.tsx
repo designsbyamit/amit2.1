@@ -48,6 +48,7 @@ const ResourcesPage = lazy(() => import('./pages/ResourcesPage'))
 const ContactPage = lazy(() => import('./pages/ContactPage'))
 const AdminPage = lazy(() => import('./pages/AdminPage'))
 const AIStackPage = lazy(() => import('./pages/AIStackPage'))
+const AgentReadyChecklistPage = lazy(() => import('./pages/AgentReadyChecklistPage'))
 const DesignBooksPage = lazy(() => import('./pages/DesignBooksPage'))
 const DesignCritiquePage = lazy(() => import('./pages/DesignCritiquePage'))
 const CareerCanvasPage = lazy(() => import('./pages/CareerCanvasPage'))
@@ -248,6 +249,7 @@ function AnimatedRoutes() {
         <Route path="/resources/frameworks" element={<PageTransition><ResourceSectionPage section="frameworks" /></PageTransition>} />
         <Route path="/resources/ai-frameworks" element={<Navigate to="/resources/frameworks" replace />} />
         <Route path="/resources/ai-stack" element={<PageTransition><AIStackPage /></PageTransition>} />
+        <Route path="/resources/agent-ready-checklist" element={<PageTransition><AgentReadyChecklistPage /></PageTransition>} />
         <Route path="/resources/design-books" element={<PageTransition><DesignBooksPage /></PageTransition>} />
         <Route path="/resources/design-critique" element={<PageTransition><DesignCritiquePage /></PageTransition>} />
         <Route path="/resources/career-canvas" element={<PageTransition><CareerCanvasPage /></PageTransition>} />
