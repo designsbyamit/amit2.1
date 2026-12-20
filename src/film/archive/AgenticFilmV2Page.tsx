@@ -16,7 +16,7 @@ export default function AgenticFilmV2Page() {
       title="Agentic Order Confirmation · v2 concepts (archived)"
       subtitle="Concept-led cut: the pattern, the agent, the contract, the risk model and the whole flow."
       chapters={chapters}
-      backTo="/craft/sap-agentic"
+      backTo="/craft/agentic/details"
       backLabel="← Read the case study"
       duration={126}
       render={t => <><Hook t={t} /><Problem t={t} /><Concept t={t} /><Architecture t={t} /><Flow t={t} /><Autonomy t={t} /><Close t={t} /><Frame t={t} /></>}

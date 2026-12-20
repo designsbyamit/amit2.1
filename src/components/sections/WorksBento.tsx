@@ -3,6 +3,7 @@ import { menuWorks, pillars, previousWorkIds } from '../../data/ia'
 import { playbackById } from '../../data/playbacks'
 import ProjectCard from '../playback/ProjectCard'
 import CaseTags from '../ds/CaseTags'
+import { casePath } from '../../data/caseSlugs'
 
 function Group({ title, ids, first }: { title: string; ids: string[]; first?: boolean }) {
   const items = ids.map(id => menuWorks.find(c => c.id === id)).filter((c): c is NonNullable<typeof c> => !!c)
@@ -31,7 +32,7 @@ function ByAccessCode({ ids }: { ids: string[] }) {
       <ul>
         {items.map(({ cs, pb }) => (
           <li key={cs.id} className="hairline-top list-none">
-            <Link to={`/craft/${cs.id}`} className="group grid-site gap-y-2 py-6 md:py-7 items-baseline" data-cursor="project">
+            <Link to={casePath(cs.id)} className="group grid-site gap-y-2 py-6 md:py-7 items-baseline" data-cursor="project">
               <h3 className="col-span-4 md:col-span-7 text-title text-ink group-hover:underline decoration-1 underline-offset-[0.18em]">{pb.headline}</h3>
               <p className="col-span-4 md:col-span-5 text-label text-ink-3"><CaseTags category={cs.category} /></p>
             </Link>

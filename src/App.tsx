@@ -21,6 +21,7 @@ import { useLenis } from './hooks/useLenis'
 import Home from './pages/Home'
 const HomeClassic = lazy(() => import('./pages/HomeClassic'))
 import ContactProvider from './components/contact/ContactProvider'
+import { casePath, caseIdFromSlug, renamedCaseIds } from './data/caseSlugs'
 
 // Route-level code splitting: only the page being visited is downloaded.
 const Craft = lazy(() => import('./pages/Craft'))
@@ -119,7 +120,9 @@ function LegacyHashRedirect() {
 
 /** The detailed case study for a project. Each of the larger projects has its own page; the rest use the standard one. */
 function CaseDetail() {
-  const { id } = useParams<{ id: string }>()
+  const { id: slug } = useParams<{ id: string }>()
+  const id = slug === undefined ? undefined : caseIdFromSlug(slug)
+  if (slug && renamedCaseIds.includes(slug)) return <RenamedCase id={slug} />
   const Page = ({ 'airline-app': AirlineStoryPage, engaze: EngazeStoryPage, dnetworx: DNetworxStoryPage, 'sap-search': SAPSearchStoryPage, 'sap-agentic': SAPAgenticStoryPage, 'sap-collections': SAPCollectionsStoryPage, 'sap-signin': SAPSignInStoryPage, 'sap-compositional': SAPCompositionalStoryPage } as Record<string, React.ComponentType>)[id ?? ''] ?? CaseStudyPage
   const body = (
     <div className="relative">
@@ -139,22 +142,29 @@ function CaseDetail() {
 /** Case studies under NDA in full: every page of the case asks for the code first. Hidden cases go back to Works. */
 /** One short version per case, always at /craft/<id>: the one-highlight story where the case has one, otherwise the playback. */
 function ShortVersion() {
-  const { id } = useParams<{ id: string }>()
+  const id = caseIdFromSlug(useParams<{ id: string }>().id ?? '')
   // No short versions any more: a case study opens straight into its full story.
-  return <Navigate to={caseStudies.some(c => c.id === id) ? `/craft/${id}/details` : '/craft'} replace />
+  return <Navigate to={caseStudies.some(c => c.id === id) ? casePath(id, '/details') : '/craft'} replace />
 }
 function ToStatic({ to }: { to: string }) {
   useEffect(() => { window.location.replace(`${import.meta.env.BASE_URL}${to}`) }, [to])
   return null
 }
 function StoryRedirect() {
-  const { id } = useParams<{ id: string }>()
-  return <Navigate to={`/craft/${id}/details`} replace />
+  const id = caseIdFromSlug(useParams<{ id: string }>().id ?? '')
+  return <Navigate to={casePath(id, '/details')} replace />
+}
+
+/** A case that moved to a new slug: /craft/<old id>/<rest> goes to /craft/<slug>/<rest>, keeping any query and hash. */
+function RenamedCase({ id }: { id: string }) {
+  const { pathname, search, hash } = useLocation()
+  const rest = pathname.replace(/\/+$/, '').slice(`/craft/${id}`.length)
+  return <Navigate to={`${casePath(id, rest || '/details')}${search}${hash}`} replace />
 }
 
 function Locked({ id: fixed, children }: { id?: string; children: ReactNode }) {
   const { id: param } = useParams<{ id: string }>()
-  const id = fixed ?? param ?? ''
+  const id = fixed ?? caseIdFromSlug(param ?? '')
   if (hiddenCases.includes(id)) return <Navigate to="/craft" replace />
   const cs = caseStudies.find(c => c.id === id)
   if (lockedCases.includes(id) && cs) return <NdaGate id={id} title={cs.title} whole>{children}</NdaGate>
@@ -210,11 +220,12 @@ function AnimatedRoutes() {
         <Route path="/craft/sap-signin/film" element={<PageTransition><Locked id="sap-signin"><SignInFilmPage /></Locked></PageTransition>} />
         <Route path="/craft/sap-compositional/film" element={<PageTransition><Locked id="sap-compositional"><CompositionalFilmPage /></Locked></PageTransition>} />
         <Route path="/craft/sap-search/film" element={<PageTransition><Locked id="sap-search"><SearchFilmPage /></Locked></PageTransition>} />
-        <Route path="/craft/sap-agentic/story-v2" element={<Navigate to="/craft/sap-agentic/details" replace />} />
-        <Route path="/craft/sap-agentic/film" element={<PageTransition><AgenticFilmPage /></PageTransition>} />
-        <Route path="/craft/sap-agentic/film-v1" element={<PageTransition><AgenticFilmV1Page /></PageTransition>} />
-        <Route path="/craft/sap-agentic/film-v2" element={<PageTransition><AgenticFilmV2Page /></PageTransition>} />
-        <Route path="/craft/sap-agentic/film-v3" element={<PageTransition><AgenticFilmV3Page /></PageTransition>} />
+        {renamedCaseIds.map(id => <Route key={id} path={`/craft/${id}/*`} element={<RenamedCase id={id} />} />)}
+        <Route path="/craft/agentic/story-v2" element={<Navigate to="/craft/agentic/details" replace />} />
+        <Route path="/craft/agentic/film" element={<PageTransition><AgenticFilmPage /></PageTransition>} />
+        <Route path="/craft/agentic/film-v1" element={<PageTransition><AgenticFilmV1Page /></PageTransition>} />
+        <Route path="/craft/agentic/film-v2" element={<PageTransition><AgenticFilmV2Page /></PageTransition>} />
+        <Route path="/craft/agentic/film-v3" element={<PageTransition><AgenticFilmV3Page /></PageTransition>} />
         <Route path="/labs/order-confirmation" element={<ScmPrototype />} />
         <Route path="/labs/engaze" element={<ToStatic to="prototypes/engaze/" />} />
         <Route path="/labs/ai-search" element={<Locked id="sap-search"><SearchPrototype /></Locked>} />

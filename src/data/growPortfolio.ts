@@ -70,7 +70,7 @@ export const guide: GuideSection[] = [
       label: 'How the Agentic case study opens',
       quote: 'Reading a supplier order confirmation by hand is slow. The aim was to bring it down to hours.',
       note: 'Problem and stake in two short sentences, before any mention of the solution. The next section opens by naming the design problem, which frames the thinking before the screens.',
-      to: '/craft/sap-agentic',
+      to: '/craft/agentic/details',
     },
   },
   {
@@ -88,7 +88,7 @@ export const guide: GuideSection[] = [
       label: 'A turning point in the Agentic case study',
       quote: 'How do we automate it? becomes Who decides what, and when?',
       note: 'The film shows the first question struck out and the second written in its place. The story turns on that reframe, and every later decision follows from it.',
-      to: '/craft/sap-agentic',
+      to: '/craft/agentic/details',
     },
   },
   {

@@ -212,7 +212,7 @@ export default function ScmPrototype() {
           <p>The agent reads, compares and drafts. People decide at three gates.</p>
           <button className="scm-btn is-dark is-sm" onClick={() => setModal('ask')}>Ask the agent</button>
         </div>
-        <Link to="/craft/sap-agentic" className="scm-backlink"><Icon name="back" size={16} />Back to the case study</Link>
+        <Link to="/craft/agentic/details" className="scm-backlink"><Icon name="back" size={16} />Back to the case study</Link>
       </nav>
 
       <div className="scm-app">
@@ -431,7 +431,7 @@ function SignIn({ signedOut, onPick }: { signedOut: boolean; onPick: (p: Persona
         <ol className="scm-signin-flow">
           {['Received', 'Read', 'Validated', 'Decided', 'Replied', 'Confirmed'].map((s, i) => <li key={s}><span>{i + 1}</span>{s}</li>)}
         </ol>
-        <Link to="/craft/sap-agentic" className="scm-signin-back"><Icon name="back" size={16} />Back to the case study</Link>
+        <Link to="/craft/agentic/details" className="scm-signin-back"><Icon name="back" size={16} />Back to the case study</Link>
       </section>
       <section className="scm-signin-form">
         <div className="scm-signin-box">

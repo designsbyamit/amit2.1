@@ -9,6 +9,7 @@ import { caseStudies } from '../data/work'
 import { playbackById, type BeatKey, type Visual } from '../data/playbacks'
 import { films } from '../data/films'
 import VideoModal from '../components/ui/VideoModal'
+import { casePath } from '../data/caseSlugs'
 
 const Embed = lazy(() => import('../components/playback/Embeds'))
 
@@ -42,7 +43,7 @@ export default function PlaybackPage() {
   const [watching, setWatching] = useState(false)
   if (!cs || !pb) return <Navigate to="/craft" replace />
 
-  const detail = `/craft/${cs.id}/details`
+  const detail = casePath(cs.id, '/details')
   const film = films[cs.id]
   const order = (pb.order ?? ORDER).filter(k => k === 'decision' ? !!pb.decision : !!pb.beats[k as Exclude<BeatKey, 'decision'>])
   const meta = [cs.role, cs.timeline, cs.domain].filter(Boolean)

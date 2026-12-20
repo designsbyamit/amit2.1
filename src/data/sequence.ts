@@ -6,6 +6,7 @@ import { shortStories } from './shortStories'
 import { publishedStories, storySlug } from './leadership'
 import { cases } from './cases'
 import { chapters, chapterPath } from './leadingDesign'
+import { casePath } from './caseSlugs'
 
 export interface NextLink { label: string; to: string; title: string; eyebrow?: string; cta: string; alt?: { to: string; cta: string } }
 
@@ -19,7 +20,7 @@ export function nextCase(id: string): NextLink | null {
   const i = list.findIndex(c => c.id === id)
   if (i < 0) return null
   const n = after(list, i)
-  return { label: 'Next case study', to: `/craft/${n.id}/details`, title: n.title, eyebrow: n.category.split(' · ').slice(0, 3).join(' · '), cta: 'Read the case study' }
+  return { label: 'Next case study', to: casePath(n.id, '/details'), title: n.title, eyebrow: n.category.split(' · ').slice(0, 3).join(' · '), cta: 'Read the case study' }
 }
 
 export function nextShortStory(slug: string): NextLink | null {

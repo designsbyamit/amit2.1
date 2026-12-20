@@ -3,6 +3,7 @@ import CaseTags from './CaseTags'
 import { motion } from 'framer-motion'
 import type { CaseStudy } from '../../data/work'
 import CaseThumb from './CaseThumb'
+import { casePath } from '../../data/caseSlugs'
 
 /** Case study list item: number + category, title, tagline, "Read" action, screenshot on a coloured field.
  *  The whole row is one link; the inner "Read" label is visual only. */
@@ -11,7 +12,7 @@ export default function CaseRow({ cs, index = 0, headingLevel = 'h3' }: { cs: Ca
   return (
     <motion.li className="hairline-top list-none" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-4%' }}
       transition={{ duration: 0.6, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}>
-      <Link to={`/craft/${cs.id}`} className="group grid-site gap-y-6 py-10 md:py-14" data-cursor="project" data-cursor-label="View case">
+      <Link to={casePath(cs.id)} className="group grid-site gap-y-6 py-10 md:py-14" data-cursor="project" data-cursor-label="View case">
         <div className="col-span-4 md:col-span-5 flex flex-col justify-center gap-4 md:pr-6 order-2 md:order-1">
           <p className="text-label text-ink-2"><span className="text-signal-ink">{cs.number}</span> / <CaseTags category={cs.category} /></p>
           <H className="text-heading text-ink group-hover:underline decoration-1 underline-offset-[0.18em]">{cs.title}</H>

@@ -44,5 +44,5 @@ export const stops: Stop[] = [
     points: [SCOPE, 'AI-powered search and agentic experiences.', 'Curating Impulse India.'],
     changed: ['SAP Design Hub India, led since February 2025: 252+ members, 14 events this year, run by volunteers who own their spaces.'],
     now: true,
-    links: { work: [{ label: 'Supplier Order Confirmations', to: '/craft/sap-agentic/details' }], articles: [{ label: 'Agentic Experience Handbook', to: '/axf/', external: true }], reflections: [{ label: 'Reflections', to: '/reflections' }] } },
+    links: { work: [{ label: 'Supplier Order Confirmations', to: '/craft/agentic/details' }], articles: [{ label: 'Agentic Experience Handbook', to: '/axf/', external: true }], reflections: [{ label: 'Reflections', to: '/reflections' }] } },
 ]

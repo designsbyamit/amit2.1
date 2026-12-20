@@ -13,6 +13,7 @@ import { track, release, lightAt, lightOff } from './lumen'
 import { COPY, WORKS, CHAPTERS, MEASURES, SHARE } from './copy'
 import { atlasRoles } from '../../data/atlasSummary'
 import { ROLE_CSS, industryRows } from '../illustrations/signal/signalLater'
+import { casePath } from '../../data/caseSlugs'
 const IND_ROWS = industryRows()
 
 gsap.registerPlugin(ScrollTrigger, SplitText)
@@ -412,7 +413,7 @@ export default function Signal() {
 
         {/* the work: three frames, positioned by the scene every frame */}
         {WORKS.map((wk, i) => (
-          <Link key={wk.id} to={`/craft/${wk.id}`} ref={el => { frames.current[i] = el }} tabIndex={-1} aria-hidden="true"
+          <Link key={wk.id} to={casePath(wk.id)} ref={el => { frames.current[i] = el }} tabIndex={-1} aria-hidden="true"
             className="absolute left-0 top-0 block origin-top-left rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
             style={{ opacity: 0, pointerEvents: 'none', clipPath: 'inset(50%)', willChange: 'transform', outlineColor: 'var(--on-field-accent)' }}
             aria-label={`${wk.title}: ${wk.line}`}>
@@ -453,7 +454,7 @@ export default function Signal() {
                 <p className="text-overline text-on-field-muted">0{i + 1} / 03 &nbsp; {wk.title}</p>
                 <p className="mt-2 font-serif text-body-lg md:text-title text-on-field-strong" style={{ lineHeight: 1.15 }}>{wk.line}</p>
               </div>
-              <Link to={`/craft/${wk.id}`} className="hidden md:inline-flex shrink-0 items-center gap-2 rounded-full border px-5 py-3 text-body-sm text-on-field-strong hover:text-on-field-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+              <Link to={casePath(wk.id)} className="hidden md:inline-flex shrink-0 items-center gap-2 rounded-full border px-5 py-3 text-body-sm text-on-field-strong hover:text-on-field-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                 style={{ borderColor: 'var(--field-line)', outlineColor: 'var(--on-field-accent)' }}>View case <Arrow /></Link>
             </div>
           ))}
