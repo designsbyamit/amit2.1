@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { Kicker, Footer, Slide, SlideHeader, StepDots, rise, useUI5Event, type SlideProps } from "./shared";
 import { SlideMilestone } from "./SlidesA";
 import {
-  RESOURCES, STAGES,
+  RESOURCES, STAGES, ASKS, WHO,
   FLOW_W, FLOW_H, NODE_W, NODE_H, FLOW_LANES, FLOW_NODES, FLOW_BADGES, FLOW_WIRES,
   FLOW_OWN, FLOW_FAILURES, FLOW_FAILURE_DIMS, SCREENS, SCREEN_AREAS, IA_SCREENS, PATTERN_KEYS, PATTERN_PAGES, PATTERNS,
   DELIGHT, CHECKLIST, GUARDRAILS, ACTIVITY, AFTER_TODAY, WORKSHEET,
@@ -496,7 +496,7 @@ function ActivitySlide({ sn, total, active, phase, kicker, title, where, link, s
     <p className="deck-pill lg">{where}</p>
   ) : link ? (
     <p className="activity-link" data-deck-interactive onClick={(e) => e.stopPropagation()}>
-      <ui5-link href={link.href} target="_blank">{link.label}</ui5-link>
+      <a className="deck-action primary" href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a>
     </p>
   ) : undefined;
   return (
@@ -521,7 +521,7 @@ function ActivitySlide({ sn, total, active, phase, kicker, title, where, link, s
 }
 
 export const SlideActivity = (p: SlideProps) => (
-  <ActivitySlide {...p} phase="build" kicker="Activity · 15 minutes" title="Evaluate one workflow" where="Try it Yourself!" steps={ACTIVITY} />
+  <ActivitySlide {...p} phase="build" kicker="Activity · 15 minutes" title="Evaluate one workflow" steps={ACTIVITY} />
 );
 export const SlideAfterToday = (p: SlideProps) => (
   <ActivitySlide {...p} phase="shape" kicker="After today" title="Map your own agent flow" link={WORKSHEET} steps={AFTER_TODAY} />
@@ -593,9 +593,21 @@ export function SlideClose({ sn, total, active }: SlideProps) {
               <span className="close-line">Don&rsquo;t just humanise AI.</span>
               <span className="close-line accent">Humanise the future we&rsquo;re building with it.</span>
             </h1>
-            <div className="close-contact rise" style={rise(2)} data-deck-interactive onClick={(e) => e.stopPropagation()}>
-              {RESOURCES.map((r) => (
-                <ui5-link key={r.href} href={r.href} target="_blank">{r.label}</ui5-link>
+            <div className="close-who rise" style={rise(2)}>
+              <p className="close-name">{WHO.name}</p>
+              <p className="close-role">{WHO.role}</p>
+              <div className="close-links" data-deck-interactive onClick={(e) => e.stopPropagation()}>
+                {WHO.links.map((l) => (
+                  <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a>
+                ))}
+                {RESOURCES.map((r) => (
+                  <a key={r.href} href={r.href} target="_blank" rel="noopener noreferrer">{r.label}</a>
+                ))}
+              </div>
+            </div>
+            <div className="close-actions rise" style={rise(3)} data-deck-interactive onClick={(e) => e.stopPropagation()}>
+              {ASKS.map((a, i) => (
+                <a key={a.label} className={`deck-action${i === 0 ? " primary" : ""}`} href={a.href} target="_blank" rel="noopener noreferrer">{a.label}</a>
               ))}
             </div>
           </div>

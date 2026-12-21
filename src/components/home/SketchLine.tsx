@@ -186,12 +186,15 @@ export default function SketchLine({ reduced }: { reduced: boolean }) {
     const pad = g.size * 0.16
     const top = g.base - g.cap - pad, bot = g.base + g.desc + pad
     const x0 = 0, x1 = g.colW
-    const u = g.xh / 2
+    const u = g.xh // one square per x-height, so every guide and note has a full block to sit in
+    // The grid runs past the artboard on every side; a soft spotlight decides where it shows.
+    const gx0 = x0 - u * 2, gx1 = x1 + u * 2, gy0 = top - u * 3, gy1 = bot + u * 3
     const rows: number[] = []
-    for (let y = g.base; y >= top; y -= u) rows.push(y)
-    for (let y = g.base + u; y <= bot; y += u) rows.push(y)
+    for (let y = g.base; y >= gy0; y -= u) rows.push(y)
+    for (let y = g.base + u; y <= gy1; y += u) rows.push(y)
     const cols: number[] = []
-    for (let x = x0; x <= x1; x += u) cols.push(x)
+    for (let x = x0; x >= gx0; x -= u) cols.push(x)
+    for (let x = x0 + u; x <= gx1; x += u) cols.push(x)
     // Each guide is labelled by its height above the baseline, in x-heights: 0, x, 1.4x, -0.4x.
     const unit = (h: number) => { const r = Math.round((h / g.xh) * 10) / 10; return r === 0 ? '0' : r === 1 ? 'x' : `${r}x` }
     const guides: [string, number][] = [[unit(g.cap), g.base - g.cap], ['x', g.base - g.xh], ['0', g.base], [unit(-g.desc), g.base + g.desc]]
@@ -209,6 +212,15 @@ export default function SketchLine({ reduced }: { reduced: boolean }) {
             <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.2 0 0 0 0.1" result="tooth" />
             <feComposite in="d" in2="tooth" operator="in" />
           </filter>
+          <radialGradient id="sk-grid-fade" cx="0.42" cy="0.55" r="0.55" gradientTransform="translate(0.42 0.55) scale(0.9 1) translate(-0.42 -0.55)">
+            <stop offset="0" stopColor="white" stopOpacity="1" />
+            <stop offset="0.35" stopColor="white" stopOpacity="0.8" />
+            <stop offset="0.7" stopColor="white" stopOpacity="0.28" />
+            <stop offset="1" stopColor="white" stopOpacity="0" />
+          </radialGradient>
+          <mask id="sk-grid-mask" maskUnits="userSpaceOnUse" x={gx0} y={gy0} width={gx1 - gx0} height={gy1 - gy0}>
+            <rect x={gx0} y={gy0} width={gx1 - gx0} height={gy1 - gy0} fill="url(#sk-grid-fade)" />
+          </mask>
           <clipPath id="sk-clip-all">{glyphs()}</clipPath>
           <clipPath id="sk-clip-conv">{glyphs(CONVICTION_FROM)}</clipPath>
           <linearGradient id="sk-fill-edge" x1="0" x2="1" y1="0" y2="0">
@@ -227,10 +239,10 @@ export default function SketchLine({ reduced }: { reduced: boolean }) {
           </linearGradient>
         </defs>
 
-        {/* Graph-paper artboard: rows step from the baseline by half the x-height. */}
-        <g className="sketch-grid">
-          {rows.map(y => <line key={`r${y}`} x1={x0} x2={x1} y1={y} y2={y} />)}
-          {cols.map(x => <line key={`c${x}`} x1={x} x2={x} y1={top} y2={bot} />)}
+        {/* Graph-paper artboard: rows step from the baseline by one x-height. */}
+        <g className="sketch-grid" mask="url(#sk-grid-mask)">
+          {rows.map(y => <line key={`r${y}`} x1={gx0} x2={gx1} y1={y} y2={y} />)}
+          {cols.map(x => <line key={`c${x}`} x1={x} x2={x} y1={gy0} y2={gy1} />)}
         </g>
         <g className="sketch-guides">
           {guides.map(([, y], i) => <line key={i} x1={x0} x2={x1} y1={y} y2={y} />)}

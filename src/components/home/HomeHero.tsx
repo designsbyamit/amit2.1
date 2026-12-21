@@ -32,7 +32,7 @@ export default function HomeHero() {
 
   return (
     <section className="relative overflow-hidden flex flex-col justify-end md:justify-center" style={{ minHeight: '100dvh', paddingTop: 'var(--header-h)' }}>
-      <div className="absolute inset-x-0 top-0 h-[62dvh] md:inset-y-0 md:right-auto md:h-auto md:w-[64%] overflow-hidden" aria-hidden="true">
+      <div className="absolute inset-x-0 top-0 h-[50dvh] md:inset-y-0 md:right-auto md:h-auto md:w-[64%] overflow-hidden" aria-hidden="true">
         <motion.div className="h-full w-full" style={{ x: photoX, y: photoY, scale: reduced ? 1 : 1.04 }}>
           <motion.div className="h-full w-full" initial={{ opacity: 0, scale: reduced ? 1 : 1.04 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.6, ease }}>
             <img className="home-portrait" src={portrait} alt="" fetchPriority="high" decoding="async" />
@@ -52,7 +52,7 @@ export default function HomeHero() {
         <span /><span /><span />
       </div>
 
-      <motion.div className="relative container-site grid-site pb-28 md:pb-0" style={{ x: reduced ? 0 : textX, y: reduced ? 0 : textY }}>
+      <motion.div className="relative container-site grid-site pb-20 md:pb-0" style={{ x: reduced ? 0 : textX, y: reduced ? 0 : textY }}>
         <div className="col-span-4 md:col-start-6 md:col-span-7 flex flex-col gap-7 md:gap-9">
           <Axioms />
           <motion.div className="max-w-measure-xl" initial={{ opacity: 0, y: reduced ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7, duration: 0.8, ease }}>
@@ -72,7 +72,7 @@ export default function HomeHero() {
 
       <motion.button
         type="button"
-        className="scroll-nudge absolute bottom-6 left-1/2 -translate-x-1/2 text-overline"
+        className="scroll-nudge absolute bottom-2 md:bottom-6 left-1/2 -translate-x-1/2 text-overline"
         style={{ opacity: nudgeOpacity }}
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4, duration: 0.8 }}
         onClick={() => window.scrollTo({ top: window.innerHeight - 40, behavior: reduced ? 'auto' : 'smooth' })}

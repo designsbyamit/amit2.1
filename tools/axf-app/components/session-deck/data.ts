@@ -447,10 +447,30 @@ export const ACTIVITY = [
   { time: "7 min", title: "Run the experience lens", text: "Act it out on a bad day, then ask each guardrail’s question. Every gap becomes a test case." },
 ];
 
-// FigJam worksheet for mapping your own flow after the session
+// Requests go through the site's contact form, so the worksheet and sessions are shared by request
+export const contactUrl = (topic: "resource" | "speaking", subject: string, message: string) =>
+  `/contact?${new URLSearchParams({ topic, subject, message }).toString()}#write`;
+
+// FigJam worksheet for mapping your own flow after the session: by request
 export const WORKSHEET = {
-  label: "FigJam worksheet",
-  href: "https://www.figma.com/board/jTlnv1zPdUW9mNTk7HVuZI/Beyond-the-Build--Agentic-Experience-Design?node-id=1-2674&p=f&t=1YEMoN7MOQua5eX2-0",
+  label: "Request the FigJam worksheet",
+  href: contactUrl("resource", "FigJam worksheet: Map your agent flow", "I would like to request the FigJam worksheet from the Agent Experience Design session."),
+};
+
+// Last slide: how to ask for a session
+export const ASKS = [
+  { label: "Request a workshop", href: contactUrl("speaking", "Workshop request: Agent Experience Design", "I would like to request a workshop on agent experience design for our team. Team size and timing:") },
+  { label: "Request a session", href: contactUrl("speaking", "Session request: Agent Experience Design", "I would like to request a talk or session on agent experience design. Audience and date:") },
+  { label: "Request a class", href: contactUrl("speaking", "Class request: Agent Experience Design", "I would like to request a class on agent experience design. Group and format:") },
+];
+export const WHO = {
+  name: "Amit Kumar Tiwari",
+  role: "Design Leader, Bengaluru, India",
+  links: [
+    { label: "designsbyamit.com", href: "https://www.designsbyamit.com" },
+    { label: "LinkedIn", href: "https://linkedin.com/in/amitkrt" },
+    { label: "Medium", href: "https://medium.com/@amitkrt" },
+  ],
 };
 
 export const AFTER_TODAY = [

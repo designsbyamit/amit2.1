@@ -5,7 +5,19 @@ import SweepLines from '../ui/SweepLines'
 import Button from '../ds/Button'
 import ContactForm from '../contact/ContactForm'
 import { useContact } from '../contact/ContactProvider'
-import type { ContactOptions } from '../../lib/contact'
+import { TOPICS, type ContactOptions, type Topic } from '../../lib/contact'
+
+/** A link from another page (for example a session request in the handbook deck) can fill the form: ?topic=&subject=&message= */
+function optionsFromUrl(): ContactOptions {
+  if (typeof window === 'undefined') return {}
+  const q = new URLSearchParams(window.location.search)
+  const topic = q.get('topic') as Topic | null
+  return {
+    topic: topic && TOPICS.some(t => t.id === topic) ? topic : undefined,
+    subject: q.get('subject')?.slice(0, 160) || undefined,
+    message: q.get('message')?.slice(0, 1000) || undefined,
+  }
+}
 
 const paths: readonly ({ id: string; label: string; body: string; cta: string } & ({ to: string } | { open: ContactOptions }))[] = [
   {
@@ -85,7 +97,7 @@ export default function Contact({ headingLevel = 'h2' }: { headingLevel?: 'h1' |
             <h3 className="text-heading text-white mt-4">Send a message.</h3>
             <p className="text-body text-ink-2 mt-3 max-w-sm">It reaches me directly, and I reply to the address you give.</p>
           </div>
-          <ContactForm />
+          <ContactForm options={optionsFromUrl()} />
         </div>
 
         <div className="flex flex-col md:flex-row md:items-center gap-6 md:gap-10 hairline-top pt-8">

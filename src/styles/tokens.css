@@ -252,12 +252,25 @@ html[data-theme='light'] {
   --dur-loop: 2200ms;
   --dur-grain: 340ms;
   --dur-axiom: 7000ms;
+  /* Page transitions: calm whole-page dissolve between menu sections, a veil with the mark into About, a soft sweep inside a section */
+  --ease-cover: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-bend: 1100ms;
+  --dur-bend-out: 520ms;
+  --bend-shift: 1.75rem;
+  --dur-cover-rise: 520ms;
+  --dur-cover-hold: 700ms;
+  --dur-cover-lift: 900ms;
+  --dur-sweep: 1000ms;
+  --dur-sweep-out: 260ms;
+  --dur-sweep-in: 520ms;
   --shine-rgb: 255 255 255;    /* specular sheen on the sketched home headline */
 
   /* Layers */
   --z-nav: 50;
   --z-overlay: 60;
   --z-modal: 70;
+  --z-transition: 80;
 
   /* Type ladder: every font size in the site is one of these steps (rem). */
   --text-glyph: 0.5rem;        /* bullets and markers set as characters */

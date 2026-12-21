@@ -44,7 +44,8 @@ export default function Journey() {
   useEffect(() => {
     if (!pinned || !trackRef.current) return
     const measure = () => {
-      const el = trackRef.current!
+      const el = trackRef.current
+      if (!el) return
       setDistance(Math.max(0, el.scrollWidth - el.clientWidth))
     }
     measure()

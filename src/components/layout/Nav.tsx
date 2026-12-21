@@ -66,7 +66,7 @@ function MobileNav({ pathname }: { pathname: string }) {
   }
 
   return (
-    <nav aria-label="Mobile" className="container-site pt-2 pb-10">
+    <nav aria-label="Mobile" className="container-site pt-2 pb-24 min-h-full flex flex-col">
       <ul className="flex flex-col">
         {navItems.map(item => {
           const key = item.menu
@@ -94,7 +94,7 @@ function MobileNav({ pathname }: { pathname: string }) {
           )
         })}
       </ul>
-      <div className="flex items-center justify-between text-body-sm text-ink-2 pt-5">
+      <div className="mt-auto flex items-center justify-between text-body-sm text-ink-2 pt-5">
         <span>Appearance</span>
         <ThemeToggle />
       </div>

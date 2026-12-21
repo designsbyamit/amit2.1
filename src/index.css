@@ -671,7 +671,7 @@ html[data-theme='light'] .brand-light { display: block; }
 /* Scroll nudge under the home hero: a hairline with a travelling dot. Static when motion is reduced. */
 .scroll-nudge { display: inline-flex; flex-direction: column; align-items: center; gap: var(--space-10); color: rgb(var(--ink-rgb) / 0.7); transition: color var(--dur-base) var(--ease-out); }
 .scroll-nudge:hover { color: rgb(var(--ink-rgb) / 1); }
-.scroll-nudge-line { position: relative; display: block; width: var(--space-1); height: var(--space-40); background: rgb(var(--ink-rgb) / 0.25); overflow: hidden; }
+.scroll-nudge-line { position: relative; display: block; width: var(--space-1); height: var(--space-20); background: rgb(var(--ink-rgb) / 0.25); overflow: hidden; }
 .scroll-nudge-line::after { content: ''; position: absolute; left: 0; top: 0; width: var(--space-1); height: 40%; background: rgb(var(--ink-rgb) / 0.95); animation: nudge-run var(--dur-loop) var(--ease-out) infinite; }
 @keyframes nudge-run { 0% { transform: translateY(-100%); } 70%, 100% { transform: translateY(250%); } }
 @media (prefers-reduced-motion: reduce) { .scroll-nudge-line::after { animation: none; transform: translateY(80%); } }
@@ -712,7 +712,7 @@ html[data-theme='light'] .brand-light { display: block; }
 .sketch-src { color: transparent; }
 .sketch-base { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
 .sketch-svg { position: absolute; left: 0; top: 0; pointer-events: none; }
-.sketch-grid line { stroke: rgb(var(--ink-rgb) / 0.06); stroke-width: var(--space-1); vector-effect: non-scaling-stroke; }
+.sketch-grid line { stroke: rgb(var(--ink-rgb) / 0.2); stroke-width: var(--space-1); vector-effect: non-scaling-stroke; }
 .sketch-guides line { stroke: rgb(var(--ink-rgb) / 0.2); stroke-width: var(--space-1); vector-effect: non-scaling-stroke; }
 .sketch-labels text { fill: rgb(var(--ink-rgb) / 0.42); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: var(--track-overline); }
 .sketch-ticks path { fill: none; stroke: rgb(var(--ink-rgb) / 0.45); stroke-width: var(--space-1); vector-effect: non-scaling-stroke; }
@@ -727,3 +727,9 @@ html[data-theme='light'] .brand-light { display: block; }
 .pg-motif line[stroke], .pg-motif [stroke-dasharray] { stroke-width: var(--pg-stroke-fine); }
 .pg-fig { width: var(--pg-size-sm); max-width: 100%; }
 @media (min-width: 768px) { .pg-fig { width: var(--pg-size); } }
+
+/* Page transitions (see components/ui/PageTransitions.tsx). Both overlays rest off screen. */
+.pt-cover { position: fixed; inset: 0; z-index: var(--z-transition); pointer-events: none; display: flex; align-items: center; justify-content: center; background: rgb(var(--bg-rgb)); opacity: 0; }
+.pt-cover-mark { width: var(--size-logo); height: var(--size-logo); opacity: 0; }
+.pt-sweep { position: fixed; inset: 0 auto 0 0; width: 140vw; z-index: var(--z-transition); pointer-events: none; translate: -100% 0; background: linear-gradient(90deg, transparent 0%, rgb(var(--black-rgb) / 0.38) 30%, rgb(var(--black-rgb) / 0.62) 50%, rgb(var(--black-rgb) / 0.38) 70%, transparent 100%); will-change: translate; }
+@media (prefers-reduced-motion: reduce) { .pt-cover, .pt-sweep { display: none; } }
