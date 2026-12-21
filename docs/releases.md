@@ -142,3 +142,13 @@ Released on Amit's ask ("change the url of https://www.designsbyamit.com/craft/s
 | Previous production | `dpl_CFU4Egz4uv9B9cUnNR7eaJypAeuf` (main `c687f9a`), archived as branch `archive/www-v10-2026-12-21` |
 
 Roll back: Instant Rollback to `dpl_CFU4Egz4uv9B9cUnNR7eaJypAeuf` (www and neo together).
+
+## v12-2026-12-21 (staging design changes, 21 Dec 2026 IST)
+
+Released on Amit's go-ahead ("Release them", 21 Dec). Brings the 8 staging changes from the Amit 2.1 "Website updates 2.4" chat to www: shorter home photo on phones, Appearance at the bottom of the phone menu, headline grid spotlight (lighter), calmer page transitions, AXF deck styling. Keeps the AAI toolkit Part 04 checklist (taken from main into staging).
+
+| Item | Value |
+|---|---|
+| Previous production | `dpl_6gMwYCVwDJ2s81Ld7TeTqDAPEWfa` (main `f437a9f`), archived as branch `archive/www-v11-2026-12-21` |
+
+Roll back: Instant Rollback to `dpl_6gMwYCVwDJ2s81Ld7TeTqDAPEWfa` (www and neo together).
