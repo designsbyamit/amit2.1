@@ -152,3 +152,7 @@ Released on Amit's go-ahead ("Release them", 21 Dec). Brings the 8 staging chang
 | Previous production | `dpl_6gMwYCVwDJ2s81Ld7TeTqDAPEWfa` (main `f437a9f`), archived as branch `archive/www-v11-2026-12-21` |
 
 Roll back: Instant Rollback to `dpl_6gMwYCVwDJ2s81Ld7TeTqDAPEWfa` (www and neo together).
+
+## Beta (2 Jan 2027)
+
+`beta.designsbyamit.com` is attached to `amit-portfolio-production` on git branch `beta` (created from `main` at v12). It is the experimental space: `vercel.json` sends `X-Robots-Tag: noindex, nofollow` and serves `robots-beta.txt` (Disallow all) for that host only. neo.designsbyamit.com redirects to beta. Experiments live on `beta`; promote to `main` only on Amit's explicit go-ahead.

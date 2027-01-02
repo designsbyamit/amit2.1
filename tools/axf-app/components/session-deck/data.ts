@@ -488,7 +488,7 @@ export const CAREER = {
 };
 
 /* What each role worked on: a flow from role to type of work to product type.
-   From the Career Intelligence Atlas (neo.designsbyamit.com/career-atlas): the 54 dated
+   From the Career Intelligence Atlas (www.designsbyamit.com/career-atlas): the 54 dated
    projects, with "Core theme" grouped into types of work. Row: role, type of work, product, project. */
 export const CAREER_FLOW = {
   title: "What each role worked on",

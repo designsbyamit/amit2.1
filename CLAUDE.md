@@ -14,7 +14,7 @@ The personal portfolio of **Amit Kumar Tiwari**, Design Leader, Core Design, SAP
 | Stack | React 19, TypeScript, Vite, Tailwind 3.4, react-router 7, framer-motion, **GSAP 3.13 (ScrollTrigger)**, Lenis (global smooth scroll) |
 | Node | 22 |
 | Staging | https://amit-portfolio-staging.vercel.app (Vercel project `amit-portfolio-staging`) |
-| Beta production | https://neo.designsbyamit.com (Vercel project `amit-portfolio-production`) |
+| Beta (experimental, noindex, branch `beta`) | https://beta.designsbyamit.com (Vercel project `amit-portfolio-production`); neo.designsbyamit.com redirects to it |
 | Old site, source of truth for facts | https://www.designsbyamit.com (Framer). Production moves here at launch |
 | Vercel team | `uxbyamit-8545s-projects` |
 | Last commit at handoff | `dba275f` on `staging` (Home v2 rebuilt from the keyframe table) |

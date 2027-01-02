@@ -1,7 +1,7 @@
 # Amit Kumar Tiwari — Portfolio
 
 Personal portfolio: design leadership, craft (case studies), community, writing and resources.
-Live at **https://neo.designsbyamit.com** (GitHub Pages, custom domain via `public/CNAME`).
+Production is **https://www.designsbyamit.com**. **https://beta.designsbyamit.com** is the experimental space (branch `beta`, noindex); neo redirects to it.
 
 ## Stack
 React 19 · TypeScript · Vite · Tailwind CSS 3 · Framer Motion · Lenis (smooth scroll) · React Router (`HashRouter`)
