@@ -152,3 +152,7 @@ Released on Amit's go-ahead ("Release them", 21 Dec). Brings the 8 staging chang
 | Previous production | `dpl_6gMwYCVwDJ2s81Ld7TeTqDAPEWfa` (main `f437a9f`), archived as branch `archive/www-v11-2026-12-21` |
 
 Roll back: Instant Rollback to `dpl_6gMwYCVwDJ2s81Ld7TeTqDAPEWfa` (www and neo together).
+
+## neo redirect (2 Jan 2027)
+
+Amit's go-ahead ("2, and proceed", 2 Jan 2027): `vercel.json` on `main` now 301-redirects `neo.designsbyamit.com` (host-matched, so www is untouched) to `beta.designsbyamit.com`. Nothing else changed. Main before this commit is archived as `archive/www-v12-2027-01-02`. Rollback: remove the first entry in `redirects` in `vercel.json`.
