@@ -1,6 +1,43 @@
 {
   "redirects": [
-    { "source": "/craft/sap-agentic", "destination": "/craft/agentic/details", "permanent": true },
-    { "source": "/craft/sap-agentic/:path*", "destination": "/craft/agentic/:path*", "permanent": true }
+    {
+      "source": "/craft/sap-agentic",
+      "destination": "/craft/agentic/details",
+      "permanent": true
+    },
+    {
+      "source": "/craft/sap-agentic/:path*",
+      "destination": "/craft/agentic/:path*",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "beta.designsbyamit.com"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "beta.designsbyamit.com"
+        }
+      ],
+      "destination": "/robots-beta.txt"
+    }
   ]
 }
